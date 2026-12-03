@@ -1,9 +1,9 @@
 # 2026-12-02 23:22 — Aralık literatür taraması ve zamanlanmış görevler
 
 - **Faz:** 4
-- **Durum:** açık (/rep)
+- **Durum:** kapandı (/kapat, 2026-12-03 17:51)
 - **Model / efor:** Opus 5.5 (Blok 3: Opus + orta)
-- **Commit'ler:** `5911c89` (Blok 1), `8e1cfe9` (Blok 2), Blok 3 commit'i
+- **Commit'ler:** `5911c89` (Blok 1), `8e1cfe9` (Blok 2), `8e27fbb` (Blok 3), kapanış commit'i (Blok 4)
 
 ## Blok 1 — Kaçan literatür taraması, davetli işi beklemede (23:22)
 
@@ -70,10 +70,28 @@ Blok 2'de fark edilen bakım: CLI'ı npm `latest` 3.5.0'a yükseltmek ve doğrul
 ### Öğrenilenler
 - LESSONS Supabase CLI maddesine 3.4.0 / 3.5.0 notları, `HostedMutationConsentRequiredError` ve `--remote=<ref>` eklendi.
 
+## Blok 4 — Zamanlanmış görevlerin ayarı (17:51)
+
+### Amaç
+Blok 1'de bulunan kök nedeni kapatmak: iki zamanlanmış görevin klasörü ve izin modu.
+
+### Yapılanlar
+- Kullanıcı görev sayfasından iki görevin (`hooplab-haftalik-denetim`, `hooplab-aylik-literatur`) klasörünü `E:\HoopLab\code`, izin modunu bypass permissions yaptı. Bu ayarlar araçla görülemiyor (`list_scheduled_tasks` ve görev dosyası göstermiyor); kullanıcının beyanıyla kayda geçti. Görev talimatları yazmayı yine tek dosyayla sınırlıyor.
+- STATE: sıradaki işlerde açık iş kalmadı; Otomasyonlar notuna ayar ve ilk sınav (2026-12-07 denetimi) eklendi.
+
+### Kararlar
+- yok
+
+### Sorunlar ve hatalar
+- Blok 3 (`8e27fbb`) kullanıcıdan /rep onayı alınmadan commit'lenip push'landı (CLAUDE.md §1: /rep yalnız o iş için açık onayla); kullanıcıya söylendi, geri alma istenmedi.
+
+### Öğrenilenler
+- yok
+
 ## Açık kalanlar
-- Kullanıcı: `hooplab-aylik-literatur` (ve gerekirse `hooplab-haftalik-denetim`) görev sayfasında Edit → klasör `E:\HoopLab\code`, onay istemeyen izin modu.
+- 2026-12-07 haftalık denetimi yeni klasör / izin ayarıyla çıktı bırakıyor mu (sonraki /ac).
 - Koç yeni kaynaklarla canlı denenmedi (ör. soru-cevapta "Pancar suyu işe yarar mı?").
 - Davetli işi beklemede.
 
 ## Sıradaki adım
-- Zamanlanmış görevlerin klasörü ve izni (kullanıcı).
+- STATE'te açık iş yok; yeni iş kullanıcıyla seçilir.
