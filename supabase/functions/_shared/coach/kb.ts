@@ -64,16 +64,15 @@ function ruleApplies(rule: KbRule, profile: KbProfile): boolean {
  * Tabanı kullanıcının profiline göre süzer (karar 0061): profile uymayan kurallar ve yalnız onların kullandığı
  * kaynaklar çıkar; kalan kurallardan `profile` alanı atılır. Sahibinin profilinde çıktı, profil alanı gelmeden
  * önceki tabanla bayt bayt aynıdır (kb.test.ts parmak izi): koçun girdisi değişmez, önbellek öneki bozulmaz.
+ * Hiçbir kuralın göstermediği kaynak koça gitmez (2026-12-03): kütüphaneye eklenen ama henüz kurala bağlanmamış
+ * kaynak (ör. takviye taraması, karar 0062 öncesi) koçun girdisini ve maliyetini değiştirmez.
  */
 export function forProfile(kb: Kb, profile: KbProfile): Kb {
-  const kept: KbRule[] = [];
-  const dropped: KbRule[] = [];
-  for (const rule of kb.rules) (ruleApplies(rule, profile) ? kept : dropped).push(rule);
+  const kept = kb.rules.filter((rule) => ruleApplies(rule, profile));
   const used = new Set(kept.flatMap((r) => r.sources));
-  const onlyDropped = new Set(dropped.flatMap((r) => r.sources).filter((id) => !used.has(id)));
   return {
     rules: kept.map(({ profile: _profile, ...rest }) => rest),
-    sources: kb.sources.filter((s) => !onlyDropped.has(s.id)),
+    sources: kb.sources.filter((s) => used.has(s.id)),
   };
 }
 

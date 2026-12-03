@@ -105,6 +105,16 @@ test('sahibinin profili: koçun tabanı profil alanından önceki tabanla bayt b
   assert.equal(digest, '24c78e324d2ee52ff0e91281c4fb85682586cf4c497debf6c6009c973c6c4a10');
 });
 
+test('kurala bağlanmamış kaynak koça gitmez (2026-12-03, takviye taraması karar 0062 öncesi)', () => {
+  const linked = new Set(kb.rules.flatMap((r) => r.sources));
+  const unlinked = kb.sources.filter((s) => !linked.has(s.id)).map((s) => s.id);
+  assert.ok(unlinked.includes('antonio-2021'), 'paketteki bağsız kaynak örneği');
+  for (const p of [owner, apple]) {
+    const ids = new Set(forProfile(kb, p).sources.map((s) => s.id));
+    for (const id of unlinked) assert.ok(!ids.has(id), id);
+  }
+});
+
 test('profil süzmesi: Apple profili Apple sürümlerini alır, Fitbit sürümlerini almaz; profil alanı modele gitmez', () => {
   const a = forProfile(kb, apple);
   const ids = a.rules.map((r) => r.id);
