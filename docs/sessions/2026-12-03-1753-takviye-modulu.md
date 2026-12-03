@@ -3,7 +3,7 @@
 - **Faz:** 4 (son rötuşlar sonrası kapsam genişletme)
 - **Durum:** açık (/rep)
 - **Model / efor:** Opus 5.5 (literatür ajanları: Opus 5.5, 5 paralel)
-- **Commit'ler:** (Blok 1 commit'i bu raporla birlikte)
+- **Commit'ler:** `2b2f440` (Blok 1), Blok 2 commit'i bu güncellemeyle
 
 ## Blok 1 — Aşama A: takviye literatür taraması (20:08)
 
@@ -33,9 +33,29 @@ Kullanıcı Takviye bölümü istedi: kullandığı takviyeleri listeleyebilece�
 ### Öğrenilenler
 - LESSONS "Literatür ve kaynaklar": kaynak kimliğinin yılı Crossref `issued` yılı; çevrimiçi doğrulamada PubMed 429 uyarıdır, elle tekrar sorgulanır.
 
+## Blok 2 — Aşama B: 0062 karar kaydı ve PRODUCT (20:49)
+
+### Amaç
+Takviye modülünün kapsamını ve tasarımını karar kaydına geçirmek; kalan dört ürün sorusunu kullanıcıya sormak.
+
+### Yapılanlar
+- Kullanıcı kararları (2026-12-03, dördü de önerilen): minerallerde etiketteki element miktarı + form (form yalnız yorumda); birleşik üründe bileşen dozu isteğe bağlı (yalnız kaynaklı üst sınırı olan bileşenler); sıklık her gün / antrenman günü / maç günü / gerektikçe; "Listemi yorumla"da Anthropic'e liste + motor bulguları + 14 günlük alınma oranı gider, günlük sağlık değerleri gitmez.
+- [0062](../decisions/0062-takviye-takibi.md): veri modeli (liste ve günlük işaret, satır varsa alındı), katalog kuralları ve beş kanıt sınıfı, motorun doz kıyası (altında / aralıkta / üstünde / üst sınırın üstünde / kıyas yok; mg/kg dozda sabah kilosu; D vitamininde IU ve µg), Bugün kartı (hedef ve seri yok), koç (yalnız kurala bağlı kaynak; takviye kuralları yalnız takviye sorusunda ve istek üzerine yorumda; günde en çok 3), doping uyarısının kontaminasyon kaynakları, profil, uygulama sırası C-F.
+- [0038](../decisions/0038-takviye-ve-doping.md) durum satırı "genişletildi: 0062"; kararlar dizini; [PRODUCT](../PRODUCT.md) modül 7, kullanıcı girdileri tablosuna takviye satırı, aday kaynaklar satırı.
+- `npm run check` yeşil.
+
+### Kararlar
+- [0062 Takviye takibi](../decisions/0062-takviye-takibi.md): liste ve günlük işaret, kaynaklı katalog, motorun doz kıyası, istek üzerine koç yorumu.
+
+### Sorunlar ve hatalar
+- yok
+
+### Öğrenilenler
+- yok
+
 ## Açık kalanlar
-- Aşama B-F (karar 0062, şema, motor, arayüz, koç yorumu).
-- Takviye kaynakları kurallara bağlanınca koç tabanına girer; soru-cevap maliyeti etkisi 0062'de ele alınır.
+- Aşama C-F (şema, motor ve katalog kuralları, arayüz, koç yorumu). DATA-INVENTORY (C) ve COSTS (F) o commit'lerde güncellenir.
+- Katalog sayıları kurala girmeden önce kaynak metninde yeniden okunur (Blok 1 notu).
 
 ## Sıradaki adım
-- Aşama B: 0062 karar kaydı (takviye takibi, doz kıyası, koçun takviye kaynakları) ve PRODUCT modül 7.
+- Aşama C: şema (takviye listesi, günlük işaret; RLS, pgTAP; önce yerel, sonra bulut) ve DATA-INVENTORY.

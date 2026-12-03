@@ -1,0 +1,64 @@
+# 0062. Takviye takibi: liste ve günlük işaret, kaynaklı katalog, motorun doz kıyası, istek üzerine koç yorumu
+
+- **Durum:** Kabul edildi
+- **Tarih:** 2026-12-03
+- **İlgili:** [0038](0038-takviye-ve-doping.md) (takviye ve doping; bu karar onu genişletir), [0032](0032-ai-koc-tasarimi.md), [0037](0037-koc-soru-cevap.md), [0036](0036-mac-gunu-isareti.md) (maç günü), [0029](0029-beslenme-ve-hidrasyon.md) (gün tipi, kilo), [0061](0061-profil-kaynak-spor-cinsiyet.md) (profil), PRODUCT §3 modül 7, oturum raporu [2026-12-03 takviye modülü](../sessions/2026-12-03-1753-takviye-modulu.md), literatür [inbox 2026-12-03](../../research/inbox/2026-12-03-takviye.md)
+
+## Bağlam
+Takviye şimdiye kadar yalnız koça soru sorulunca konuşuluyordu (0038): kaynak 4 bildirge ve bir meta-analiz, kişisel doz yok. Kullanıcı (2026-12-03) üç şey istedi: (1) kullandığı takviyeleri girebileceği bir liste, (2) günlük alıp almadığını işaretleyeceği bir liste, (3) takviye ve doza göre olumlu / olumsuz, kaynaklı yorum. Takviye literatürünün zayıf olduğunu da söyledi; aynı gün 29 konuda tarama yapıldı ve 75 kaynak eklendi (Aşama A).
+
+Kısıtlar: sayıları kod hesaplar, her eşik bir kurala ve kaynağa bağlıdır (CLAUDE.md §3); teşhis ve kişisel reçete yok; takviyede her zaman doping uyarısı; girdi yükü düşük (kullanıcı ayrıntılı ölçüm girmez); alt çubukta zaten 5 sekme var; koçun soru-cevabı tabanın tamamını okur, taban büyürse her sorunun maliyeti artar.
+
+## Seçenekler
+Yer:
+1. **Bugün'de günlük işaret kartı, Ben → Takviyelerim'de liste ve yorumlar.** Günlük iş tek dokunuş; yönetim nadiren.
+2. Ayrı 6. sekme: iOS'ta bir sekme "Diğer"e düşer.
+3. Koç sekmesinin içinde: günlük işaret için her gün Koç'a girmek gerekir.
+
+Giriş:
+1. **Kaynaklı katalogdan seçim + serbest metin.** Katalog dışı takviyeye yorum yapılmaz, yalnız "kaynak yok" ve doping uyarısı.
+2. Yalnız serbest metin: eşleştirme zayıf, kaynaklı yorum güvenilmez.
+3. Yalnız katalog: katalog dışı ürün hiç girilemez.
+
+Yorum:
+1. **Motor kıyaslar, kişisel öneri yok; koç yorumu istek üzerine.** Motor girilen dozu kaynaktaki aralıkla ve resmi üst sınırla kıyaslar, sabit kaynaklı metin gösterir.
+2. Yalnız kanıt düzeyi, doz kıyası yok (0038 olduğu gibi).
+3. Her açılışta koç yorumu: maliyet ve denetim yükü.
+
+Mineral dozu:
+1. **Etiketteki element miktarı + form.** Üst sınırlar element üzerinden tanımlı (efsa-2024-mg); form yalnız yorumda kullanılır.
+2. Tuz ağırlığı + form, uygulama çevirir: çevirme oranı yalnız oksit ve treonat için kaynaklı (blancquaert-2019, efsa-2024-mg); sitrat ve glisinatta yapılamaz.
+
+## Karar
+Hepsinde birinci seçenek (kullanıcı kararı, 2026-12-03). Ayrıntılar:
+
+**Veri.** Kullanıcının takviye listesi ve günlük işaretler Supabase'te, RLS arkasında, yalnız kullanıcının kendi satırları (0015). Liste satırı: katalog kimliği ya da serbest ad (ikisinden biri), isteğe bağlı form, doz ve birim, birleşik üründe isteğe bağlı bileşen dozları, sıklık (her gün / antrenman günü / maç günü / gerektikçe), arşiv anı. Günlük işaret: takviye + gün; satır varsa o gün alındı (maç günü işaretindeki gibi), işaret kaldırılınca satır silinir. Doz kıyası ve yorum saklanmaz, her gösterimde hesaplanır. Kişisel sağlık verisidir: repoda, demoda (yalnız sentetik) ve koça istenmeden giden değerlerde yok.
+
+**Katalog ve kurallar.** Katalog `research/rules/` içinde bir kural dosyasıdır; her kalem bir kural: ad ve eş adlar, formlar, birim, kanıt sınıfı, doz aralığı ve üst sınır (varsa), olumlu ve olumsuz bulgular, güvenlik notları; her sayı ve her cümle kaynak kimliğine bağlı. Kanıt sınıfları:
+- *Performans için iyi kanıt* (IOC + ISSN): kreatin, kafein, bikarbonat, beta-alanin, nitrat.
+- *Eksiklikte anlamlı, kan değeri gerekir*: D vitamini, demir (ve onların birleşikleri). Uygulama kan değeri sormaz; yorum "eksiklik varsa yararlı, ölçüm için doktor" der.
+- *Sınırlı ya da karışık kanıt*: omega-3, kolajen, vişne, melatonin, ashwagandha, magnezyum, CoQ10.
+- *Yarar gösterilmedi*: BCAA (yeterli proteinde), glutamin, ZMA, bromelain, alfa lipoik asit, B kompleks ve multivitamin (beslenmesi yeterli olanda), K2 (sporcuda D3 + K2 için çalışma yok).
+- *Güvenlik notu*: ashwagandha (karaciğer hasarı vaka serisi), yüksek doz çinko (bakır eksikliği), gereksiz demir, B6 (nöropati, üst sınır), yüksek doz C ve E vitamini (adaptasyonu körleştirebilir), birleşik pre-workout / kilo verme / "testosteron artırıcı" ürünler (kontaminasyon riski en yüksek kategoriler).
+
+**Doz kıyası (motor, `packages/engine`).** Sonuç şunlardan biri: *kaynaktaki aralığın altında*, *aralıkta*, *aralığın üstünde*, *resmi üst sınırın üstünde*, *kıyas yok* (doz girilmemiş, kaynakta aralık yok, serbest metin ya da mg/kg dozda kilo yok). mg/kg dozlar (kafein, bikarbonat, kreatin 0,1 g/kg) en son sabah kilosuyla hesaplanır. Minerallerde kıyas element miktarı üzerinden. Birleşik üründe yalnız dozu girilen bileşen kıyaslanır. D vitamininde IU ve µg kabul edilir (1 µg = 40 IU, efsa-2023-d). Metin hiçbir zaman "şu kadar al", "bırak" ya da "artır" demez; aralık dışında "doktorun ya da diyetisyeninle konuş" der. Üst sınır aşımı uyarı rengiyle gösterilir ama tıbbi değerlendirme değildir. Sayıların hepsi kurala girmeden önce kaynak metninde yeniden okunur.
+
+**Günlük işaret.** Bugün kartında yalnız o gün alınması gerekenler: her gün olanlar; antrenman günü olanlar o gün seans kaydı ya da antrenman gün tipi varsa; maç günü olanlar maç işareti varsa. "Gerektikçe" olanlar kapalı ayrı satırda. Kart sayıyı saymaz, hedef ya da seri ("streak") göstermez.
+
+**Koç.**
+- Koçun tabanına yalnız bir kuralın gösterdiği kaynak girer (2026-12-03, `forProfile`); kurala bağlanmamış kaynak koça gitmez. Eski kaynakların hepsi bağlı olduğu için sahibinin koç girdisi değişmedi.
+- Takviye katalog kuralları ve kaynakları yalnız takviye sorusunda (`supplement` sınıfı) ve "Listemi yorumla" isteğinde modele gider; kapsamdaki (`in_scope`) sorular ve günlük / haftalık özet onları görmez. Böylece takviye tabanının büyümesi takviye dışı soruların maliyetini değiştirmez.
+- "Listemi yorumla" (Ben → Takviyelerim): yalnız kullanıcı isteyince; Anthropic'e takviye adları (serbest adlar dahil), dozlar, formlar, sıklık, motorun kıyas sonucu ve son 14 günde alınma oranı gider; HRV, uyku, yük gibi günlük sağlık değerleri gitmez. Günde en çok 3 yorum; tahmini ~0,15 $ / yorum (Aşama F'de ölçülür). Yanıt soru-cevapla aynı denetimden geçer (her cümle kaynağa ya da motor sonucuna alıntılı, kişisel doz yok), doping uyarısı kodla eklenir.
+
+**Doping uyarısı.** Takviyelerim sayfasında ve her koç takviye yanıtında sabit metin (0038), artık kontaminasyon sıklığına da dayanır (al-saad-2026, geyer-2004; ~%9-15). Metin WADA listesine ve bağımsız test edilmiş ürüne yönlendirir; sertifikanın riski sıfırlamadığını söyler (mancin-2026).
+
+**Profil.** Katalog iki profilde de aynı; basketbol / takım sporuna özgü bulgular (ör. stojanovic-2021, ge-2026) fitness profilinde gösterilmez ya da genel kaynakla değiştirilir (0061 sürüm kuralları).
+
+**Uygulama sırası.** C şema (RLS, pgTAP), D katalog kuralları ve motor (testli), E arayüz (Ben → Takviyelerim, Bugün kartı, demo, 390×844), F koç yorumu ve dağıtım.
+
+## Sonuçlar
+- 0038'in "kişisel doz yok" ilkesi korunur ama genişler: uygulama artık kullanıcının dozunu kaynaktaki aralıkla kıyaslar; yine de doz önermez.
+- Kabul edilen sınırlar: kan değeri girilmediği için D vitamini ve demirde yorum koşulludur; etiketteki element miktarı yanlış girilirse kıyas yanlış olur (alan adı ve ipucu bunu söyler); çinko üst sınırının DOI'li birincil kaynağı yok, ikincil aktarımla kullanılır ve kaynak satırında belirtilir; formlar arası emilim farkı için insan çalışması az, form yorumu temkinli.
+- Yeni veri türü: takviye listesi ve günlük işaret (DATA-INVENTORY ve COSTS Aşama C ve F'de güncellenir).
+- Koç maliyeti: takviye sorularında taban büyür (Aşama F'de ölçülür); takviye dışı sorular ve günlük özet etkilenmez.
+- **Yeniden değerlendirme:** takviye yorumu sık "kıyas yok" dönerse katalog doz alanları gözden geçirilir; aylık taramada (WATCHLIST "Takviyeler: mikro besin...") yeni konsensüs ya da üst sınır görüşü gelirse kural güncellenir; WADA listesi veya IOC uzlaşısı güncellenirse doping metni; takviye soruları "kaynak yok" ile dönüyorsa yeni tarama.

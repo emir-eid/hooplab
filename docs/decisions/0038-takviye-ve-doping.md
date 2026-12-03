@@ -1,6 +1,6 @@
 # 0038. Takviye ve doping: IOC ve ISSN kaynakları, koç yalnız kaynağı aktarır, doping uyarısı kaynağa bağlı
 
-- **Durum:** Kabul edildi
+- **Durum:** Kabul edildi (genişletildi: [0062](0062-takviye-takibi.md), 2026-12-03: takviye listesi, günlük işaret, motorun doz kıyası)
 - **Tarih:** 2026-10-12
 - **İlgili:** [0032](0032-ai-koc-tasarimi.md) (takviyede kodla doping uyarısı), [0037](0037-koc-soru-cevap.md) (soru-cevap, `supplement` sınıfı), PRODUCT §3 modül 7 (Takviye), CLAUDE.md §3, oturum raporu (2026-10-12)
 
