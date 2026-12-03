@@ -3,7 +3,7 @@
 - **Faz:** 4
 - **Durum:** açık (/rep)
 - **Model / efor:** Opus 5.5
-- **Commit'ler:** bu bloğun commit'i
+- **Commit'ler:** `5911c89` (Blok 1), Blok 2 commit'i
 
 ## Blok 1 — Kaçan literatür taraması, davetli işi beklemede (23:22)
 
@@ -26,10 +26,34 @@
 ### Öğrenilenler
 - LESSONS: klasörsüz / onay isteyen zamanlanmış görev ilk ağ veya yazma adımında durur, durum yine "succeeded" görünür.
 
+## Blok 2 — Literatür adaylarının kararı ve 4 kaynak (2026-12-03 13:20)
+
+### Amaç
+2026-12-02 inbox'taki 10 adayı kullanıcıyla tek tek konuşup karara bağlamak; kabul edilenleri kaynak olarak eklemek, kurallara bağlamak ve koça ulaştırmak.
+
+### Yapılanlar
+- Adaylar mevcut kurallarla karşılaştırılarak tek tek konuşuldu: 4 kabul (nitrat, kafein, kontrast su, kreatin), 6 ret (hidrasyon konsensüsü, nöromüsküler antrenman, protein içeceği, tekrarlanan yüklenme etkisi, toparlanma yöntemleri ağ meta-analizi, egzersiz sırasında sıvı); gerekçeler [inbox](../../research/inbox/2026-12-02.md)'ta, durum işlendi.
+- Kaynaklar: [szymocha-2026](../../research/sources/szymocha-2026.md), [zhou-2026](../../research/sources/zhou-2026.md), [liang-2026b](../../research/sources/liang-2026b.md), [almeida-2026](../../research/sources/almeida-2026.md) (yalnız PubMed özeti okundu; kendi cümlelerimizle).
+- Kurallar: `takviye-kanit` (nitrat artık "kaynak yok" değil; kafein ve kreatin sınırları), `takviye-kanit-fitness` (kreatin sınırları), `toparlanma-yontemi-kanit` (kontrast su). `apps/mobile/src/copy/sources.ts` 4 künye.
+- Koç paketi yeniden üretildi (156 kaynak, 69 kural); sahibinin koç girdisi parmak izi testi bilinçli olarak güncellendi (kaynak 122 → 126, kural 51 aynı).
+- Bulut: `coach-ask`, `coach-daily`, `coach-weekly` dağıtıldı (`--use-api --yes`); `setup:check` 16/16, girişsiz `coach-ask` 401.
+- Doğrulama: `npm run check` yeşil, `research:check:online` temiz.
+
+### Kararlar
+- Kullanıcı ilkesi: ayrıntılı ölçüm / girdi isteyen öneri değersiz sayılır (ter oranı, tartı); hidrasyon adayları bu gerekçeyle reddedildi. Kaynak eklemede tercih, koçu sınırlayan ve girdi istemeyen kaynaklar.
+- Zayıf kanıtla sıralama veren kaynak (ağ meta-analizi) koçun aşırı iddia riskini artırdığı için alınmadı.
+
+### Sorunlar ve hatalar
+- Supabase CLI 3.3.0 gerçek ortama dağıtımda ajan modunda onay istiyor (`HostedMutationConsentRequiredError`); `--yes` ile geçildi (CLAUDE.md §7, LESSONS'taki `--yes` kuralıyla aynı). `--project-ref` 3.x'te kullanımdan kalkıyor, `--remote=<ref>` kullanıldı.
+
+### Öğrenilenler
+- yok (yeni ders yok; CLI 3.5.0 çıktı, yükseltme ayrı iş).
+
 ## Açık kalanlar
 - Kullanıcı: `hooplab-aylik-literatur` (ve gerekirse `hooplab-haftalik-denetim`) görev sayfasında Edit → klasör `E:\HoopLab\code`, onay istemeyen izin modu.
-- Kullanıcı: 2026-12-02 inbox'taki 10 aday için karar.
+- Koç yeni kaynaklarla canlı denenmedi (ör. soru-cevapta "Pancar suyu işe yarar mı?").
 - Davetli işi beklemede.
+- Supabase CLI 3.5.0 çıktı (bizde 3.3.0).
 
 ## Sıradaki adım
-- Literatür önerileri 2026-12-02: adaylar için karar, kabul edilenler kaynak / kural işine dönüşür.
+- Zamanlanmış görevlerin klasörü ve izni (kullanıcı).

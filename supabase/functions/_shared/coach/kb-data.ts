@@ -48,6 +48,31 @@ export const kbSources: readonly KbSource[] = [
     "summary": "## Ne söylüyor (kendi cümlelerimizle)\n\n- Gece dinlenik nabzını (gece yarısından sabaha, adım atılmayan dakikalar) kişinin kendi geçmişinin medyanıyla kıyaslayan basit bir uyarı kuralı (NightSignal) ileriye dönük olarak denendi.\n- Kırmızı uyarı: iki gece üst üste gece nabzı medyanın en az 4 atım/dk üstünde. 3 atım/dk'lık bir ara düzey de var; yazarlar bu sayıyı medyanların aylar içindeki olağan oynamasından seçmiş.\n- COVID-19'u yakalama oranı yaklaşık %80, uyarısız gün oranı (özgüllük) %87,7. Sinyal belirtilerden ortalama 3 gün önce görüldü.\n- Uyarılar yalnız enfeksiyonda değil, stres, alkol, seyahat, aşı ve tatil dönemlerinde de çıktı. Yedi gece sonra kişisel medyan çoğu kişide kararlı hale geliyor.\n\n## Uygulamada kullanılan sayılar\n\n| Değer | Birim | Bağlam / koşul |\n|---|---|---|\n| Medyanın en az 4 üstü, iki gece üst üste | atım/dk | Gece nabzı notu (tanı değil) |\n| 7 gece | gece | Kişisel medyan için en az gece sayısı |\n\n## Sınırlılıklar\n\n- Doğrulama yalnız COVID-19'a karşı; diğer hastalıklar için temiz bir referans yok. Özgüllük alarm günü başına; COVID olmayanlarda üç haftada ortalama bir gün uyarı var (yanlış alarm sık).\n- Popülasyon sporcu değil; ağır antrenman, geç maç ve seyahat sporcuda daha çok yanlış alarm üretebilir.\n- Makaledeki ölçü cihazın ham nabzından hesaplanan gece ortalaması; HoopLab'in aldığı Google Health günlük dinlenik nabzı aynı ölçü değil (aktarım varsayım). Makalede taban o geceye kadarki bütün gecelerin medyanı; HoopLab önceki 28 günün medyanını alır (uyarlama).\n- Kıdemli yazarın şirket ortaklıkları var (cihaz üreticisi değil); kod açık."
   },
   {
+    "id": "almeida-2026",
+    "title": "Creatine Supplementation Across Health and Performance Outcomes: An Umbrella Review of Systematic Reviews and Meta-Analyses",
+    "authors": [
+      "Almeida NR",
+      "Santos MAF",
+      "Fernandes JR",
+      "Brito MA",
+      "Costa KF",
+      "Soto DAS",
+      "Pérez DV",
+      "Aedo-Muñoz E",
+      "Aidar FJ",
+      "Barreto LBM",
+      "Nóbrega OT",
+      "Brito CJ"
+    ],
+    "year": 2026,
+    "type": "systematic-review",
+    "doi": "10.3390/nu18223776",
+    "pmid": "43092893",
+    "journal": "Nutrients",
+    "population": "45 sistematik derleme (meta-analizli); çoğu sağlıklı, aktif ya da sporcu; derlemelerin yaklaşık beşte biri klinik grupları da içeriyor",
+    "summary": "## Ne söylüyor (kendi cümlelerimizle)\n\n- Kreatin bazı kuvvet, güç, yağsız kütle ve fiziksel fonksiyon ölçümlerinde yarar gösteriyor; direnç antrenmanıyla birlikte bulgular daha tutarlı.\n- Dayanıklılık, toparlanma, inflamasyon ve ruh sağlığı sonuçlarında kanıt karışık ya da sonuca göre değişiyor.\n- Kandaki kreatinin yükseliyor, ama doğrudan ölçülen böbrek fonksiyonu (GFR) ve idrardaki böbrek hasarı belirteçleri değişmiyor; uzun vadeli böbrek güvenliği verisi sınırlı.\n- Hiçbir derleme yöntem kalitesinde yüksek güven almadı, yaklaşık yarısı kritik düşük; derlemeler aynı çalışmaları tekrar kullandığı için uyumlu sonuçlar bağımsız tekrar sayılmamalı.\n\n## Uygulamada kullanılan sayılar\n\nDoğrudan sayı alınmadı. Koçun kreatin sorularında dengeleyici dayanağı: kuvvet ve güçte yarar tutarlı, toparlanmada belirsiz; kan kreatinin değerinin yükselmesi tek başına böbrek hasarı anlamına gelmez, uzun vadeli veri sınırlı. Doz yalnız kreider-2017'de yazdığı gibi aktarılır. Tahlil sonucunu yorumlamaz, böbrek sorusunda hekime yönlendirir.\n\n## Sınırlılıklar\n\n- Şemsiye derleme: yeni veri değil, derlemelerin değerlendirmesi; derlemelerin kalitesi düşük.\n- Popülasyon karışık (klinik gruplar dahil); basketbola özgü değil.\n- Yalnız özet okundu (PubMed özeti; açık erişim PMC13806941)."
+  },
+  {
     "id": "altini-2021",
     "title": "What Is behind Changes in Resting Heart Rate and Heart Rate Variability? A Large-Scale Analysis of Longitudinal Measurements Acquired in Free-Living",
     "authors": [
@@ -1737,6 +1762,23 @@ export const kbSources: readonly KbSource[] = [
     "summary": "## Ne söylüyor (kendi cümlelerimizle)\n\n- Soğuk suyun en tutarlı etkisi egzersizden sonraki kısa sürede hissedilen kas ağrısını (gecikmiş kas ağrısı) azaltması; ama bu etkinin pratikteki önemi belirsiz.\n- Nesnel performans ölçümlerinde ve inflamasyon belirteçlerinde tutarlı bir yarar yok; sonuçlar zamana ve karşılaştırılan yönteme göre değişiyor.\n- Derlemeler büyük ölçüde aynı çalışmaları tekrar kullanıyor (yüksek örtüşme); bu yüzden \"tutarlı\" görünen ağrı bulgusu bağımsız tekrarlar sayılmamalı.\n- Çalışmalarda sık kullanılan sıcaklık ve süreler betimleyicidir; en iyi uygulama reçetesi olarak okunmamalı.\n\n## Uygulamada kullanılan sayılar\n\nDoğrudan sayı alınmadı; sıcaklık ya da süre önerilmez. Koçun toparlanma yöntemi sorularındaki dayanağı (`toparlanma-yontemi-kanit`).\n\n## Sınırlılıklar\n\n- Dahil edilen derlemelerin yöntem kalitesi düşük (2) ya da çok düşük (12; AMSTAR 2).\n- En büyük ağrı etkisi futbola özgü bir derlemeden ve tahmin aralığı sıfırı kesiyor.\n- Kuvvet antrenmanı uyumuna etkisi bu özette ayrıca ele alınmıyor.\n- Yalnız özet okundu (PubMed özeti; açık erişim)."
   },
   {
+    "id": "liang-2026b",
+    "title": "Effects of contrast water therapy on fatigue recovery in athletes: systematic review and three-level meta-analysis",
+    "authors": [
+      "Liang P",
+      "Chen H",
+      "Liu P",
+      "Jiang X"
+    ],
+    "year": 2026,
+    "type": "meta-analysis",
+    "doi": "10.3389/fphys.2026.2004923",
+    "pmid": "43074777",
+    "journal": "Frontiers in Physiology",
+    "population": "Sporcular; 10 çalışma, toplam 199 sporcu (yaş ortalamaları ~15-26)",
+    "summary": "## Ne söylüyor (kendi cümlelerimizle)\n\n- Kontrast su terapisi (sıcak ve soğuk suya dönüşümlü girme) pasif dinlenmeye göre algılanan zorlanmayı (Borg 1-10) azaltıyor; kanıt kesinliği düşük.\n- Hissedilen kas ağrısında (kesinlik çok düşük) ve kandaki CK'da (kesinlik düşük) anlamlı fark bulunmadı.\n- Yazarlara göre bu, pasif dinlenmeyle eşdeğer olduğunu da göstermiyor; kanıt güçlü bir sonuç için yetersiz.\n\n## Uygulamada kullanılan sayılar\n\nDoğrudan sayı alınmadı. Koçun kontrast su sorularında dayanağı: yorgunluk hissini azaltabilir, kas ağrısında ve kas hasarı belirtecinde etkisi gösterilmedi, kanıt zayıf. Sıcaklık, süre ya da sıklık reçetesi verilmez.\n\n## Sınırlılıklar\n\n- Az çalışma ve küçük örneklem; ağrı sonucunda çalışmalar arası farklılık çok yüksek.\n- Etkinin görüldüğü tek sonuç öznel bir ölçek.\n- Protokoller (sıcaklık, süre, döngü sayısı) çalışmalar arasında farklı.\n- Yalnız özet okundu (PubMed özeti; açık erişim PMC13789653)."
+  },
+  {
     "id": "liu-2026",
     "title": "Effects of caffeine intake on exercise performance in basketball players: a systematic review and meta-analysis",
     "authors": [
@@ -2836,6 +2878,23 @@ export const kbSources: readonly KbSource[] = [
     "summary": "## Ne söylüyor (kendi cümlelerimizle)\n\n- Patellar tendinopati için değiştirilebilir risk etkenlerini derliyor.\n- Hiçbir etken için güçlü kanıt bulunamadı; ayak bileği hareket açıklığı gibi etkenler için kanıt sınırlı ya da çelişkili.\n\n## Uygulamada kullanılan sayılar\n\nSayı alınmadı; yalnız nitel bulgu (eşleme veya gerekçe) için kullanılır.\n\n## Sınırlılıklar\n\n- Çalışmaların çoğu kesitsel; neden-sonuç kurulamıyor."
   },
   {
+    "id": "szymocha-2026",
+    "title": "Effects of dietary nitrate supplementation in team sport athletes: a systematic review and meta-analysis",
+    "authors": [
+      "Szymocha M",
+      "Nowaczyk PM",
+      "Adamczewski J",
+      "Durkalec-Michalski K"
+    ],
+    "year": 2026,
+    "type": "meta-analysis",
+    "doi": "10.1080/15502783.2026.2751378",
+    "pmid": "43059093",
+    "journal": "Journal of the International Society of Sports Nutrition",
+    "population": "Takım sporcuları; 24 randomize plasebo kontrollü çalışma, toplam 365 sporcu (277 erkek, 88 kadın)",
+    "summary": "## Ne söylüyor (kendi cümlelerimizle)\n\n- Nitrat (çoğunlukla pancar suyu) takım sporcularında performansı küçük ama istatistiksel olarak anlamlı biçimde artırıyor; en tutarlı etki takım sporuna özgü performans testlerinde (kanıt kesinliği orta).\n- Etki, birkaç gün süren ve son dozu egzersizden 2-3 saat önce alınan kullanımda görülüyor; tek doz kullanımda net etki yok. İkisi arasındaki fark sağlam değil (kesinlik çok düşük) ve uzun vadeli uyum kanıtı sayılmamalı.\n- Tekrarlı yüksek şiddetli eforlar ve yorgunluğa duyarlı sinir-kas ölçümleri için yalnız ön işaret var (kesinlik çok düşük); tek sprint, kalp-solunum yanıtları ve çoğu kan belirtecinde tutarlı yarar yok.\n- Doz-yanıt ilişkisi bulunamadı; yazarlar belirli bir doz önerisi için kanıtın yetmediğini söylüyor.\n\n## Uygulamada kullanılan sayılar\n\nDoğrudan sayı alınmadı. Koçun nitrat sorularında dayanağı: takım sporunda küçük ve bağlama bağlı bir yarar; doz ve zamanlama önerisi verilmez.\n\n## Sınırlılıklar\n\n- Etkiler küçük; sahadaki maç sonucuna yansıması ölçülmedi.\n- Basketbola özgü alt analiz yok; takım sporlarının karışımı.\n- Cinsiyet ve antrenman düzeyinin etkisi belirsiz.\n- Yalnız özet okundu (PubMed özeti; açık erişim PMC13794745)."
+  },
+  {
     "id": "task-force-1996",
     "title": "Heart rate variability: standards of measurement, physiological interpretation and clinical use. Task Force of the European Society of Cardiology and the North American Society of Pacing and Electrophysiology",
     "authors": [
@@ -3149,6 +3208,28 @@ export const kbSources: readonly KbSource[] = [
     "journal": "Frontiers in Physiology",
     "population": "Randomize kontrollü çalışmalar, 17 çalışma (16'sı nicel sentezde, 120 etki büyüklüğü); egzersiz sonrası toparlanma",
     "summary": "## Ne söylüyor (kendi cümlelerimizle)\n\n- Kafein egzersiz sonrası toparlanma sırasında ölçülen işlevsel performansa küçük bir katkı yapabiliyor.\n- Algılanan toparlanmayı (ağrı, yorgunluk hissi) ve fizyolojik belirteçleri belirgin değiştirmiyor.\n- Uyku ile toparlanmayı kötüleştirebiliyor (dört bağımsız çalışma); kanıt kesinliği düşük.\n- Doz, zamanlama ve toparlanma süresinin etkiyi değiştirip değiştirmediği belirlenemedi.\n\n## Uygulamada kullanılan sayılar\n\nDoğrudan sayı alınmadı. Koçun kafein sorularında, özellikle akşam antrenmanı ya da maç sonrası kafeinde, uyku uyarısının dayanağı (uyku izlemesiyle birlikte, walsh-2021).\n\n## Sınırlılıklar\n\n- İşlevsel performans ve uyku bulgularının anlamlılığı duyarlılık analizlerinde değişiyor; tahmin aralıkları sıfırı kesiyor.\n- Uyku sonucu yalnız dört çalışmaya dayanıyor.\n- Basketbola özgü değil; egzersiz modelleri karışık.\n- Yalnız özet okundu (PubMed özeti)."
+  },
+  {
+    "id": "zhou-2026",
+    "title": "Effects of acute caffeine ingestion on sport-specific skills, physical performance, on-field competition performance, and perceived fatigue in team sport athletes: a systematic review and meta-analysis",
+    "authors": [
+      "Zhou X",
+      "Li CG",
+      "Chen J",
+      "Dong Y",
+      "Wang Y",
+      "Wang Y",
+      "Cao R",
+      "Jin J",
+      "Wang P"
+    ],
+    "year": 2026,
+    "type": "meta-analysis",
+    "doi": "10.3389/fnut.2026.1943680",
+    "pmid": "43101109",
+    "journal": "Frontiers in Nutrition",
+    "population": "Takım sporcuları; 97 randomize çapraz çalışma, toplam 1.516 sporcu",
+    "summary": "## Ne söylüyor (kendi cümlelerimizle)\n\n- Tek seferlik kafein sprint, tekrarlı sprint, çeviklik, sıçrama, kuvvet ve güçte küçük yararlar gösteriyor; üst ekstremite becerilerinde ve maçtaki fiziksel performansta da küçük bir yarar var.\n- Alt ekstremite becerileri, maç içi teknik performans, dayanıklılık ve algılanan yorgunlukta birleşik etki bulunmadı.\n- Doz, form, spor dalı, cinsiyet ve antrenman düzeyinin hiçbiri çoklu karşılaştırma düzeltmesinden sonra etkiyi anlamlı biçimde değiştirmedi; yazarlara göre en iyi protokol ya da kişiye özel öneri için kanıt yetmiyor.\n\n## Uygulamada kullanılan sayılar\n\nDoğrudan sayı alınmadı. Koçun kafein sorularında sınırlayıcı dayanağı: kafeinin maç içi teknik performansı ya da yorgunluk hissini iyileştirdiği söylenmez; kişiye göre doz ya da protokol önerilmez (doz yalnız guest-2021'de yazdığı gibi aktarılır).\n\n## Sınırlılıklar\n\n- Basketbola özgü değil; basketbolculardaki meta-analiz için liu-2026.\n- \"Etki bulunmadı\" sonuçları \"etki yok\" diye okunmaz; bazı alt grupların çalışma sayısı az.\n- Yalnız özet okundu (PubMed özeti; açık erişim PMC13809963)."
   }
 ];
 
@@ -4590,14 +4671,17 @@ export const kbRules: readonly KbRule[] = [
     "module": "takviye",
     "description": "Koç takviye sorularını yalnız kanıtı güçlü takviyelerin kaynaklarına dayanarak yanıtlar (PRODUCT modül 7, karar 0038). Performansa doğrudan katkısı için iyi kanıtı olanlar belirli senaryolarda kafein, kreatin monohidrat, nitrat, sodyum bikarbonat ve olasılıkla beta-alanin; doz ve zamanlama yalnız kaynakta yazdığı gibi aktarılır, uygulama kişiye doz hesaplamaz. Kaynağı olmayan takviyede koç 'kaynak yok' der.",
     "appliesTo": "koçta takviye sorusu (soru sınıfı supplement)",
-    "notes": "IOC uzlaşısı (maughan-2018) genel çerçeve; kreatin için ISSN tutum bildirgesi (kreider-2017), kafein için ISSN tutum bildirgesi (guest-2021) ve basketbolcularda meta-analiz (liu-2026). Nitrat, bikarbonat ve beta-alanin için ayrı kaynak eklenmedi; IOC uzlaşısının özeti yeterli ayrıntıyı taşımıyorsa koç 'kaynak yok' der. Kafeinin sınırları: takım sporlarında yorgunken karar verme ve beceriye yararı gösterilmedi (xie-2026, kesinlik çok düşük); egzersiz sonrası uykuyu kötüleştirebilir, algılanan toparlanmayı değiştirmiyor (zhang-2026b). Koç bunları iddiayı sınırlamak için kullanır.",
+    "notes": "IOC uzlaşısı (maughan-2018) genel çerçeve; kreatin için ISSN tutum bildirgesi (kreider-2017), kafein için ISSN tutum bildirgesi (guest-2021) ve basketbolcularda meta-analiz (liu-2026). Nitrat için takım sporcularında meta-analiz (szymocha-2026): takım sporuna özgü testlerde küçük yarar (kesinlik orta), doz önerisi için kanıt yok. Bikarbonat ve beta-alanin için ayrı kaynak eklenmedi; IOC uzlaşısının özeti yeterli ayrıntıyı taşımıyorsa koç 'kaynak yok' der. Kafeinin sınırları: takım sporlarında yorgunken karar verme ve beceriye yararı gösterilmedi (xie-2026, kesinlik çok düşük); maç içi teknik performansta ve algılanan yorgunlukta birleşik etki yok, kişiye özel protokol için kanıt yok (zhou-2026); egzersiz sonrası uykuyu kötüleştirebilir, algılanan toparlanmayı değiştirmiyor (zhang-2026b). Kreatinin sınırları (almeida-2026, şemsiye derleme): kuvvet ve güçte yarar tutarlı, toparlanmada belirsiz; kan kreatinin değeri yükselir ama ölçülen böbrek fonksiyonu değişmez, uzun vadeli veri sınırlı; derlemelerin yöntem kalitesi düşük. Koç bunları iddiayı sınırlamak için kullanır.",
     "sources": [
       "maughan-2018",
       "kreider-2017",
       "guest-2021",
       "liu-2026",
       "xie-2026",
-      "zhang-2026b"
+      "zhang-2026b",
+      "zhou-2026",
+      "szymocha-2026",
+      "almeida-2026"
     ],
     "profile": {
       "sport": [
@@ -4610,12 +4694,13 @@ export const kbRules: readonly KbRule[] = [
     "module": "takviye",
     "description": "Koç takviye sorularını yalnız kanıtı güçlü takviyelerin kaynaklarına dayanarak yanıtlar (PRODUCT modül 7, karar 0038). Performansa doğrudan katkısı için iyi kanıtı olanlar belirli senaryolarda kafein, kreatin monohidrat, nitrat, sodyum bikarbonat ve olasılıkla beta-alanin; doz ve zamanlama yalnız kaynakta yazdığı gibi aktarılır, uygulama kişiye doz hesaplamaz. Kaynağı olmayan takviyede koç 'kaynak yok' der.",
     "appliesTo": "koçta takviye sorusu (soru sınıfı supplement)",
-    "notes": "IOC uzlaşısı (maughan-2018) genel çerçeve; kreatin için ISSN tutum bildirgesi (kreider-2017), kafein için ISSN tutum bildirgesi (guest-2021). Basketbolculardaki (liu-2026) ve takım sporlarındaki (xie-2026) kafein çalışmaları fitness profilinde kullanılmaz. Kafein egzersiz sonrası uykuyu kötüleştirebilir, algılanan toparlanmayı değiştirmiyor (zhang-2026b). Nitrat, bikarbonat ve beta-alanin için ayrı kaynak yok; koç 'kaynak yok' der.",
+    "notes": "IOC uzlaşısı (maughan-2018) genel çerçeve; kreatin için ISSN tutum bildirgesi (kreider-2017), kafein için ISSN tutum bildirgesi (guest-2021). Basketbolculardaki (liu-2026) ve takım sporlarındaki (xie-2026, zhou-2026) kafein ve nitrat (szymocha-2026) çalışmaları fitness profilinde kullanılmaz. Kreatinin sınırları (almeida-2026, şemsiye derleme): kuvvet ve güçte yarar tutarlı, toparlanmada belirsiz; kan kreatinin değeri yükselir ama ölçülen böbrek fonksiyonu değişmez, uzun vadeli veri sınırlı. Kafein egzersiz sonrası uykuyu kötüleştirebilir, algılanan toparlanmayı değiştirmiyor (zhang-2026b). Nitrat, bikarbonat ve beta-alanin için ayrı kaynak yok; koç 'kaynak yok' der.",
     "sources": [
       "maughan-2018",
       "kreider-2017",
       "guest-2021",
-      "zhang-2026b"
+      "zhang-2026b",
+      "almeida-2026"
     ],
     "profile": {
       "sport": [
@@ -4680,11 +4765,12 @@ export const kbRules: readonly KbRule[] = [
   {
     "id": "toparlanma-yontemi-kanit",
     "module": "toparlanma-yontemi",
-    "description": "Koç toparlanma yöntemi sorularını (ör. soğuk su / buz banyosu) yalnız kaynağın söylediği kadarıyla yanıtlar: soğuk suyun en tutarlı etkisi kısa vadede hissedilen kas ağrısında; performans ve inflamasyon için tutarlı yarar gösterilmedi. Sıcaklık, süre ya da sıklık reçetesi verilmez. Kaynağı olmayan yöntemde koç 'kaynak yok' der.",
+    "description": "Koç toparlanma yöntemi sorularını (ör. soğuk su / buz banyosu) yalnız kaynağın söylediği kadarıyla yanıtlar: soğuk suyun en tutarlı etkisi kısa vadede hissedilen kas ağrısında; performans ve inflamasyon için tutarlı yarar gösterilmedi. Kontrast su (sıcak-soğuk dönüşümlü) algılanan zorlanmayı azaltabilir; kas ağrısında ve CK'da etkisi gösterilmedi, kanıt zayıf. Sıcaklık, süre ya da sıklık reçetesi verilmez. Kaynağı olmayan yöntemde koç 'kaynak yok' der.",
     "appliesTo": "koçta toparlanma yöntemi sorusu (soru-cevap, karar 0037); uygulamada sayı ya da eşik yok",
-    "notes": "Şemsiye derleme (liang-2026, 14 derleme): derlemeler aynı çalışmaları tekrar kullandığı için ağrı bulgusunun tutarlılığı abartılı görünüyor; derlemelerin yöntem kalitesi düşük ya da çok düşük. Çalışmalardaki sıcaklık ve süreler betimleyici, reçete değil. Literatür taraması 2026-11-01'den kullanıcı onayıyla (2026-11-05).",
+    "notes": "Şemsiye derleme (liang-2026, 14 derleme): derlemeler aynı çalışmaları tekrar kullandığı için ağrı bulgusunun tutarlılığı abartılı görünüyor; derlemelerin yöntem kalitesi düşük ya da çok düşük. Çalışmalardaki sıcaklık ve süreler betimleyici, reçete değil. Literatür taraması 2026-11-01'den kullanıcı onayıyla (2026-11-05). Kontrast su için liang-2026b (10 çalışma, 199 sporcu; zorlanmada kesinlik düşük, ağrıda çok düşük); literatür taraması 2026-12-02'den kullanıcı onayıyla (2026-12-03).",
     "sources": [
-      "liang-2026"
+      "liang-2026",
+      "liang-2026b"
     ]
   },
   {

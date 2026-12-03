@@ -9,6 +9,7 @@ export interface SourceCite {
 export const sources = {
   'ackerman-2023': { cite: 'Ackerman ve ark., 2023', kind: 'Derleme' },
   'alavi-2022': { cite: 'Alavi ve ark., 2022', kind: 'Kohort' },
+  'almeida-2026': { cite: 'Almeida ve ark., 2026', kind: 'Sistematik derleme' },
   'altini-2021': { cite: 'Altini ve ark., 2021', kind: 'Kohort' },
   'amoutzopoulos-2020': { cite: 'Amoutzopoulos ve ark., 2020', kind: 'Sistematik derleme' },
   'andrade-2020': { cite: 'Andrade ve ark., 2020', kind: 'Sistematik derleme' },
@@ -90,6 +91,7 @@ export const sources = {
   'leota-2022': { cite: 'Leota ve ark., 2022', kind: 'Kohort' },
   'lian-2005': { cite: 'Lian ve ark., 2005', kind: 'Kesitsel çalışma' },
   'liang-2026': { cite: 'Liang ve ark., 2026', kind: 'Sistematik derleme' },
+  'liang-2026b': { cite: 'Liang ve ark., 2026', kind: 'Meta-analiz' },
   'liu-2026': { cite: 'Liu ve ark., 2026', kind: 'Meta-analiz' },
   'lolli-2017': { cite: 'Lolli ve ark., 2017', kind: 'Uzman görüşü' },
   'magnusson-2010': { cite: 'Magnusson ve ark., 2010', kind: 'Derleme' },
@@ -143,6 +145,7 @@ export const sources = {
   'smarr-2020': { cite: 'Smarr ve ark., 2020', kind: 'Kohort' },
   'soligard-2016': { cite: 'Soligard ve ark., 2016', kind: 'Uzman konsensüsü' },
   'sprague-2018': { cite: 'Sprague ve ark., 2018', kind: 'Meta-analiz' },
+  'szymocha-2026': { cite: 'Szymocha ve ark., 2026', kind: 'Meta-analiz' },
   'task-force-1996': { cite: 'Task Force of the ESC and NASPE, 1996', kind: 'Uzman konsensüsü' },
   'thomas-2016': { cite: 'Thomas ve ark., 2016', kind: 'Tutum bildirgesi' },
   'thorpe-2015': { cite: 'Thorpe ve ark., 2015', kind: 'Kohort' },
@@ -159,6 +162,7 @@ export const sources = {
   'xie-2026': { cite: 'Xie ve ark., 2026', kind: 'Meta-analiz' },
   'zhang-2026': { cite: 'Zhang ve ark., 2026', kind: 'Kohort' },
   'zhang-2026b': { cite: 'Zhang ve ark., 2026', kind: 'Meta-analiz' },
+  'zhou-2026': { cite: 'Zhou ve ark., 2026', kind: 'Meta-analiz' },
 } as const satisfies Record<string, SourceCite>;
 
 export type SourceId = keyof typeof sources;

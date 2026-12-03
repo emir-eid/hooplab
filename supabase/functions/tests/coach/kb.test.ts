@@ -96,11 +96,13 @@ const apple: KbProfile = { source: 'apple_health', sport: 'fitness', sex: 'kadin
 test('sahibinin profili: koçun tabanı profil alanından önceki tabanla bayt bayt aynı (parmak izi)', () => {
   // 2026-11-15 yayındaki paketin fullKb çıktısı (51 kural, 122 kaynak). Sahibi için koçun girdisi değişmemeli;
   // değişirse bu bilinçli bir kural / kaynak değişikliğidir ve parmak izi gerekçesiyle birlikte güncellenir.
+  // 2026-12-03: literatür taraması 2026-12-02 (kullanıcı onayı): 4 kaynak (szymocha-2026, zhou-2026, liang-2026b,
+  // almeida-2026) ve takviye-kanit / toparlanma-yontemi-kanit metinleri; kural sayısı aynı, kaynak 122 → 126.
   const selected = fullKb(forProfile(kb, owner));
   const digest = createHash('sha256').update(JSON.stringify(selected)).digest('hex');
   assert.equal(selected.rules.length, 51);
-  assert.equal(selected.sources.length, 122);
-  assert.equal(digest, '1d47b1bab9dc213f92f481aa01affbaf888f71389bcf7e5ef98874e87fafe7c9');
+  assert.equal(selected.sources.length, 126);
+  assert.equal(digest, '24c78e324d2ee52ff0e91281c4fb85682586cf4c497debf6c6009c973c6c4a10');
 });
 
 test('profil süzmesi: Apple profili Apple sürümlerini alır, Fitbit sürümlerini almaz; profil alanı modele gitmez', () => {
