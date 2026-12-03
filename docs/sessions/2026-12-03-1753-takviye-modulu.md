@@ -1,9 +1,9 @@
 # 2026-12-03 17:53 — takviye modülü (literatür, karar, şema, motor, arayüz)
 
 - **Faz:** 4 (son rötuşlar sonrası kapsam genişletme)
-- **Durum:** açık (/rep)
+- **Durum:** kapandı (/kapat, 2026-12-03 20:51)
 - **Model / efor:** Opus 5.5 (literatür ajanları: Opus 5.5, 5 paralel)
-- **Commit'ler:** `2b2f440` (Blok 1), Blok 2 commit'i bu güncellemeyle
+- **Commit'ler:** `2b2f440` (Blok 1), `58e6c7d` (Blok 2), kapanış commit'i
 
 ## Blok 1 — Aşama A: takviye literatür taraması (20:08)
 
@@ -54,6 +54,7 @@ Takviye modülünün kapsamını ve tasarımını karar kaydına geçirmek; kala
 - yok
 
 ## Açık kalanlar
+- Kişisel gözlem (sahibinin örnek verdiği takviye listesi) private/journal'a kaydedildi.
 - Aşama C-F (şema, motor ve katalog kuralları, arayüz, koç yorumu). DATA-INVENTORY (C) ve COSTS (F) o commit'lerde güncellenir.
 - Katalog sayıları kurala girmeden önce kaynak metninde yeniden okunur (Blok 1 notu).
 
