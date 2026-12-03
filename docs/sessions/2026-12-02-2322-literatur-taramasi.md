@@ -2,8 +2,8 @@
 
 - **Faz:** 4
 - **Durum:** açık (/rep)
-- **Model / efor:** Opus 5.5
-- **Commit'ler:** `5911c89` (Blok 1), Blok 2 commit'i
+- **Model / efor:** Opus 5.5 (Blok 3: Opus + orta)
+- **Commit'ler:** `5911c89` (Blok 1), `8e1cfe9` (Blok 2), Blok 3 commit'i
 
 ## Blok 1 — Kaçan literatür taraması, davetli işi beklemede (23:22)
 
@@ -49,11 +49,31 @@
 ### Öğrenilenler
 - yok (yeni ders yok; CLI 3.5.0 çıktı, yükseltme ayrı iş).
 
+## Blok 3 — Supabase CLI 3.3.0 → 3.5.0 (13:28)
+
+### Amaç
+Blok 2'de fark edilen bakım: CLI'ı npm `latest` 3.5.0'a yükseltmek ve doğrulamak.
+
+### Yapılanlar
+- 3.4.0 ve 3.5.0 sürüm notları `gh release view` ile okundu; kırıcı değişikliklerin hiçbiri bizi etkilemiyor: Postgres 14 / farklı ana sürüm hacmi reddi (bizde `major_version = 17`), `init`'in `config.jsonc` yazması (mevcut `config.toml` dokunulmaz).
+- `npm install -D supabase@3.5.0 --save-exact`: [package.json](../../package.json) ve kilitte yalnız `supabase` ve platform paketleri.
+- Ağ / sağlık denetimi düzeltmeleri için `npx supabase stop` + `npm run db:start`.
+- Doğrulama: `config validate` geçerli; bulut `setup:check` 16/16, yerel 10/10; `npm run test:db` 297/297; `npm run check` yeşil; `npm run e2e` 7/7; `migration list --remote` eşit (23); `db advisors --remote` yalnız bilinen sızan şifre uyarısı.
+- Belgeler: [CHANGELOG](../CHANGELOG.md), [LESSONS](../LESSONS.md) (Supabase CLI maddesi), [STATE](../STATE.md).
+
+### Kararlar
+- CLI'ın önerdiği deneysel yerel yığına (sabit portsuz) geçilmedi: betikler ve `.env.local` sabit portlara bağlı; geçiş ayrı karar ister.
+
+### Sorunlar ve hatalar
+- yok
+
+### Öğrenilenler
+- LESSONS Supabase CLI maddesine 3.4.0 / 3.5.0 notları, `HostedMutationConsentRequiredError` ve `--remote=<ref>` eklendi.
+
 ## Açık kalanlar
 - Kullanıcı: `hooplab-aylik-literatur` (ve gerekirse `hooplab-haftalik-denetim`) görev sayfasında Edit → klasör `E:\HoopLab\code`, onay istemeyen izin modu.
 - Koç yeni kaynaklarla canlı denenmedi (ör. soru-cevapta "Pancar suyu işe yarar mı?").
 - Davetli işi beklemede.
-- Supabase CLI 3.5.0 çıktı (bizde 3.3.0).
 
 ## Sıradaki adım
 - Zamanlanmış görevlerin klasörü ve izni (kullanıcı).
