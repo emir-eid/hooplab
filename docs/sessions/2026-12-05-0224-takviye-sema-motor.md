@@ -1,9 +1,9 @@
 # 2026-12-05 02:24 — takviye modülü Aşama C-D (şema, katalog, motor)
 
 - **Faz:** 4 (son rötuşlar sonrası kapsam genişletme)
-- **Durum:** açık (/rep)
+- **Durum:** kapandı (/kapat, 2026-12-05 02:33)
 - **Model / efor:** Opus 5.5 (kaynak okuma ajanları: Opus 5.5, 3 paralel)
-- **Commit'ler:** Blok 1 rep commit'i
+- **Commit'ler:** `a52d481` (Blok 1), kapanış commit'i
 
 ## Blok 1 — Aşama C-D: şema, kaynaklı katalog ve doz kıyası (02:24)
 
