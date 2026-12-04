@@ -29,4 +29,5 @@ Doğrudan sayı alınmadı. Kaynak "mineral takviyesi eksiklik yoksa performans 
 
 ## Bağlı kurallar
 
-- Henüz yok (takviye kuralları karar 0062 ile bağlanacak).
+- `rules/takviye-katalog.json` → `takviye-magnezyum`
+- `rules/takviye-katalog.json` → `takviye-cinko`

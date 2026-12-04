@@ -1,0 +1,1642 @@
+{
+  "module": "takviye-katalog",
+  "coach_scope": "supplement",
+  "notes": "Takviye kataloğu (karar 0062, Aşama D). Her kalem bir kural; değer alanında ad, kanıt sınıfı, doz birimi, kaynaktaki aralık (bands; recommended = kaynağın önerisi, studied = çalışmalarda denenen, öneri değil), üst sınır (ul = resmi üst sınır, safe_level = resmi güvenli alım düzeyi, observed_safe_level = gözlenen güvenli düzey, no_concern_level = güvenlik kaygısı doğurmayan düzey; scope total = besin + takviye, supplement = yalnız takviye) ve kaynaklı bulgular. Sayılar 2026-12-05'te kaynak metninde yeniden okundu (oturum raporu). Motor verisi tools/research/supplement-catalog.mjs ile üretilir (packages/engine/src/supplement-catalog-data.ts). coach_scope: koç paketi bu dosyayı Aşama F'ye kadar almaz; sonra yalnız takviye sorusunda ve 'Listemi yorumla' isteğinde gider (karar 0062 'Koç'). Basketbola ya da takım sporuna özgü bulgular sport alanıyla işaretli; fitness profilinde gösterilmez (karar 0061).",
+  "rules": [
+    {
+      "id": "takviye-kreatin",
+      "description": "Kreatin monohidrat: performans için iyi kanıt. Doz kıyası 3-5 g/gün ya da 0,1 g/kg/gün (ikisinin kapsadığı en geniş aralık); yükleme dönemi aralığın üstünde görünür ve bulguda açıklanır.",
+      "value": {
+        "name": "Kreatin monohidrat",
+        "aliases": [
+          "kreatin",
+          "creatine",
+          "monohidrat"
+        ],
+        "evidence": "performance",
+        "units": [
+          "g"
+        ],
+        "range": {
+          "bands": [
+            {
+              "min": 3,
+              "max": 5,
+              "unit": "g"
+            },
+            {
+              "min": 0.1,
+              "max": 0.1,
+              "unit": "g/kg"
+            }
+          ],
+          "basis": "recommended",
+          "sources": [
+            "antonio-2021"
+          ]
+        },
+        "findings": [
+          {
+            "tone": "positive",
+            "text": "Tekrarlı yüksek şiddetli eforların olduğu sporlarda (takım sporları gibi) ve kuvvet antrenmanına uyumda yararı en iyi gösterilmiş takviyelerden biri.",
+            "sources": [
+              "maughan-2018",
+              "almeida-2026"
+            ]
+          },
+          {
+            "tone": "mixed",
+            "text": "Kuvvet ve güçte yarar tutarlı; dayanıklılık ve toparlanmada kanıt karışık.",
+            "sources": [
+              "almeida-2026"
+            ]
+          },
+          {
+            "tone": "info",
+            "text": "Yükleme isteğe bağlı: 5-7 gün 20-25 g/gün alınırsa bu dönemde doz aralığın üstünde görünür ve kilo 1-3 kg artabilir (çoğu su). Yüklemesiz günlük dozla kas deposu yaklaşık 4 haftada dolar.",
+            "sources": [
+              "antonio-2021"
+            ]
+          },
+          {
+            "tone": "safety",
+            "text": "Çalışmalarda yan etki bildirimi plasebo kadar; kandaki kreatinin değeri yükselir ama ölçülen böbrek fonksiyonu değişmez. Uzun vadeli veri sınırlı.",
+            "sources": [
+              "kreider-2025",
+              "almeida-2026"
+            ]
+          }
+        ]
+      },
+      "applies_to": "Ben → Takviyelerim, doz kıyası ve bulgular (karar 0062)",
+      "sources": [
+        "antonio-2021",
+        "maughan-2018",
+        "almeida-2026",
+        "kreider-2025"
+      ]
+    },
+    {
+      "id": "takviye-kafein",
+      "description": "Kafein: performans için iyi kanıt. Doz kıyası 3-6 mg/kg (sabah kilosuyla); kilo yoksa kıyas yok.",
+      "value": {
+        "name": "Kafein",
+        "aliases": [
+          "caffeine",
+          "kafein tableti",
+          "kahve"
+        ],
+        "evidence": "performance",
+        "units": [
+          "mg"
+        ],
+        "range": {
+          "bands": [
+            {
+              "min": 3,
+              "max": 6,
+              "unit": "mg/kg"
+            }
+          ],
+          "basis": "recommended",
+          "sources": [
+            "guest-2021",
+            "maughan-2018"
+          ]
+        },
+        "findings": [
+          {
+            "tone": "positive",
+            "text": "Sprint, sıçrama, kuvvet ve çeviklikte küçük ile orta düzeyde yarar; tipik alım egzersizden yaklaşık 60 dakika önce.",
+            "sources": [
+              "guest-2021",
+              "maughan-2018"
+            ]
+          },
+          {
+            "tone": "positive",
+            "text": "Basketbolcularda düşük-orta doz sprint, sıçrama ve çeviklikte küçük yarar gösterdi; serbest atış ve üçlük isabetinde göstermedi.",
+            "sources": [
+              "liu-2026"
+            ],
+            "sport": [
+              "basketbol"
+            ]
+          },
+          {
+            "tone": "negative",
+            "text": "Takım sporlarında yorgunken karar verme ve beceriye yararı gösterilmedi; maç içi teknik performansta birleşik etki yok.",
+            "sources": [
+              "xie-2026",
+              "zhou-2026"
+            ],
+            "sport": [
+              "basketbol"
+            ]
+          },
+          {
+            "tone": "safety",
+            "text": "9 mg/kg gibi çok yüksek dozlar yararı artırmadan yan etkileri artırır. Egzersiz sonrası uykuyu kötüleştirebilir; kişiler arasında yanıt farklı.",
+            "sources": [
+              "guest-2021",
+              "zhang-2026b"
+            ]
+          }
+        ]
+      },
+      "applies_to": "Ben → Takviyelerim, doz kıyası ve bulgular (karar 0062)",
+      "sources": [
+        "guest-2021",
+        "maughan-2018",
+        "liu-2026",
+        "xie-2026",
+        "zhou-2026",
+        "zhang-2026b"
+      ]
+    },
+    {
+      "id": "takviye-bikarbonat",
+      "description": "Sodyum bikarbonat: performans için iyi kanıt. Doz kıyası 0,2-0,5 g/kg (tek dozda en az 0,2, en uygun 0,3; birkaç güne yayılan kullanımda günlük 0,4-0,5 g/kg bölünmüş); kilo yoksa kıyas yok.",
+      "value": {
+        "name": "Sodyum bikarbonat",
+        "aliases": [
+          "bikarbonat",
+          "karbonat",
+          "sodium bicarbonate"
+        ],
+        "evidence": "performance",
+        "units": [
+          "g"
+        ],
+        "range": {
+          "bands": [
+            {
+              "min": 0.2,
+              "max": 0.5,
+              "unit": "g/kg"
+            }
+          ],
+          "basis": "recommended",
+          "sources": [
+            "grgic-2021"
+          ]
+        },
+        "findings": [
+          {
+            "tone": "positive",
+            "text": "Yaklaşık 30 saniye ile 12 dakika süren yüksek şiddetli işlerde performansı artırır.",
+            "sources": [
+              "grgic-2021"
+            ]
+          },
+          {
+            "tone": "info",
+            "text": "Tek dozda en uygun miktar 0,3 g/kg, egzersizden 60-180 dakika önce; 0,4-0,5 g/kg tek dozda ek yarar getirmeden yan etkiyi artırır. Birkaç güne yayılan kullanımda günlük 0,4-0,5 g/kg öğünlere bölünür.",
+            "sources": [
+              "grgic-2021"
+            ]
+          },
+          {
+            "tone": "mixed",
+            "text": "Takım sporcularında aralıklı yüksek şiddetli egzersizde küçük ortalama yarar; tekrarlı sprintte etki yok ve bazı sporcularda yarar görülmeyebilir.",
+            "sources": [
+              "ge-2026"
+            ],
+            "sport": [
+              "basketbol"
+            ]
+          },
+          {
+            "tone": "safety",
+            "text": "Şişkinlik, bulantı ve karın ağrısı sık; karbonhidratlı öğünle ya da daha erken alım bunları azaltabilir.",
+            "sources": [
+              "grgic-2021"
+            ]
+          }
+        ]
+      },
+      "applies_to": "Ben → Takviyelerim, doz kıyası ve bulgular (karar 0062)",
+      "sources": [
+        "grgic-2021",
+        "ge-2026"
+      ]
+    },
+    {
+      "id": "takviye-beta-alanin",
+      "description": "Beta-alanin: performans için iyi kanıt (olasılıkla). Doz kıyası 4-6 g/gün.",
+      "value": {
+        "name": "Beta-alanin",
+        "aliases": [
+          "beta alanin",
+          "beta-alanine",
+          "betaalanin"
+        ],
+        "evidence": "performance",
+        "units": [
+          "g",
+          "mg"
+        ],
+        "range": {
+          "bands": [
+            {
+              "min": 4,
+              "max": 6,
+              "unit": "g"
+            }
+          ],
+          "basis": "recommended",
+          "sources": [
+            "trexler-2015"
+          ]
+        },
+        "findings": [
+          {
+            "tone": "positive",
+            "text": "En az 2-4 haftalık düzenli kullanımla, en çok 1-4 dakika süren işlerde performansı artırır; genel etki küçük.",
+            "sources": [
+              "trexler-2015",
+              "saunders-2016"
+            ]
+          },
+          {
+            "tone": "negative",
+            "text": "Tekrarlı sprint yeteneğini iyileştirmiyor.",
+            "sources": [
+              "liang-2026c"
+            ]
+          },
+          {
+            "tone": "safety",
+            "text": "Bilinen tek yan etki karıncalanma; günlük doz yaklaşık 1,6 g'lık porsiyonlara bölünerek azaltılabilir.",
+            "sources": [
+              "trexler-2015"
+            ]
+          }
+        ]
+      },
+      "applies_to": "Ben → Takviyelerim, doz kıyası ve bulgular (karar 0062)",
+      "sources": [
+        "trexler-2015",
+        "saunders-2016",
+        "liang-2026c"
+      ]
+    },
+    {
+      "id": "takviye-nitrat",
+      "description": "Nitrat (pancar suyu): performans için iyi kanıt, etkisi küçük. Doz kıyası 4-16 mmol (birkaç gün süren kullanım 4-16 mmol/gün, tek seferlik 8-16 mmol); mg girilirse 1 mmol = 62 mg (kaynaktaki 8-16 mmol = 496-992 mg karşılığı).",
+      "value": {
+        "name": "Nitrat (pancar suyu)",
+        "aliases": [
+          "pancar suyu",
+          "pancar",
+          "beetroot",
+          "nitrate"
+        ],
+        "evidence": "performance",
+        "units": [
+          "mmol",
+          "mg"
+        ],
+        "mg_per_mmol": 62,
+        "mg_per_mmol_sources": [
+          "shannon-2022"
+        ],
+        "range": {
+          "bands": [
+            {
+              "min": 4,
+              "max": 16,
+              "unit": "mmol"
+            }
+          ],
+          "basis": "recommended",
+          "sources": [
+            "shannon-2022"
+          ]
+        },
+        "findings": [
+          {
+            "tone": "positive",
+            "text": "Performansa etkisi küçük ama anlamlı; en belirgin 2-10 dakika süren işlerde. Son doz egzersizden 2-4 saat önce alınır.",
+            "sources": [
+              "silva-2022",
+              "shannon-2022"
+            ]
+          },
+          {
+            "tone": "positive",
+            "text": "Takım sporcularında takım sporuna özgü testlerde küçük yarar; belirli bir doz önerisi için kanıt yok.",
+            "sources": [
+              "szymocha-2026"
+            ],
+            "sport": [
+              "basketbol"
+            ]
+          },
+          {
+            "tone": "info",
+            "text": "Pancar suyu ve nitrattan zengin sebze etkili, nitrat tuzu tabletleri etkili bulunmadı; antiseptik gargara etkiyi azaltır. Aerobik kapasitesi çok yüksek kişilerde etki küçülür.",
+            "sources": [
+              "silva-2022",
+              "shannon-2022"
+            ]
+          },
+          {
+            "tone": "safety",
+            "text": "Sebze kaynaklı nitrat tercih edilir; tek seferlik orta-yüksek doz güvenli kabul ediliyor, uzun süreli kullanımın güvenliği belirsiz.",
+            "sources": [
+              "shannon-2022"
+            ]
+          }
+        ]
+      },
+      "applies_to": "Ben → Takviyelerim, doz kıyası ve bulgular (karar 0062)",
+      "sources": [
+        "shannon-2022",
+        "silva-2022",
+        "szymocha-2026"
+      ]
+    },
+    {
+      "id": "takviye-d-vitamini",
+      "description": "D vitamini: eksiklikte anlamlı, kan değeri gerekir. Aralık yok (uygulama kan değeri sormaz); resmi üst sınır 100 µg/gün D vitamini eşdeğeri (yetişkin, bütün kaynaklardan toplam alım). IU girilirse 1 µg = 40 IU (D2 ve D3).",
+      "value": {
+        "name": "D vitamini",
+        "aliases": [
+          "d3",
+          "d3 vitamini",
+          "kolekalsiferol",
+          "vitamin d"
+        ],
+        "evidence": "deficiency",
+        "units": [
+          "ug",
+          "iu"
+        ],
+        "iu_per_ug": 40,
+        "iu_per_ug_sources": [
+          "efsa-2023-d"
+        ],
+        "upper": {
+          "value": 100,
+          "unit": "ug",
+          "kind": "ul",
+          "scope": "total",
+          "sources": [
+            "efsa-2023-d"
+          ]
+        },
+        "findings": [
+          {
+            "tone": "info",
+            "text": "Sporcuların yarısından fazlasında D vitamini yetersiz; kış ve ilkbaharda ve salon sporlarında risk daha yüksek.",
+            "sources": [
+              "farrokhyar-2014"
+            ]
+          },
+          {
+            "tone": "info",
+            "text": "Basketbolcularda yetersizlik çok yaygın; kandaki 25(OH)D düzeyinin düzenli ölçülmesi öneriliyor.",
+            "sources": [
+              "stojanovic-2021"
+            ],
+            "sport": [
+              "basketbol"
+            ]
+          },
+          {
+            "tone": "mixed",
+            "text": "Takviye düşük düzeyi normale çıkarır; ama sporcularda genel kas kuvvetine etkisi gösterilmedi. Yarar eksiklik varsa beklenir; düzeyi kan testi gösterir, ölçüm için doktorunla konuş.",
+            "sources": [
+              "zhang-2019",
+              "stojanovic-2021"
+            ]
+          }
+        ]
+      },
+      "applies_to": "Ben → Takviyelerim, doz kıyası ve bulgular (karar 0062)",
+      "sources": [
+        "efsa-2023-d",
+        "farrokhyar-2014",
+        "stojanovic-2021",
+        "zhang-2019"
+      ]
+    },
+    {
+      "id": "takviye-demir",
+      "description": "Demir: eksiklikte anlamlı, kan değeri gerekir. Aralık yok; resmi güvenli alım düzeyi 40 mg/gün (toplam alım, UL değil; doktor gözetimindeki tedaviye uygulanmaz). Doz element miktarıdır.",
+      "value": {
+        "name": "Demir",
+        "aliases": [
+          "iron",
+          "ferröz",
+          "demir hapı"
+        ],
+        "evidence": "deficiency",
+        "units": [
+          "mg"
+        ],
+        "element": true,
+        "forms": [
+          "ferröz sülfat",
+          "ferröz fumarat",
+          "ferröz glukonat",
+          "demir bisglisinat"
+        ],
+        "upper": {
+          "value": 40,
+          "unit": "mg",
+          "kind": "safe_level",
+          "scope": "total",
+          "sources": [
+            "efsa-2024-fe"
+          ]
+        },
+        "findings": [
+          {
+            "tone": "positive",
+            "text": "Ferritini düşük sporcularda 6-8 haftalık takviye demir depolarını artırır; ferritini yüksek olanda etki çok az ya da yok.",
+            "sources": [
+              "smid-2024"
+            ]
+          },
+          {
+            "tone": "negative",
+            "text": "Ferritin normal ya da yüksekken uzun süreli demir anlamsız ve zararlı olabilir; gelişigüzel kullanım demir birikimine yol açabilir ve altta yatan hastalığı gizleyebilir.",
+            "sources": [
+              "clenin-2015",
+              "zoller-2004"
+            ]
+          },
+          {
+            "tone": "safety",
+            "text": "Güvenli alım düzeyi doktorun eksiklik için önerdiği tedaviye uygulanmaz; demiri kan testine göre doktorunla planla.",
+            "sources": [
+              "efsa-2024-fe",
+              "clenin-2015"
+            ]
+          }
+        ]
+      },
+      "applies_to": "Ben → Takviyelerim, doz kıyası ve bulgular (karar 0062)",
+      "sources": [
+        "efsa-2024-fe",
+        "smid-2024",
+        "clenin-2015",
+        "zoller-2004"
+      ]
+    },
+    {
+      "id": "takviye-omega-3",
+      "description": "Omega-3 (EPA + DHA): sınırlı ya da karışık kanıt. Aralık yok (tutum bildirgesinde genel doz önerisi yok); yetişkinde 5 g/gün EPA + DHA'ya kadar güvenlik kaygısı yok (resmi UL değil). Doz etiketteki EPA + DHA toplamıdır, balık yağı ağırlığı değil.",
+      "value": {
+        "name": "Omega-3 (EPA + DHA)",
+        "aliases": [
+          "omega 3",
+          "balık yağı",
+          "fish oil",
+          "epa",
+          "dha"
+        ],
+        "evidence": "limited",
+        "units": [
+          "g",
+          "mg"
+        ],
+        "upper": {
+          "value": 5,
+          "unit": "g",
+          "kind": "no_concern_level",
+          "scope": "supplement",
+          "sources": [
+            "efsa-2012-o3"
+          ]
+        },
+        "findings": [
+          {
+            "tone": "mixed",
+            "text": "Dolaylı kas hasarı belirteçleri azalabilir; kas ağrısına etkisi belirsiz, egzersiz sonrası inflamasyon belirteçleri düşmüyor.",
+            "sources": [
+              "jager-2025"
+            ]
+          },
+          {
+            "tone": "info",
+            "text": "Kandaki omega-3 düzeyi düşük sporcularda hedef düzeye ulaşmak için günde yaklaşık 1,4 g ek EPA + DHA gerekiyor (balıkla ya da takviyeyle).",
+            "sources": [
+              "jager-2025"
+            ]
+          },
+          {
+            "tone": "safety",
+            "text": "İshal, tat bozukluğu ve kanama eğilimi biraz daha sık; yüksek dozda LDL kolesterol hafif artar.",
+            "sources": [
+              "chang-2023",
+              "efsa-2012-o3"
+            ]
+          }
+        ]
+      },
+      "applies_to": "Ben → Takviyelerim, doz kıyası ve bulgular (karar 0062)",
+      "sources": [
+        "efsa-2012-o3",
+        "jager-2025",
+        "chang-2023"
+      ]
+    },
+    {
+      "id": "takviye-kolajen",
+      "description": "Kolajen peptidi: sınırlı kanıt. Doz kıyası 15-30 g/gün (sistematik derlemenin önerisi, C vitaminiyle; tendon sertliğindeki gruplar arası fark yalnız bu dozlarda, çalışmalar arası kıyas, kanıt kesinliği çok düşük).",
+      "value": {
+        "name": "Kolajen",
+        "aliases": [
+          "kolajen peptidi",
+          "collagen",
+          "jelatin"
+        ],
+        "evidence": "limited",
+        "units": [
+          "g"
+        ],
+        "range": {
+          "bands": [
+            {
+              "min": 15,
+              "max": 30,
+              "unit": "g"
+            }
+          ],
+          "basis": "recommended",
+          "sources": [
+            "buchalski-2026",
+            "bischof-2024"
+          ]
+        },
+        "findings": [
+          {
+            "tone": "mixed",
+            "text": "Antrenmanla birlikte en az 8 hafta her gün alındığında yağsız kütle, tendon yapısı ve kuvvette küçük-orta ek kazanç; tendonla ilgili kanıtın kesinliği çok düşük.",
+            "sources": [
+              "bischof-2024"
+            ]
+          },
+          {
+            "tone": "negative",
+            "text": "Antrenmanın kas kuvvetine sağladığı artışa ek katkı yapmadı; yaklaşık 5 g'lık dozlarda tendonda gruplar arası fark yok.",
+            "sources": [
+              "buchalski-2026"
+            ]
+          },
+          {
+            "tone": "info",
+            "text": "Çalışmalarda antrenmandan yaklaşık 1 saat önce, C vitaminiyle birlikte alındı; bu zamanlama mekanizmaya dayanıyor, doğrudan kıyaslanmadı.",
+            "sources": [
+              "buchalski-2026",
+              "shaw-2017"
+            ]
+          }
+        ]
+      },
+      "applies_to": "Ben → Takviyelerim, doz kıyası ve bulgular (karar 0062)",
+      "sources": [
+        "buchalski-2026",
+        "bischof-2024",
+        "shaw-2017"
+      ]
+    },
+    {
+      "id": "takviye-visne",
+      "description": "Vişne (Montmorency) konsantresi: sınırlı kanıt. Doz kıyası 60-90 mL/gün konsantre (ISSN antioksidan bildirgesinin önerisi, suyla seyreltilmiş); çalışmalarda sık kullanılan 2 × 30 mL/gün.",
+      "value": {
+        "name": "Vişne konsantresi",
+        "aliases": [
+          "vişne suyu",
+          "tart cherry",
+          "montmorency"
+        ],
+        "evidence": "limited",
+        "units": [
+          "ml"
+        ],
+        "range": {
+          "bands": [
+            {
+              "min": 60,
+              "max": 90,
+              "unit": "ml"
+            }
+          ],
+          "basis": "recommended",
+          "sources": [
+            "gonzalez-2026",
+            "daab-2026"
+          ]
+        },
+        "findings": [
+          {
+            "tone": "mixed",
+            "text": "Kas hasarı oluşturan egzersizden sonra kuvvetin toparlanmasını iyileştirdi, ama çalışmalar tutarsız; kas ağrısında etki yok.",
+            "sources": [
+              "daab-2026"
+            ]
+          },
+          {
+            "tone": "mixed",
+            "text": "Uykuya etkisi için kanıt sınırlı ve tutarsız.",
+            "sources": [
+              "barforoush-2025"
+            ]
+          },
+          {
+            "tone": "info",
+            "text": "Çalışmalarda sık kullanılan rejim günde 2 × 30 mL konsantre, egzersizden birkaç gün önce başlayıp sonrasında sürdürülerek; en uygun doz belirlenmiş değil.",
+            "sources": [
+              "daab-2026"
+            ]
+          },
+          {
+            "tone": "info",
+            "text": "Antrenman uyumunu bozmadan kullanılabilecek seçenekler arasında sayılıyor.",
+            "sources": [
+              "gonzalez-2026"
+            ]
+          }
+        ]
+      },
+      "applies_to": "Ben → Takviyelerim, doz kıyası ve bulgular (karar 0062)",
+      "sources": [
+        "daab-2026",
+        "barforoush-2025",
+        "gonzalez-2026"
+      ]
+    },
+    {
+      "id": "takviye-melatonin",
+      "description": "Melatonin: sınırlı kanıt. Doz kıyası çalışmalarda denenen 3-10 mg (öneri değil).",
+      "value": {
+        "name": "Melatonin",
+        "aliases": [
+          "uyku hormonu"
+        ],
+        "evidence": "limited",
+        "units": [
+          "mg"
+        ],
+        "range": {
+          "bands": [
+            {
+              "min": 3,
+              "max": 10,
+              "unit": "mg"
+            }
+          ],
+          "basis": "studied",
+          "sources": [
+            "guo-2026"
+          ]
+        },
+        "findings": [
+          {
+            "tone": "mixed",
+            "text": "Akşam alındığında dayanıklılık ve patlayıcı güçte küçük-orta iyileşme ve kas hasarı belirtecinde düşüş ile ilişkili.",
+            "sources": [
+              "guo-2026"
+            ]
+          },
+          {
+            "tone": "negative",
+            "text": "Aerobik performansı ve kuvveti artırmadı; performans artırıcı sayılmıyor.",
+            "sources": [
+              "drummond-2023"
+            ]
+          },
+          {
+            "tone": "safety",
+            "text": "Gündüz alımında uyuşukluk ve dikkat azalması bildirildi. Sporcuda uyku üzerine derleme yok.",
+            "sources": [
+              "guo-2026"
+            ]
+          }
+        ]
+      },
+      "applies_to": "Ben → Takviyelerim, doz kıyası ve bulgular (karar 0062)",
+      "sources": [
+        "guo-2026",
+        "drummond-2023"
+      ],
+      "notes": "Sporcuda melatoninin uykuya etkisini ölçen sistematik derleme ya da konsensüs bulunamadı (inbox 2026-12-03, 'Bulunamayanlar')."
+    },
+    {
+      "id": "takviye-ashwagandha",
+      "description": "Ashwagandha: sınırlı kanıt, güvenlik notu (karaciğer). Doz kıyası meta-analizde en iyi desteklenen 500-600 mg/gün ekstre (doz analizi hipotez üretici, dozlar arası fark anlamlı değil; öneri değil).",
+      "value": {
+        "name": "Ashwagandha",
+        "aliases": [
+          "withania",
+          "hint ginsengi",
+          "ashwaganda"
+        ],
+        "evidence": "limited",
+        "units": [
+          "mg"
+        ],
+        "range": {
+          "bands": [
+            {
+              "min": 500,
+              "max": 600,
+              "unit": "mg"
+            }
+          ],
+          "basis": "studied",
+          "sources": [
+            "li-2026"
+          ]
+        },
+        "findings": [
+          {
+            "tone": "mixed",
+            "text": "Aerobik dayanıklılıkta orta düzeyde yarar, ama her bağlamda beklenmemeli; kuvvet antrenmanına ek yararı kanıtlanmadı.",
+            "sources": [
+              "li-2026",
+              "lee-2026"
+            ]
+          },
+          {
+            "tone": "mixed",
+            "text": "Uykuda küçük iyileşme; etki 600 mg/gün ve üstünde ve en az 8 haftada daha belirgin. Sporcu çalışması değil.",
+            "sources": [
+              "cheah-2021"
+            ]
+          },
+          {
+            "tone": "safety",
+            "text": "Kullanıma başladıktan haftalar sonra karaciğer hasarı vakaları bildirildi. Çalışmalarda 180 güne kadar kan değerleri normal kaldı, ama bu nadir hasarı dışlamaz.",
+            "sources": [
+              "bjornsson-2020",
+              "coope-2026"
+            ]
+          }
+        ]
+      },
+      "applies_to": "Ben → Takviyelerim, doz kıyası ve bulgular (karar 0062)",
+      "sources": [
+        "li-2026",
+        "lee-2026",
+        "cheah-2021",
+        "bjornsson-2020",
+        "coope-2026"
+      ]
+    },
+    {
+      "id": "takviye-magnezyum",
+      "description": "Magnezyum: sınırlı kanıt. Aralık yok; takviyeden gelen magnezyum için üst sınır 250 mg/gün (SCF 2001, EFSA 2024 görüşünde aktarılıyor; element miktarı, besindeki magnezyum hariç). Doz element miktarıdır; form yalnız yorumda.",
+      "value": {
+        "name": "Magnezyum",
+        "aliases": [
+          "magnesium",
+          "mg"
+        ],
+        "evidence": "limited",
+        "units": [
+          "mg"
+        ],
+        "element": true,
+        "forms": [
+          "sitrat",
+          "oksit",
+          "glisinat / bisglisinat",
+          "L-treonat",
+          "malat",
+          "klorür",
+          "laktat",
+          "aspartat"
+        ],
+        "upper": {
+          "value": 250,
+          "unit": "mg",
+          "kind": "ul",
+          "scope": "supplement",
+          "sources": [
+            "efsa-2024-mg"
+          ]
+        },
+        "findings": [
+          {
+            "tone": "negative",
+            "text": "Magnezyum durumu iyi olan sporcularda kas kuvveti ve gücüne yararı görülmedi; yarar eksiklikte beklenir.",
+            "sources": [
+              "wang-2017",
+              "heffernan-2019"
+            ]
+          },
+          {
+            "tone": "negative",
+            "text": "Egzersize bağlı kramp için çalışma yok; kramp ile elektrolit dengesi arasında tutarlı ilişki bulunmadı.",
+            "sources": [
+              "garrison-2020",
+              "costa-2026"
+            ]
+          },
+          {
+            "tone": "mixed",
+            "text": "Uykuya etkisi tutarsız, kanıt kesinliği düşük.",
+            "sources": [
+              "lopresti-2026"
+            ]
+          },
+          {
+            "tone": "info",
+            "text": "Organik tuzlar (ör. sitrat) oksitten biraz daha iyi emilebilir, ama alınan doz, kişinin magnezyum durumu ve ürünün çözünürlüğü formdan daha belirleyici; gün içine bölünmüş doz daha iyi emilir.",
+            "sources": [
+              "pardo-2021",
+              "schuchardt-2017",
+              "blancquaert-2019"
+            ]
+          },
+          {
+            "tone": "safety",
+            "text": "Üst sınırın dayanağı ishal; ağızdan magnezyumun en sık yan etkisi mide-bağırsak yakınmaları.",
+            "sources": [
+              "efsa-2024-mg",
+              "garrison-2020"
+            ]
+          }
+        ]
+      },
+      "applies_to": "Ben → Takviyelerim, doz kıyası ve bulgular (karar 0062)",
+      "sources": [
+        "efsa-2024-mg",
+        "wang-2017",
+        "heffernan-2019",
+        "garrison-2020",
+        "costa-2026",
+        "lopresti-2026",
+        "pardo-2021",
+        "schuchardt-2017",
+        "blancquaert-2019"
+      ],
+      "notes": "İnsanda glisinat, bisglisinat, L-treonat ve malatı başka formlarla kıyaslayan çalışma bulunamadı (inbox 2026-12-03); form yorumu temkinli."
+    },
+    {
+      "id": "takviye-koenzim-q10",
+      "description": "Koenzim Q10: sınırlı kanıt. Aralık yok (doz ile etki arasında tutarlı ilişki bulunmadı); gözlenen güvenli düzey 1200 mg/gün (üstü için veri yetersiz, UL değil).",
+      "value": {
+        "name": "Koenzim Q10",
+        "aliases": [
+          "coq10",
+          "ubikinon",
+          "ubiquinol",
+          "q10"
+        ],
+        "evidence": "limited",
+        "units": [
+          "mg"
+        ],
+        "upper": {
+          "value": 1200,
+          "unit": "mg",
+          "kind": "observed_safe_level",
+          "scope": "supplement",
+          "sources": [
+            "hathcock-2006"
+          ]
+        },
+        "findings": [
+          {
+            "tone": "negative",
+            "text": "Kandaki düzeyi yükseltir, ama performansa etkisi küçük ve tutarsız; doz ile etki arasında tutarlı ilişki yok, kanıt kesinliği düşük.",
+            "sources": [
+              "deng-2025",
+              "talebi-2024"
+            ]
+          },
+          {
+            "tone": "mixed",
+            "text": "Egzersize bağlı kas hasarı belirteçlerini düşürüyor.",
+            "sources": [
+              "talebi-2024"
+            ]
+          }
+        ]
+      },
+      "applies_to": "Ben → Takviyelerim, doz kıyası ve bulgular (karar 0062)",
+      "sources": [
+        "hathcock-2006",
+        "deng-2025",
+        "talebi-2024"
+      ],
+      "notes": "ISSN antioksidan bildirgesinin tablosundaki 30-600 mg/gün kullanılmadı: tablonun 'yayınlanmış çalışmaların kapsamı' dipnotu yalnız bazı bileşikleri anıyor ve yazar beyanı değil gibi duruyor (2026-12-05 tam metin okuması)."
+    },
+    {
+      "id": "takviye-c-vitamini",
+      "description": "C vitamini: sınırlı kanıt, güvenlik notu (yüksek doz antrenman uyumunu körleştirebilir). Kıyas yok.",
+      "value": {
+        "name": "C vitamini",
+        "aliases": [
+          "vitamin c",
+          "askorbik asit"
+        ],
+        "evidence": "limited",
+        "units": [
+          "mg",
+          "g"
+        ],
+        "findings": [
+          {
+            "tone": "negative",
+            "text": "Kas ağrısındaki azalma pratikte anlamlı değil.",
+            "sources": [
+              "ranchordas-2017"
+            ]
+          },
+          {
+            "tone": "safety",
+            "text": "Günlük 1000 mg C ve 235 mg E vitamini, dayanıklılık antrenmanında kasın hücresel uyumunu körleştirdi; dayanıklılık ve kuvvet artışı ise azalmadı. Kronik yüksek doz antioksidan, antrenman uyumunu körleştirebilir.",
+            "sources": [
+              "paulsen-2014",
+              "clifford-2019",
+              "gonzalez-2026"
+            ]
+          }
+        ]
+      },
+      "applies_to": "Ben → Takviyelerim, bulgular (karar 0062)",
+      "sources": [
+        "ranchordas-2017",
+        "paulsen-2014",
+        "clifford-2019",
+        "gonzalez-2026"
+      ]
+    },
+    {
+      "id": "takviye-e-vitamini",
+      "description": "E vitamini: sınırlı kanıt, güvenlik notu (yüksek doz antrenman uyumunu körleştirebilir). Kıyas yok.",
+      "value": {
+        "name": "E vitamini",
+        "aliases": [
+          "vitamin e",
+          "tokoferol"
+        ],
+        "evidence": "limited",
+        "units": [
+          "mg"
+        ],
+        "findings": [
+          {
+            "tone": "safety",
+            "text": "Günlük 1000 mg C ve 235 mg E vitamini, dayanıklılık antrenmanında kasın hücresel uyumunu körleştirdi; dayanıklılık ve kuvvet artışı ise azalmadı. Kronik yüksek doz antioksidan, antrenman uyumunu körleştirebilir.",
+            "sources": [
+              "paulsen-2014",
+              "clifford-2019",
+              "gonzalez-2026"
+            ]
+          }
+        ]
+      },
+      "applies_to": "Ben → Takviyelerim, bulgular (karar 0062)",
+      "sources": [
+        "paulsen-2014",
+        "clifford-2019",
+        "gonzalez-2026"
+      ]
+    },
+    {
+      "id": "takviye-cinko",
+      "description": "Çinko: durumu yeterli olanda yarar gösterilmedi; güvenlik notu (yüksek doz bakır eksikliği). Aralık yok; üst sınır 25 mg/gün (EFSA, ikincil aktarım, toplam alım). Doz element miktarıdır.",
+      "value": {
+        "name": "Çinko",
+        "aliases": [
+          "zinc",
+          "cinko"
+        ],
+        "evidence": "no_benefit",
+        "units": [
+          "mg"
+        ],
+        "element": true,
+        "forms": [
+          "glukonat",
+          "sülfat",
+          "pikolinat",
+          "bisglisinat",
+          "sitrat"
+        ],
+        "upper": {
+          "value": 25,
+          "unit": "mg",
+          "kind": "ul",
+          "scope": "total",
+          "sources": [
+            "schoofs-2024"
+          ]
+        },
+        "findings": [
+          {
+            "tone": "negative",
+            "text": "Çinko durumu yeterli olanda önerilen alımın üstüne çıkmanın performansa yararı gösterilmedi.",
+            "sources": [
+              "mcclung-2018",
+              "heffernan-2019"
+            ]
+          },
+          {
+            "tone": "safety",
+            "text": "Uzun süreli yüksek çinko bakır eksikliğine ve kansızlığa yol açabilir; vakalar yaklaşık 50 mg/gün ve üstünde bildirildi.",
+            "sources": [
+              "dutta-2026"
+            ]
+          }
+        ]
+      },
+      "applies_to": "Ben → Takviyelerim, doz kıyası ve bulgular (karar 0062)",
+      "sources": [
+        "schoofs-2024",
+        "mcclung-2018",
+        "heffernan-2019",
+        "dutta-2026"
+      ],
+      "notes": "EFSA çinko üst sınırının DOI'li birincil yayını yok; 25 mg/gün schoofs-2024'teki aktarımdan. Makale değeri EFSA'ya bağlıyor ama kaynak olarak EFSA 2014 çinko referans değer görüşünü (efsa-2014-zn, UL görüşü değil) gösteriyor; karar 0062 'Sonuçlar'."
+    },
+    {
+      "id": "takviye-b6-vitamini",
+      "description": "B6 vitamini: yeterli beslenmede yarar gösterilmedi; güvenlik notu (nöropati). Aralık yok; resmi üst sınır 12 mg/gün (toplam alım, bütün formlar).",
+      "value": {
+        "name": "B6 vitamini",
+        "aliases": [
+          "piridoksin",
+          "vitamin b6"
+        ],
+        "evidence": "no_benefit",
+        "units": [
+          "mg"
+        ],
+        "upper": {
+          "value": 12,
+          "unit": "mg",
+          "kind": "ul",
+          "scope": "total",
+          "sources": [
+            "efsa-2023-b6"
+          ]
+        },
+        "findings": [
+          {
+            "tone": "negative",
+            "text": "Yeterli beslenen kişide vitamin takviyesi performansı artırmıyor.",
+            "sources": [
+              "lukaski-2004"
+            ]
+          },
+          {
+            "tone": "safety",
+            "text": "Aşırı B6 sinir hasarına (periferik nöropati) yol açabilir; üst sınırı genelde yalnız yüksek dozlu B6 takviyesini düzenli kullananlar aşar.",
+            "sources": [
+              "efsa-2023-b6"
+            ]
+          }
+        ]
+      },
+      "applies_to": "Ben → Takviyelerim, doz kıyası ve bulgular (karar 0062)",
+      "sources": [
+        "efsa-2023-b6",
+        "lukaski-2004"
+      ]
+    },
+    {
+      "id": "takviye-folat",
+      "description": "Folik asit: yeterli beslenmede yarar gösterilmedi. Aralık yok; resmi üst sınır 1000 µg/gün (folik asit ve 5-MTHF; besindeki doğal folat hariç).",
+      "value": {
+        "name": "Folik asit",
+        "aliases": [
+          "folat",
+          "b9",
+          "metilfolat",
+          "5-mthf"
+        ],
+        "evidence": "no_benefit",
+        "units": [
+          "ug",
+          "mg"
+        ],
+        "upper": {
+          "value": 1000,
+          "unit": "ug",
+          "kind": "ul",
+          "scope": "supplement",
+          "sources": [
+            "efsa-2023-folat"
+          ]
+        },
+        "findings": [
+          {
+            "tone": "negative",
+            "text": "Yeterli beslenen kişide vitamin takviyesi performansı artırmıyor; ağır folat eksikliği ise kansızlıkla dayanıklılığı düşürür.",
+            "sources": [
+              "lukaski-2004"
+            ]
+          },
+          {
+            "tone": "safety",
+            "text": "Yüksek folik asit, B12 eksikliği olan kişide sinir sistemi bulgularının ilerlemesine yol açabilir.",
+            "sources": [
+              "efsa-2023-folat"
+            ]
+          }
+        ]
+      },
+      "applies_to": "Ben → Takviyelerim, doz kıyası ve bulgular (karar 0062)",
+      "sources": [
+        "efsa-2023-folat",
+        "lukaski-2004"
+      ]
+    },
+    {
+      "id": "takviye-k2-vitamini",
+      "description": "K2 vitamini: sporcuda yarar gösterilmedi. Kıyas yok (resmi üst sınır ve K2 için referans değer yok).",
+      "value": {
+        "name": "K2 vitamini",
+        "aliases": [
+          "menakinon",
+          "mk-7",
+          "vitamin k2"
+        ],
+        "evidence": "no_benefit",
+        "units": [
+          "ug"
+        ],
+        "findings": [
+          {
+            "tone": "negative",
+            "text": "12 haftalık K2, kas hasarı oluşturan egzersizden sonra toparlanmayı değiştirmedi.",
+            "sources": [
+              "lithgow-2025"
+            ]
+          },
+          {
+            "tone": "info",
+            "text": "D vitaminiyle birlikte kemik yoğunluğunda küçük artış sporcu olmayanlarda görüldü; sporcuda D3 + K2 çalışması yok. K vitamini için üst sınır ve K2 için referans değer konmamış.",
+            "sources": [
+              "kuang-2020",
+              "efsa-2017-k"
+            ]
+          }
+        ]
+      },
+      "applies_to": "Ben → Takviyelerim, bulgular (karar 0062)",
+      "sources": [
+        "lithgow-2025",
+        "kuang-2020",
+        "efsa-2017-k"
+      ]
+    },
+    {
+      "id": "takviye-d3-k2",
+      "description": "D3 + K2 birleşik ürün: D vitamini gibi değerlendirilir (eksiklikte anlamlı). Kıyas D vitamini bileşeninin dozu girilirse onun üst sınırıyla.",
+      "value": {
+        "name": "D3 + K2",
+        "aliases": [
+          "d3k2",
+          "d3 k2"
+        ],
+        "evidence": "deficiency",
+        "units": [],
+        "components": [
+          "d-vitamini",
+          "k2-vitamini"
+        ],
+        "findings": [
+          {
+            "tone": "info",
+            "text": "Sporcuda D3 ve K2'nin birlikte kullanımını inceleyen çalışma yok; K2'nin toparlanmaya etkisi görülmedi.",
+            "sources": [
+              "kuang-2020",
+              "lithgow-2025"
+            ]
+          },
+          {
+            "tone": "mixed",
+            "text": "D vitamininin yararı eksiklik varsa beklenir; düzeyi kan testi gösterir, ölçüm için doktorunla konuş.",
+            "sources": [
+              "zhang-2019",
+              "stojanovic-2021"
+            ]
+          }
+        ]
+      },
+      "applies_to": "Ben → Takviyelerim, bileşen kıyası ve bulgular (karar 0062)",
+      "sources": [
+        "kuang-2020",
+        "lithgow-2025",
+        "zhang-2019",
+        "stojanovic-2021"
+      ]
+    },
+    {
+      "id": "takviye-b-kompleks",
+      "description": "B kompleks: beslenmesi yeterli olanda yarar gösterilmedi. Kıyas yalnız dozu girilen bileşenlerde (B6, folik asit).",
+      "value": {
+        "name": "B kompleks",
+        "aliases": [
+          "b vitamini",
+          "b complex"
+        ],
+        "evidence": "no_benefit",
+        "units": [],
+        "components": [
+          "b6-vitamini",
+          "folat"
+        ],
+        "findings": [
+          {
+            "tone": "negative",
+            "text": "Kısa süreli hafif B vitamini eksiklikleri bile performansı etkilemedi; yeterli beslenen kişide takviye performansı artırmıyor.",
+            "sources": [
+              "lukaski-2004"
+            ]
+          },
+          {
+            "tone": "safety",
+            "text": "Birleşik ürünlerde B6 miktarı yüksek olabilir; B6'nın üst sınırı 12 mg/gün.",
+            "sources": [
+              "efsa-2023-b6"
+            ]
+          }
+        ]
+      },
+      "applies_to": "Ben → Takviyelerim, bileşen kıyası ve bulgular (karar 0062)",
+      "sources": [
+        "lukaski-2004",
+        "efsa-2023-b6"
+      ]
+    },
+    {
+      "id": "takviye-multivitamin",
+      "description": "Multivitamin / mineral: beslenmesi yeterli olanda yarar gösterilmedi. Kıyas yalnız dozu girilen bileşenlerde.",
+      "value": {
+        "name": "Multivitamin",
+        "aliases": [
+          "multivitamin mineral",
+          "multi"
+        ],
+        "evidence": "no_benefit",
+        "units": [],
+        "components": [
+          "d-vitamini",
+          "b6-vitamini",
+          "folat",
+          "cinko",
+          "demir",
+          "magnezyum"
+        ],
+        "findings": [
+          {
+            "tone": "negative",
+            "text": "İyi beslenen aktif kişilerde yüksek dozlu multivitamin-mineral aerobik kapasiteyi, dayanıklılığı ve kuvveti değiştirmedi.",
+            "sources": [
+              "singh-1992",
+              "lukaski-2004"
+            ]
+          },
+          {
+            "tone": "safety",
+            "text": "Birden çok ürün birlikte kullanılırsa aynı vitamin ve mineral üst üste binebilir; bileşen dozlarını girersen her biri kendi üst sınırıyla kıyaslanır.",
+            "sources": [
+              "efsa-2023-b6",
+              "schoofs-2024",
+              "efsa-2024-fe"
+            ]
+          }
+        ]
+      },
+      "applies_to": "Ben → Takviyelerim, bileşen kıyası ve bulgular (karar 0062)",
+      "sources": [
+        "singh-1992",
+        "lukaski-2004",
+        "efsa-2023-b6",
+        "schoofs-2024",
+        "efsa-2024-fe"
+      ]
+    },
+    {
+      "id": "takviye-zma",
+      "description": "ZMA (çinko, magnezyum, B6): yarar gösterilmedi. Kıyas yalnız dozu girilen bileşenlerde.",
+      "value": {
+        "name": "ZMA",
+        "aliases": [
+          "çinko magnezyum",
+          "zinc magnesium aspartate"
+        ],
+        "evidence": "no_benefit",
+        "units": [],
+        "components": [
+          "cinko",
+          "magnezyum",
+          "b6-vitamini"
+        ],
+        "findings": [
+          {
+            "tone": "negative",
+            "text": "8 hafta ZMA testosteronu, kuvveti ve vücut kompozisyonunu değiştirmedi.",
+            "sources": [
+              "wilborn-2004"
+            ]
+          },
+          {
+            "tone": "negative",
+            "text": "Yatmadan önce alınan ZMA uykuyu ve ertesi sabahki performansı iyileştirmedi.",
+            "sources": [
+              "edwards-2024"
+            ]
+          }
+        ]
+      },
+      "applies_to": "Ben → Takviyelerim, bileşen kıyası ve bulgular (karar 0062)",
+      "sources": [
+        "wilborn-2004",
+        "edwards-2024"
+      ]
+    },
+    {
+      "id": "takviye-bcaa",
+      "description": "BCAA: yeterli protein alımında yarar gösterilmedi. Kıyas yok.",
+      "value": {
+        "name": "BCAA",
+        "aliases": [
+          "dallı zincirli amino asit",
+          "lösin",
+          "bcaa"
+        ],
+        "evidence": "no_benefit",
+        "units": [
+          "g"
+        ],
+        "findings": [
+          {
+            "tone": "mixed",
+            "text": "Ağır egzersizden sonra kas ağrısını ve hasar belirteçlerini biraz azaltır, ama kuvvet ve sıçramanın toparlanmasını hızlandırmaz.",
+            "sources": [
+              "doma-2021"
+            ]
+          },
+          {
+            "tone": "negative",
+            "text": "Kas protein sentezinde tam proteinin yerini tutmaz; sporcuda performans ve vücut kompozisyonuna yararı ihmal edilebilir.",
+            "sources": [
+              "kaspy-2023",
+              "martinho-2022"
+            ]
+          }
+        ]
+      },
+      "applies_to": "Ben → Takviyelerim, bulgular (karar 0062)",
+      "sources": [
+        "doma-2021",
+        "kaspy-2023",
+        "martinho-2022"
+      ]
+    },
+    {
+      "id": "takviye-glutamin",
+      "description": "Glutamin: sporcuda yarar gösterilmedi. Kıyas yok.",
+      "value": {
+        "name": "Glutamin",
+        "aliases": [
+          "l-glutamin",
+          "glutamine"
+        ],
+        "evidence": "no_benefit",
+        "units": [
+          "g"
+        ],
+        "findings": [
+          {
+            "tone": "negative",
+            "text": "Sporcularda bağışıklık, aerobik performans ve vücut kompozisyonuna genel olarak etkisi yok.",
+            "sources": [
+              "ramezani-2019"
+            ]
+          }
+        ]
+      },
+      "applies_to": "Ben → Takviyelerim, bulgular (karar 0062)",
+      "sources": [
+        "ramezani-2019"
+      ]
+    },
+    {
+      "id": "takviye-bromelain",
+      "description": "Bromelain: sporcuda yarar gösterilmedi. Kıyas yok.",
+      "value": {
+        "name": "Bromelain",
+        "aliases": [
+          "ananas enzimi"
+        ],
+        "evidence": "no_benefit",
+        "units": [
+          "mg"
+        ],
+        "findings": [
+          {
+            "tone": "negative",
+            "text": "Egzersizle oluşturulan kas ağrısında ağrıyı, hareket açıklığını ve kuvvet kaybını düzeltmedi; klinik durumlarda ağrıdaki azalma çok küçük.",
+            "sources": [
+              "stone-2002",
+              "leelakanok-2023"
+            ]
+          },
+          {
+            "tone": "safety",
+            "text": "Gaz, bulantı ve baş ağrısı bildirildi.",
+            "sources": [
+              "leelakanok-2023"
+            ]
+          }
+        ]
+      },
+      "applies_to": "Ben → Takviyelerim, bulgular (karar 0062)",
+      "sources": [
+        "stone-2002",
+        "leelakanok-2023"
+      ]
+    },
+    {
+      "id": "takviye-alfa-lipoik-asit",
+      "description": "Alfa lipoik asit: yarar gösterilmedi (kanıt zayıf). Kıyas yok.",
+      "value": {
+        "name": "Alfa lipoik asit",
+        "aliases": [
+          "ala",
+          "lipoik asit"
+        ],
+        "evidence": "no_benefit",
+        "units": [
+          "mg"
+        ],
+        "findings": [
+          {
+            "tone": "negative",
+            "text": "Performans ve antioksidan etkisi için kanıt zayıf; sporcuda sistematik derleme yok.",
+            "sources": [
+              "gonzalez-2026"
+            ]
+          }
+        ]
+      },
+      "applies_to": "Ben → Takviyelerim, bulgular (karar 0062)",
+      "sources": [
+        "gonzalez-2026"
+      ],
+      "notes": "Egzersiz / sporcuda alfa lipoik asit sistematik derlemesi bulunamadı (inbox 2026-12-03)."
+    },
+    {
+      "id": "takviye-elektrolit",
+      "description": "Elektrolit / sodyum tableti: kramp önleme için yarar gösterilmedi. Kıyas yok (kullanıcı ter ölçümü girmez).",
+      "value": {
+        "name": "Elektrolit",
+        "aliases": [
+          "tuz tableti",
+          "sodyum",
+          "elektrolit tableti",
+          "isotonik"
+        ],
+        "evidence": "no_benefit",
+        "units": [
+          "mg"
+        ],
+        "findings": [
+          {
+            "tone": "negative",
+            "text": "Kramp ile sıvı ve elektrolit dengesi arasında tutarlı ilişki bulunmadı; en güçlü risk etkeni daha önce kramp yaşamış olmak. Kramp tek nedenli değil, 'daha çok tuz al' gibi genel öneriler daha az etkili.",
+            "sources": [
+              "costa-2026",
+              "miller-2021"
+            ]
+          },
+          {
+            "tone": "info",
+            "text": "Futbol maçı benzeri senaryolarda hedefli sodyum gerekmedi; sodyum damak tadına göre alınabilir (modelleme, ölçüm değil).",
+            "sources": [
+              "mccubbin-2022"
+            ]
+          }
+        ]
+      },
+      "applies_to": "Ben → Takviyelerim, bulgular (karar 0062)",
+      "sources": [
+        "costa-2026",
+        "miller-2021",
+        "mccubbin-2022"
+      ]
+    },
+    {
+      "id": "takviye-pre-workout",
+      "description": "Pre-workout (antrenman öncesi karışım): kontaminasyon riski en yüksek kategorilerden. Kıyas yalnız dozu girilen bileşenlerde.",
+      "value": {
+        "name": "Pre-workout",
+        "aliases": [
+          "antrenman öncesi",
+          "preworkout",
+          "pre workout"
+        ],
+        "evidence": "high_risk",
+        "units": [],
+        "components": [
+          "kafein",
+          "beta-alanin",
+          "kreatin",
+          "nitrat"
+        ],
+        "findings": [
+          {
+            "tone": "safety",
+            "text": "Etikette yazmayan yasaklı madde en sık pre-workout, kilo verme ve kas yapma ürünlerinde bulunuyor; yüksek riskli kategorilerden seçilen ürünlerin üçte birinden fazlasında doping maddesi çıktı.",
+            "sources": [
+              "al-saad-2026",
+              "duiven-2021"
+            ]
+          },
+          {
+            "tone": "info",
+            "text": "Çok bileşenli ürünlerde her bileşenin miktarını görmek zor; bileşen dozlarını girersen her biri kendi kaynağıyla kıyaslanır.",
+            "sources": [
+              "mancin-2026"
+            ]
+          }
+        ]
+      },
+      "applies_to": "Ben → Takviyelerim, bileşen kıyası ve bulgular (karar 0062)",
+      "sources": [
+        "al-saad-2026",
+        "duiven-2021",
+        "mancin-2026"
+      ]
+    },
+    {
+      "id": "takviye-kilo-verme",
+      "description": "Kilo verme / yağ yakıcı ürün: kontaminasyon riski en yüksek kategorilerden. Kıyas yok.",
+      "value": {
+        "name": "Kilo verme ürünü",
+        "aliases": [
+          "yağ yakıcı",
+          "fat burner",
+          "termojenik"
+        ],
+        "evidence": "high_risk",
+        "units": [],
+        "findings": [
+          {
+            "tone": "safety",
+            "text": "Etikette yazmayan uyarıcı ve yasaklı madde en sık bu kategoride bulunuyor; bazı ürünler önerilen dozda doping ihlaline ve doğrudan sağlık riskine yol açabilecek düzeyde madde içeriyordu.",
+            "sources": [
+              "al-saad-2026",
+              "duiven-2021"
+            ]
+          }
+        ]
+      },
+      "applies_to": "Ben → Takviyelerim, bulgular (karar 0062)",
+      "sources": [
+        "al-saad-2026",
+        "duiven-2021"
+      ]
+    },
+    {
+      "id": "takviye-testosteron-artirici",
+      "description": "'Testosteron artırıcı' ve kas yapma ürünleri: kontaminasyon riski en yüksek kategorilerden. Kıyas yok.",
+      "value": {
+        "name": "Testosteron artırıcı",
+        "aliases": [
+          "test booster",
+          "kas yapıcı",
+          "prohormon"
+        ],
+        "evidence": "high_risk",
+        "units": [],
+        "findings": [
+          {
+            "tone": "safety",
+            "text": "Hormon içermediği söylenen takviyelerin yaklaşık yedide birinde etikette yazmayan anabolik steroid bulundu; çok küçük bir miktar bile pozitif doping testine yol açtı.",
+            "sources": [
+              "geyer-2004"
+            ]
+          },
+          {
+            "tone": "safety",
+            "text": "'Testosteron artırıcılar' ve kas yapma ürünleri kontaminasyon riski en yüksek kategoriler arasında.",
+            "sources": [
+              "mancin-2026",
+              "al-saad-2026"
+            ]
+          }
+        ]
+      },
+      "applies_to": "Ben → Takviyelerim, bulgular (karar 0062)",
+      "sources": [
+        "geyer-2004",
+        "mancin-2026",
+        "al-saad-2026"
+      ]
+    }
+  ]
+}

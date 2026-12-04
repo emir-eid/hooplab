@@ -32,3 +32,4 @@ Doğrudan sayı alınmadı. Koçun kafein sorularında, özellikle akşam antren
 ## Bağlı kurallar
 
 - `rules/takviye.json` → `takviye-kanit`
+- `rules/takviye-katalog.json` → `takviye-kafein`

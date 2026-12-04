@@ -32,3 +32,4 @@ Doğrudan sayı alınmadı. Koçun nitrat sorularında dayanağı: takım sporun
 ## Bağlı kurallar
 
 - `rules/takviye.json` → `takviye-kanit`
+- `rules/takviye-katalog.json` → `takviye-nitrat`

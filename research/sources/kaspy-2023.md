@@ -31,4 +31,4 @@ Doğrudan sayı alınmadı. Özette sayısal değer yok; kaynak, "tam protein BC
 
 ## Bağlı kurallar
 
-- Henüz yok (takviye kuralları karar 0062 ile bağlanacak).
+- `rules/takviye-katalog.json` → `takviye-bcaa`

@@ -21,16 +21,17 @@ verified_on: 2026-12-03
 
 ## Uygulamada kullanılan sayılar
 
-ÖNEMLİ: Aşağıdaki tablo aralıkları, yazarların açıkça belirttiği gibi, yayınlanmış çalışmalarda denenen dozların kapsamını gösterir; önerilen doz değildir. Kanıt düzeyleri tablodaki "performans / antioksidan" sütunlarından alınmıştır (tam metin).
+ÖNEMLİ: Tablo 2 aralıklarının öneri mi yoksa yayınlanmış çalışmaların kapsamı mı olduğu belirsiz. Tablonun dipnotu "çalışmaların kapsamı" der ama yalnız alfa lipoik asit, ashwagandha ve kurkumini anar; ardından gelen cümle yazar beyanından çok yayımlanmış metinde kalmış bir hakem yorumuna benziyor (2026-12-05 tam metin okuması). Bu yüzden koenzim Q10 aralığı doz kıyasında kullanılmadı. Kanıt düzeyleri tablodaki "performans / antioksidan" sütunlarından alınmıştır (tam metin).
 
 | Değer | Birim | Bağlam / koşul |
 |---|---|---|
 | 1.000-6.000 | mg/gün EPA+DHA, 6-12 hafta | Omega-3; kanıt düzeyi performans orta, antioksidan orta-yüksek; adaptasyonu bozmayanlar arasında (özet ve tablo) |
 | 100-1.800 | mg/gün, 6 aya kadar | Alfa lipoik asit; çalışma kapsamı, kanıt düzeyi performans ve antioksidan için zayıf/düşük (tablo ve metin) |
 | 240-1.250 | mg/gün, ≥4-12 hafta | Ashwagandha; çalışma kapsamı, kanıt düzeyi performans zayıf-orta, antioksidan zayıf/düşük (tablo) |
-| 30-600 | mg/gün, 2-12 hafta | Koenzim Q10; çalışma kapsamı, kanıt düzeyi performans zayıf/düşük, antioksidan orta (tablo) |
+| 30-600 | mg/gün, 2-12 hafta | Koenzim Q10; tablo aralığı (öneri mi kapsam mı belirsiz, yukarıdaki not), kanıt düzeyi performans zayıf/düşük, antioksidan orta (tablo) |
 | 30-300 | mg/gün | Koenzim Q10; sağlıklı sporcu çalışmalarında kullanılan aralık (tam metin) |
 | 0,1 | g/kg/gün | Kreatin; adaptasyonu bozmayanlar arasında (özet) |
+| 60-90 | mL/gün | Vişne (tart cherry) konsantresi, suyla seyreltilmiş, 7-14 gün; bölüm 11.22 bunu öneri olarak sunuyor ("should aim for"; tabloda "juice"). Doz kıyasında kullanılır (takviye-visne) (tam metin) |
 
 ## Sınırlılıklar
 
@@ -42,4 +43,7 @@ verified_on: 2026-12-03
 
 ## Bağlı kurallar
 
-- Henüz yok (takviye kuralları karar 0062 ile bağlanacak).
+- `rules/takviye-katalog.json` → `takviye-visne`
+- `rules/takviye-katalog.json` → `takviye-c-vitamini`
+- `rules/takviye-katalog.json` → `takviye-e-vitamini`
+- `rules/takviye-katalog.json` → `takviye-alfa-lipoik-asit`

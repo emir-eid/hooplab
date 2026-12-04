@@ -32,4 +32,5 @@ verified_on: 2026-12-03
 
 ## Bağlı kurallar
 
-- Henüz yok (takviye kuralları karar 0062 ile bağlanacak).
+- `rules/takviye-katalog.json` → `takviye-k2-vitamini`
+- `rules/takviye-katalog.json` → `takviye-d3-k2`

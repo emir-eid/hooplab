@@ -34,4 +34,6 @@ verified_on: 2026-12-03
 
 ## Bağlı kurallar
 
-- Henüz yok (takviye kuralları karar 0062 ile bağlanacak).
+- `rules/takviye-katalog.json` → `takviye-pre-workout`
+- `rules/takviye-katalog.json` → `takviye-kilo-verme`
+- `rules/takviye-katalog.json` → `takviye-testosteron-artirici`

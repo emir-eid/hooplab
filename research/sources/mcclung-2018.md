@@ -29,4 +29,4 @@ Doğrudan sayı alınmadı. Kaynak "çinko takviyesi eksiklik yoksa performans i
 
 ## Bağlı kurallar
 
-- Henüz yok (takviye kuralları karar 0062 ile bağlanacak).
+- `rules/takviye-katalog.json` → `takviye-cinko`

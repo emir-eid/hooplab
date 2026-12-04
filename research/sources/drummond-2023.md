@@ -31,4 +31,4 @@ Doğrudan sayı alınmadı. Özette doz yok; kaynak yalnız "melatonin performan
 
 ## Bağlı kurallar
 
-- Henüz yok (takviye kuralları karar 0062 ile bağlanacak).
+- `rules/takviye-katalog.json` → `takviye-melatonin`

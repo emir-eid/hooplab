@@ -81,3 +81,23 @@ test('--check: eski veya eksik paket çıkış 1, güncel paket çıkış 0', ()
     rmSync(dir, { recursive: true, force: true });
   }
 });
+
+test('coach_scope taşıyan kural dosyası pakete girmez (takviye kataloğu, karar 0062 Aşama F öncesi)', async () => {
+  const { cpSync } = await import('node:fs');
+  const dir = mkdtempSync(path.join(tmpdir(), 'coach-kb-scope-'));
+  try {
+    cpSync(fixture('gecerli'), dir, { recursive: true });
+    writeFileSync(
+      path.join(dir, 'rules', 'kapsamli.json'),
+      JSON.stringify({
+        module: 'kapsamli',
+        coach_scope: 'supplement',
+        rules: [{ id: 'kapsamli-kural', description: 'Yalnız takviye sorusunda', sources: ['ornek-2020'] }],
+      }),
+    );
+    const kb = buildKb(dir);
+    assert.deepEqual(kb.rules.map((r) => r.id), ['ornek-esik']);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});

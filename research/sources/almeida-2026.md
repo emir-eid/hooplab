@@ -31,3 +31,4 @@ Doğrudan sayı alınmadı. Koçun kreatin sorularında dengeleyici dayanağı: 
 ## Bağlı kurallar
 
 - `rules/takviye.json` → `takviye-kanit`, `takviye-kanit-fitness`
+- `rules/takviye-katalog.json` → `takviye-kreatin`

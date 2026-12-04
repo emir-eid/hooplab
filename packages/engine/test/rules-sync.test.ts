@@ -496,3 +496,15 @@ test('döngü: evre, not ve düzensiz kuralları motorla aynı', () => {
   assert.ok(check, 'cycle_days evre CHECK kısıtı');
   assert.deepEqual(check[1]!.split(',').map((x) => x.trim().replace(/'/g, '')), [...cyclePhaseRule.phases]);
 });
+
+test('takviye birimleri ve sıklıkları veritabanı CHECK\'leriyle aynı (karar 0062)', async () => {
+  const { supplementUnits, supplementFrequencies } = await import('../src/supplements.ts');
+  const list = (re: RegExp) => {
+    const m = migrations.match(re);
+    assert.ok(m, re.source);
+    return [...m[1]!.matchAll(/'([a-z_]+)'/g)].map((x) => x[1]);
+  };
+  assert.deepEqual(list(/dose_unit = any \(array\[([^\]]*)\]\)/), [...supplementUnits]);
+  assert.deepEqual(list(/\(e\.c ->> 'unit'\) = any \(array\[([^\]]*)\]\)/), [...supplementUnits]);
+  assert.deepEqual(list(/frequency = any \(array\[([^\]]*)\]\)/), [...supplementFrequencies]);
+});

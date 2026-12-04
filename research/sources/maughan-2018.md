@@ -36,3 +36,5 @@ Doğrudan sayı alınmadı. Takviye sorularında koçun dayanağı (soru-cevap, 
 
 - `rules/takviye.json` → `takviye-kanit`
 - `rules/takviye.json` → `takviye-doping-riski`
+- `rules/takviye-katalog.json` → `takviye-kreatin`
+- `rules/takviye-katalog.json` → `takviye-kafein`

@@ -64,6 +64,9 @@ export function buildKb(root) {
     .sort()
     .flatMap((file) => {
       const doc = JSON.parse(readFileSync(path.join(rulesDir, file), 'utf8'));
+      // Kapsamlı kural dosyası (ör. takviye kataloğu, karar 0062 'Koç'): yalnız belli soru türlerinde gidecek; o
+      // ayrım koç fonksiyonunda yapılana kadar (Aşama F) pakete girmez, takviye dışı soruların girdisi değişmez.
+      if (doc.coach_scope) return [];
       return doc.rules.map((r) => ({
         id: r.id,
         module: doc.module,

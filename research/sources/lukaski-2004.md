@@ -29,4 +29,7 @@ Doğrudan sayı alınmadı. Kaynak "beslenmesi yeterli sporcuda B vitamini / mul
 
 ## Bağlı kurallar
 
-- Henüz yok (takviye kuralları karar 0062 ile bağlanacak).
+- `rules/takviye-katalog.json` → `takviye-b6-vitamini`
+- `rules/takviye-katalog.json` → `takviye-folat`
+- `rules/takviye-katalog.json` → `takviye-b-kompleks`
+- `rules/takviye-katalog.json` → `takviye-multivitamin`

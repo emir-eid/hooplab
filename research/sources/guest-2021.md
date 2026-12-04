@@ -32,3 +32,4 @@ Doğrudan sayı alınmadı. Kafein sorularında koçun dayanağı (soru-cevap, k
 ## Bağlı kurallar
 
 - `rules/takviye.json` → `takviye-kanit`
+- `rules/takviye-katalog.json` → `takviye-kafein`

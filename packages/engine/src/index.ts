@@ -17,3 +17,4 @@ export * from './activity.ts';
 export * from './match.ts';
 export * from './travel.ts';
 export * from './cycle.ts';
+export * from './supplements.ts';
