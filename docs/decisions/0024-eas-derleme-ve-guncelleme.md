@@ -51,7 +51,7 @@ Faz 1'in bitiş kriteri: uygulama iPhone'da TestFlight'tan kurulu ve her gün ku
 - **Akış:**
   1. Native değişiklik (paket, izin, eklenti, SDK) olursa: `npm run eas -- build --platform ios --profile production`.
   2. TestFlight'a gönderim için `submit`; her gönderimden önce kullanıcıya tek satır onay sorulur (CLAUDE.md §7).
-  3. Yalnız JS, stil veya görsel değişiyorsa: `npm run eas -- update --channel production --environment production --message "..."`. Üretim kanalına yayın da kullanıcı onayıyla yapılır.
+  3. Yalnız JS, stil veya görsel değişiyorsa: `npm run eas -- update --channel production --environment production --platform ios --message "..."` (`--platform ios` şart: platformsuz komut `app.json`'ı değiştirip parmak izini bozdu, LESSONS 2026-12-05). Üretim kanalına yayın da kullanıcı onayıyla yapılır.
 
 ## Sonuçlar
 - **CLAUDE.md §7 istisnası.** §7, CLI girişlerinin HoopLab'e ayrılmış hesaplarla yapılmasını ister; Expo bu kurala uymuyor. Gerekçe kullanıcının tercihi. Etkileri:

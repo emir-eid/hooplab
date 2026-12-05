@@ -56,10 +56,14 @@ Karar [0062](../decisions/0062-takviye-takibi.md) Aşama F: istek üzerine koç 
 ### Öğrenilenler
 - LESSONS "Windows": Supabase ağ geçidi portu kapalıyken geçici port olarak başka bağlantıya verilebilir.
 
+### Yayın (rep commit'i `844bcf6`'dan sonra, kullanıcı onayı)
+- **PWA:** `pwa:build`, `vercel deploy apps/mobile/dist-pwa --project hooplab-app --prod --yes` → `app.hooplab.dev`; `/`, manifest, `/me/supplements` 200; `.env.local`, `.vercel/project.json`, `package.json` 404; `noindex`; canlı `entry-*.js` yerel derlemeyle aynı.
+- **iPhone (EAS update, production):** ilk deneme platformsuz yapıldı; CLI `app.json`'a alan yazdı ve parmak izi derlemeyle uyuşmadı (`7ca826d…` ≠ `fadc82e…`). `app.json` geri alındı, `--platform ios` ile yeniden yayınlandı (`fadc82e…`, derleme 0.1.0 (6) ile aynı), yanlış iki grup `update:delete` ile silindi (LESSONS "Expo", 0024 komutu güncellendi). Telefonda uygulama ilk soğuk açılışta indirir, sonraki açılışta uygular.
+
 ## Açık kalanlar
-- Yayın: iPhone (EAS update) ve PWA (kullanıcı onayı 2026-12-05, bu bloktan hemen sonra).
+- Cihazda deneme: Takviyelerim, Bugün kartı, "Listemi yorumla" (iPhone'da uygulamayı iki kez kapatıp açınca güncelleme gelir).
 - Gerçek maliyet ilk takviye sorusunda ve ilk "Listemi yorumla"da ölçülür.
 - Yerel Supabase kapalı: 54321 boşalınca `npm run db:start`.
 
 ## Sıradaki adım
-- Takviye yayını, sonra cihazda deneme ve ilk gerçek yorumun maliyet ölçümü.
+- Cihazda deneme ve ilk gerçek yorumun maliyet ölçümü.
