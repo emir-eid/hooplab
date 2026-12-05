@@ -6,10 +6,12 @@
 // Yakılan enerji (karar 0043): bilekliğin günlük toplamı ve seans kalorisi; tahmin, alımla karşılaştırılmaz.
 // Maç çevresi (karar 0046): yarın, bugün ya da dün maç varsa kaynaklı notlar; altında takvim satırı.
 // Seyahat (karar 0047): yaklaşan seyahat, yolculuk günü ve jet lag uyum tahmini.
+// Takviye (karar 0062): o gün alınacaklar için tek dokunuşluk işaret; sayı, hedef ve seri yok.
 
 import {
   addIsoDays,
   sessionLoad,
+  supplementsForDay,
   sweatTest,
   travelReading,
   wellnessTotal,
@@ -30,6 +32,7 @@ import { CoachCard } from '@/components/coach-card';
 import { DemoBar } from '@/components/demo-bar';
 import { EnergyCard } from '@/components/energy-section';
 import { StepsCard } from '@/components/steps-section';
+import { SupplementCard } from '@/components/supplement-card';
 import { ExplainButton } from '@/components/info-button';
 import { GroupLabel, ListGroup, ListRow } from '@/components/list';
 import { LoadSpikeRow } from '@/components/load-section';
@@ -58,6 +61,8 @@ import {
 } from '@/data/daily-log';
 import { fetchEnergy } from '@/data/energy';
 import { fetchSteps } from '@/data/steps';
+import { supplementDay, type Supplement } from '@/data/supplement-view';
+import { fetchIntakes, fetchSupplements, setIntake } from '@/data/supplements';
 import { matchDaysAhead } from '@/data/match-view';
 import { fetchMatches } from '@/data/matches';
 import { tripRange } from '@/data/trip-view';
@@ -125,6 +130,7 @@ function TodayScreen({ demo }: { demo: DemoScenario | null }) {
     }, [fitness]),
   );
   const [nextMatch, setNextMatch] = useState<Match | null>(null);
+  const [supplements, setSupplements] = useState<{ list: Supplement[]; taken: Set<string> } | null>(null);
   const [travel, setTravel] = useState<TravelReading | null>(null);
   const [coachInputs, setCoachInputs] = useState<CoachInputs | null>(null);
   const coachSnapshot = useMemo(() => (coachInputs ? buildCoachSnapshot(coachInputs) : null), [coachInputs]);
@@ -193,6 +199,11 @@ function TodayScreen({ demo }: { demo: DemoScenario | null }) {
       matchesP.then((r) => {
         if (!cancelled) setNextMatch(r.ok ? (r.value[0] ?? null) : null);
       });
+      // Takviye işareti ikincil: alınamazsa kart görünmez.
+      const supplementsP = Promise.all([fetchSupplements(), fetchIntakes(today)]);
+      supplementsP.then(([list, intakes]) => {
+        if (!cancelled) setSupplements(list.ok && intakes.ok ? { list: list.value, taken: new Set(intakes.value) } : null);
+      });
       // Seyahat okuması ikincil (karar 0047); koçun anlık değerlerine de gider.
       const trips = tripRange(today);
       const tripsP = fetchTrips(trips.from, trips.to);
@@ -206,7 +217,7 @@ function TodayScreen({ demo }: { demo: DemoScenario | null }) {
       // Koçun anlık değerleri: hepsi gelince bir kez. Alınamayan bölüm gönderilmez (özet eksik değerle yazılır).
       const all = Promise.all([checkinP, sessionsP, recoveryP, nutritionP, readingP, loadP, fetchRegionLoad(today, new Date()), tripsP]);
       let settled = false;
-      void Promise.allSettled([all, logP, energyP, matchesP]).then(() => {
+      void Promise.allSettled([all, logP, energyP, matchesP, supplementsP]).then(() => {
         settled = true;
       });
       all.then(
@@ -260,6 +271,32 @@ function TodayScreen({ demo }: { demo: DemoScenario | null }) {
     setNutrition(n.value);
     setCoachInputs((prev) => (prev ? { ...prev, matchDay: n.value.matchDay, nutrition: n.value } : prev));
   }
+
+  // İyimser: işaret hemen değişir, yazma başarısızsa geri alınır.
+  async function toggleSupplement(id: string, taken: boolean) {
+    const flip = (on: boolean) =>
+      setSupplements((prev) => {
+        if (!prev) return prev;
+        const next = new Set(prev.taken);
+        if (on) next.add(id);
+        else next.delete(id);
+        return { ...prev, taken: next };
+      });
+    flip(taken);
+    const r = await setIntake(id, today, taken);
+    if (!r.ok) {
+      flip(!taken);
+      setError(r.message);
+    }
+  }
+
+  const supplementPlan =
+    supplements && log && nutrition
+      ? supplementsForDay(
+          supplements.list,
+          supplementDay({ sessions: log.sessions.length, dayType: nutrition.dayType, matchDay: nutrition.matchDay }),
+        )
+      : null;
 
   async function changeDayType(dayType: DayType | null) {
     const r = await saveDayType(today, dayType);
@@ -364,6 +401,15 @@ function TodayScreen({ demo }: { demo: DemoScenario | null }) {
 
       {nutrition ? (
         <NutritionSection view={nutrition} onDayType={changeDayType} onDeleteMeal={(id) => void removeMeal(id)} sweatFluidL={sweatFluidL} />
+      ) : null}
+
+      {supplementPlan && supplements ? (
+        <SupplementCard
+          due={supplementPlan.due}
+          asNeeded={supplementPlan.asNeeded}
+          taken={supplements.taken}
+          onToggle={(id, taken) => void toggleSupplement(id, taken)}
+        />
       ) : null}
 
       {log ? <SweatResults sessions={[...log.sessions, ...log.yesterdaySessions]} today={today} /> : null}

@@ -1,0 +1,15 @@
+{
+  "module": "takviye-sayfa",
+  "coach_scope": "supplement",
+  "notes": "Ben → Takviyelerim sayfasının sabit metinleri (karar 0062 'Doping uyarısı'). Katalog kalemi değil; motor okumaz, metin apps/mobile/src/copy/supplements.ts'te ve testi bu kurala bağlıdır. coach_scope: koç paketi Aşama F'ye kadar almaz.",
+  "rules": [
+    {
+      "id": "takviye-kontaminasyon-sikligi",
+      "description": "Takviyelerim sayfasındaki doping uyarısı kontaminasyon sıklığını söyler: test edilen ticari takviyelerin yaklaşık %9-15'inde etikette yazmayan yasaklı ya da onaysız madde bulundu; bağımsız sertifika riski azaltır ama güvence değildir. Uyarı her zaman gösterilir; kullanıcıya özel bir eşik değildir.",
+      "value": { "contamination_pct": [9, 15] },
+      "applies_to": "Ben → Takviyelerim, sayfa sonundaki doping uyarısı (karar 0062)",
+      "sources": ["al-saad-2026", "geyer-2004", "mancin-2026"],
+      "notes": "9-15 bandı al-saad-2026 özetinden (çalışmalar genelinde yaklaşık band, havuzlanmış tahmin değil); geyer-2004 hormon içermeyen ürünlerde %14,8 ile bandı destekler (2000-2001 piyasası). Sertifikanın güvence olmadığı mancin-2026'dan. Metin bandı 'yaklaşık' diye verir, tek ürünün riski diye sunmaz."
+    }
+  ]
+}

@@ -11,6 +11,7 @@ import type { ExerciseSession } from '@/data/exercise-tagging';
 import type { SyncStatusRow } from '@/data/google-health-status';
 import type { FluidRow, MealRow } from '@/data/nutrition-view';
 import type { HealthDailyRow, SleepRow } from '@/data/recovery-view';
+import type { Supplement } from '@/data/supplement-view';
 
 export type DemoScenario = DayState;
 export const demoScenarios = ['green', 'yellow', 'red'] as const satisfies readonly DemoScenario[];
@@ -51,7 +52,33 @@ export interface DemoDb {
   /** Sentetik içişler (karar 0031): bugün sabah üç içiş. */
   fluids: FluidRow[];
   syncStatus: SyncStatusRow;
+  /** Sentetik takviye listesi (karar 0062): katalogdan dört kalem ve bir serbest ad; dozlar uydurma ama aralık sonuçlarını çeşitlendirir. */
+  supplements: Supplement[];
+  /** Takviye işaretleri; dün her gün alınanlar işaretli, bugün boş. */
+  intakes: { supplement_id: string; local_date: string }[];
 }
+
+const demoSupplement = (id: string, fields: Partial<Supplement>): Supplement => ({
+  id: `demo-supplement-${id}`,
+  catalogId: null,
+  customName: null,
+  form: null,
+  dose: null,
+  unit: null,
+  components: null,
+  frequency: 'daily',
+  archivedAt: null,
+  ...fields,
+});
+
+/** Sentetik takviye listesi: aralıkta, aralığın altında, üst sınırın altında, maç günü ve katalog dışı örnekleri. */
+const demoSupplements: Supplement[] = [
+  demoSupplement('kreatin', { catalogId: 'kreatin', dose: 5, unit: 'g' }),
+  demoSupplement('d-vitamini', { catalogId: 'd-vitamini', dose: 2000, unit: 'iu' }),
+  demoSupplement('kafein', { catalogId: 'kafein', dose: 200, unit: 'mg', frequency: 'match_day' }),
+  demoSupplement('magnezyum', { catalogId: 'magnezyum', form: 'sitrat', dose: 200, unit: 'mg', frequency: 'as_needed' }),
+  demoSupplement('probiyotik', { customName: 'Probiyotik' }),
+];
 
 /** Üretilen geçmiş (gün). Bant penceresi (34 gün) ve grafiği kapsar. */
 const historyDays = 42;
@@ -412,6 +439,10 @@ export function createDemoDb(scenario: DemoScenario, today: string, now: Date): 
     trips: [],
     meals,
     fluids,
+    supplements: demoSupplements,
+    intakes: demoSupplements
+      .filter((x) => x.frequency === 'daily')
+      .map((x) => ({ supplement_id: x.id, local_date: addIsoDays(today, -1) })),
     syncStatus: {
       state: 'connected',
       connected_at: connectedAt,

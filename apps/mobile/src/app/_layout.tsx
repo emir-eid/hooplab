@@ -112,6 +112,7 @@ function RootNavigator() {
           <Stack.Screen name="water" options={{ presentation: 'modal' }} />
           <Stack.Screen name="match-edit" options={{ presentation: 'modal' }} />
           <Stack.Screen name="trip-edit" options={{ presentation: 'modal' }} />
+          <Stack.Screen name="supplement-edit" options={{ presentation: 'modal' }} />
           <Stack.Screen name="matches" />
           <Stack.Screen name="untagged" />
           <Stack.Screen name="recovery-method" />

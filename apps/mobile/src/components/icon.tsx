@@ -56,6 +56,8 @@ const paths = {
   ),
   // Uçak (seyahat, karar 0047); aynı çizgi diliyle, yandan görünüş.
   plane: <Path d="M2.8 13.2l4.3.9 3.6 4.4h2l-1.6-4 5.2 1.1c1.6.3 3.6-.2 3.9-1.1.3-.9-1.3-1.9-2.9-2.2l-5.2-1.1 2.8-5.3h-2l-5 4.2-4.3-.9-1 .9 2.3 1.7-2.1 1.4z" />,
+  // Onay işareti (takviye işareti, karar 0062).
+  check: <Path d="M5.5 12.5l4.2 4.2 8.8-9.4" />,
   trash: <Path d="M4.5 7h15M9.5 7V4.8h5V7M6.5 7l.9 12.2h9.2L17.5 7M10.2 10.5v5.5M13.8 10.5v5.5" />,
 } as const;
 

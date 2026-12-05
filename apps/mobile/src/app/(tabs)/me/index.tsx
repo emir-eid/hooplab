@@ -10,6 +10,7 @@ import { PageHeader } from '@/components/page-header';
 import { Screen } from '@/components/screen';
 import { fetchSyncStatus } from '@/data/google-health';
 import { describeConnection } from '@/data/google-health-status';
+import { fetchSupplements } from '@/data/supplements';
 import { useDataSource, useProfile } from '@/data/profile';
 import { privacyUrl } from '@/copy/consent';
 import { profileSummary } from '@/copy/profile';
@@ -46,6 +47,7 @@ function MeScreen({ demo }: { demo: DemoScenario | null }) {
   const { session, signOut } = useSession();
   const [healthSummary, setHealthSummary] = useState<string | undefined>(undefined);
   const [notificationSummary, setNotificationSummary] = useState<string | undefined>(undefined);
+  const [supplementCount, setSupplementCount] = useState<number | undefined>(undefined);
   // Apple Health profilinde Google Health bağlantısı yok (karar 0061); satır ve durum sorgusu gösterilmez.
   const source = useDataSource();
   const google = source === 'google_health';
@@ -60,6 +62,7 @@ function MeScreen({ demo }: { demo: DemoScenario | null }) {
         });
       }
       void loadServerPrefs().then((p) => setNotificationSummary(anyEnabled(p) ? 'Açık' : 'Kapalı'));
+      void fetchSupplements().then((r) => setSupplementCount(r.ok ? r.value.length : undefined));
     }, [google]),
   );
 
@@ -89,6 +92,9 @@ function MeScreen({ demo }: { demo: DemoScenario | null }) {
         </ListGroup>
       ) : null}
       {source === 'apple_health' && !demo ? <AppleHealthGroup /> : null}
+      <ListGroup label="Takviye" footer="Liste, doz kıyası ve kaynaklı bulgular. Bugün'de o gün alınacaklar işaretlenir.">
+        <ListRow label="Takviyelerim" {...(supplementCount !== undefined ? { value: String(supplementCount) } : {})} onPress={() => router.push('/me/supplements')} />
+      </ListGroup>
       <ListGroup label="Ayarlar">
         <ListRow
           label="Görünüm"

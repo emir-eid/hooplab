@@ -19,6 +19,7 @@ import { painEntries, painMapFromRows } from '@/data/pain-map';
 import { buildRecoveryView, recoveryFrom, type RecoveryView } from '@/data/recovery-view';
 import type { MealInput } from '@/data/nutrition';
 import { buildNutritionView, distinctRecent, recentMealDays, toMeals, toStoredItems, weightFrom, type NutritionView } from '@/data/nutrition-view';
+import type { Supplement, SupplementInput } from '@/data/supplement-view';
 import { buildRegionLoadView, regionFrom, type RegionLoadView } from '@/data/region-load-view';
 import { bumpDataRevision } from '@/data/revision';
 import { buildTrainingLoadView, loadChartDays, type TrainingLoadView } from '@/data/training-load-view';
@@ -302,6 +303,40 @@ export class DemoStore {
     if (!matchDay) return this.deleteMatch(localDate);
     if (this.db.matches.some((m) => m.date === localDate)) return ok(null);
     return this.saveMatch({ date: localDate, startTime: null, venue: null });
+  }
+
+  async fetchSupplements(): Promise<Result<Supplement[]>> {
+    return ok(this.db.supplements.filter((x) => x.archivedAt === null));
+  }
+
+  async fetchSupplement(id: string): Promise<Result<Supplement | null>> {
+    return ok(this.db.supplements.find((x) => x.id === id) ?? null);
+  }
+
+  async saveSupplement(input: SupplementInput): Promise<Result<null>> {
+    bumpDataRevision();
+    const { id, ...fields } = input;
+    const saved: Supplement = { ...fields, customName: fields.catalogId === null ? fields.customName : null, id: id ?? `demo-supplement-new-${this.nextId++}`, archivedAt: null };
+    this.db.supplements = id ? this.db.supplements.map((x) => (x.id === id ? saved : x)) : [...this.db.supplements, saved];
+    return ok(null);
+  }
+
+  async archiveSupplement(id: string): Promise<Result<null>> {
+    bumpDataRevision();
+    const at = new Date().toISOString();
+    this.db.supplements = this.db.supplements.map((x) => (x.id === id ? { ...x, archivedAt: at } : x));
+    return ok(null);
+  }
+
+  async fetchIntakes(localDate: string): Promise<Result<string[]>> {
+    return ok(this.db.intakes.filter((x) => x.local_date === localDate).map((x) => x.supplement_id));
+  }
+
+  async setIntake(supplementId: string, localDate: string, taken: boolean): Promise<Result<null>> {
+    bumpDataRevision();
+    const rest = this.db.intakes.filter((x) => !(x.supplement_id === supplementId && x.local_date === localDate));
+    this.db.intakes = taken ? [...rest, { supplement_id: supplementId, local_date: localDate }] : rest;
+    return ok(null);
   }
 
   async fetchMatches(from: string, to: string): Promise<Result<Match[]>> {
