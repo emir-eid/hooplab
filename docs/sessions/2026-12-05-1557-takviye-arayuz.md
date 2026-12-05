@@ -1,9 +1,9 @@
 # 2026-12-05 02:35 — takviye modülü Aşama E (arayüz)
 
 - **Faz:** 4 (son rötuşlar sonrası kapsam genişletme)
-- **Durum:** açık (/rep)
+- **Durum:** kapandı (/kapat, 2026-12-05 23:10)
 - **Model / efor:** Opus 5.5
-- **Commit'ler:** `1681c13` (Blok 1), Blok 2 commit'i
+- **Commit'ler:** `1681c13` (Blok 1), `844bcf6` (Blok 2), `b8d8734` (yayın), kapanış commit'i
 
 ## Blok 1 — Aşama E: Takviyelerim, Bugün kartı, demo, bulut migration'ı (15:57)
 
