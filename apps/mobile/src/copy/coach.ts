@@ -110,6 +110,7 @@ export function basisLabel(blockId: string, source: DataSource = 'google_health'
   // Fitness'ta gün bloğu maç takvimi değil (karar 0061 sıra 4).
   if (blockId === 'day') return sport === 'fitness' ? 'Gün' : 'Maç takvimi';
   if (blockId === 'travel') return explainers.travel.title;
+  if (blockId.startsWith('supplement.')) return 'Takviye listen';
   const target = basisTarget(blockId);
   if (!target) return 'Günün sayıları';
   return target.kind === 'method' ? 'Günün durumu' : explainerFor(target.id, source).title;

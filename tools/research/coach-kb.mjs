@@ -64,9 +64,9 @@ export function buildKb(root) {
     .sort()
     .flatMap((file) => {
       const doc = JSON.parse(readFileSync(path.join(rulesDir, file), 'utf8'));
-      // Kapsamlı kural dosyası (ör. takviye kataloğu, karar 0062 'Koç'): yalnız belli soru türlerinde gidecek; o
-      // ayrım koç fonksiyonunda yapılana kadar (Aşama F) pakete girmez, takviye dışı soruların girdisi değişmez.
-      if (doc.coach_scope) return [];
+      // Kapsamlı kural dosyası (ör. takviye kataloğu, karar 0062 'Koç'): kurallar `scope` alanıyla pakete girer;
+      // koç fonksiyonu onları yalnız o kapsamda (takviye sorusu, 'Listemi yorumla') kullanır (kb.ts forProfile).
+      // Kapsamsız istekte süzülür: takviye dışı soruların girdisi değişmez.
       return doc.rules.map((r) => ({
         id: r.id,
         module: doc.module,
@@ -77,6 +77,7 @@ export function buildKb(root) {
         sources: r.sources,
         // Karar 0061: koç fonksiyonu paketi kullanıcının profiline göre süzer (kb.ts forProfile), alanı modele vermez.
         ...(r.profile ? { profile: r.profile } : {}),
+        ...(doc.coach_scope ? { scope: doc.coach_scope } : {}),
       }));
     })
     .sort((a, b) => a.id.localeCompare(b.id, 'en'));

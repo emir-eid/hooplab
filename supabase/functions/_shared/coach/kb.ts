@@ -42,7 +42,12 @@ export interface KbRule {
   sources: readonly string[];
   /** Karar 0061: kural yalnız bu profillere uygulanır (yoksa herkese). Modele gitmez; forProfile atar. */
   profile?: { readonly [dimension: string]: readonly (string | null)[] };
+  /** Kapsamlı kural (karar 0062 Aşama F): yalnız bu kapsamdaki istekte gider (ör. `supplement`). Modele gitmez. */
+  scope?: string;
 }
+
+/** Kural kapsamları (research/rules `coach_scope`). */
+export type KbScope = 'supplement';
 
 /** Kullanıcının profili (`profiles` tablosu, karar 0061). */
 export interface KbProfile {
@@ -65,13 +70,15 @@ function ruleApplies(rule: KbRule, profile: KbProfile): boolean {
  * kaynaklar çıkar; kalan kurallardan `profile` alanı atılır. Sahibinin profilinde çıktı, profil alanı gelmeden
  * önceki tabanla bayt bayt aynıdır (kb.test.ts parmak izi): koçun girdisi değişmez, önbellek öneki bozulmaz.
  * Hiçbir kuralın göstermediği kaynak koça gitmez (2026-12-03): kütüphaneye eklenen ama henüz kurala bağlanmamış
- * kaynak (ör. takviye taraması, karar 0062 öncesi) koçun girdisini ve maliyetini değiştirmez.
+ * kaynak (ör. takviye taraması, karar 0062 öncesi) koçun girdisini ve maliyetini değiştirmez. Kapsamlı kurallar
+ * (`scope`) yalnız `scope` verilince girer (karar 0062 Aşama F: takviye sorusu ve 'Listemi yorumla').
  */
-export function forProfile(kb: Kb, profile: KbProfile): Kb {
-  const kept = kb.rules.filter((rule) => ruleApplies(rule, profile));
+export function forProfile(kb: Kb, profile: KbProfile, scope: KbScope | null = null): Kb {
+  // Kapsamlı kurallar (takviye kataloğu, karar 0062) yalnız o kapsamdaki istekte; kapsamsız istekte girdi aynı kalır.
+  const kept = kb.rules.filter((rule) => ruleApplies(rule, profile) && (!rule.scope || rule.scope === scope));
   const used = new Set(kept.flatMap((r) => r.sources));
   return {
-    rules: kept.map(({ profile: _profile, ...rest }) => rest),
+    rules: kept.map(({ profile: _profile, scope: _scope, ...rest }) => rest),
     sources: kb.sources.filter((s) => used.has(s.id)),
   };
 }

@@ -32,9 +32,12 @@ export default {
     }
 
     // Süre ve yeniden deneme istek başına (ask.ts askTimeouts): ücretsiz plandaki 150 sn sınırının içinde.
-    const kb = forProfile(fullKbData, await readProfile(ctx.supabaseAdmin, userId));
+    const profile = await readProfile(ctx.supabaseAdmin, userId);
+    const kb = forProfile(fullKbData, profile);
+    // Takviye sorusu takviye kataloğuyla yanıtlanır (karar 0062 Aşama F); öbür soruların girdisi değişmez.
+    const supplementKb = forProfile(fullKbData, profile, 'supplement');
     const client = new Anthropic({ apiKey: env.apiKey, ...(env.baseURL ? { baseURL: env.baseURL } : {}) });
-    const result = await runAsk({ userId, body, now: new Date() }, { store: supabaseAskStore(ctx.supabaseAdmin), messages: client.beta.messages, kb });
+    const result = await runAsk({ userId, body, now: new Date() }, { store: supabaseAskStore(ctx.supabaseAdmin), messages: client.beta.messages, kb, supplementKb });
     return Response.json(result.body, { status: result.httpStatus });
   }),
 };

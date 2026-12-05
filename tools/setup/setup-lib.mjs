@@ -16,6 +16,7 @@ export const FUNCTION_SLUGS = [
   'coach-daily',
   'coach-ask',
   'coach-weekly',
+  'coach-supplements',
   'push-dispatch',
   'push-test',
   'healthkit-ingest',

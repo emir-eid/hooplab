@@ -124,3 +124,64 @@ export type WeeklyResponse =
   | { status: 'none' }
   | { status: 'invalid'; errors: string[] }
   | { status: 'limit' };
+
+// --- Takviye listesi yorumu (karar 0062 Aşama F, "Listemi yorumla") ---
+
+/** Günde en fazla yorum (karar 0062). Maliyet ayarı, bilimsel eşik değil. */
+export const supplementReviewDailyLimit = 3;
+/** Listede en fazla kalem; veri girişi sınırı. */
+export const supplementReviewItemsMax = 20;
+/** Alınma sayısının penceresi (gün, bugün dahil; karar 0062 "son 14 gün"). */
+export const supplementReviewWindowDays = 14;
+
+/** Motorun doz kıyası sonucu (packages/engine `DoseVerdict`; enum aynı, Edge Function motoru içe aktarmaz). */
+export const reviewVerdicts = ['below', 'in_range', 'above', 'above_upper', 'under_upper', 'no_comparison'] as const;
+export type ReviewVerdict = (typeof reviewVerdicts)[number];
+export const reviewUnits = ['g', 'mg', 'ug', 'iu', 'ml', 'mmol'] as const;
+export const reviewFrequencies = ['daily', 'training_day', 'match_day', 'as_needed'] as const;
+export const reviewUpperKinds = ['ul', 'safe_level', 'observed_safe_level', 'no_concern_level'] as const;
+
+/** Bir doz ve motorun kıyası: kalemin kendi dozu ya da birleşik üründe bir bileşen. */
+export interface ReviewDose {
+  /** Katalog kimliği (kalemin ya da bileşenin). */
+  catalogId: string;
+  /** Gösterilen ad (ör. "Kafein"). */
+  label: string;
+  dose: number;
+  unit: (typeof reviewUnits)[number];
+  verdict: ReviewVerdict;
+  /** Kıyasta kullanılan mutlak aralık (kilo başına bantlar sabah kilosuyla çevrilmiş). */
+  range: { min: number; max: number; unit: (typeof reviewUnits)[number]; basis: 'recommended' | 'studied' } | null;
+  upper: { value: number; unit: (typeof reviewUnits)[number]; kind: (typeof reviewUpperKinds)[number]; scope: 'total' | 'supplement' } | null;
+}
+
+export interface ReviewItem {
+  name: string;
+  /** Katalog dışı (serbest adlı) kalemde null; yorum yapılmaz. */
+  catalogId: string | null;
+  form: string | null;
+  frequency: (typeof reviewFrequencies)[number];
+  /** Son 14 günde (bugün dahil) işaretlenen gün sayısı. */
+  takenDays: number;
+  doses: ReviewDose[];
+}
+
+/** coach-supplements istek gövdesi. Günlük sağlık değerleri (HRV, uyku, yük) gitmez (karar 0062 "Koç"). */
+export interface SupplementReviewRequest {
+  date: string;
+  items: ReviewItem[];
+}
+
+/**
+ * coach-supplements yanıtı; aynı nesne `coach_supplement_reviews.answer`'da saklanır. `no_source`: listede katalog
+ * kalemi yok ya da yanıt hiçbir kaynağa alıntı yapmadı. Doping uyarısını uygulama her zaman ekler.
+ */
+export type SupplementReviewResponse =
+  | { status: 'answered'; sentences: AuditSentence[]; omitted: number }
+  | { status: 'no_source' }
+  | { status: 'rejected' }
+  | { status: 'failed'; error: string }
+  | { status: 'invalid'; errors: string[] }
+  | { status: 'limit' };
+
+export type StoredSupplementReview = Exclude<SupplementReviewResponse, { status: 'invalid' } | { status: 'limit' }>;

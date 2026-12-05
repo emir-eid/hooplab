@@ -21,7 +21,11 @@ verified_on: 2026-10-12
 
 ## Uygulamada kullanılan sayılar
 
-Doğrudan sayı alınmadı. Kafein sorularında koçun dayanağı (soru-cevap, karar 0037); uygulama doz hesaplamaz.
+| Değer | Birim | Bağlam / koşul |
+|---|---|---|
+| 3-6 | mg/kg | Takviye kataloğunda kafein doz kıyası aralığı (`takviye-kafein`); motor sabah kilosuyla mutlak doza çevirir ve kullanıcının dozunu kıyaslar, doz önermez (karar 0062) |
+
+Kafein sorularında koçun da dayanağı (soru-cevap, karar 0037).
 
 ## Sınırlılıklar
 

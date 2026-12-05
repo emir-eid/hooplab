@@ -98,21 +98,35 @@ test('sahibinin profili: koçun tabanı profil alanından önceki tabanla bayt b
   // değişirse bu bilinçli bir kural / kaynak değişikliğidir ve parmak izi gerekçesiyle birlikte güncellenir.
   // 2026-12-03: literatür taraması 2026-12-02 (kullanıcı onayı): 4 kaynak (szymocha-2026, zhou-2026, liang-2026b,
   // almeida-2026) ve takviye-kanit / toparlanma-yontemi-kanit metinleri; kural sayısı aynı, kaynak 122 → 126.
+  // 2026-12-05: karar 0062 Aşama F: guest-2021 "Uygulamada kullanılan sayılar" bölümü (artık takviye kataloğu kafein
+  // dozunu kıyaslıyor); kural ve kaynak sayısı aynı, yalnız o özet değişti.
   const selected = fullKb(forProfile(kb, owner));
   const digest = createHash('sha256').update(JSON.stringify(selected)).digest('hex');
   assert.equal(selected.rules.length, 51);
   assert.equal(selected.sources.length, 126);
-  assert.equal(digest, '24c78e324d2ee52ff0e91281c4fb85682586cf4c497debf6c6009c973c6c4a10');
+  assert.equal(digest, '1c8e6558d745492fd088745f90d07fb8f740e9d99cadf380cfbb21491c68889e');
 });
 
-test('kurala bağlanmamış kaynak koça gitmez (2026-12-03, takviye taraması karar 0062 öncesi)', () => {
-  const linked = new Set(kb.rules.flatMap((r) => r.sources));
-  const unlinked = kb.sources.filter((s) => !linked.has(s.id)).map((s) => s.id);
-  assert.ok(unlinked.includes('antonio-2021'), 'paketteki bağsız kaynak örneği');
+test('kurala bağlanmamış ya da yalnız kapsamlı kurala bağlı kaynak kapsamsız istekte koça gitmez (karar 0062)', () => {
+  const general = new Set(kb.rules.filter((r) => !r.scope).flatMap((r) => r.sources));
+  const notGeneral = kb.sources.filter((s) => !general.has(s.id)).map((s) => s.id);
+  assert.ok(notGeneral.includes('antonio-2021'), 'yalnız takviye kataloğunun kullandığı kaynak örneği');
   for (const p of [owner, apple]) {
-    const ids = new Set(forProfile(kb, p).sources.map((s) => s.id));
-    for (const id of unlinked) assert.ok(!ids.has(id), id);
+    const base = forProfile(kb, p);
+    const ids = new Set(base.sources.map((s) => s.id));
+    for (const id of notGeneral) assert.ok(!ids.has(id), id);
+    assert.ok(base.rules.every((r) => !r.id.startsWith('takviye-kreatin')), 'katalog kuralı kapsamsız istekte yok');
   }
+});
+
+test('takviye kapsamı: katalog ve sayfa kuralları girer, kapsam alanı modele gitmez, genel taban da kalır', () => {
+  const s = forProfile(kb, owner, 'supplement');
+  const ids = s.rules.map((r) => r.id);
+  for (const id of ['takviye-kreatin', 'takviye-kontaminasyon-sikligi', 'takviye-doping-riski', 'protein-gunluk']) assert.ok(ids.includes(id), id);
+  for (const rule of s.rules) assert.equal('scope' in rule, false, rule.id);
+  const sourceIds = new Set(s.sources.map((x) => x.id));
+  assert.ok(sourceIds.has('antonio-2021'));
+  for (const rule of s.rules) for (const id of rule.sources) assert.ok(sourceIds.has(id), `${rule.id} → ${id}`);
 });
 
 test('profil süzmesi: Apple profili Apple sürümlerini alır, Fitbit sürümlerini almaz; profil alanı modele gitmez', () => {

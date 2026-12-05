@@ -3,11 +3,12 @@
 
 import { addIsoDays, checkinBaseline, readCheckin, type CheckinReading, type DayType, type Match, type Meal, type Trip } from '@hooplab/engine';
 
-import { routingNotes } from '../../../../supabase/functions/_shared/coach/contract.ts';
+import { routingNotes, supplementReviewDailyLimit, type SupplementReviewResponse } from '../../../../supabase/functions/_shared/coach/contract.ts';
 
 import type { CoachReply } from '@/data/coach';
 import type { AskEntry, AskReply } from '@/data/coach-ask';
 import type { CoachSnapshot } from '@/data/coach-snapshot';
+import type { ReviewEntry } from '@/data/coach-supplements';
 import type { WeeklyCoachReply } from '@/data/coach-weekly';
 import type { WeeklySnapshot } from '@/data/coach-weekly-snapshot';
 import type { Checkin, ExerciseToTag, NewTrainingSession, Result, TrainingSession } from '@/data/daily-log';
@@ -28,6 +29,7 @@ import { askDemoOnlySamples } from '@/copy/coach-ask';
 import { demoAnswer } from '@/demo/demo-ask';
 import { demoCoachSummary } from '@/demo/demo-coach';
 import { demoWeeklyComment } from '@/demo/demo-coach-weekly';
+import { demoSupplementReview } from '@/demo/demo-supplement-review';
 import { createDemoDb, type DemoDb, type DemoScenario } from '@/demo/demo-data';
 
 export const demoUnavailable = 'Demoda Google Health bağlantısı yok; veriler sentetik.';
@@ -42,6 +44,8 @@ export class DemoStore {
   private nextId = 1;
   /** Koça sorulan örnek sorular (yalnız bellekte), en yeni önce. */
   private asks: AskEntry[] = [];
+  /** Takviye listesi yorumları (yalnız bellekte), en yeni önce. */
+  private reviews: ReviewEntry[] = [];
 
   constructor(scenario: DemoScenario, today: string, now: Date) {
     this.scenario = scenario;
@@ -337,6 +341,23 @@ export class DemoStore {
     const rest = this.db.intakes.filter((x) => !(x.supplement_id === supplementId && x.local_date === localDate));
     this.db.intakes = taken ? [...rest, { supplement_id: supplementId, local_date: localDate }] : rest;
     return ok(null);
+  }
+
+  async fetchIntakeCounts(from: string, to: string): Promise<Result<Map<string, number>>> {
+    const counts = new Map<string, number>();
+    for (const x of this.db.intakes) if (x.local_date >= from && x.local_date <= to) counts.set(x.supplement_id, (counts.get(x.supplement_id) ?? 0) + 1);
+    return ok(counts);
+  }
+
+  /** "Listemi yorumla": önceden yazılmış sentetik yorum; gerçek hesaptaki gibi günde en fazla üç. */
+  async reviewSupplements(): Promise<Result<SupplementReviewResponse>> {
+    if (this.reviews.length >= supplementReviewDailyLimit) return ok({ status: 'limit' });
+    this.reviews = [{ createdAt: new Date().toISOString(), answer: demoSupplementReview, demo: true }, ...this.reviews];
+    return ok(demoSupplementReview);
+  }
+
+  async fetchTodayReviews(): Promise<Result<ReviewEntry[]>> {
+    return ok(this.reviews);
   }
 
   async fetchMatches(from: string, to: string): Promise<Result<Match[]>> {

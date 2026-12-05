@@ -82,7 +82,7 @@ test('--check: eski veya eksik paket çıkış 1, güncel paket çıkış 0', ()
   }
 });
 
-test('coach_scope taşıyan kural dosyası pakete girmez (takviye kataloğu, karar 0062 Aşama F öncesi)', async () => {
+test('coach_scope taşıyan kural dosyasının kuralları scope alanıyla pakete girer (karar 0062 Aşama F)', async () => {
   const { cpSync } = await import('node:fs');
   const dir = mkdtempSync(path.join(tmpdir(), 'coach-kb-scope-'));
   try {
@@ -96,7 +96,7 @@ test('coach_scope taşıyan kural dosyası pakete girmez (takviye kataloğu, kar
       }),
     );
     const kb = buildKb(dir);
-    assert.deepEqual(kb.rules.map((r) => r.id), ['ornek-esik']);
+    assert.deepEqual(kb.rules.map((r) => [r.id, r.scope ?? null]), [['kapsamli-kural', 'supplement'], ['ornek-esik', null]]);
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }

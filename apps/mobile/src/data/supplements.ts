@@ -78,3 +78,15 @@ export async function setIntake(supplementId: string, localDate: string, taken: 
     .eq('local_date', localDate);
   return error ? { ok: false, message: failed } : { ok: true, value: null };
 }
+
+/** [from, to] aralığında her takviyenin işaretlendiği gün sayısı ("Listemi yorumla", son 14 gün). */
+export async function fetchIntakeCounts(from: string, to: string): Promise<Result<Map<string, number>>> {
+  const demo = demoStore();
+  if (demo) return demo.fetchIntakeCounts(from, to);
+  if (!supabase) return { ok: false, message: offline };
+  const { data, error } = await supabase.from('supplement_intakes').select('supplement_id').gte('local_date', from).lte('local_date', to);
+  if (error) return { ok: false, message: offline };
+  const counts = new Map<string, number>();
+  for (const r of (data ?? []) as { supplement_id: string }[]) counts.set(r.supplement_id, (counts.get(r.supplement_id) ?? 0) + 1);
+  return { ok: true, value: counts };
+}

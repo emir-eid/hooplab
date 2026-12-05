@@ -30,7 +30,7 @@ import {
 /** Günün sayıları belgesinde bir blok. `id` ölçüm anahtarı, dizilerde `regions.0` gibi. */
 export interface NumbersBlock {
   id: string;
-  metric: MetricKey | 'day' | 'travel' | 'cycle';
+  metric: MetricKey | 'day' | 'travel' | 'cycle' | 'supplement';
   text: string;
   /** Tahmin olan değer (CLAUDE.md §3); denetçi bu bloğa dayanan cümlede "tahmin" sözünü arar. */
   estimate: boolean;

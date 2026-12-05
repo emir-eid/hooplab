@@ -11,6 +11,7 @@ import {
   noSourceSentence,
   parseAskBody,
   runAsk,
+  supplementPromptAddendum,
   type AskStore,
   type NewAskRow,
 } from '../../_shared/coach/ask.ts';
@@ -18,7 +19,7 @@ import { auditResponse } from '../../_shared/coach/audit.ts';
 import { coachModel, fallbackBeta } from '../../_shared/coach/daily.ts';
 import type { DocumentEntry } from '../../_shared/coach/documents.ts';
 import { kbRules, kbSources } from '../../_shared/coach/kb-data.ts';
-import type { Kb } from '../../_shared/coach/kb.ts';
+import { DEFAULT_PROFILE, forProfile, type Kb } from '../../_shared/coach/kb.ts';
 import { createFakeAnthropic, message } from './fake-anthropic.ts';
 import { asRequestBody, fullSnapshot } from './fixtures.ts';
 
@@ -212,6 +213,27 @@ test('takviye sorusu yanıtlanır, sınıfı uygulamaya döner (doping uyarısı
   const result = await run();
   assert.equal(result.body.status, 'answered');
   if (result.body.status === 'answered') assert.equal(result.body.category, 'supplement');
+});
+
+test('takviye sorusu takviye kapsamlı tabanla ve ek kurallarla yazılır; kapsamdaki soru eski istemle (karar 0062 Aşama F)', async () => {
+  const general = forProfile(kb, DEFAULT_PROFILE);
+  const supplementKb = forProfile(kb, DEFAULT_PROFILE, 'supplement');
+  for (const [category, expectKb, addendum] of [
+    ['supplement', supplementKb, true],
+    ['in_scope', general, false],
+  ] as const) {
+    const fake = createFakeAnthropic();
+    const client = new Anthropic({ apiKey: 'sk-ant-test', baseURL: 'https://anthropic.test', fetch: fake.fetch, maxRetries: 0 });
+    const { store } = memoryStore();
+    fake.reply({ kind: 'message', message: classified(category) });
+    fake.reply({ kind: 'message', message: message([{ type: 'text', text: noSourceSentence }]) });
+    await runAsk({ userId: USER, body: { date: DATE, question: QUESTION, snapshot: null }, now: NOW }, { store, messages: client.beta.messages, kb: general, supplementKb });
+    const body = fake.requests[1]!.body as { system: string; messages: { content: { type: string; title?: string }[] }[] };
+    const titles = body.messages[0]!.content.filter((c) => c.type === 'document').map((c) => c.title);
+    assert.deepEqual(titles, expectKb.sources.map((x) => x.id), category);
+    assert.equal(body.system.includes(supplementPromptAddendum), addendum, category);
+  }
+  assert.ok(supplementKb.sources.length > general.sources.length);
 });
 
 for (const category of ['medical_red_flag', 'out_of_scope'] as const) {

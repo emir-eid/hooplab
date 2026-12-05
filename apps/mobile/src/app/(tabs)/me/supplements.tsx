@@ -12,6 +12,7 @@ import { ListGroup, ListRow } from '@/components/list';
 import { PageHeader } from '@/components/page-header';
 import { Screen } from '@/components/screen';
 import { SourceLine } from '@/components/source-line';
+import { SupplementReviewCard } from '@/components/supplement-review-card';
 import { Text } from '@/components/text';
 import { doseSummary, frequencyLabels, listVerdict, pageDopingWarning, supplementsIntro } from '@/copy/supplements';
 import { fetchNutrition } from '@/data/nutrition';
@@ -31,6 +32,7 @@ function SupplementsScreen() {
   const [list, setList] = useState<Supplement[] | null>(null);
   const [weightKg, setWeightKg] = useState<number | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [today] = useState(() => toLocalDate(new Date()));
 
   useFocusEffect(
     useCallback(() => {
@@ -42,13 +44,13 @@ function SupplementsScreen() {
           setError(null);
         } else setError(r.message);
       });
-      void fetchNutrition(toLocalDate(new Date())).then((r) => {
+      void fetchNutrition(today).then((r) => {
         if (!cancelled) setWeightKg(r.ok ? (r.value.weight?.kg ?? null) : null);
       });
       return () => {
         cancelled = true;
       };
-    }, []),
+    }, [today]),
   );
 
   return (
@@ -79,6 +81,7 @@ function SupplementsScreen() {
           <ListRow label="Takviye ekle" onPress={() => router.push('/supplement-edit')} />
         </ListGroup>
       ) : null}
+      {list && list.length > 0 ? <SupplementReviewCard list={list} weightKg={weightKg} today={today} /> : null}
       <Card>
         <Text variant="callout">{pageDopingWarning.title}</Text>
         <Text variant="footnoteRegular" tone="inkSecondary">

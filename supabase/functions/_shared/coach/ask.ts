@@ -98,6 +98,16 @@ Kurallar:
 - Biçim: başlıksız, listesiz düz cümleler; toplam 2-6 cümle, her cümle en fazla 25 kelime ve tek bir fikir. İlk cümle sorunun doğrudan yanıtı.
 - Parantez içinde açıklama yazma, kaynak metnini cümlede tekrar etme. Belge adlarını ve kaynak kimliklerini yazma.`;
 
+/**
+ * Takviye sorusunda sistem metnine eklenen kurallar (karar 0062 Aşama F). Yalnız takviye kapsamlı istekte gider;
+ * kapsamdaki soruların istemi ve önbellek öneki değişmez.
+ */
+export const supplementPromptAddendum = `
+Takviye kuralları:
+- Kişisel doz önerme: "şu kadar al", "artır", "azalt", "bırak" deme. Kaynaktaki doz aralığını ancak o aralığın geçtiği metni alıntılayarak aktar.
+- Yararla birlikte kaynaklardaki olumsuz ya da belirsiz bulguları ve güvenlik notlarını da söyle; kanıt zayıfsa bunu açıkça yaz.
+- Eksiklikle ilgili takviyede (D vitamini, demir gibi) eksikliğin kan değeriyle anlaşıldığını ve ölçüm için doktora danışılacağını söyle.`;
+
 /** Soru-cevapta kısmi kabul: tek kaynaklı cümle de yanıt sayılır; günün durumu cümlesi şart değil. */
 export const askSalvageOptions: SalvageOptions = { minSentences: 1, requireStatus: false };
 
@@ -109,6 +119,7 @@ export function buildAskRequest(
   question: string,
   snapshot: CoachSnapshot | null,
   kb: Kb,
+  supplement = false,
 ): { params: Anthropic.Beta.Messages.MessageCreateParamsNonStreaming; layout: DocumentEntry[] } {
   const { sources } = fullKb(kb);
   const sourceDocs: (DocumentParam & { cache_control?: { type: 'ephemeral' } })[] = sources.map(sourceDocument);
@@ -127,7 +138,7 @@ export function buildAskRequest(
     params: {
       model: coachModel,
       max_tokens: coachMaxTokens,
-      system: promptForKb(askSystemPrompt, kb),
+      system: promptForKb(supplement ? askSystemPrompt + supplementPromptAddendum : askSystemPrompt, kb),
       thinking: { type: 'adaptive' },
       output_config: { effort: coachEffort },
       betas: [fallbackBeta],
@@ -226,7 +237,14 @@ export interface AskInput {
   now: Date;
 }
 
-export async function runAsk(input: AskInput, deps: { store: AskStore; messages: MessagesApi; kb: Kb }): Promise<AskResult> {
+/**
+ * `kb`: kapsamsız taban (sınıflandırma ve kapsamdaki sorular). `supplementKb`: takviye kapsamlı taban (karar 0062
+ * Aşama F: takviye kataloğu ve sayfa kuralları dahil); takviye sorusunda yanıt onunla yazılır. Verilmezse `kb`.
+ */
+export async function runAsk(
+  input: AskInput,
+  deps: { store: AskStore; messages: MessagesApi; kb: Kb; supplementKb?: Kb },
+): Promise<AskResult> {
   const parsed = parseAskBody(input.body, input.now);
   if (!parsed.ok) return { httpStatus: 400, body: { status: 'invalid', errors: parsed.errors } };
   const { date, question, snapshot } = parsed;
@@ -268,7 +286,9 @@ export async function runAsk(input: AskInput, deps: { store: AskStore; messages:
   const answered: AnsweredCategory = category;
 
   // 3. Yanıt
-  const { params, layout } = buildAskRequest(question, snapshot, deps.kb);
+  const supplement = answered === 'supplement';
+  const answerKb = supplement && deps.supplementKb ? deps.supplementKb : deps.kb;
+  const { params, layout } = buildAskRequest(question, snapshot, answerKb, supplement);
   let message: Anthropic.Beta.Messages.BetaMessage;
   try {
     message = await deps.messages.create(params, askTimeouts.answer);

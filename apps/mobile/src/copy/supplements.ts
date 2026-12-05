@@ -16,6 +16,8 @@ import {
   type UpperLimit,
 } from '@hooplab/engine';
 
+import { supplementReviewDailyLimit, supplementReviewWindowDays } from '../../../../supabase/functions/_shared/coach/contract.ts';
+
 import { dopingWarning } from './coach-ask.ts';
 
 export const evidenceLabels: Record<EvidenceClass, string> = {
@@ -229,4 +231,30 @@ export function listVerdict(s: ListedDose, weightKg: number | null): string {
     if (item.evidence === 'high_risk') return 'Yüksek riskli';
   }
   return verdictCopy(compareDose({ catalogId: s.catalogId, dose: s.dose, unit: s.unit }, weightKg)).short;
+}
+
+// --- "Listemi yorumla" (karar 0062 Aşama F) ---
+
+export const reviewCardTitle = 'Koçun yorumu';
+export const reviewAction = 'Listemi yorumla';
+export const reviewAgainAction = 'Yeniden yorumla';
+export const reviewWriting = 'Koç listeni yorumluyor. Yarım dakika kadar sürebilir.';
+export const reviewIntro = `Koç listeni kaynaklarla yorumlar. Koça takviye adları, dozlar, motorun kıyası ve son ${supplementReviewWindowDays} günde işaretlediğin gün sayısı gider; HRV, uyku gibi günlük değerler gitmez.`;
+export const reviewFooter = 'Doz kıyası uygulamanın hesabından, yorumlar kaynak özetlerinden. Doz önerisi ya da tanı değil.';
+export const reviewDemoNote = 'Demo: önceden yazılmış sentetik yorum; yapay zeka çağrılmadı.';
+export const reviewLimit = `Bugün için ${supplementReviewDailyLimit} yorum hakkı doldu; yarın yeniden isteyebilirsin.`;
+export const reviewNoSource = {
+  title: 'Kaynaklı yorum yok',
+  body: 'Listende katalogdaki bir takviye yok ya da koç kaynaklarda dayanak bulamadı. Katalog dışı takviyeye yorum yapılmaz.',
+};
+export const reviewRejected = {
+  title: 'Yorum gösterilmiyor',
+  body: 'Koçun yazdığı cümleler kaynak denetiminden geçmedi. Biraz sonra yeniden isteyebilirsin.',
+};
+export const reviewFailedTitle = 'Koç yorum yazamadı';
+export const reviewInvalid = 'Liste biçim denetiminden geçmedi, koça gönderilmedi.';
+
+export function reviewRemaining(used: number): string {
+  const left = Math.max(0, supplementReviewDailyLimit - used);
+  return left > 0 ? `Bugün ${left} yorum hakkın kaldı.` : reviewLimit;
 }

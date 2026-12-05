@@ -6,6 +6,7 @@ import type { SupabaseClient } from 'npm:@supabase/supabase-js@2.117.2';
 import type { AskStore, NewAskRow } from './ask.ts';
 import { DEFAULT_PROFILE, type KbProfile } from './kb.ts';
 import type { CoachStore, NewSummaryRow, SummaryRow } from './daily.ts';
+import type { NewReviewRow, ReviewStore } from './supplement-review.ts';
 import type { NewWeeklyRow, WeeklyRow, WeeklyStore } from './weekly.ts';
 
 export interface CoachEnv {
@@ -89,6 +90,24 @@ export function supabaseWeeklyStore(db: SupabaseClient): WeeklyStore {
     async insert(row: NewWeeklyRow) {
       const { error } = await db.from('coach_weekly_summaries').insert(row);
       if (error) throw dbError('coach_weekly_summaries yazılamadı', error);
+    },
+  };
+}
+
+export function supabaseReviewStore(db: SupabaseClient): ReviewStore {
+  return {
+    async countDay(userId, localDate) {
+      const { count, error } = await db
+        .from('coach_supplement_reviews')
+        .select('id', { count: 'exact', head: true })
+        .eq('user_id', userId)
+        .eq('local_date', localDate);
+      if (error) throw dbError('coach_supplement_reviews sayılamadı', error);
+      return count ?? 0;
+    },
+    async insert(row: NewReviewRow) {
+      const { error } = await db.from('coach_supplement_reviews').insert(row);
+      if (error) throw dbError('coach_supplement_reviews yazılamadı', error);
     },
   };
 }
