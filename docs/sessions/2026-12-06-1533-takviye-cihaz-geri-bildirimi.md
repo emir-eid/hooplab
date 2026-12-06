@@ -115,6 +115,10 @@ Kullanıcının "teknik olarak çalışıyor ama tasarımsal olarak eksik" dedi�
 ### Öğrenilenler
 - yok (mevcut dersler uygulandı: sayılar sabitten, gözle doğrulama).
 
+### Yayın (rep commit'i `69f43b1`'den sonra, kullanıcı onayı)
+- **PWA:** `pwa:build`, `vercel deploy apps/mobile/dist-pwa --project hooplab-app --prod --yes` → `app.hooplab.dev`; `/`, `/me/supplements`, manifest 200; `.env.local`, `package.json`, `.vercel/project.json` 404; `X-Robots-Tag: noindex`; canlı `entry-*.js` yerel derlemeyle aynı.
+- **iPhone (EAS update, production, `--platform ios`):** çalışma zamanı `fadc82e…` (0.1.0 (6) derlemesiyle aynı; native modül eklenmedi), update grubu `db55cd9b…`; `app.json` değişmedi. Telefonda ilk soğuk açılışta iner, sonraki açılışta uygulanır.
+
 ## Açık kalanlar
 - Cihazda inceleme: Takviyelerim (liste, ayrıntı, form) ve Bugün destesinin hissi (hızlı fiske, yavaş kaydırma, merkeze geri bırakma, kartın üstünden dikey kaydırma); ince ayar sonra.
 - Titreşim: sonraki TestFlight derlemesine `expo-haptics`.
