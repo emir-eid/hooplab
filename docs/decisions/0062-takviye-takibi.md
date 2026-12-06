@@ -104,3 +104,9 @@ Hepsinde birinci seçenek (kullanıcı kararı, 2026-12-03). Ayrıntılar:
 - **"Sonra sor":** kayıt yok; uygulama oturumunda bellekte, arka plandan dönünce yeniden sorulur; özet satırında "Şimdi sor".
 - **Deste bitince:** tek satır özet; açılınca satır başına Almadım / Aldım; seçiliye yeniden dokunmak kararı kaldırır. "Gerektikçe" desteye girmez.
 - **Titreşim yok:** `expo-haptics` native modül, yeni TestFlight derlemesi ister (OTA ile gitmez); sonraki derlemede karar anında hafif darbe eklenir.
+
+## Ek: Takviyelerim tasarımı (2026-12-07)
+- Maket `design/maketler/takviyelerim.html`. Tek cesur öğe **doz cetveli**: kaynağın aralığı yeşil şerit, resmi üst sınır kırmızı çentik, girilen doz işaretçi; geometri motorun kıyasından (`data/dose-ruler.ts`), aralık ve üst sınır yoksa cetvel çizilmez ("sınır yok").
+- **Liste** "ne zaman"a göre gruplu (kullanıcı kararı); satırda küçük cetvel ve kanıt noktası (renk + etiket), üst sınır aşımı kırmızı işaret; en az iki takviyede çoklu kullanım notu (`takviye-coklu-kullanim`).
+- **Ayrıntı:** büyük cetvel; bulgular sekmeli (Özet: her gruptan katalog sırasıyla ilk bulgu; Yararı = olumlu; Sınırları = karışık, olumsuz, bilgi; Güvenlik); antioksidan kalemlerinde uyum notu (`takviye-antioksidan-adaptasyon`).
+- **Form:** bileşen satırı kısa ad + açıklama, canlı küçük cetvel; doz ve üst sınırı aşan bileşen için canlı büyük cetvel.

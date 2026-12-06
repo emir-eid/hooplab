@@ -7,7 +7,7 @@ import { test } from 'node:test';
 import { compareDose, supplementCatalog, type DoseComparison } from '@hooplab/engine';
 
 import { sources } from './sources.ts';
-import { contamination, formatAmount, formLabel, pageDopingWarning, verdictCopy } from './supplements.ts';
+import { antioxidantNote, contamination, findingGroups, formatAmount, formLabel, multiUseNote, pageDopingWarning, verdictCopy } from './supplements.ts';
 
 const rulesFile = new URL('../../../../research/rules/takviye-sayfa.json', import.meta.url);
 
@@ -76,5 +76,28 @@ test('form adı ekranda Türkçe kurala göre büyük harfle başlar', () => {
   assert.equal(formLabel('L-treonat'), 'L-treonat');
   for (const item of supplementCatalog) {
     for (const f of item.forms) assert.ok(!/^\p{Ll}/u.test(formLabel(f)), `${item.id}: ${f}`);
+  }
+});
+
+test('sayfa notları takviye-sayfa.json kurallarına bağlı: değerler, kaynaklar, kalemler', () => {
+  type PageRule = { id: string; value: Record<string, unknown>; sources: string[] };
+  const doc = JSON.parse(readFileSync(rulesFile, 'utf8')) as { rules: PageRule[] };
+  const multi = doc.rules.find((r) => r.id === multiUseNote.rule)!;
+  assert.deepEqual(multi.value, { elite_use_pct: multiUseNote.elitePct, elite_median_products: multiUseNote.medianProducts, unaware_of_check_pct: multiUseNote.unawarePct });
+  assert.deepEqual([...multiUseNote.sources].sort(), [...multi.sources].sort());
+  for (const n of [multiUseNote.elitePct, multiUseNote.medianProducts, multiUseNote.unawarePct]) assert.match(multiUseNote.body, new RegExp(`${n}`));
+  const anti = doc.rules.find((r) => r.id === antioxidantNote.rule)!;
+  assert.deepEqual((anti.value.items as string[]).map((id) => id.replace(/^takviye-/, '')), [...antioxidantNote.items]);
+  assert.deepEqual([...antioxidantNote.sources].sort(), [...anti.sources].sort());
+  for (const id of antioxidantNote.items) assert.ok(supplementCatalog.some((i) => i.id === id), id);
+  for (const id of [...multiUseNote.sources, ...antioxidantNote.sources]) assert.ok(id in sources, id);
+  for (const t of [multiUseNote.body, antioxidantNote.body]) assert.doesNotMatch(t, /â/);
+});
+
+test('bulgu sekmeleri: her bulgu bir sekmede; özet her gruptan ilk bulgu', () => {
+  for (const item of supplementCatalog) {
+    const g = findingGroups(item.findings);
+    assert.equal(g.benefit.length + g.limits.length + g.safety.length, item.findings.length, item.id);
+    assert.ok(g.summary.length >= 1 && g.summary.length <= 3, item.id);
   }
 });

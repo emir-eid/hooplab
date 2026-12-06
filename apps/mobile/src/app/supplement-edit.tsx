@@ -1,20 +1,24 @@
 // Takviye ekle / düzenle (karar 0062): katalogdan seçim ya da serbest ad; form, doz (etiketteki gibi; minerallerde
-// element miktarı), birleşik üründe isteğe bağlı bileşen dozları, sıklık. Kıyas ayrıntı sayfasında gösterilir.
+// element miktarı), birleşik üründe isteğe bağlı bileşen dozları, sıklık. Tasarım 2026-12-06 (maket
+// design/maketler/takviyelerim.html): yazarken doz cetveli canlı; bileşen satırında kısa ad ve küçük cetvel, üst
+// sınırı aşan bileşen büyük cetvelle açıklanır. Kilo başına aralık sabah kilosuyla çevrilir.
 
 import {
   catalogItem,
+  compareDose,
   searchCatalog,
   supplementFrequencies,
   supplementUnits,
   type CatalogItem,
   type ComponentDose,
+  type DoseComparison,
   type SupplementFrequency,
   type SupplementUnit,
 } from '@hooplab/engine';
-import { layout, spacing } from '@hooplab/theme';
+import { layout, size, spacing, type } from '@hooplab/theme';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useEffect, useState } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { StyleSheet, TextInput, View } from 'react-native';
 
 import { Chip, ChipSet } from '@/components/chip';
 import { FormBlock, FormDock, FormHeader, useDockSpace } from '@/components/form';
@@ -22,16 +26,23 @@ import { GestureScrollView } from '@/components/gesture-scroll';
 import { ListGroup, ListRow } from '@/components/list';
 import { Text } from '@/components/text';
 import { TextFieldRow } from '@/components/text-field';
-import { evidenceLabels, formLabel, frequencyLabels, unitLabels } from '@/copy/supplements';
+import { DoseRuler } from '@/components/dose-ruler';
+import { evidenceLabels, formLabel, frequencyLabels, unitLabels, verdictCopy } from '@/copy/supplements';
+import { rulerGeometry } from '@/data/dose-ruler';
+import { fetchNutrition } from '@/data/nutrition';
 import { fetchSupplement, saveSupplement } from '@/data/supplements';
+import { toLocalDate } from '@/utils/local-date';
 import { usePalette } from '@/theme/appearance';
 import { formatDecimalInput, parseDecimal } from '@/utils/decimal';
 
 /** Veritabanı CHECK'iyle aynı (supplements.custom_name, dose); veri girişi sınırı, bilimsel eşik değil. */
 const nameMax = 60;
 const doseMax = 100000;
-/** Bileşen adları (ör. "Nitrat (pancar suyu)") tek satıra sığsın; görsel seçim. */
-const componentLabelWidth = 168;
+/** "B2 vitamini (riboflavin)" → ana ad ve parantez içi; bileşen satırında iki satır, kırılma yok. */
+function splitName(name: string): { main: string; sub: string | null } {
+  const m = name.match(/^(.*?)\s*\((.*)\)$/);
+  return m ? { main: m[1]!, sub: m[2]! } : { main: name, sub: null };
+}
 /** Aramada gösterilen en çok satır; görsel seçim. */
 const resultLimit = 8;
 
@@ -57,6 +68,17 @@ export default function SupplementEditScreen() {
   const [frequency, setFrequency] = useState<SupplementFrequency>('daily');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [weightKg, setWeightKg] = useState<number | null>(null);
+
+  useEffect(() => {
+    let cancelled = false;
+    void fetchNutrition(toLocalDate(new Date())).then((r) => {
+      if (!cancelled) setWeightKg(r.ok ? (r.value.weight?.kg ?? null) : null);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   useEffect(() => {
     if (!editing) return;
@@ -121,6 +143,16 @@ export default function SupplementEditScreen() {
       setBusy(false);
     }
   }
+
+  // Canlı kıyas: yazılan doz ve bileşenler motorla kıyaslanır (kayıttan önce, ayrıntıdaki aynı hesap).
+  const doseNumber = doseValid(doseText) ? parseDecimal(doseText) : null;
+  const liveDose = item && takesDose && doseNumber !== null ? compareDose({ catalogId: item.id, dose: doseNumber, unit: shownUnit }, weightKg) : null;
+  const liveComponents = componentItems.map((c) => {
+    const d = doseValid(componentText[c.id] ?? '') ? parseDecimal(componentText[c.id] ?? '') : null;
+    const u = c.units[0] ?? null;
+    return { item: c, comparison: d !== null && u ? compareDose({ catalogId: c.id, dose: d, unit: u }, weightKg) : null };
+  });
+  const overComponent = liveComponents.find((c) => c.comparison?.verdict === 'above_upper');
 
   const results = choice ? [] : searchCatalog(query).slice(0, resultLimit);
   const trimmed = query.trim();
@@ -213,6 +245,7 @@ export default function SupplementEditScreen() {
                     </ChipSet>
                   </View>
                 ) : null}
+                {liveDose ? <LiveComparison comparison={liveDose} catalogId={item!.id} weightKg={weightKg} /> : null}
                 <Text variant="caption" tone="inkMuted" style={styles.note}>
                   {!doseValid(doseText)
                     ? 'Sıfırdan büyük bir sayı gir.'
@@ -225,18 +258,19 @@ export default function SupplementEditScreen() {
 
             {componentItems.length > 0 ? (
               <FormBlock title="Bileşenler" note="isteğe bağlı">
-                {componentItems.map((c) => (
-                  <View key={c.id} style={styles.field}>
-                    <TextFieldRow
-                      label={c.name}
-                      labelWidth={componentLabelWidth}
-                      value={componentText[c.id] ?? ''}
-                      onChangeText={(t) => setComponentText((prev) => ({ ...prev, [c.id]: t }))}
-                      keyboardType="decimal-pad"
-                      placeholder={c.units[0] ? unitLabels[c.units[0]] : ''}
-                    />
-                  </View>
+                {liveComponents.map(({ item: c, comparison }, i) => (
+                  <ComponentField
+                    key={c.id}
+                    item={c}
+                    first={i === 0}
+                    value={componentText[c.id] ?? ''}
+                    onChange={(t) => setComponentText((prev) => ({ ...prev, [c.id]: t }))}
+                    comparison={comparison}
+                  />
                 ))}
+                {overComponent?.comparison ? (
+                  <LiveComparison comparison={overComponent.comparison} catalogId={overComponent.item.id} weightKg={weightKg} title={overComponent.item.name} />
+                ) : null}
                 <Text variant="caption" tone="inkMuted" style={styles.note}>
                   {componentsValid
                     ? 'Etikette yazıyorsa gir; her bileşen kendi kaynağıyla kıyaslanır.'
@@ -263,8 +297,97 @@ export default function SupplementEditScreen() {
   );
 }
 
+/** Bileşen satırı: kısa ad + açıklama, alan, canlı küçük cetvel (aralık ya da üst sınır yoksa "sınır yok"). */
+function ComponentField({
+  item,
+  first,
+  value,
+  onChange,
+  comparison,
+}: {
+  item: CatalogItem;
+  first: boolean;
+  value: string;
+  onChange: (t: string) => void;
+  comparison: DoseComparison | null;
+}) {
+  const palette = usePalette();
+  const { main, sub } = splitName(item.name);
+  const geometry = comparison ? rulerGeometry(comparison, item.id) : null;
+  const unit = item.units[0];
+  return (
+    <View style={[styles.comp, !first && { borderTopColor: palette.line, borderTopWidth: StyleSheet.hairlineWidth }]}>
+      <View style={styles.compName} importantForAccessibility="no" accessibilityElementsHidden>
+        <Text variant="rowLabel">{main}</Text>
+        {sub ? (
+          <Text variant="caption" tone="inkMuted">
+            {sub}
+          </Text>
+        ) : null}
+      </View>
+      <TextInput
+        accessibilityLabel={item.name}
+        value={value}
+        onChangeText={onChange}
+        keyboardType="decimal-pad"
+        placeholder={unit ? unitLabels[unit] : ''}
+        placeholderTextColor={palette.inkMuted}
+        selectionColor={palette.ink}
+        style={[styles.compInput, { color: palette.ink, fontFamily: type.body.fontFamily, fontSize: type.body.fontSize }]}
+      />
+      <View style={styles.compRuler}>
+        {geometry ? (
+          <DoseRuler geometry={geometry} size="mini" />
+        ) : comparison?.verdict === 'no_comparison' && comparison.reason === 'upper_not_set' ? (
+          <Text variant="caption" tone="inkMuted">
+            sınır yok
+          </Text>
+        ) : null}
+      </View>
+    </View>
+  );
+}
+
+/** Canlı kıyas: kısa sonuç, büyük cetvel, kıyas metni (ayrıntıdaki ComparisonCard'ın form içi hali). */
+function LiveComparison({
+  comparison,
+  catalogId,
+  weightKg,
+  title,
+}: {
+  comparison: DoseComparison;
+  catalogId: string;
+  weightKg: number | null;
+  title?: string;
+}) {
+  const palette = usePalette();
+  const geometry = rulerGeometry(comparison, catalogId);
+  const copy = verdictCopy(comparison, { catalogId, weightKg, omitDose: geometry !== null });
+  return (
+    <View style={[styles.live, { borderTopColor: palette.line }]} accessibilityLiveRegion="polite">
+      {title ? (
+        <Text variant="caption" tone="inkMuted">
+          {title}
+        </Text>
+      ) : null}
+      <Text variant="callout" style={copy.warn ? { color: palette.statusInk.red } : undefined}>
+        {copy.short}
+      </Text>
+      {geometry ? <DoseRuler geometry={geometry} size="large" /> : null}
+      <Text variant="caption" tone="inkSecondary">
+        {copy.body}
+      </Text>
+    </View>
+  );
+}
+
 const styles = StyleSheet.create({
   root: { flex: 1 },
+  comp: { marginHorizontal: -layout.cardPadding, paddingHorizontal: spacing[4], minHeight: size.row, flexDirection: 'row', alignItems: 'center', gap: spacing[3] },
+  compName: { flex: 1, paddingVertical: spacing[2], gap: spacing[0.5] },
+  compInput: { width: 72, minHeight: size.row, textAlign: 'right', paddingVertical: 0 },
+  compRuler: { width: 96, alignItems: 'flex-end' },
+  live: { marginTop: spacing[3], paddingTop: spacing[3], borderTopWidth: StyleSheet.hairlineWidth, gap: spacing[1] },
   field: { marginHorizontal: -layout.cardPadding },
   chosen: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: spacing[3] },
   chosenText: { flex: 1, gap: spacing[0.5] },

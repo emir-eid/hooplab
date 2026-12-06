@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="tr" data-tema="koyu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HoopLab · Takviyelerim maketi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="cerceve.css">
+<style>
+/* Takviyelerim yeniden tasarım maketi (karar 0062 eki, 2026-12-06). C · Hale token'ları; veriler sentetik (demo).
+   Tek cesur öğe: doz cetveli (kaynağın aralığı şerit, resmi üst sınır çentik, senin dozun işaretçi). */
+:root {
+  --bg: #EFEDE8; --card: #FFFFFF; --card2: #F6F5F1; --ink: #15171A; --ink2: #4A4E56; --mute: #686C74; --line: #E5E2DB;
+  --strong: #15171A; --on-strong: #FFFFFF; --track: rgba(21, 23, 26, .1); --band: rgba(7, 122, 82, .16);
+  --shadow: 0 1px 2px rgba(20, 20, 20, .04), 0 8px 24px -12px rgba(20, 20, 20, .12);
+  --glass: rgba(255, 255, 255, .72); --float: 0 0 0 .5px rgba(0, 0, 0, .06), 0 10px 30px -10px rgba(0, 0, 0, .25);
+  --g: #077A52; --y: #9A6004; --r: #C82709; --b: #1F66BF; --n: #686C74;
+  --page-bg: #E2DFD8; --page-ink: #15171A; --sb: #15171A; --sb-bg: #EFEDE8;
+  --disp: 'Bricolage Grotesque', 'Avenir Next', sans-serif; --body: 'Figtree', 'Avenir Next', sans-serif;
+}
+:root[data-tema="koyu"] {
+  --bg: #0E0F11; --card: #18191C; --card2: #222327; --ink: #F1F0EC; --ink2: #B3B5BB; --mute: #878A92; --line: #2A2B30;
+  --strong: #F1F0EC; --on-strong: #0E0F11; --track: rgba(255, 255, 255, .12); --band: rgba(60, 203, 146, .22);
+  --shadow: 0 0 0 1px rgba(255, 255, 255, .035);
+  --glass: rgba(36, 37, 41, .72); --float: 0 0 0 .5px rgba(255, 255, 255, .08), 0 10px 30px -10px rgba(0, 0, 0, .7);
+  --g: #3CCB92; --y: #FFAE33; --r: #FF6B52; --b: #3B9AE6; --n: #878A92;
+  --page-bg: #1A1B1E; --page-ink: #F1F0EC; --sb: #F1F0EC; --sb-bg: #0E0F11;
+}
+.screen { background: var(--bg); color: var(--ink); font-family: var(--body); }
+.pad { padding: 62px 0 130px; }
+.back { display: flex; gap: 4px; align-items: center; padding: 0 20px; height: 32px; font: 600 16px var(--body); color: var(--ink); }
+.top { display: flex; align-items: end; justify-content: space-between; padding: 8px 20px 0; gap: 12px; }
+h2.lt { margin: 0; font: 800 34px/1.08 var(--disp); letter-spacing: -.02em; }
+.sub { margin: 8px 20px 0; font: 400 15px/1.45 var(--body); color: var(--ink2); max-width: 34ch; }
+.addbtn { width: 44px; height: 44px; border-radius: 22px; background: var(--strong); color: var(--on-strong); display: grid; place-items: center; flex: none; }
+.glabel { margin: 26px 36px 8px; font: 500 13px var(--body); color: var(--mute); display: flex; justify-content: space-between; }
+.group { margin: 0 16px; background: var(--card); border-radius: 22px; box-shadow: var(--shadow); overflow: hidden; }
+.row { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; align-items: center; padding: 13px 16px; border-top: 1px solid var(--line); }
+.row:first-child { border-top: 0; }
+.row b { font: 600 16px/1.25 var(--body); }
+.row small { font: 400 13px/1.3 var(--body); color: var(--mute); grid-column: 1; }
+.row .right { grid-row: 1 / span 2; grid-column: 2; display: flex; flex-direction: column; align-items: end; gap: 6px; }
+.ev { display: inline-flex; align-items: center; gap: 6px; font: 500 12px var(--body); color: var(--ink2); }
+.ev::before { content: ""; width: 8px; height: 8px; border-radius: 4px; background: var(--c, var(--n)); }
+.flag { display: inline-flex; align-items: center; gap: 4px; font: 600 12px var(--body); color: var(--r); }
+
+/* Doz cetveli */
+.ruler { position: relative; height: 22px; }
+.ruler .track { position: absolute; left: 0; right: 0; top: 10px; height: 2px; border-radius: 1px; background: var(--track); }
+.ruler .band { position: absolute; top: 6px; height: 10px; border-radius: 5px; background: var(--band); }
+.ruler .ul { position: absolute; top: 2px; width: 2px; height: 18px; border-radius: 1px; background: var(--r); }
+.ruler .pin { position: absolute; top: 4px; width: 14px; height: 14px; margin-left: -7px; border-radius: 7px; background: var(--strong); box-shadow: 0 0 0 3px var(--card); }
+.ruler.mini { width: 96px; height: 14px; }
+.ruler.mini .track { top: 6px; }
+.ruler.mini .band { top: 3px; height: 8px; border-radius: 4px; }
+.ruler.mini .ul { top: 0; height: 14px; }
+.ruler.mini .pin { top: 2px; width: 10px; height: 10px; margin-left: -5px; border-radius: 5px; box-shadow: 0 0 0 2px var(--card); }
+.ruler.big { height: 64px; margin: 18px 0 6px; }
+.ruler.big .track { top: 30px; height: 3px; }
+.ruler.big .band { top: 23px; height: 17px; border-radius: 9px; }
+.ruler.big .ul { top: 16px; height: 31px; width: 3px; }
+.ruler.big .pin { top: 22px; width: 19px; height: 19px; margin-left: -9.5px; border-radius: 10px; box-shadow: 0 0 0 4px var(--card); }
+.ruler.big .lab { position: absolute; font: 500 12px var(--body); color: var(--mute); white-space: nowrap; transform: translateX(-50%); }
+.ruler.big .lab.t { top: 0; } .ruler.big .lab.b { top: 50px; }
+.ruler.big .lab.you { color: var(--ink); font-weight: 700; }
+.ruler.big .lab.ulab { color: var(--r); }
+.verdict { font: 700 22px/1.15 var(--disp); letter-spacing: -.01em; margin: 2px 0 0; }
+.vtext { font: 400 14px/1.45 var(--body); color: var(--ink2); margin: 6px 0 0; }
+.src { font: 400 12px/1.4 var(--body); color: var(--mute); margin-top: 10px; }
+
+.card { margin: 0 16px; background: var(--card); border-radius: 22px; box-shadow: var(--shadow); padding: 16px; }
+.card + .card { margin-top: 12px; }
+.chiprow { display: flex; gap: 8px; flex-wrap: wrap; margin: 14px 20px 0; }
+.pill { display: inline-flex; align-items: center; gap: 6px; padding: 6px 11px; border-radius: 999px; background: var(--card); box-shadow: var(--shadow); font: 600 13px var(--body); }
+.pill.ev2::before { content: ""; width: 8px; height: 8px; border-radius: 4px; background: var(--c); }
+
+/* Bulgular: sekme + satırlar (kart değil) */
+.seg { display: flex; margin: 24px 16px 0; padding: 4px; border-radius: 14px; background: var(--card2); gap: 2px; }
+.seg button { flex: 1; padding: 8px 0; border-radius: 10px; font: 600 13px var(--body); color: var(--ink2); }
+.seg button[aria-pressed="true"] { background: var(--card); color: var(--ink); box-shadow: var(--shadow); }
+.seg i { font-style: normal; color: var(--mute); font-weight: 500; margin-left: 3px; }
+.finds { margin: 12px 16px 0; background: var(--card); border-radius: 22px; box-shadow: var(--shadow); }
+.find { position: relative; padding: 14px 16px 14px 30px; border-top: 1px solid var(--line); }
+.find:first-child { border-top: 0; }
+.find::before { content: ""; position: absolute; left: 16px; top: 18px; bottom: 18px; width: 3px; border-radius: 2px; background: var(--c); }
+.find p { margin: 0; font: 400 15px/1.45 var(--body); }
+.find .k { font: 600 12px var(--body); color: var(--c); margin-bottom: 4px; display: block; }
+.find .src { margin-top: 6px; }
+.more { display: block; width: 100%; text-align: left; padding: 13px 16px; border-top: 1px solid var(--line); font: 600 14px var(--body); color: var(--ink2); }
+
+/* Form */
+.field { display: grid; grid-template-columns: auto 1fr auto; gap: 12px; align-items: center; padding: 12px 16px; border-top: 1px solid var(--line); }
+.field:first-child { border-top: 0; }
+.field label { font: 600 15px var(--body); }
+.field .val { font: 600 17px var(--body); text-align: right; }
+.field .unit { font: 500 14px var(--body); color: var(--mute); }
+.comp { display: grid; grid-template-columns: 1fr 64px 96px; gap: 10px; align-items: center; padding: 11px 16px; border-top: 1px solid var(--line); }
+.comp:first-child { border-top: 0; }
+.comp b { font: 600 14px/1.25 var(--body); }
+.comp b span { display: block; font: 400 12px var(--body); color: var(--mute); }
+.comp .in { font: 600 15px var(--body); text-align: right; color: var(--ink); }
+.comp .in.empty { color: var(--mute); font-weight: 400; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; padding: 14px 16px 16px; }
+.chip { padding: 8px 13px; border-radius: 999px; background: var(--card2); font: 600 14px var(--body); color: var(--ink2); }
+.chip[aria-pressed="true"] { background: var(--strong); color: var(--on-strong); }
+.live { padding: 4px 16px 16px; }
+.live .ruler.big { margin-top: 8px; }
+.note { margin: 26px 16px 0; padding: 14px 16px; border-radius: 18px; background: var(--card2); font: 400 14px/1.45 var(--body); color: var(--ink2); }
+.note b { color: var(--ink); font-weight: 600; }
+.dock { position: absolute; z-index: 30; left: 16px; right: 16px; bottom: 30px; height: 56px; border-radius: 28px; background: var(--strong); color: var(--on-strong); display: grid; place-items: center; font: 600 17px var(--body); }
+.tabbar { position: absolute; z-index: 30; left: 16px; right: 84px; bottom: 26px; height: 62px; border-radius: 31px; background: var(--glass); backdrop-filter: blur(20px); box-shadow: var(--float); display: grid; grid-template-columns: repeat(5, 1fr); align-items: center; font: 600 11px var(--body); color: var(--ink2); text-align: center; }
+.tabbar .on { color: var(--ink); }
+.fab { position: absolute; z-index: 30; right: 16px; bottom: 26px; width: 62px; height: 62px; border-radius: 31px; background: var(--strong); color: var(--on-strong); display: grid; place-items: center; font: 400 30px var(--body); box-shadow: var(--float); }
+</style>
+</head>
+<body>
+<header class="chrome">
+  <div>
+    <h1><a href="index.html">Maketler</a>Takviyelerim · yeniden tasarım</h1>
+    <p>Liste, ayrıntı ve ekleme. Tek cesur öğe doz cetveli: kaynağın aralığı şerit, resmi üst sınır kırmızı çentik, senin dozun işaretçi. Veriler sentetik.</p>
+  </div>
+  <div class="switch"><span>Tema</span><button data-t="acik" aria-pressed="false">Açık</button><button data-t="koyu" aria-pressed="true">Koyu</button></div>
+</header>
+
+<main class="stage">
+  <!-- 1. Liste -->
+  <figure class="shot">
+    <div class="device"><div class="island"></div><div class="statusbar"><span>9:41</span><span class="sb-icons">•••</span></div><div class="sb-bg"></div>
+      <div class="screen"><div class="pad">
+        <div class="back">‹ Ben</div>
+        <div class="top"><h2 class="lt">Takviyelerim</h2><button class="addbtn" aria-label="Takviye ekle">+</button></div>
+        <p class="sub">Dozun kaynaktaki aralıkla kıyaslanır; uygulama doz önermez.</p>
+
+        <div class="glabel"><span>Her gün</span></div>
+        <div class="group">
+          <div class="row"><b>Kreatin monohidrat</b><div class="right"><div class="ruler mini"><div class="track"></div><div class="band" style="left:28%;width:46%"></div><div class="pin" style="left:44%"></div></div><span class="ev" style="--c:var(--g)">İyi kanıt</span></div><small>5 g</small></div>
+          <div class="row"><b>D vitamini</b><div class="right"><div class="ruler mini"><div class="track"></div><div class="ul" style="left:80%"></div><div class="pin" style="left:40%"></div></div><span class="ev" style="--c:var(--b)">Eksiklikte</span></div><small>2000 IU · üst sınırın altında</small></div>
+          <div class="row"><b>B kompleks</b><div class="right"><span class="flag">! Üst sınırın üstünde</span><span class="ev" style="--c:var(--n)">Yarar yok</span></div><small>3 bileşen · B6 üst sınırı aşıyor</small></div>
+        </div>
+
+        <div class="glabel"><span>Maç günü</span></div>
+        <div class="group">
+          <div class="row"><b>Kafein</b><div class="right"><div class="ruler mini"><div class="track"></div><div class="band" style="left:42%;width:42%"></div><div class="pin" style="left:30%"></div></div><span class="ev" style="--c:var(--g)">İyi kanıt</span></div><small>200 mg · aralığın altında</small></div>
+        </div>
+
+        <div class="glabel"><span>Gerektikçe</span></div>
+        <div class="group">
+          <div class="row"><b>Magnezyum</b><div class="right"><div class="ruler mini"><div class="track"></div><div class="ul" style="left:78%"></div><div class="pin" style="left:62%"></div></div><span class="ev" style="--c:var(--y)">Sınırlı</span></div><small>200 mg · kompleks</small></div>
+          <div class="row"><b>Probiyotik</b><div class="right"><span class="ev" style="--c:var(--n)">Katalog dışı</span></div><small>doz yok · kaynaklı yorum yok</small></div>
+        </div>
+
+        <div class="note"><b>Birden çok takviye.</b> Elit sporcuların çoğu aynı anda birkaç ürün kullanıyor; her ürün ayrı kontaminasyon riski taşır ve takviyeler arası etkileşimi inceleyen derleme yok. Listeni bir spor hekimi ya da diyetisyenle gözden geçir.</div>
+
+        <div class="glabel"><span>Koçun yorumu</span></div>
+        <div class="card"><p class="vtext" style="margin:0">Koç listeni kaynaklarla yorumlar: adlar, dozlar, kıyas ve son 14 gün. Günlük sağlık değerlerin gitmez.</p><button class="chip" style="margin-top:12px;width:100%;padding:12px;background:var(--strong);color:var(--on-strong)">Listemi yorumla</button></div>
+      </div></div>
+      <nav class="tabbar"><span>Bugün</span><span>Vücut</span><span>Trend</span><span>Koç</span><span class="on">Ben</span></nav><button class="fab">+</button><div class="home-ind"></div>
+    </div>
+    <figcaption>Liste "ne zaman"a göre gruplu. Her satırda küçük cetvel ve kanıt noktası; üst sınır aşımı kırmızı işaretle. Çoklu kullanım notu (yeni sayfa kuralı) listede en az 2 takviye varken; antioksidan notu ilgili kalemin ayrıntısında.</figcaption>
+  </figure>
+
+  <!-- 2. Ayrıntı -->
+  <figure class="shot">
+    <div class="device"><div class="island"></div><div class="statusbar"><span>9:41</span><span class="sb-icons">•••</span></div><div class="sb-bg"></div>
+      <div class="screen"><div class="pad">
+        <div class="back">‹ Takviyelerim</div>
+        <div class="top"><h2 class="lt">Kreatin monohidrat</h2></div>
+        <div class="chiprow"><span class="pill ev2" style="--c:var(--g)">Performans için iyi kanıt</span><span class="pill">Her gün</span></div>
+
+        <div class="card" style="margin-top:16px">
+          <span class="ev" style="--c:var(--mute)">Doz kıyası</span>
+          <p class="verdict">Aralıkta</p>
+          <div class="ruler big">
+            <div class="track"></div>
+            <div class="band" style="left:24%;width:41%"></div>
+            <div class="pin" style="left:37%"></div>
+            <span class="lab t" style="left:24%">3 g</span><span class="lab t" style="left:65%">7,8 g</span>
+            <span class="lab b you" style="left:37%">Senin dozun 5 g</span>
+          </div>
+          <p class="vtext">Kaynağın önerdiği 3-5 g ya da 0,1 g/kg, sabah kilonla (78,4 kg) 7,8 g'a kadar.</p>
+          <p class="src">Kaynak: Antonio ve ark., 2021</p>
+        </div>
+
+        <div class="seg" role="tablist"><button aria-pressed="true">Özet</button><button>Yararı<i>4</i></button><button>Sınırları<i>6</i></button><button>Güvenlik<i>4</i></button></div>
+        <div class="finds">
+          <div class="find" style="--c:var(--g)"><span class="k">En güçlü yarar</span><p>Direnç antrenmanıyla squat, sıçrama ve kısa sprint gücünde küçük ama anlamlı artış; etki antrenmanlı kişilerde belirgin.</p><p class="src">Kazeminasab ve ark., 2025 · Maughan ve ark., 2018</p></div>
+          <div class="find" style="--c:var(--y)"><span class="k">Takım sporunda</span><p>Tekrarlı sprintte yalnız ortalama güç artıyor; tepe güç ve yorgunluk değişmiyor. Basketbolda çalışma yok.</p><p class="src">Glaister ve Rhodes, 2022 · Ashtary-Larky ve ark., 2026</p></div>
+          <div class="find" style="--c:var(--r)"><span class="k">Güvenlik</span><p>Kan kreatinini biraz yükselir (~0,14 mg/dL); bu tek başına böbrek hasarı değil, ama doğrudan süzme ölçümü az.</p><p class="src">Raihan ve ark., 2026</p></div>
+          <button class="more">14 bulgunun hepsi</button>
+        </div>
+
+        <div class="note"><b>Doping:</b> takviyeler etiketinde yazmayan yasaklı madde içerebilir; test edilen ürünlerin yaklaşık %9-15'inde bulundu. Sertifika riski azaltır, güvence değildir.</div>
+      </div></div>
+      <div class="home-ind"></div>
+    </div>
+    <figcaption>Ayrıntıda büyük cetvel ve sekmeli bulgular. Özet her gruptan en güçlü bulguyu gösterir; sekme sayısı bulgunun sayısı, puan değil. Bulgular kart değil satır; ton soldaki çizgide.</figcaption>
+  </figure>
+
+  <!-- 3. Ekle / düzenle -->
+  <figure class="shot">
+    <div class="device"><div class="island"></div><div class="statusbar"><span>9:41</span><span class="sb-icons">•••</span></div><div class="sb-bg"></div>
+      <div class="screen"><div class="pad">
+        <div class="top" style="padding-top:4px"><h2 class="lt">B kompleks</h2><button class="addbtn" style="background:var(--card2);color:var(--ink)" aria-label="Kapat">×</button></div>
+        <div class="chiprow"><span class="pill ev2" style="--c:var(--n)">Yarar gösterilmedi</span><button class="pill">Değiştir</button></div>
+
+        <div class="glabel"><span>Bileşenler</span><span>etikette yazanlar</span></div>
+        <div class="group">
+          <div class="comp"><b>B1<span>tiamin</span></b><span class="in">50 mg</span><span class="ev" style="--c:var(--mute)">sınır yok</span></div>
+          <div class="comp"><b>B3<span>nikotinamid</span></b><span class="in">50 mg</span><div class="ruler mini"><div class="track"></div><div class="ul" style="left:85%"></div><div class="pin" style="left:6%"></div></div></div>
+          <div class="comp"><b>B6<span>piridoksin</span></b><span class="in">25 mg</span><div class="ruler mini"><div class="track"></div><div class="ul" style="left:40%"></div><div class="pin" style="left:82%"></div></div></div>
+          <div class="comp"><b>B12<span>kobalamin</span></b><span class="in empty">µg</span><span class="ev" style="--c:var(--mute)">girilmedi</span></div>
+          <div class="comp"><b>Folik asit<span>B9</span></b><span class="in empty">µg</span><span class="ev" style="--c:var(--mute)">girilmedi</span></div>
+          <button class="more">5 bileşen daha</button>
+        </div>
+
+        <div class="card" style="margin-top:12px">
+          <span class="ev" style="--c:var(--r)">B6</span>
+          <p class="verdict" style="color:var(--r)">Resmi üst sınırın üstünde</p>
+          <div class="ruler big">
+            <div class="track"></div>
+            <div class="ul" style="left:40%"></div>
+            <div class="pin" style="left:82%"></div>
+            <span class="lab t ulab" style="left:40%">üst sınır 12 mg</span>
+            <span class="lab b you" style="left:82%">25 mg</span>
+          </div>
+          <p class="vtext">Dozu doktorunla ya da diyetisyeninle konuş. Bu bir tıbbi değerlendirme değil.</p>
+        </div>
+
+        <div class="glabel"><span>Ne zaman</span></div>
+        <div class="group"><div class="chips"><button class="chip" aria-pressed="true">Her gün</button><button class="chip">Antrenman günü</button><button class="chip">Maç günü</button><button class="chip">Gerektikçe</button></div></div>
+      </div></div>
+      <div class="dock">Kaydet</div><div class="home-ind"></div>
+    </div>
+    <figcaption>Ekleme: bileşenler kısa adla iki satırda (iki satıra kırılma sorunu biter), her birinin yanında canlı küçük cetvel; aralığı da üst sınırı da olmayanda cetvel yok, "sınır yok" yazar. Son değiştirilen ya da sorunlu bileşen altta büyük cetvelle açıklanır.</figcaption>
+  </figure>
+</main>
+<script>
+for (const b of document.querySelectorAll('.switch button')) b.addEventListener('click', () => {
+  document.documentElement.dataset.tema = b.dataset.t;
+  for (const x of document.querySelectorAll('.switch button')) x.setAttribute('aria-pressed', String(x === b));
+});
+</script>
+</body>
+</html>

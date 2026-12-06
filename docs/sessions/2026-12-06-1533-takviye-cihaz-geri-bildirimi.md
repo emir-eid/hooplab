@@ -3,7 +3,7 @@
 - **Faz:** 4 (son rötuşlar sonrası kapsam genişletme)
 - **Durum:** açık (/rep)
 - **Model / efor:** Opus 5.5
-- **Commit'ler:** `fa9e288` (Blok 1), `94005c2` (Blok 2), Blok 3 rep commit'i
+- **Commit'ler:** `fa9e288` (Blok 1), `94005c2` (Blok 2), `9e70fee` (Blok 3), Blok 4 rep commit'i
 - **Ajanlar:** 8 paralel literatür ajanı (Opus 5.5; tarama ve kaynak dosyaları)
 
 ## Blok 1 — cihaz denemesi geri bildirimi, form adları ve magnezyum kompleks (16:06)
@@ -89,12 +89,37 @@ Kullanıcının istediği kaydırmalı deste: sağ aldım, sol almadım, yukarı
 ### Öğrenilenler
 - LESSONS "Expo / React Native": Gesture Handler 3'te `block` web'de worklet pan'ini etkinleştirmiyor; sentetik işaretçiyle sürükleme ölçümü; web'de `aria-checked`.
 
+## Blok 4 — Takviyelerim tasarımı (2026-12-07 01:19)
+
+### Amaç
+Kullanıcının "teknik olarak çalışıyor ama tasarımsal olarak eksik" dediği Takviyelerim ekranları: önce maket, sonra uygulama (kullanıcı kararları: liste "ne zaman"a göre; Özet sekmesi açık; ince ayar cihazda incelemeden sonra).
+
+### Yapılanlar
+- **Maket:** [design/maketler/takviyelerim.html](../../design/maketler/takviyelerim.html) (390×844, açık / koyu; `frontend-design` yön): tek cesur öğe doz cetveli (aralık şerit, resmi üst sınır çentik, doz işaretçi); veriler sentetik. Gözle düzeltme: aralığı da üst sınırı da olmayan bileşende cetvel yerine "sınır yok" (boş çizgide işaretçi yanıltıcı).
+- **Cetvel:** geometri [data/dose-ruler.ts](../../apps/mobile/src/data/dose-ruler.ts) (motorun kıyasından; üst sınır kıyas birimine çevrilir; aralık ve üst sınır yoksa null; testli), çizim [components/dose-ruler.tsx](../../apps/mobile/src/components/dose-ruler.tsx) küçük ve büyük boy (büyükte uçlar, üst sınır ve "Senin dozun" etiketli; ekran okuyucu metni okur).
+- **Liste:** [supplements.tsx](../../apps/mobile/src/app/(tabs)/me/supplements.tsx) "ne zaman"a göre gruplu; satır [supplement-row.tsx](../../apps/mobile/src/components/supplement-row.tsx): kısa doz, küçük cetvel, kanıt noktası ([evidence-dot.tsx](../../apps/mobile/src/components/evidence-dot.tsx)), kalemde ya da bileşende üst sınır aşımında kırmızı işaret; en az iki takviyede çoklu kullanım notu.
+- **Ayrıntı:** [supplement.tsx](../../apps/mobile/src/app/(tabs)/me/supplement.tsx): kanıt etiketi, büyük cetvelli kıyas (metin dozu tekrarlamaz: `verdictCopy` `omitDose`), sekmeli bulgular (Özet her gruptan ilk bulgu, "Bütün bulgular"; Yararı / Sınırları / Güvenlik; satır, ton soldaki çizgide), antioksidan kalemlerinde uyum notu.
+- **Form:** [supplement-edit.tsx](../../apps/mobile/src/app/supplement-edit.tsx): bileşen satırı kısa ad + açıklama ("B2 vitamini" / "riboflavin"; iki satıra kırılma bitti), canlı küçük cetvel ya da "sınır yok"; doz alanı ve üst sınırı aşan bileşen için canlı büyük cetvel; kilo başına aralık için sabah kilosu okunur.
+- **Metin:** [copy/supplements.ts](../../apps/mobile/src/copy/supplements.ts): kısa kanıt etiketleri ve renk anahtarı, sekme grupları (`findingGroups`), "ne zaman" grup adları, `multiUseNote` ve `antioxidantNote` (takviye-sayfa.json kurallarına testle bağlı: değerler, kaynaklar, kalemler; sayılar sabitten).
+- **Gözle (390×844, web, demo):** liste, Kreatin ayrıntısı (cetvel, sekmeler), B kompleks formu (B1 "sınır yok", nikotinamid cetveli, B6 25 mg üst sınır kartı).
+- Doğrulama: `npm run check` yeşil, `npm run e2e` 7/7.
+
+### Kararlar
+- Kullanıcı: liste "ne zaman"a göre; Özet sekmesiyle açılır; ince ayar cihazda incelemeden sonra.
+- [0062](../decisions/0062-takviye-takibi.md) "Ek: Takviyelerim tasarımı".
+
+### Sorunlar ve hatalar
+- Bekçi test (`hardcoded-numbers.test.ts`) çoklu kullanım notundaki elle yazılmış yüzdeleri yakaladı; metin kuralın sabitlerinden üretildi.
+- Kıyas metni cetveldeki dozu tekrarlıyordu; cetvel çizilince doz cümlesi atlanır.
+
+### Öğrenilenler
+- yok (mevcut dersler uygulandı: sayılar sabitten, gözle doğrulama).
+
 ## Açık kalanlar
-- Takviyelerim tasarımı (önce maket): bileşen adları iki satıra kırılıyor; iki yeni sayfa notu (çoklu kullanım, antioksidan adaptasyonu) gösterilmiyor.
-- Blok 1-3'ün uygulama değişiklikleri telefonda ve PWA'da değil (yayın tasarımdan sonra); destenin hissi cihazda denenecek (hızlı fiske, yavaş kaydırma, merkeze geri bırakma, kartın üstünden dikey kaydırma).
-- Titreşim: sonraki TestFlight derlemesine `expo-haptics` (karar anında hafif darbe).
+- Cihazda inceleme: Takviyelerim (liste, ayrıntı, form) ve Bugün destesinin hissi (hızlı fiske, yavaş kaydırma, merkeze geri bırakma, kartın üstünden dikey kaydırma); ince ayar sonra.
+- Titreşim: sonraki TestFlight derlemesine `expo-haptics`.
 - Takviye sorusu maliyeti: ilk soru ~0,8 $ tahmin; ilk gerçek soruda ölçülür.
 - Dependabot: 2026-12-03'te açılan 5 uyarı incelenmedi.
 
 ## Sıradaki adım
-- Takviyelerim tasarımı (maket).
+- Kullanıcının cihazda incelemesi ve ince ayar.

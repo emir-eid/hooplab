@@ -1,11 +1,13 @@
-// Ben → Takviyelerim (karar 0062): kullanıcının takviye listesi, her birinin doz kıyası özeti ve her zaman
-// görünen doping uyarısı. Satıra dokununca ayrıntı (kanıt, bulgular, kıyas), "Takviye ekle" ile form açılır.
-// mg/kg aralıklar beslenme hedefindeki kiloyla (sabah kilosu) çevrilir.
+// Ben → Takviyelerim (karar 0062; tasarım 2026-12-06, maket design/maketler/takviyelerim.html): liste "ne zaman"a göre
+// gruplu (kullanıcı kararı); satırda küçük doz cetveli, kanıt noktası ve üst sınır işareti. Listede en az iki takviye
+// varken çoklu kullanım notu (kural takviye-coklu-kullanim). Doping uyarısı her zaman. mg/kg aralıklar sabah
+// kilosuyla çevrilir.
 
+import { supplementFrequencies } from '@hooplab/engine';
 import { layout, spacing } from '@hooplab/theme';
 import { router, useFocusEffect } from 'expo-router';
 import { useCallback, useState } from 'react';
-import { StyleSheet } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
 import { Card } from '@/components/card';
 import { ListGroup, ListRow } from '@/components/list';
@@ -14,9 +16,10 @@ import { Screen } from '@/components/screen';
 import { SourceLine } from '@/components/source-line';
 import { SupplementReviewCard } from '@/components/supplement-review-card';
 import { Text } from '@/components/text';
-import { doseSummary, frequencyLabels, listVerdict, pageDopingWarning, supplementsIntro } from '@/copy/supplements';
+import { SupplementRow } from '@/components/supplement-row';
+import { frequencyGroupLabels, multiUseNote, pageDopingWarning, supplementsIntro } from '@/copy/supplements';
 import { fetchNutrition } from '@/data/nutrition';
-import { supplementName, type Supplement } from '@/data/supplement-view';
+import type { Supplement } from '@/data/supplement-view';
 import { fetchSupplements } from '@/data/supplements';
 import { useDemoScenario } from '@/demo/demo-mode';
 import { usePalette } from '@/theme/appearance';
@@ -64,22 +67,44 @@ function SupplementsScreen() {
           {error}
         </Text>
       ) : null}
-      {list ? (
+      {list && list.length === 0 ? (
         <ListGroup label="Listem">
-          {list.length === 0 ? <ListRow label="Listende takviye yok" /> : null}
-          {list.map((s) => {
-            return (
-              <ListRow
-                key={s.id}
-                label={supplementName(s)}
-                detail={`${doseSummary(s)} · ${frequencyLabels[s.frequency]}`}
-                value={listVerdict(s, weightKg)}
-                onPress={() => router.push({ pathname: '/me/supplement', params: { id: s.id } })}
-              />
-            );
-          })}
-          <ListRow label="Takviye ekle" onPress={() => router.push('/supplement-edit')} />
+          <ListRow label="Listende takviye yok" />
         </ListGroup>
+      ) : null}
+      {list
+        ? supplementFrequencies.map((f) => {
+            const group = list.filter((s) => s.frequency === f);
+            if (group.length === 0) return null;
+            return (
+              <ListGroup key={f} label={frequencyGroupLabels[f]}>
+                {group.map((s) => (
+                  <SupplementRow
+                    key={s.id}
+                    supplement={s}
+                    weightKg={weightKg}
+                    onPress={() => router.push({ pathname: '/me/supplement', params: { id: s.id } })}
+                  />
+                ))}
+              </ListGroup>
+            );
+          })
+        : null}
+      {list ? (
+        <View style={styles.add}>
+          <ListGroup>
+            <ListRow label="Takviye ekle" onPress={() => router.push('/supplement-edit')} />
+          </ListGroup>
+        </View>
+      ) : null}
+      {list && list.length >= multiUseNote.minItems ? (
+        <Card>
+          <Text variant="callout">{multiUseNote.title}</Text>
+          <Text variant="footnoteRegular" tone="inkSecondary">
+            {multiUseNote.body}
+          </Text>
+          <SourceLine ids={multiUseNote.sources} style={styles.sources} />
+        </Card>
       ) : null}
       {list && list.length > 0 ? <SupplementReviewCard list={list} weightKg={weightKg} today={today} /> : null}
       <Card>
@@ -97,4 +122,5 @@ const styles = StyleSheet.create({
   intro: { marginHorizontal: layout.screenInset, marginTop: spacing[1] },
   error: { marginTop: spacing[3], marginHorizontal: layout.screenInset },
   sources: { marginTop: spacing[2] },
+  add: { marginTop: layout.cardGap },
 });

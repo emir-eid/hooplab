@@ -154,8 +154,11 @@ function perKgText(catalogId: string | null, weightKg: number | null): string {
 }
 
 /** Motorun kıyas sonucunun metni (karar 0062 "Doz kıyası"). `context` verilirse kilo başına aralığın çevrimi yazılır. */
-export function verdictCopy(c: DoseComparison, context?: { catalogId: string | null; weightKg: number | null }): VerdictCopy {
-  const dose = c.dose ? `Senin dozun ${formatDose(c.dose.value, c.dose.unit)}.` : '';
+export function verdictCopy(
+  c: DoseComparison,
+  context?: { catalogId: string | null; weightKg: number | null; /** Doz cetvelde yazıyorsa metinde tekrarlanmaz. */ omitDose?: boolean },
+): VerdictCopy {
+  const dose = c.dose && !context?.omitDose ? `Senin dozun ${formatDose(c.dose.value, c.dose.unit)}.` : '';
   const perKg = c.range && context ? perKgText(context.catalogId, context.weightKg) : '';
   const join = (...parts: string[]) => parts.filter(Boolean).join(' ');
   switch (c.verdict) {
@@ -293,3 +296,83 @@ export function reviewRemaining(used: number): string {
   const left = Math.max(0, supplementReviewDailyLimit - used);
   return left > 0 ? `Bugün ${left} yorum hakkın kaldı.` : reviewLimit;
 }
+
+// --- Takviyelerim tasarımı (2026-12-06; maket design/maketler/takviyelerim.html) ---
+
+/** Listede ve ayrıntıdaki kısa kanıt etiketi (uzun adı evidenceLabels). */
+export const evidenceShort: Record<EvidenceClass, string> = {
+  performance: 'İyi kanıt',
+  deficiency: 'Eksiklikte',
+  limited: 'Sınırlı',
+  no_benefit: 'Yarar yok',
+  high_risk: 'Yüksek risk',
+};
+
+/** Kanıt noktasının renk anahtarı (palet: statusInk / noticeInk / inkMuted). */
+export const evidenceTone: Record<EvidenceClass, 'green' | 'blue' | 'yellow' | 'muted' | 'red'> = {
+  performance: 'green',
+  deficiency: 'blue',
+  limited: 'yellow',
+  no_benefit: 'muted',
+  high_risk: 'red',
+};
+
+/** Ayrıntıdaki bulgu sekmeleri: Özet her gruptan katalog sırasıyla ilk (en güçlü) bulguyu gösterir. */
+export type FindingTab = 'summary' | 'benefit' | 'limits' | 'safety';
+export const findingTabLabels: Record<FindingTab, string> = {
+  summary: 'Özet',
+  benefit: 'Yararı',
+  limits: 'Sınırları',
+  safety: 'Güvenlik',
+};
+const tabOfTone: Record<Finding['tone'], Exclude<FindingTab, 'summary'>> = {
+  positive: 'benefit',
+  mixed: 'limits',
+  negative: 'limits',
+  info: 'limits',
+  safety: 'safety',
+};
+export const summaryHeads: Record<Exclude<FindingTab, 'summary'>, string> = {
+  benefit: 'En güçlü yarar',
+  limits: 'Sınırı',
+  safety: 'Güvenlik',
+};
+
+export function findingGroups(findings: readonly Finding[]): Record<FindingTab, Finding[]> {
+  const groups: Record<FindingTab, Finding[]> = { summary: [], benefit: [], limits: [], safety: [] };
+  for (const f of findings) groups[tabOfTone[f.tone]].push(f);
+  for (const tab of ['benefit', 'limits', 'safety'] as const) if (groups[tab][0]) groups.summary.push(groups[tab][0]);
+  return groups;
+}
+
+export function findingTabOf(f: Finding): Exclude<FindingTab, 'summary'> {
+  return tabOfTone[f.tone];
+}
+
+/** Liste "ne zaman"a göre gruplanır (kullanıcı kararı, 2026-12-06). */
+export const frequencyGroupLabels: Record<SupplementFrequency, string> = {
+  daily: 'Her gün',
+  training_day: 'Antrenman günü',
+  match_day: 'Maç günü',
+  as_needed: 'Gerektikçe',
+};
+
+/** Çoklu kullanım notu (kural `takviye-coklu-kullanim`); listede en az iki takviye varken. Test bağı denetler. */
+const multiUse = { elitePct: 64, medianProducts: 3, unawarePct: 81 } as const;
+export const multiUseNote = {
+  rule: 'takviye-coklu-kullanim',
+  minItems: 2,
+  ...multiUse,
+  sources: ['baltazar-martins-2019', 'al-saad-2026', 'mancin-2026'],
+  title: 'Birden çok takviye',
+  body: `Bir çalışmada elit sporcuların %${multiUse.elitePct}'ü takviye kullanıyordu; kullananlar genellikle ${multiUse.medianProducts} ürünü birlikte alıyordu ve %${multiUse.unawarePct}'i ürünün güvenli olup olmadığını nasıl kontrol edeceğini bilmiyordu. Her ürün ayrı kontaminasyon riski taşır; takviyelerin birbiriyle etkileşimini sporcuda inceleyen derleme yok. Listeni bir spor hekimi ya da diyetisyenle gözden geçir.`,
+} as const;
+
+/** Antioksidan notu (kural `takviye-antioksidan-adaptasyon`): ilgili kalemlerin ayrıntısında. Test bağı denetler. */
+export const antioxidantNote = {
+  rule: 'takviye-antioksidan-adaptasyon',
+  items: ['c-vitamini', 'e-vitamini', 'koenzim-q10', 'alfa-lipoik-asit', 'visne'],
+  sources: ['gonzalez-2026', 'paulsen-2014', 'clifford-2019', 'dutra-2020', 'malm-1997', 'zhu-2026', 'martinez-negrin-2020', 'rhodes-2017'],
+  title: 'Antioksidanlar ve antrenman uyumu',
+  body: 'Uzun süre yüksek doz alınan antioksidanlar antrenman uyumunu köreltebilir; etki bileşiğe göre değişir. C ve E vitamini dayanıklılıkta hücresel uyumu, kuvvet antrenmanında kas büyümesini azaltabilir; koenzim Q10 için yoğun sprint antrenmanında küçük bir olumsuz işaret var; polifenoller kuvvet uyumunu belirgin değiştirmiyor.',
+} as const;
