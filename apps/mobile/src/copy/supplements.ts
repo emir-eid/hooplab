@@ -90,6 +90,13 @@ const reasonTexts: Record<NoComparisonReason, string> = {
 };
 
 /** Ondalıklı sayının Türkçe kısa gösterimi: gereksiz sıfır yok, ondalık ayırıcı virgül. */
+// Katalogdaki form adları küçük harfle saklanır (kayıtlı değerle eşleşme bozulmasın diye); ekranda ilk harf
+// Türkçe kurala göre büyütülür ("sitrat" → "Sitrat", "iyot" → "İyot"). "L-treonat" gibi zaten büyük olan değişmez.
+export function formLabel(form: string): string {
+  const first = form.charAt(0);
+  return first.toLocaleUpperCase('tr-TR') + form.slice(1);
+}
+
 export function formatAmount(value: number): string {
   const digits = value >= 100 ? 0 : value >= 10 ? 1 : 2;
   // 1'in altında iki anlamlı basamak: küçük doz sıfır görünmesin.

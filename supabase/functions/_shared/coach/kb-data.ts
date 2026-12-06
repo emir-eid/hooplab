@@ -7216,7 +7216,8 @@ export const kbRules: readonly KbRule[] = [
         "malat",
         "klorür",
         "laktat",
-        "aspartat"
+        "aspartat",
+        "kompleks (birden çok form)"
       ],
       "upper": {
         "value": 250,

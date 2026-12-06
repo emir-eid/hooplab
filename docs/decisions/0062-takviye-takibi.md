@@ -81,3 +81,11 @@ Hepsinde birinci seçenek (kullanıcı kararı, 2026-12-03). Ayrıntılar:
 - **Takviye sorusu** (`supplement` sınıfı): takviye kapsamlı tabanla (198 kaynak) ve ek sistem kurallarıyla yanıtlanır (kişisel doz yok; olumsuz bulgu ve güvenlik notu da söylenir; eksiklik takviyesinde kan değeri için doktor). Doping uyarısı eskisi gibi uygulamada.
 - **"Listemi yorumla":** `coach-supplements` Edge Function, `coach_supplement_reviews` tablosu (sahibi okur, yalnız fonksiyon yazar; pgTAP). Uygulama listeyi ve motorun kıyasını gönderir (kıyas birimi aralık / üst sınırla aynı; model birim çevirmez); "son 14 günde alınma oranı" yerine işaretlenen gün sayısı gider, çünkü oran sıklığa göre değişir ve model hesap yapmaz. Yalnız listedeki katalog kalemlerinin ve doping / kontaminasyon kurallarının kaynakları gider (tabanın tamamı değil, önbellek yok). Katalog kalemi yoksa model çağrılmaz (`no_source`). Yanıt soru-cevap denetçisinden geçer; doz cümleleri "Takviye listen" belgesine alıntılıdır. Günde en fazla 3.
 - **Maliyet:** tahmin (COSTS); ilk gerçek yorum ve takviye sorusunda ölçülür.
+
+## Ek: cihaz geri bildirimi (2026-12-06)
+- Kullanıcı modülü iPhone'da denedi ([rapor](../sessions/2026-12-06-1533-takviye-cihaz-geri-bildirimi.md)). Kararlar:
+- **Form adı:** katalogda küçük harfle kalır (kayıtlı değerle eşleşme), ekranda ilk harf Türkçe kurala göre büyütülür (`formLabel`).
+- **Magnezyum:** "kompleks (birden çok form)" formu; tek forma bağlı bulgu yok, form yorumu zaten temkinli.
+- **Birleşik B vitamini:** B1, B2, B3, B5, B7, B12 kaynaklı katalog kalemi olarak eklenecek; resmi üst sınırı olmayan bileşende kıyas "üst sınır belirlenmemiş" der (motor bugün de böyle).
+- **Bugün kartı:** satır listesi yerine kaydırmalı deste (sağ: aldım, sol: almadım, yukarı / aşağı: sonra sor, bir sonraki açılışta yeniden gelir); düğmeli eşdeğeri zorunlu (ekran okuyucu). **"Almadım" kaydedilir** (kullanıcı kararı): o gün yeniden sorulmaz, koç yorumuna "işaretlenen gün" yanında "almadım" günü de doğru gider. Şema değişikliği gerekir.
+- **Sıra:** kullanılan takviyeler için derin araştırma (performans, güç, toparlanma, elit / basketbol, zamanlama, etkileşim, doping riski) → kaydırmalı deste → Takviyelerim tasarımı (önce maket).

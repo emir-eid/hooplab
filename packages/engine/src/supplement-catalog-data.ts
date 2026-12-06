@@ -769,7 +769,8 @@ export const supplementCatalog: readonly CatalogItem[] = [
       "malat",
       "klorür",
       "laktat",
-      "aspartat"
+      "aspartat",
+      "kompleks (birden çok form)"
     ],
     "range": null,
     "upper": {

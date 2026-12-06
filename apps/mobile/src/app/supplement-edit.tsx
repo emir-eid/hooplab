@@ -22,7 +22,7 @@ import { GestureScrollView } from '@/components/gesture-scroll';
 import { ListGroup, ListRow } from '@/components/list';
 import { Text } from '@/components/text';
 import { TextFieldRow } from '@/components/text-field';
-import { evidenceLabels, frequencyLabels, unitLabels } from '@/copy/supplements';
+import { evidenceLabels, formLabel, frequencyLabels, unitLabels } from '@/copy/supplements';
 import { fetchSupplement, saveSupplement } from '@/data/supplements';
 import { usePalette } from '@/theme/appearance';
 import { formatDecimalInput, parseDecimal } from '@/utils/decimal';
@@ -187,7 +187,7 @@ export default function SupplementEditScreen() {
               <FormBlock title="Form" note="isteğe bağlı">
                 <ChipSet label="Form">
                   {item.forms.map((f) => (
-                    <Chip key={f} label={f} selected={form === f} onPress={() => setForm(form === f ? null : f)} />
+                    <Chip key={f} label={formLabel(f)} selected={form === f} onPress={() => setForm(form === f ? null : f)} />
                   ))}
                 </ChipSet>
               </FormBlock>

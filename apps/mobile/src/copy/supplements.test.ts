@@ -7,7 +7,7 @@ import { test } from 'node:test';
 import { compareDose, supplementCatalog, type DoseComparison } from '@hooplab/engine';
 
 import { sources } from './sources.ts';
-import { contamination, formatAmount, pageDopingWarning, verdictCopy } from './supplements.ts';
+import { contamination, formatAmount, formLabel, pageDopingWarning, verdictCopy } from './supplements.ts';
 
 const rulesFile = new URL('../../../../research/rules/takviye-sayfa.json', import.meta.url);
 
@@ -67,4 +67,14 @@ test('sayı gösterimi Türkçe ve kısa', () => {
   assert.equal(formatAmount(0.001), '0,001');
   assert.equal(formatAmount(2000), '2000');
   assert.equal(formatAmount(10000), '10.000');
+});
+
+test('form adı ekranda Türkçe kurala göre büyük harfle başlar', () => {
+  assert.equal(formLabel('sitrat'), 'Sitrat');
+  assert.equal(formLabel('glisinat / bisglisinat'), 'Glisinat / bisglisinat');
+  assert.equal(formLabel('iyot'), 'İyot');
+  assert.equal(formLabel('L-treonat'), 'L-treonat');
+  for (const item of supplementCatalog) {
+    for (const f of item.forms) assert.ok(!/^\p{Ll}/u.test(formLabel(f)), `${item.id}: ${f}`);
+  }
 });

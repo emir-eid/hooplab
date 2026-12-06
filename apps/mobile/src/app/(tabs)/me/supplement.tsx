@@ -13,7 +13,7 @@ import { PageHeader } from '@/components/page-header';
 import { Screen } from '@/components/screen';
 import { SourceLine } from '@/components/source-line';
 import { Text } from '@/components/text';
-import { doseSummary, evidenceLabels, evidenceNotes, frequencyLabels, toneLabels, verdictCopy } from '@/copy/supplements';
+import { doseSummary, evidenceLabels, evidenceNotes, formLabel, frequencyLabels, toneLabels, verdictCopy } from '@/copy/supplements';
 import { fetchNutrition } from '@/data/nutrition';
 import { useSport } from '@/data/profile';
 import { supplementName, type Supplement } from '@/data/supplement-view';
@@ -81,7 +81,7 @@ export default function SupplementScreen() {
           <Text variant="subhead" tone="inkSecondary" style={styles.intro}>
             {[
               doseSummary(supplement),
-              supplement.form,
+              supplement.form ? formLabel(supplement.form) : null,
               frequencyLabels[supplement.frequency],
             ]
               .filter(Boolean)
