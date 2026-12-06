@@ -125,7 +125,7 @@ export function parseReviewBody(input: unknown, now: Date, kb: Kb): ReviewBody {
       if (typeof raw !== 'object' || raw === null) return void errors.push(`${at}: nesne olmalı`);
       const it = raw as Record<string, unknown>;
       const before = errors.length;
-      for (const key of Object.keys(it)) if (!['name', 'catalogId', 'form', 'frequency', 'takenDays', 'doses'].includes(key)) errors.push(`${at}.${key}: bilinmeyen alan`);
+      for (const key of Object.keys(it)) if (!['name', 'catalogId', 'form', 'frequency', 'takenDays', 'skippedDays', 'doses'].includes(key)) errors.push(`${at}.${key}: bilinmeyen alan`);
       if (!isText(it.name, 60)) errors.push(`${at}.name: 1-60 karakter`);
       if (it.catalogId !== null && !(typeof it.catalogId === 'string' && kb.rules.some((r) => r.id === catalogRuleId(it.catalogId as string)))) {
         errors.push(`${at}.catalogId: katalogda yok`);
@@ -134,6 +134,16 @@ export function parseReviewBody(input: unknown, now: Date, kb: Kb): ReviewBody {
       if (!oneOf(reviewFrequencies, it.frequency)) errors.push(`${at}.frequency: geçersiz`);
       if (!(Number.isInteger(it.takenDays) && (it.takenDays as number) >= 0 && (it.takenDays as number) <= supplementReviewWindowDays)) {
         errors.push(`${at}.takenDays: 0-${supplementReviewWindowDays}`);
+      }
+      if (
+        it.skippedDays !== undefined &&
+        !(
+          Number.isInteger(it.skippedDays) &&
+          (it.skippedDays as number) >= 0 &&
+          (it.skippedDays as number) + ((Number.isInteger(it.takenDays) ? it.takenDays : 0) as number) <= supplementReviewWindowDays
+        )
+      ) {
+        errors.push(`${at}.skippedDays: 0-${supplementReviewWindowDays}, alındı günleriyle birlikte en çok ${supplementReviewWindowDays}`);
       }
       const doses: ReviewDose[] = [];
       if (!Array.isArray(it.doses) || it.doses.length > 13) errors.push(`${at}.doses: en fazla 13`);
@@ -149,6 +159,7 @@ export function parseReviewBody(input: unknown, now: Date, kb: Kb): ReviewBody {
           form: (it.form as string | null) ?? null,
           frequency: it.frequency as ReviewItem['frequency'],
           takenDays: it.takenDays as number,
+          ...(it.skippedDays !== undefined ? { skippedDays: it.skippedDays as number } : {}),
           doses,
         });
       }
@@ -199,6 +210,13 @@ function doseText(d: ReviewDose): string {
   return parts.join('; ');
 }
 
+/** İşaret günleri: "almadım" sayısı gelmişse ayrı söylenir (eski uygulama yalnız alındı günlerini gönderir). */
+function daysText(it: ReviewItem): string {
+  const w = supplementReviewWindowDays;
+  if (it.skippedDays === undefined) return `Son ${w} günde ${it.takenDays} gün işaretli.`;
+  return `Son ${w} günde ${it.takenDays} gün "aldım", ${it.skippedDays} gün "almadım" işaretli; kalan günlerde işaret yok.`;
+}
+
 /** Her kalem ayrı blok (`supplement.<sıra>`); alıntı blok indisiyle döner. */
 export function reviewBlocks(items: readonly ReviewItem[]): NumbersBlock[] {
   return items.map((it, i) => {
@@ -207,7 +225,7 @@ export function reviewBlocks(items: readonly ReviewItem[]): NumbersBlock[] {
       it.catalogId === null
         ? `${head}: katalog dışı; kaynaklı yorum ve doz kıyası yok.`
         : [
-            `${head}. Sıklık: ${frequencyTexts[it.frequency]}. Son ${supplementReviewWindowDays} günde ${it.takenDays} gün işaretli.`,
+            `${head}. Sıklık: ${frequencyTexts[it.frequency]}. ${daysText(it)}`,
             it.doses.length > 0 ? `${it.doses.map(doseText).join('. ')}.` : 'Doz girilmedi; doz kıyası yok.',
           ].join(' ');
     return { id: `supplement.${i}`, metric: 'supplement' as const, text, estimate: false };

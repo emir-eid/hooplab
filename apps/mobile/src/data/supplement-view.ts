@@ -101,3 +101,58 @@ export function supplementDay(input: { sessions: number; dayType: DayType | null
     match: input.matchDay,
   };
 }
+
+/** Günün kararı (karar 0062 eki, 2026-12-06): alındı ya da alınmadı. Satır yoksa karar yok. */
+export type IntakeStatus = 'taken' | 'skipped';
+
+export interface IntakeRow {
+  supplement_id: string;
+  /** Eski satırlarda ve eski uygulamada yazılanlarda veritabanı varsayılanı 'taken'. */
+  status: string | null;
+}
+
+export interface IntakeCounts {
+  taken: number;
+  skipped: number;
+}
+
+function toStatus(raw: string | null): IntakeStatus {
+  return raw === 'skipped' ? 'skipped' : 'taken';
+}
+
+export function intakeMap(rows: readonly IntakeRow[]): Map<string, IntakeStatus> {
+  return new Map(rows.map((r) => [r.supplement_id, toStatus(r.status)]));
+}
+
+export function intakeCounts(rows: readonly IntakeRow[]): Map<string, IntakeCounts> {
+  const counts = new Map<string, IntakeCounts>();
+  for (const r of rows) {
+    const c = counts.get(r.supplement_id) ?? { taken: 0, skipped: 0 };
+    c[toStatus(r.status)] += 1;
+    counts.set(r.supplement_id, c);
+  }
+  return counts;
+}
+
+/**
+ * Bugün destesi (karar 0062 eki): o gün alınacaklardan kararı verilmemiş ve ertelenmemiş olanlar, liste sırasıyla.
+ * Özet: kararı verilenlerin sayısı; ertelenen sayısı ayrı ("Şimdi sor" için).
+ */
+export function supplementDeck(
+  due: readonly Supplement[],
+  status: ReadonlyMap<string, IntakeStatus>,
+  isLater: (id: string) => boolean,
+): { queue: Supplement[]; taken: number; skipped: number; later: number } {
+  const queue: Supplement[] = [];
+  let taken = 0;
+  let skipped = 0;
+  let later = 0;
+  for (const s of due) {
+    const st = status.get(s.id);
+    if (st === 'taken') taken += 1;
+    else if (st === 'skipped') skipped += 1;
+    else if (isLater(s.id)) later += 1;
+    else queue.push(s);
+  }
+  return { queue, taken, skipped, later };
+}

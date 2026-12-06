@@ -20,7 +20,7 @@ import { painEntries, painMapFromRows } from '@/data/pain-map';
 import { buildRecoveryView, recoveryFrom, type RecoveryView } from '@/data/recovery-view';
 import type { MealInput } from '@/data/nutrition';
 import { buildNutritionView, distinctRecent, recentMealDays, toMeals, toStoredItems, weightFrom, type NutritionView } from '@/data/nutrition-view';
-import type { Supplement, SupplementInput } from '@/data/supplement-view';
+import { intakeCounts, intakeMap, type IntakeCounts, type IntakeStatus, type Supplement, type SupplementInput } from '@/data/supplement-view';
 import { buildRegionLoadView, regionFrom, type RegionLoadView } from '@/data/region-load-view';
 import { bumpDataRevision } from '@/data/revision';
 import { buildTrainingLoadView, loadChartDays, type TrainingLoadView } from '@/data/training-load-view';
@@ -332,21 +332,19 @@ export class DemoStore {
     return ok(null);
   }
 
-  async fetchIntakes(localDate: string): Promise<Result<string[]>> {
-    return ok(this.db.intakes.filter((x) => x.local_date === localDate).map((x) => x.supplement_id));
+  async fetchIntakes(localDate: string): Promise<Result<Map<string, IntakeStatus>>> {
+    return ok(intakeMap(this.db.intakes.filter((x) => x.local_date === localDate)));
   }
 
-  async setIntake(supplementId: string, localDate: string, taken: boolean): Promise<Result<null>> {
+  async setIntake(supplementId: string, localDate: string, status: IntakeStatus | null): Promise<Result<null>> {
     bumpDataRevision();
     const rest = this.db.intakes.filter((x) => !(x.supplement_id === supplementId && x.local_date === localDate));
-    this.db.intakes = taken ? [...rest, { supplement_id: supplementId, local_date: localDate }] : rest;
+    this.db.intakes = status ? [...rest, { supplement_id: supplementId, local_date: localDate, status }] : rest;
     return ok(null);
   }
 
-  async fetchIntakeCounts(from: string, to: string): Promise<Result<Map<string, number>>> {
-    const counts = new Map<string, number>();
-    for (const x of this.db.intakes) if (x.local_date >= from && x.local_date <= to) counts.set(x.supplement_id, (counts.get(x.supplement_id) ?? 0) + 1);
-    return ok(counts);
+  async fetchIntakeCounts(from: string, to: string): Promise<Result<Map<string, IntakeCounts>>> {
+    return ok(intakeCounts(this.db.intakes.filter((x) => x.local_date >= from && x.local_date <= to)));
   }
 
   /** "Listemi yorumla": önceden yazılmış sentetik yorum; gerçek hesaptaki gibi günde en fazla üç. */

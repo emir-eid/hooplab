@@ -97,3 +97,10 @@ Hepsinde birinci seçenek (kullanıcı kararı, 2026-12-03). Ayrıntılar:
 - **Kolajen aralığı:** IOC'nin 5-15 g jelatin + C vitamini (maughan-2018); önceki 15-30 g tek anlatı derlemesine dayanıyordu.
 - **Sayfa kuralları:** `takviye-coklu-kullanim`, `takviye-antioksidan-adaptasyon` koçun takviye kapsamına girer; Takviyelerim'de gösterimi tasarım işinde karara bağlanır.
 - **Koç maliyeti:** takviye kapsamlı taban ~310 bin token; ilk takviye sorusu ~0,8 $ (COSTS). Kalite kısılmadı; soruya göre kaynak seçimi ayrı iş olarak düşünülebilir.
+
+## Ek: kaydırmalı deste (2026-12-06)
+- **Bugün kartı:** kararı verilmemiş ve ertelenmemiş takviyeler deste; sağa kaydır aldım, sola almadım, yukarı / aşağı sonra sor. Bırakışta izdüşüm yatayda kart genişliğinin %35'ini, dikeyde 90 pt'yi geçerse karar; kart o yönde en az 32 pt gitmiş olmalı (merkeze geri bırakmak karar değil). Her yönün düğmesi ve ekran okuyucu eylemi var. Hareketi Azalt: kart uçmaz, solar.
+- **"Almadım":** `supplement_intakes.status` (`taken` | `skipped`, varsayılan `taken`); yalnız durum güncellenir, karar kaldırılınca satır silinir. "Listemi yorumla" 14 günde alındı ve alınmadı günlerini ayrı alır (`skippedDays`, isteğe bağlı).
+- **"Sonra sor":** kayıt yok; uygulama oturumunda bellekte, arka plandan dönünce yeniden sorulur; özet satırında "Şimdi sor".
+- **Deste bitince:** tek satır özet; açılınca satır başına Almadım / Aldım; seçiliye yeniden dokunmak kararı kaldırır. "Gerektikçe" desteye girmez.
+- **Titreşim yok:** `expo-haptics` native modül, yeni TestFlight derlemesi ister (OTA ile gitmez); sonraki derlemede karar anında hafif darbe eklenir.

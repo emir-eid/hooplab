@@ -24,15 +24,17 @@ const NOW = new Date('2026-01-15T07:30:00Z');
 
 test('uygulamanın gövdesi sunucuda geçerli; kıyas birimi aralıkla aynı, günlük sağlık değeri yok', () => {
   for (const weight of [78.4, null]) {
-    const items = buildReviewItems(list, weight, new Map([['a', 12], ['b', 3]]));
+    const items = buildReviewItems(list, weight, new Map([['a', { taken: 12, skipped: 2 }], ['b', { taken: 3, skipped: 0 }]]));
     const parsed = parseReviewBody({ date: '2026-01-15', items }, NOW, kb);
     assert.ok(parsed.ok, parsed.ok ? '' : parsed.errors.join('\n'));
     assert.equal(items[0]!.takenDays, 12);
+    assert.equal(items[0]!.skippedDays, 2);
+    assert.equal(items[2]!.skippedDays, 0);
     assert.equal(items[6]!.doses.length, 0);
     // D vitamini IU'dan üst sınırın birimine (µg) çevrilmiş gider.
     assert.equal(items[1]!.doses[0]!.unit, items[1]!.doses[0]!.upper?.unit);
     assert.deepEqual(items[4]!.doses.map((d) => d.catalogId), ['kafein']);
-    assert.deepEqual(Object.keys(items[0]!).sort(), ['catalogId', 'doses', 'form', 'frequency', 'name', 'takenDays']);
+    assert.deepEqual(Object.keys(items[0]!).sort(), ['catalogId', 'doses', 'form', 'frequency', 'name', 'skippedDays', 'takenDays']);
     for (const block of reviewBlocks(items)) assert.doesNotMatch(block.text, /undefined|NaN/);
   }
 });

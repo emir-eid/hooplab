@@ -54,8 +54,8 @@ export interface DemoDb {
   syncStatus: SyncStatusRow;
   /** Sentetik takviye listesi (karar 0062): katalogdan dört kalem ve bir serbest ad; dozlar uydurma ama aralık sonuçlarını çeşitlendirir. */
   supplements: Supplement[];
-  /** Takviye işaretleri; dün her gün alınanlar işaretli, bugün boş. */
-  intakes: { supplement_id: string; local_date: string }[];
+  /** Takviye kararları; dün her gün alınanlar alındı, bugün boş (deste dolu gelsin). */
+  intakes: { supplement_id: string; local_date: string; status: 'taken' | 'skipped' }[];
 }
 
 const demoSupplement = (id: string, fields: Partial<Supplement>): Supplement => ({
@@ -442,7 +442,7 @@ export function createDemoDb(scenario: DemoScenario, today: string, now: Date): 
     supplements: demoSupplements,
     intakes: demoSupplements
       .filter((x) => x.frequency === 'daily')
-      .map((x) => ({ supplement_id: x.id, local_date: addIsoDays(today, -1) })),
+      .map((x) => ({ supplement_id: x.id, local_date: addIsoDays(today, -1), status: 'taken' as const })),
     syncStatus: {
       state: 'connected',
       connected_at: connectedAt,

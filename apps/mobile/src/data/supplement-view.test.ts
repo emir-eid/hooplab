@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
-import { supplementDay, supplementName, toRow, toSupplement, type SupplementRow } from './supplement-view.ts';
+import { intakeCounts, intakeMap, supplementDay, supplementDeck, supplementName, toRow, toSupplement, type SupplementRow } from './supplement-view.ts';
 
 const row: SupplementRow = {
   id: 'a',
@@ -39,4 +39,25 @@ test('günün bağlamı: seans ya da antrenman / yüksek gün tipi antrenman gü
   assert.deepEqual(supplementDay({ sessions: 0, dayType: 'rest', matchDay: false }), { training: false, match: false });
   assert.deepEqual(supplementDay({ sessions: 1, dayType: 'rest', matchDay: false }), { training: true, match: false });
   assert.deepEqual(supplementDay({ sessions: 0, dayType: 'high', matchDay: true }), { training: true, match: true });
+});
+
+test('işaret durumu: eski satır alındı sayılır; günlük harita ve 14 günlük sayım ayrı ayrı (karar 0062 eki)', () => {
+  const rows = [
+    { supplement_id: 'a', status: 'taken' },
+    { supplement_id: 'b', status: 'skipped' },
+    { supplement_id: 'c', status: null },
+    { supplement_id: 'a', status: 'skipped' },
+  ];
+  assert.deepEqual([...intakeMap(rows.slice(0, 3))], [['a', 'taken'], ['b', 'skipped'], ['c', 'taken']]);
+  assert.deepEqual(intakeCounts(rows).get('a'), { taken: 1, skipped: 1 });
+  assert.deepEqual(intakeCounts(rows).get('c'), { taken: 1, skipped: 0 });
+});
+
+test('deste: kararı verilmemiş ve ertelenmemiş olanlar, liste sırasıyla; özet sayıları', () => {
+  const mk = (id: string) => ({ ...toSupplement(row), id });
+  const due = [mk('a'), mk('b'), mk('c'), mk('d')];
+  const status = new Map([['a', 'taken' as const], ['c', 'skipped' as const]]);
+  const deck = supplementDeck(due, status, (id) => id === 'd');
+  assert.deepEqual(deck.queue.map((s) => s.id), ['b']);
+  assert.deepEqual([deck.taken, deck.skipped, deck.later], [1, 1, 1]);
 });

@@ -207,7 +207,33 @@ export const pageDopingWarning = {
 export const supplementsIntro =
   'Kullandığın takviyeler ve dozları. Uygulama dozunu kaynaktaki aralıkla kıyaslar; doz önermez.';
 
-export const supplementCardFooter = 'Alınca dokun. Sayı, hedef ya da seri tutulmaz.';
+export const supplementCardFooter = 'Sağa kaydır: aldım. Sola: almadım. Yukarı ya da aşağı: sonra sor. Hedef ya da seri tutulmaz.';
+
+/** Bugün destesi (karar 0062 eki, 2026-12-06): kaydırma yönleri ve düğmeler aynı adı taşır. */
+export const deckActions = {
+  taken: 'Aldım',
+  skipped: 'Almadım',
+  later: 'Sonra',
+} as const;
+
+/** Destenin üstünde kalan kart sayısı; ilerleme, başarı değil. */
+export function deckRemaining(count: number): string {
+  return count === 1 ? 'Son takviye' : `${count} takviye kaldı`;
+}
+
+/** Deste bitince özet satırı. */
+export function deckSummary(taken: number, skipped: number, later: number): { title: string; detail: string } {
+  const parts = [taken > 0 ? `${taken} aldım` : null, skipped > 0 ? `${skipped} almadım` : null].filter(Boolean);
+  if (later > 0) {
+    return { title: later === 1 ? '1 takviye sonra sorulacak' : `${later} takviye sonra sorulacak`, detail: parts.join(' · ') };
+  }
+  return { title: 'Bugünküler işaretli', detail: parts.join(' · ') };
+}
+
+export const deckAskNow = 'Şimdi sor';
+
+/** Ekran okuyucu: kartın kaydırma yerine düğmelerle de karar verildiği. */
+export const deckHint = 'Kaydırarak ya da aşağıdaki düğmelerle karar ver.';
 
 /** Bugün kartında "Gerektikçe" satırı. */
 export function asNeededLabel(count: number): string {

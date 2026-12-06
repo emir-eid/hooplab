@@ -3,7 +3,7 @@
 - **Faz:** 4 (son rötuşlar sonrası kapsam genişletme)
 - **Durum:** açık (/rep)
 - **Model / efor:** Opus 5.5
-- **Commit'ler:** `fa9e288` (Blok 1), Blok 2 rep commit'i
+- **Commit'ler:** `fa9e288` (Blok 1), `94005c2` (Blok 2), Blok 3 rep commit'i
 - **Ajanlar:** 8 paralel literatür ajanı (Opus 5.5; tarama ve kaynak dosyaları)
 
 ## Blok 1 — cihaz denemesi geri bildirimi, form adları ve magnezyum kompleks (16:06)
@@ -61,12 +61,40 @@ Kullanıcının istediği "kendi takviyelerim için çok daha derin araştırma"
 - LESSONS "Supabase": `setup --redeploy` düzeltmesi ve dağıtımın fonksiyon sürümünden doğrulanması.
 - LESSONS "Literatür ve kaynaklar": PubMed Bookshelf kaydında başlık `booktitle`'da; koç paketinde "Uygulamada kullanılan sayılar" bölümü genel tabana girer (paylaşılan kaynağa satır eklemek parmak izini değiştirir).
 
+## Blok 3 — Bugün takviye kartı, kaydırmalı deste (19:33)
+
+### Amaç
+Kullanıcının istediği kaydırmalı deste: sağ aldım, sol almadım, yukarı / aşağı sonra sor (bir sonraki açılışta yeniden sorulur); Bugün'de daha az yer; "almadım" kaydedilir (kullanıcı kararı, Blok 1).
+
+### Yapılanlar
+- **Şema:** [20261206161433_takviye_almadim.sql](../../supabase/migrations/20261206161433_takviye_almadim.sql): `supplement_intakes.status` (`taken` | `skipped`, varsayılan `taken`: eski uygulama yalnız alındı yazar); yalnız `status` sütununa güncelleme yetkisi ve sahibi politikası (gün ve takviye yine güncellenemez). pgTAP 29 madde (toplam 338/338): varsayılan, almadım'a geçiş, geçersiz durum 23514, B A'nın kararını değiştiremez, gün güncellenemez.
+- **Veri:** [data/supplements.ts](../../apps/mobile/src/data/supplements.ts) günün kararları haritası, `setIntake(id, gün, durum | null, önceki)` (yoksa ekle, varsa yalnız durumu güncelle, null siler; başka cihaz eklediyse 23505'te güncelle), 14 günlük aldım / almadım sayımı; saf yardımcılar ve `supplementDeck` [supplement-view.ts](../../apps/mobile/src/data/supplement-view.ts) (testli); demo deposu aynı biçimde.
+- **Sonra sor:** [supplement-later.ts](../../apps/mobile/src/data/supplement-later.ts): kayıt yok, bellekte; uygulama arka plandan dönünce boşalır; "Şimdi sor" hemen geri getirir.
+- **Kart:** [supplement-card.tsx](../../apps/mobile/src/components/supplement-card.tsx) baştan: üstte kaydırılan kart (UI iş parçacığında paylaşılan değerler, Gesture Handler 3 hook API'si, `'worklet'` geri çağrılar), arkada sıradakinin kenarı; bırakışta izdüşüm (Apple sönüm biçimi) kart genişliğinin %35'ini (yatay) ya da 90 pt'yi (dikey) geçerse o yöne uçar (220 ms ease-out), karar `scheduleOnRN` ile React'e; geçmezse yay (400 ms, sönüm 0,8, hızla); kart o yönde en az 32 pt gitmemişse karar yok. Kaydırırken yöne göre zemin tonu (en çok %12) ve görünür köşede damga. Üç düğme (Almadım / Sonra / Aldım), ekran okuyucu için üç eylem. Hareketi Azalt: uçmaz, solar. Deste bitince tek satır özet ("Bugünküler işaretli · 2 aldım · 1 almadım" ya da "1 takviye sonra sorulacak" + "Şimdi sor"); açılınca satır başına Almadım / Aldım seçimi, seçiliye yeniden dokunmak kararı kaldırır. "Gerektikçe" desteye girmez.
+- **Koç:** "Listemi yorumla" kalemine isteğe bağlı `skippedDays` (sözleşme, doğrulama: alındı günleriyle birlikte en çok 14; belge "N gün aldım, M gün almadım işaretli"); eski uygulama göndermezse eski metin. Testler.
+- **Bulut:** `db push --remote --dry-run`, `--yes`; migration eşit (26); advisors yalnız bilinen uyarı; anon okuma ve güncelleme 42501; `coach-supplements` dağıtıldı, oturumsuz 401.
+- **Gözle (390×844, web, demo):** deste, sağa kaydırma (damga ve ton sürükleme ortasında yakalandı, bırakınca aldım), düğmeler, sonra sor ve şimdi sor, özet, listeden karar değiştirme ve kaldırma.
+- Doğrulama: `npm run check` yeşil, `npm run test:db` 338/338, `npm run e2e` 7/7. Telefona ve PWA'ya yayınlanmadı.
+
+### Kararlar
+- [0062](../decisions/0062-takviye-takibi.md) "Ek: kaydırmalı deste": eşikler, "sonra sor" kayıtsız ve oturumluk, `status` sütunu, titreşim yok (`expo-haptics` native modül: yeni derleme ister, OTA ile gitmez).
+
+### Sorunlar ve hatalar
+- Web'de kart hiç hareket etmedi: `block: scrollGesture` worklet geri çağrılı pan'i web'de hiç etkinleştirmiyor (block kaldırılınca sentetik işaretçiyle dönüş ölçüldü). Native'de block kaldı, web'de yok (kartın `touch-action: none`'ı tarayıcı kaydırmasını durduruyor). Native'de kartın üstünden başlayan dikey kaydırma sayfayı kaydırmaz (cihazda denenecek).
+- Tarayıcı otomasyonunun `left_click_drag`'i tek adımda gittiği için hareketi tetiklemedi; adım adım `PointerEvent` (fare türü) ile ölçüldü.
+- Sağa çekip hızla merkeze geri getirip bırakmak "almadım" yazdı (ters yöne hız izdüşümü). En az 32 pt ve aynı yön koşulu eklendi.
+- İlk damga yerleşimi adı örtüyordu; sağa kayan kartta damga ekran dışına çıkıyordu: damgalar alt şeride, yöne göre görünen köşeye; kalan sayısı sağ üste.
+- Web'de `accessibilityState.checked` `aria-checked`'e geçmedi; `aria-checked` doğrudan verildi.
+
+### Öğrenilenler
+- LESSONS "Expo / React Native": Gesture Handler 3'te `block` web'de worklet pan'ini etkinleştirmiyor; sentetik işaretçiyle sürükleme ölçümü; web'de `aria-checked`.
+
 ## Açık kalanlar
-- Bugün kartı kaydırmalı deste ("almadım" kaydı için migration).
 - Takviyelerim tasarımı (önce maket): bileşen adları iki satıra kırılıyor; iki yeni sayfa notu (çoklu kullanım, antioksidan adaptasyonu) gösterilmiyor.
-- Blok 1 ve 2'nin uygulama değişiklikleri telefonda ve PWA'da değil (yayın tasarımdan sonra).
-- Takviye sorusu maliyeti: ilk soru ~0,8 $ tahmin (310 bin token önbelleğe yazma); ilk gerçek soruda ölçülür; soruya göre kaynak seçimi ileride ayrı iş olabilir.
-- Dependabot: 2026-12-03'te açılan 5 uyarı (`cross-spawn` kritik, `ws` yüksek, `minimatch`, `terser`, `node-forge`) incelenmedi.
+- Blok 1-3'ün uygulama değişiklikleri telefonda ve PWA'da değil (yayın tasarımdan sonra); destenin hissi cihazda denenecek (hızlı fiske, yavaş kaydırma, merkeze geri bırakma, kartın üstünden dikey kaydırma).
+- Titreşim: sonraki TestFlight derlemesine `expo-haptics` (karar anında hafif darbe).
+- Takviye sorusu maliyeti: ilk soru ~0,8 $ tahmin; ilk gerçek soruda ölçülür.
+- Dependabot: 2026-12-03'te açılan 5 uyarı incelenmedi.
 
 ## Sıradaki adım
-- Bugün takviye kartı, kaydırmalı deste.
+- Takviyelerim tasarımı (maket).

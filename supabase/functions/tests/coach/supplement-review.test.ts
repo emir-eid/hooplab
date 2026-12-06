@@ -69,6 +69,12 @@ test('gövde: geçerli liste; bilinmeyen katalog kimliği, katalog dışında k�
   assert.match(bad({ date: DATE, items: [{ ...creatine, catalogId: 'uydurma' }] }), /katalogda yok/);
   assert.match(bad({ date: DATE, items: [{ ...custom, doses: creatine.doses }] }), /katalog dışı/);
   assert.match(bad({ date: DATE, items: [{ ...creatine, takenDays: 15 }] }), /takenDays/);
+  // "Almadım" günleri (2026-12-06): isteğe bağlı; alındı günleriyle birlikte pencereyi aşamaz.
+  const withSkipped = { ...creatine, skippedDays: 3 };
+  assert.deepEqual(parseReviewBody({ date: DATE, items: [withSkipped] }, NOW, kb), { ok: true, date: DATE, items: [withSkipped] });
+  assert.match(bad({ date: DATE, items: [{ ...creatine, skippedDays: 5 }] }), /skippedDays/);
+  assert.match(bad({ date: DATE, items: [{ ...creatine, skippedDays: -1 }] }), /skippedDays/);
+  assert.match(bad({ date: DATE, items: [{ ...creatine, skippedDays: 1.5 }] }), /skippedDays/);
   assert.match(bad({ date: DATE, items: [{ ...creatine, name: 'x'.repeat(61) }] }), /name/);
   assert.match(bad({ date: DATE, items: [{ ...creatine, doses: [{ ...creatine.doses[0]!, verdict: 'iyi' }] }] }), /verdict/);
   assert.match(bad({ date: DATE, items: [creatine], hrv: 60 }), /bilinmeyen alan/);
@@ -81,6 +87,8 @@ test('belge: her kalem ayrı blok; kıyas motorun sonucu, katalog dışı kalem 
   const [a, b] = reviewBlocks([creatine, custom]);
   assert.equal(a!.id, 'supplement.0');
   assert.match(a!.text, /Son 14 günde 10 gün işaretli/);
+  const [s] = reviewBlocks([{ ...creatine, skippedDays: 3 }]);
+  assert.match(s!.text, /Son 14 günde 10 gün "aldım", 3 gün "almadım" işaretli; kalan günlerde işaret yok/);
   assert.match(a!.text, /Kreatin monohidrat 5 g: kaynaktaki aralıkta; kaynağın önerdiği aralık 3-7,84 g/);
   assert.match(b!.text, /katalog dışı/);
   for (const block of [a!, b!]) assert.doesNotMatch(block.text, /â/);

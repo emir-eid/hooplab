@@ -1,10 +1,10 @@
-// "Listemi yorumla" isteğinin kalemleri (karar 0062 Aşama F): ad, form, sıklık, son 14 günde işaretlenen gün sayısı
+// "Listemi yorumla" isteğinin kalemleri (karar 0062 Aşama F): ad, form, sıklık, son 14 günde aldım / almadım gün sayısı
 // ve motorun doz kıyası. Saf modül; supplement-review-items.test.ts gövdeyi sunucunun doğrulamasından geçirir.
 
 import { catalogItem, compareComponents, compareDose, type DoseComparison } from '@hooplab/engine';
 
 import type { ReviewDose, ReviewItem } from '../../../../supabase/functions/_shared/coach/contract.ts';
-import { supplementName, type Supplement } from './supplement-view.ts';
+import { supplementName, type IntakeCounts, type Supplement } from './supplement-view.ts';
 
 function reviewDose(catalogId: string, label: string, dose: number, unit: ReviewDose['unit'], c: DoseComparison): ReviewDose {
   // Kıyas yapıldıysa doz kıyasın biriminde gider (aralık ve üst sınırla aynı birim; model birim çevirmez).
@@ -24,7 +24,7 @@ function reviewDose(catalogId: string, label: string, dose: number, unit: Review
  * İstek gövdesinin kalemleri: ad, form, sıklık, son 14 günde işaretlenen gün sayısı ve motorun kıyası (kalemin dozu
  * ve girilen bileşenler). Katalog dışı kalemde kıyas yok.
  */
-export function buildReviewItems(list: readonly Supplement[], weightKg: number | null, takenDays: ReadonlyMap<string, number>): ReviewItem[] {
+export function buildReviewItems(list: readonly Supplement[], weightKg: number | null, days: ReadonlyMap<string, IntakeCounts>): ReviewItem[] {
   return list.map((s) => {
     const doses: ReviewDose[] = [];
     if (s.catalogId && s.dose !== null && s.unit) {
@@ -41,7 +41,8 @@ export function buildReviewItems(list: readonly Supplement[], weightKg: number |
       catalogId: s.catalogId,
       form: s.form,
       frequency: s.frequency,
-      takenDays: takenDays.get(s.id) ?? 0,
+      takenDays: days.get(s.id)?.taken ?? 0,
+      skippedDays: days.get(s.id)?.skipped ?? 0,
       doses,
     };
   });

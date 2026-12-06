@@ -61,7 +61,7 @@ import {
 } from '@/data/daily-log';
 import { fetchEnergy } from '@/data/energy';
 import { fetchSteps } from '@/data/steps';
-import { supplementDay, type Supplement } from '@/data/supplement-view';
+import { supplementDay, type IntakeStatus, type Supplement } from '@/data/supplement-view';
 import { fetchIntakes, fetchSupplements, setIntake } from '@/data/supplements';
 import { matchDaysAhead } from '@/data/match-view';
 import { fetchMatches } from '@/data/matches';
@@ -130,7 +130,7 @@ function TodayScreen({ demo }: { demo: DemoScenario | null }) {
     }, [fitness]),
   );
   const [nextMatch, setNextMatch] = useState<Match | null>(null);
-  const [supplements, setSupplements] = useState<{ list: Supplement[]; taken: Set<string> } | null>(null);
+  const [supplements, setSupplements] = useState<{ list: Supplement[]; status: Map<string, IntakeStatus> } | null>(null);
   const [travel, setTravel] = useState<TravelReading | null>(null);
   const [coachInputs, setCoachInputs] = useState<CoachInputs | null>(null);
   const coachSnapshot = useMemo(() => (coachInputs ? buildCoachSnapshot(coachInputs) : null), [coachInputs]);
@@ -202,7 +202,7 @@ function TodayScreen({ demo }: { demo: DemoScenario | null }) {
       // Takviye işareti ikincil: alınamazsa kart görünmez.
       const supplementsP = Promise.all([fetchSupplements(), fetchIntakes(today)]);
       supplementsP.then(([list, intakes]) => {
-        if (!cancelled) setSupplements(list.ok && intakes.ok ? { list: list.value, taken: new Set(intakes.value) } : null);
+        if (!cancelled) setSupplements(list.ok && intakes.ok ? { list: list.value, status: intakes.value } : null);
       });
       // Seyahat okuması ikincil (karar 0047); koçun anlık değerlerine de gider.
       const trips = tripRange(today);
@@ -272,20 +272,22 @@ function TodayScreen({ demo }: { demo: DemoScenario | null }) {
     setCoachInputs((prev) => (prev ? { ...prev, matchDay: n.value.matchDay, nutrition: n.value } : prev));
   }
 
-  // İyimser: işaret hemen değişir, yazma başarısızsa geri alınır.
-  async function toggleSupplement(id: string, taken: boolean) {
-    const flip = (on: boolean) =>
+  // İyimser: karar hemen değişir, yazma başarısızsa önceki karara dönülür (karar 0062 eki: aldım / almadım).
+  async function decideSupplement(id: string, status: IntakeStatus | null) {
+    const previous = supplements?.status.get(id) ?? null;
+    if (previous === status) return;
+    const put = (s: IntakeStatus | null) =>
       setSupplements((prev) => {
         if (!prev) return prev;
-        const next = new Set(prev.taken);
-        if (on) next.add(id);
+        const next = new Map(prev.status);
+        if (s) next.set(id, s);
         else next.delete(id);
-        return { ...prev, taken: next };
+        return { ...prev, status: next };
       });
-    flip(taken);
-    const r = await setIntake(id, today, taken);
+    put(status);
+    const r = await setIntake(id, today, status, previous);
     if (!r.ok) {
-      flip(!taken);
+      put(previous);
       setError(r.message);
     }
   }
@@ -407,8 +409,9 @@ function TodayScreen({ demo }: { demo: DemoScenario | null }) {
         <SupplementCard
           due={supplementPlan.due}
           asNeeded={supplementPlan.asNeeded}
-          taken={supplements.taken}
-          onToggle={(id, taken) => void toggleSupplement(id, taken)}
+          date={today}
+          status={supplements.status}
+          onDecide={(id, status) => void decideSupplement(id, status)}
         />
       ) : null}
 

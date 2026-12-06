@@ -161,8 +161,10 @@ export interface ReviewItem {
   catalogId: string | null;
   form: string | null;
   frequency: (typeof reviewFrequencies)[number];
-  /** Son 14 günde (bugün dahil) işaretlenen gün sayısı. */
+  /** Son 14 günde (bugün dahil) "aldım" işaretlenen gün sayısı. */
   takenDays: number;
+  /** Son 14 günde "almadım" işaretlenen gün sayısı (2026-12-06; eski uygulama göndermez). */
+  skippedDays?: number;
   doses: ReviewDose[];
 }
 

@@ -1,10 +1,11 @@
 -- Takviye listesi ve günlük işaret (karar 0062): tek sahip RLS, katalog ya da serbest ad, doz + birim birlikte,
--- bileşen biçimi, sıklık, başkasının takviyesine işaret konamaz, işaret güncellenemez, silme zinciri.
+-- bileşen biçimi, sıklık, başkasının takviyesine işaret konamaz, işaretin yalnız durumu (aldım / almadım)
+-- güncellenir, silme zinciri.
 -- Çalıştırma: npm run test:db. Veriler sentetik, geri alınır.
 begin;
 create extension if not exists pgtap with schema extensions;
 
-select plan(24);
+select plan(29);
 
 insert into auth.users (id, email) values
   ('11111111-1111-4111-8111-111111111111', 'a@test.local'),
@@ -114,7 +115,27 @@ select throws_ok(
 select throws_ok(
   $$ update public.supplement_intakes set local_date = '2026-01-06' $$,
   '42501', null,
-  'işaret güncellenemez (silinip yeniden eklenir)'
+  'işaretin günü güncellenemez (yalnız durum)'
+);
+select is(
+  (select status from public.supplement_intakes where supplement_id = 'aaaaaaaa-0000-4000-8000-000000000001'),
+  'taken',
+  'durum verilmezse alındı (eski uygulama sürümü)'
+);
+select lives_ok(
+  $$ update public.supplement_intakes set status = 'skipped'
+     where supplement_id = 'aaaaaaaa-0000-4000-8000-000000000003' and local_date = '2026-01-05' $$,
+  'A kararını almadım olarak değiştirir'
+);
+select is(
+  (select status from public.supplement_intakes where supplement_id = 'aaaaaaaa-0000-4000-8000-000000000003'),
+  'skipped',
+  'almadım kaydedildi'
+);
+select throws_ok(
+  $$ update public.supplement_intakes set status = 'belki' $$,
+  '23514', null,
+  'durum yalnız taken ya da skipped'
 );
 
 -- B'nin takviyesi; A ona işaret koyamaz.
@@ -122,6 +143,7 @@ set local request.jwt.claims to '{"sub": "22222222-2222-4222-8222-222222222222",
 insert into public.supplements (id, catalog_id) values ('bbbbbbbb-0000-4000-8000-000000000001', 'kafein');
 select is((select count(*) from public.supplements)::int, 1, 'B, A''nın takviyelerini görmez');
 select is((select count(*) from public.supplement_intakes)::int, 0, 'B, A''nın işaretlerini görmez');
+update public.supplement_intakes set status = 'taken';
 
 set local request.jwt.claims to '{"sub": "11111111-1111-4111-8111-111111111111", "role": "authenticated"}';
 select throws_ok(
@@ -129,6 +151,11 @@ select throws_ok(
      values ('bbbbbbbb-0000-4000-8000-000000000001', '2026-01-05') $$,
   '42501', null,
   'A, B''nin takviyesine işaret koyamaz'
+);
+select is(
+  (select status from public.supplement_intakes where supplement_id = 'aaaaaaaa-0000-4000-8000-000000000003'),
+  'skipped',
+  'B, A''nın kararını değiştiremez'
 );
 
 -- Takviye silinince işaretleri de silinir; arşivlenince kalır.
