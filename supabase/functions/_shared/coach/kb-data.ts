@@ -65,6 +65,22 @@ export const kbSources: readonly KbSource[] = [
     "summary": "## Ne söylüyor (kendi cümlelerimizle)\n\n- Gece dinlenik nabzını (gece yarısından sabaha, adım atılmayan dakikalar) kişinin kendi geçmişinin medyanıyla kıyaslayan basit bir uyarı kuralı (NightSignal) ileriye dönük olarak denendi.\n- Kırmızı uyarı: iki gece üst üste gece nabzı medyanın en az 4 atım/dk üstünde. 3 atım/dk'lık bir ara düzey de var; yazarlar bu sayıyı medyanların aylar içindeki olağan oynamasından seçmiş.\n- COVID-19'u yakalama oranı yaklaşık %80, uyarısız gün oranı (özgüllük) %87,7. Sinyal belirtilerden ortalama 3 gün önce görüldü.\n- Uyarılar yalnız enfeksiyonda değil, stres, alkol, seyahat, aşı ve tatil dönemlerinde de çıktı. Yedi gece sonra kişisel medyan çoğu kişide kararlı hale geliyor.\n\n## Uygulamada kullanılan sayılar\n\n| Değer | Birim | Bağlam / koşul |\n|---|---|---|\n| Medyanın en az 4 üstü, iki gece üst üste | atım/dk | Gece nabzı notu (tanı değil) |\n| 7 gece | gece | Kişisel medyan için en az gece sayısı |\n\n## Sınırlılıklar\n\n- Doğrulama yalnız COVID-19'a karşı; diğer hastalıklar için temiz bir referans yok. Özgüllük alarm günü başına; COVID olmayanlarda üç haftada ortalama bir gün uyarı var (yanlış alarm sık).\n- Popülasyon sporcu değil; ağır antrenman, geç maç ve seyahat sporcuda daha çok yanlış alarm üretebilir.\n- Makaledeki ölçü cihazın ham nabzından hesaplanan gece ortalaması; HoopLab'in aldığı Google Health günlük dinlenik nabzı aynı ölçü değil (aktarım varsayım). Makalede taban o geceye kadarki bütün gecelerin medyanı; HoopLab önceki 28 günün medyanını alır (uyarlama).\n- Kıdemli yazarın şirket ortaklıkları var (cihaz üreticisi değil); kod açık."
   },
   {
+    "id": "alf-2013",
+    "title": "Ubiquinol supplementation enhances peak power production in trained athletes: a double-blind, placebo controlled study",
+    "authors": [
+      "Alf D",
+      "Schmidt ME",
+      "Siebrecht SC"
+    ],
+    "year": 2013,
+    "type": "rct",
+    "doi": "10.1186/1550-2783-10-24",
+    "pmid": "23627788",
+    "journal": "Journal of the International Society of Sports Nutrition",
+    "population": "Olimpiyat hazırlığındaki genç Alman sporcular (kano, kürek, yüzme, hokey, golf, atletizm), n=100 (53 erkek, 47 kadın), yaş 19,9 ± 2,3",
+    "summary": "## Ne söylüyor (kendi cümlelerimizle)\n\n- Altı hafta boyunca günde 300 mg ubikinol (CoQ10'un indirgenmiş formu) alan sporcularda bisiklet ergometresinde ölçülen güç, plasebo grubundan biraz daha fazla arttı.\n- Her iki grup da antrenmanla gelişti; ubikinolün ek katkısı küçük.\n- Çalışma sporcuların olağan antrenmanı ve beslenmesi sürerken yapıldı (diyet kontrolü yok).\n\n## Uygulamada kullanılan sayılar\n\n| Değer | Birim | Bağlam / koşul |\n|---|---|---|\n| 300 | mg/gün | Denenen ubikinol dozu, 6 hafta (5 × 60 mg kapsül; tam metin) |\n| +0,08 | W/kg | Ubikinol ile plasebo arasındaki güç artışı farkı (p<0,03) |\n| +2,5 | % | Aynı farkın yüzde karşılığı |\n| 100 | kişi | Örneklem |\n\n## Sınırlılıklar\n\n- Çalışma ubikinol üreticisi (Kaneka Pharma Europe) ve kapsül üreticisi (Capsugel) tarafından finanse edilmiş (tam metin, \"Competing interests\").\n- Ölçülen değer 4 mmol laktat eşiğindeki güç; maksimum sprint veya sıçrama ölçülmedi.\n- Sporcu meta-analizleri (lu-2026, deng-2025) bu tekil olumlu bulguyu genel olarak doğrulamıyor.\n- Takım sporu ve basketbol yok.\n- Tam metin okundu (PMC3661336)."
+  },
+  {
     "id": "almeida-2026",
     "title": "Creatine Supplementation Across Health and Performance Outcomes: An Umbrella Review of Systematic Reviews and Meta-Analyses",
     "authors": [
@@ -149,6 +165,24 @@ export const kbSources: readonly KbSource[] = [
     "summary": "## Ne söylüyor (kendi cümlelerimizle)\n\n- Çalışmaların çoğu, oranın görece yüksek olduğu dönemlerde sakatlık riskinin düşük veya orta orana göre daha yüksek olduğunu buluyor.\n- Yöntemler çok dağınık: çalışmaların hemen hepsi bağlı (coupled) hesap ve 1 haftaya 4 haftalık pencere kullanıyor, ama 14 farklı aralık sınıflaması var ve neredeyse hiçbiri aynı değil. Bu, önerilerin gücünü sınırlıyor.\n- Seans RPE ve toplam mesafe en sık kullanılan yük ölçüleri.\n\n## Uygulamada kullanılan sayılar\n\nDoğrudan eşik alınmadı. 7 / 28 günlük pencerenin yaygın olduğunun ve aralık sınırlarında uzlaşı olmadığının dayanağı.\n\n## Sınırlılıklar\n\n- Yalnız erkek sporcular; basketbol az temsil ediliyor.\n- Yalnız özet okundu."
   },
   {
+    "id": "andres-2017",
+    "title": "Creatine and creatine forms intended for sports nutrition",
+    "authors": [
+      "Andres S",
+      "Ziegenhagen R",
+      "Trefflich I",
+      "Pevny S",
+      "Schultrich K"
+    ],
+    "year": 2017,
+    "type": "narrative-review",
+    "doi": "10.1002/mnfr.201600772",
+    "pmid": "28019093",
+    "journal": "Molecular Nutrition & Food Research",
+    "population": "Kreatin monohidrat ve diğer kreatin formları üzerine insan çalışmalarının güvenlik odaklı derlemesi; yazarlar Alman Federal Risk Değerlendirme Enstitüsü (BfR) ve Köln Alman Spor Üniversitesi Biyokimya Enstitüsünden",
+    "summary": "## Ne söylüyor (kendi cümlelerimizle)\n\n- Kreatin takviyesinde ara sıra mide-bağırsak şikayeti, kas krampı ve kilo artışı bildiriliyor.\n- Kreatin monohidratı değerlendiren birçok resmi kurum, sağlıklı yetişkinde (hamile ve emziren kadınlar hariç) günde 3 g alımın güvenlik kaygısı doğurmasının olası olmadığı sonucuna varmış.\n- Monohidrat dışındaki formların (piruvat, sitrat, malat, etil ester, fosfat, orotat, magnezyum şelat vb.) güvenlik verisi sınırlı; günde 3 g ile çoğunun kaygı doğurması beklenmiyor, ama kreatin orotat, kreatin fosfat ve magnezyum kreatin şelat için ayrıca güvenlik soruları tartışılıyor.\n\n## Uygulamada kullanılan sayılar\n\n| Değer | Birim | Bağlam / koşul |\n|---|---|---|\n| 3 | g/gün | Resmi kurum değerlendirmelerine göre sağlıklı yetişkinde güvenlik kaygısı beklenmeyen kreatin alımı (bir üst sınır değil; daha yüksek dozların güvensiz olduğu anlamına gelmez) |\n\n## Sınırlılıklar\n\n- Resmi bir kurum görüşü değil, resmi kurum çalışanlarının yazdığı derleme; aktardığı kurum görüşleri (ör. EFSA 2004) ayrıca okunmadı.\n- 3 g/gün bir üst sınır (UL) değil; spor beslenmesinde yaygın 3-5 g/gün aralığının alt ucu.\n- Performans etkinliğini değerlendirmiyor.\n- Yazarlarda sektör bağlantısı yok (kamu kurumu).\n- Yalnız özet okundu (tam metin kapalı); sayı yalnız özetten."
+  },
+  {
     "id": "antonio-2021",
     "title": "Common questions and misconceptions about creatine supplementation: what does the scientific evidence really show?",
     "authors": [
@@ -221,6 +255,60 @@ export const kbSources: readonly KbSource[] = [
     "summary": "## Ne söylüyor (kendi cümlelerimizle)\n\n- Tüketici cihazlarının enerji harcaması tahminini doğrulamak için ortak bir yöntem öneriyor: günlük toplam için referans çift etiketli su (7-14 gün), belirli bir seans için dolaylı kalorimetri.\n- İncelenen 62 çalışmanın yalnız 5'i (%8) serbest yaşam koşullarında yapılmış; çoğu laboratuvarda. Günlük toplamın doğruluğu en az çalışılmış alan.\n- Kullanıcılar bu değeri diyet ve kilo yönetiminde kullandığı için geçerliliğin önemli olduğunu, ama yöntemlerin çalışmadan çalışmaya çok değiştiğini vurguluyor.\n\n## Uygulamada kullanılan sayılar\n\n| Değer | Birim | Bağlam / koşul |\n|---|---|---|\n| Günlük toplamın doğruluğu az çalışılmış | ilke | Bugün'deki günlük toplam tahmin olarak gösterilir; alımla karşılaştırılmaz (karar 0043) |\n\n## Sınırlılıklar\n\n- Hata büyüklüğü vermiyor; yöntem ve kanıt boşluğu için kaynak.\n- Tam metin okundu (Europe PMC, PMC9325806)."
   },
   {
+    "id": "ashtary-larky-2026",
+    "title": "Creatine supplementation in soccer players: a systematic review",
+    "authors": [
+      "Ashtary-Larky D",
+      "Candow DG",
+      "Antonio J",
+      "Quiceno C",
+      "Angelini F"
+    ],
+    "year": 2026,
+    "type": "systematic-review",
+    "doi": "10.1080/15502783.2026.2735569",
+    "pmid": "42826085",
+    "journal": "Journal of the International Society of Sports Nutrition",
+    "population": "Her yaş ve düzeyde kadın ve erkek futbolcular; 41 çalışma (28 randomize paralel, 2 randomize çapraz, 11 randomize olmayan / doğrulanamayan kontrollü çalışma)",
+    "summary": "## Ne söylüyor (kendi cümlelerimizle)\n\n- Futbol gibi tekrarlı sprint, sıçrama ve ivmelenme içeren sporlarda kreatin mantıklı bir aday, ama futbola özgü çalışmaların sonuçları tutarsız.\n- Bazı çalışmalarda tekrarlı sprint, anaerobik güç ve kuvvette olumlu sonuç var; dikey sıçrama ve teknik becerilerde sonuç karışık; yön değiştirme ve dayanıklılıkta tutarlı bir yarar yok.\n- Toparlanma ve yorgunluk çıktıları büyük ölçüde etkisiz ya da tutarsız.\n- Vücut ağırlığı sık artıyor, özellikle yüklemeden sonra; yağsız kütle artışı kanıtı sınırlı.\n- Kanıt kesinliği (GRADE) performans, vücut kompozisyonu ve toparlanma alanlarının hepsinde \"çok düşük\"; çalışmalar farklı olduğu için meta-analiz yapılmadı.\n\n## Uygulamada kullanılan sayılar\n\n| Değer | Birim | Bağlam / koşul |\n|---|---|---|\n| 41 | çalışma | Derlemeye giren futbol çalışması (45 rapor) |\n| çok düşük | GRADE | Performans, vücut kompozisyonu ve toparlanma alanlarında kanıt kesinliği |\n\n## Sınırlılıklar\n\n- Nitel sentez; etki büyüklüğü hesaplanmadı.\n- Çalışmaların bir kısmı randomize değil; örneklemler küçük; amatör, genç ve profesyonel oyuncular karışık.\n- Futbol, basketbola en yakın çok çalışılmış takım sporu ama aktarım dolaylı.\n- Çıkar çatışması: Candow kreatin üreticilerinin (Alzchem, Create, Iovate) bilim kurulunda; Antonio ISSN'in kurucusu ve kreatin markalarına danışman; ilk yazar beslenme sektöründe çalışıyor. Buna rağmen sonuç temkinli.\n- Tam metin okundu (PMC13644428)."
+  },
+  {
+    "id": "aussieker-2023",
+    "title": "Collagen Protein Ingestion during Recovery from Exercise Does Not Increase Muscle Connective Protein Synthesis Rates",
+    "authors": [
+      "Aussieker T",
+      "Hilkens L",
+      "Holwerda AM",
+      "Fuchs CJ",
+      "Houben LHP"
+    ],
+    "year": 2023,
+    "type": "rct",
+    "doi": "10.1249/MSS.0000000000003214",
+    "pmid": "37202878",
+    "journal": "Medicine & Science in Sports & Exercise",
+    "population": "Rekreasyonel sporcular, n=45 (30 erkek, 15 kadın); tek direnç antrenmanı sonrası 30 g whey, 30 g kolajen veya plasebo",
+    "summary": "## Ne söylüyor (kendi cümlelerimizle)\n\n- Direnç antrenmanından sonra alınan whey proteini kas lifi proteini yapımını plaseboya göre artırdı; aynı miktarda kolajen artırmadı.\n- Kastaki bağ dokusu proteini yapımını ne whey ne kolajen plaseboya göre anlamlı biçimde artırdı.\n- Kolajen, kas yapımını başlatan lösin ve esansiyel (vücudun yapamadığı) amino asitler bakımından whey'den çok daha fakir; kanda lösin artışı whey'de daha büyüktü.\n\n## Uygulamada kullanılan sayılar\n\n| Değer | Birim | Bağlam / koşul |\n|---|---|---|\n| 30 | g | Antrenman sonrası tek doz whey veya kolajen (tam metin) |\n| 3,00 / 0,79 | g | 30 g'daki lösin: whey / kolajen (tam metin, içerik tablosu) |\n| 13,13 / 4,63 | g | 30 g'daki esansiyel amino asit toplamı: whey / kolajen (tam metin, içerik tablosu) |\n| 0,040-0,041 / 0,036 / 0,032 | %/saat | Kas lifi proteini yapım hızı: whey / kolajen / plasebo; yalnız whey plasebodan farklı (özette 0,041, sonuçlar bölümünde 0,040) |\n\n## Sınırlılıklar\n\n- Tek antrenman sonrası 5 saatlik ölçüm; uzun dönem kas kazancı ölçülmedi.\n- Rekreasyonel sporcular; elit sporcu değil.\n- Laboratuvar başkanı, kolajen üreten firmalar (Gelita, PB Leiner) dahil şirketlerden araştırma fonu ve danışmanlık aldığını beyan ediyor (tam metin).\n- Tam metin okundu (PMC10487367)."
+  },
+  {
+    "id": "avula-2025",
+    "title": "A Comparison of British and US Pharmacopoeia Standards for Quality of Ashwagandha Dietary Supplements in Commerce",
+    "authors": [
+      "Avula B",
+      "Katragunta K",
+      "Tatapudi KK",
+      "Wang YH",
+      "Chittiboyina AG"
+    ],
+    "year": 2025,
+    "type": "cross-sectional",
+    "doi": "10.1002/ptr.70148",
+    "pmid": "41386716",
+    "journal": "Phytotherapy Research",
+    "population": "Satıştaki 25 ashwagandha takviyesi ve bitki örnekleri; laboratuvar analizi (HPLC)",
+    "summary": "## Ne söylüyor (kendi cümlelerimizle)\n\n- Satıştaki ashwagandha takviyelerinin içerik kalitesi çok değişken; ürünlerin önemli bir kısmı İngiliz ve ABD farmakopesi (resmi kalite kitabı) standartlarını karşılamıyor.\n- Başarısızlığın ana nedeni ürünlerde kök yerine kısmen yaprak bulunması; geleneksel kullanım yalnız köktür.\n- Yaprak içeriği çoğu zaman etikette belirtilmemiş; yazarlar kaynak doğrulaması ve daha sıkı kalite denetimi istiyor.\n\n## Uygulamada kullanılan sayılar\n\n| Değer | Birim | Bağlam / koşul |\n|---|---|---|\n| 10 / 25 | ürün | İki farmakope standardını birden karşılayan ürün sayısı (yalnız özetten) |\n| 2 | ürün | Kökten yapıldığı doğrulanabilen ürün sayısı (yalnız özetten) |\n\n## Sınırlılıklar\n\n- Özetteki ifadeden \"kökten yapıldığı doğrulanan 2 ürün\" sayısının 25 ürünün tamamına mı yoksa standartları karşılayan 10 ürüne mi ait olduğu net değil; katalogda yalnız 10/25 sayısı kullanılmalı.\n- Ürünlerin hangi ülkeden alındığı özette yazmıyor; doping maddesi ya da ağır metal taraması yapılmamış, yalnız bitkinin kendi bileşenleri ölçülmüş.\n- Yazarlar çıkar çatışması beyan etmemiş; bjornsson-2020'deki ürün analizlerini yapan ekip.\n- Yalnız özet okundu (PMC kaydında yalnız özet var)."
+  },
+  {
     "id": "bache-mathiesen-2024",
     "title": "Causal inference did not detect any effect of jump load on knee complaints in elite men's volleyball",
     "authors": [
@@ -272,6 +360,75 @@ export const kbSources: readonly KbSource[] = [
     "summary": "## Ne söylüyor (kendi cümlelerimizle)\n\n- Oyuncular sıcak ortamda %1, 2, 3 ve 4 su kaybına getirildi ya da sıvı alarak kayıpsız kaldı; ardından maçı taklit eden 80 dakikalık bir beceri dizisi yaptı.\n- Koşu, savunma kayması, sıçrama ve şut performansı su kaybı arttıkça kademeli düştü.\n- Düşüşün istatistiksel olarak anlamlı olduğu ilk düzey %2 kayıptı.\n\n## Uygulamada kullanılan sayılar\n\n| Değer | Birim | Bağlam / koşul |\n|---|---|---|\n| %2 | vücut ağırlığı | Basketbolda becerinin anlamlı düştüğü kayıp; kayıp notunun basketbola özgü dayanağı |\n\n## Sınırlılıklar\n\n- Su kaybı maçtan önce sıcak ortamda yürüyüşle oluşturuldu; maç içinde oluşan kayıpla birebir aynı değil.\n- Küçük örneklem. Çalışma NIH destekli; ilk yazar 2009'da Gatorade Sports Science Institute çalışanı olarak görünüyor (osterberg-2009), 2007'deki bağlantısı özetten belli değil.\n- Yalnız özet okundu."
   },
   {
+    "id": "baker-2020",
+    "title": "Physiological mechanisms determining eccrine sweat composition",
+    "authors": [
+      "Baker LB",
+      "Wolfe AS"
+    ],
+    "year": 2020,
+    "type": "narrative-review",
+    "doi": "10.1007/s00421-020-04323-7",
+    "pmid": "32124007",
+    "journal": "European Journal of Applied Physiology",
+    "population": "Ekrin ter bileşimi üzerine fizyoloji derlemesi; sağlıklı kişiler ve sporcular",
+    "summary": "## Ne söylüyor (kendi cümlelerimizle)\n\n- Terde magnezyum ve çinko, sodyum ve klora göre çok düşük (mikromolar düzeyde) konsantrasyonlarda bulunur.\n- Eksikliği olmayan sağlıklı kişilerde besinle alınan çinko, demir, kalsiyum ve bakır miktarı terdeki konsantrasyonu değiştirmiyor.\n- Antrenmanın terdeki eser element ve vitamin konsantrasyonunu değiştirdiğine dair bilgi yok denecek kadar az.\n\n## Uygulamada kullanılan sayılar\n\n| Değer | Birim | Bağlam / koşul |\n|---|---|---|\n| 0,02-0,40 | mmol/L | Terde magnezyum konsantrasyonu aralığı (tam metin, Tablo 1) |\n| yaklaşık 0,5-10 | mg/L | Aynı aralığın mg karşılığı (Mg mol kütlesi 24 g/mol ile bizim çevirimiz) |\n| 0,7-0,95 | mmol/L | Plazmada magnezyum (karşılaştırma; tam metin, Tablo 1) |\n| 0,1-20 | µmol/L | Terde çinko konsantrasyonu aralığı (tam metin, Tablo 1) |\n\n## Sınırlılıklar\n\n- Anlatı derlemesi; aralıklar farklı yöntemli çalışmalardan derlenmiş.\n- Yazarlar Gatorade Sports Science Institute (PepsiCo) çalışanı; spor içeceği üreticisiyle bağ.\n- Tam metin okundu (PMC7125257)."
+  },
+  {
+    "id": "balshaw-2022",
+    "title": "The effect of specific bioactive collagen peptides on function and muscle remodeling during human resistance training",
+    "authors": [
+      "Balshaw TG",
+      "Funnell MP",
+      "McDermott E",
+      "Maden-Wilkinson TM",
+      "Abela S"
+    ],
+    "year": 2022,
+    "type": "rct",
+    "doi": "10.1111/apha.13903",
+    "pmid": "36433662",
+    "journal": "Acta Physiologica",
+    "population": "Sağlıklı genç erkekler, n=39 (kolajen 19, plasebo 20); 15 hafta, haftada 3 alt vücut direnç antrenmanı (balshaw-2023 ile aynı kohort)",
+    "summary": "## Ne söylüyor (kendi cümlelerimizle)\n\n- Antrenman boyunca her gün kolajen peptidi alan grupta uyluk ön kası (kuadriseps) ve antrenen kasların toplam hacmi (MRI) plaseboya göre biraz daha fazla arttı.\n- Maksimal kuvvet artışı (izometrik ve 1 tekrar maksimum) iki grupta aynıydı.\n- Elektrikle uyarılan kasılma kuvveti ve bir kasın lif açısı kolajen grubunda daha fazla arttı; diğer kaslarda fark yok.\n\n## Uygulamada kullanılan sayılar\n\n| Değer | Birim | Bağlam / koşul |\n|---|---|---|\n| 15 | g/gün | Kolajen peptidi dozu, her gün (tam metin) |\n| 15 | hafta | Antrenman ve takviye süresi (tam metin) |\n| +15,2 / +10,3 | % | Kuadriseps hacmi artışı: kolajen / plasebo (p = 0,032; tam metin) |\n| +15,7 / +11,4 | % | Antrenen kasların toplam hacim artışı: kolajen / plasebo (p = 0,026; tam metin) |\n\n## Sınırlılıklar\n\n- Katılımcılar sağlıklı genç erkekler; elit sporcu değil.\n- Kas hacmi farkı orta büyüklükte; kuvvete yansımadı.\n- Finansman Collagen Research Institute (Kiel); takviye üretici firmanın ürünleriydi (tam metin).\n- Düzeltme (erratum) yayımlandı: 10.1111/apha.13952; geri çekme değil.\n- Tam metin okundu (PMC10078466)."
+  },
+  {
+    "id": "balshaw-2023",
+    "title": "The Effect of Specific Bioactive Collagen Peptides on Tendon Remodeling during 15 wk of Lower Body Resistance Training",
+    "authors": [
+      "Balshaw TG",
+      "Funnell MP",
+      "McDermott EJ",
+      "Maden-Wilkinson TM",
+      "Massey GJ"
+    ],
+    "year": 2023,
+    "type": "rct",
+    "doi": "10.1249/MSS.0000000000003242",
+    "pmid": "37436929",
+    "journal": "Medicine & Science in Sports & Exercise",
+    "population": "Sağlıklı, rekreasyonel aktif genç erkekler, n=39 (kolajen 19, plasebo 20); 15 hafta, haftada 3 alt vücut direnç antrenmanı",
+    "summary": "## Ne söylüyor (kendi cümlelerimizle)\n\n- Direnç antrenmanı süresince her gün kolajen peptidi alan grup ile plasebo grubu arasında patellar tendon kalınlığında (MRI ile ölçülen kesit alanı) fark çıkmadı.\n- Tendon sertliği, Young modülü (tendon dokusunun kendi sertliği), uzama ve gerinim de iki grupta benzer değişti; tendon antrenmanla iki grupta da güçlendi.\n- Yazarların sonucu: bu popülasyonda kolajen peptidi, antrenmanın tendonda yarattığı yeniden yapılanmayı artırmadı.\n\n## Uygulamada kullanılan sayılar\n\n| Değer | Birim | Bağlam / koşul |\n|---|---|---|\n| 15 | g/gün | Kolajen peptidi dozu, her gün (yalnız özetten) |\n| 15 | hafta | Antrenman ve takviye süresi (yalnız özetten) |\n| 39 | kişi | Analiz edilen katılımcı (yalnız özetten) |\n| +17,3 / +20,9 | % | Patellar tendon sertliği artışı: kolajen / plasebo; gruplar arası fark yok (yalnız özetten) |\n\n## Sınırlılıklar\n\n- Katılımcılar rekreasyonel aktif genç erkekler; elit sporcu veya tendinopati hastası değil.\n- Ölçülen tendon yapısı ve mekanik özellikler; sakatlık, ağrı veya performans ölçülmedi.\n- Aynı kohorttan yayımlanan kas makalesi (balshaw-2022) Collagen Research Institute (Kiel; üretici bağlantılı) tarafından finanse edildi ve takviye üretici firmanın ürünüydü; bu makalenin kendi finansman beyanı okunamadı. Üretici bağlantısına rağmen sonuç null.\n- Yalnız özet okundu (tam metin kapalı)."
+  },
+  {
+    "id": "baltazar-martins-2019",
+    "title": "Prevalence and patterns of dietary supplement use in elite Spanish athletes",
+    "authors": [
+      "Baltazar-Martins G",
+      "Brito de Souza D",
+      "Aguilar-Navarro M",
+      "Muñoz-Guerra J",
+      "Plata MdM"
+    ],
+    "year": 2019,
+    "type": "cross-sectional",
+    "doi": "10.1186/s12970-019-0296-5",
+    "pmid": "31319850",
+    "journal": "Journal of the International Society of Sports Nutrition",
+    "population": "İspanyol yüksek performans sporcuları, bireysel ve takım sporları, n=527 (346 erkek, 181 kadın); anket",
+    "summary": "## Ne söylüyor (kendi cümlelerimizle)\n\n- Sporcuların üçte ikisi son bir yılda en az bir takviye kullanmış; kullananlar çoğunlukla birden fazla ürünü birlikte alıyor.\n- Kullananların önemli bir kısmı takviyelerini bir uzmana danışmadan kendisi düzenliyor.\n- Kullananların büyük çoğunluğu, bir ürünün güvenliğini ve kalitesini (doping riski dahil) kontrol edebileceği bir platform bilmiyor; çoğu takviyelerin üretici tarafından denetlendiğini düşünüyor.\n- Kullanılan takviyelerin bir kısmı IOC sınıflamasında kanıtı zayıf ürünler.\n\n## Uygulamada kullanılan sayılar\n\n| Değer | Birim | Bağlam / koşul |\n|---|---|---|\n| 64 | % | Son bir yılda en az bir takviye kullanan sporcu oranı (337 / 527) |\n| 3 (1-12) | ürün | Kullananlarda aynı dönemde kullanılan takviye sayısı, ortanca (aralık) |\n| 42 | % | Kullananlarda takviyeyi kimseye danışmadan kendi düzenleyenler |\n| 81 | % | Kullananlarda takviye güvenliğini / kalitesini kontrol edecek bir platform bilmeyenler |\n\n## Sınırlılıklar\n\n- Tek ülke, kendi bildirimine dayalı anket; basketbola ayrı sonuç yok.\n- Kullanım yaygınlığı yaş, cinsiyet, spor ve düzeye göre değişiyor.\n- Tam metin okundu (PMC6639916)."
+  },
+  {
     "id": "barforoush-2025",
     "title": "The Effect of Tart Cherry on Sleep Quality and Sleep Disorders: A Systematic Review",
     "authors": [
@@ -288,6 +445,24 @@ export const kbSources: readonly KbSource[] = [
     "journal": "Food Science & Nutrition",
     "population": "Genel popülasyon (sporcu değil); 7 girişimsel çalışma",
     "summary": "## Ne söylüyor (kendi cümlelerimizle)\n\n- Yedi çalışmanın üçünde vişne tüketimi sonrası uyku süresi, uyku verimi veya uykuya dalma süresinde iyileşme bildirildi.\n- Üç çalışmada melatonin düzeyi arttı; iki çalışmada iltihap/oksidatif stres belirteçleri azaldı.\n- Yazarlar kanıtın sınırlı ve heterojen olduğunu, iyi tasarlanmış yeni denemeler gerektiğini vurguluyor.\n\n## Uygulamada kullanılan sayılar\n\nDoğrudan sayı alınmadı. Dozlar çalışmalar arasında çok farklı olduğundan, kaynak yalnız \"vişnenin uykuya etkisine dair kanıt sınırlı\" ifadesine dayanak olur.\n\n## Sınırlılıklar\n\n- Popülasyon sporcu değil.\n- Meta-analiz yapılmadı; çalışma sayısı az, doz ve süreler heterojen.\n- Daha düşük profilli bir dergi.\n- Yalnız özet okundu (PubMed özeti; açık erişim PMC12438961)."
+  },
+  {
+    "id": "barsan-2023",
+    "title": "Difference in Levels of Vitamin D between Indoor and Outdoor Athletes: A Systematic Review and Meta-Analysis",
+    "authors": [
+      "Bârsan M",
+      "Chelaru VF",
+      "Râjnoveanu AG",
+      "Popa ȘL",
+      "Socaciu AI"
+    ],
+    "year": 2023,
+    "type": "meta-analysis",
+    "doi": "10.3390/ijms24087584",
+    "pmid": "37108748",
+    "journal": "International Journal of Molecular Sciences",
+    "population": "Salon ve açık alan sporcuları; 33 çalışmadan 93 örneklem, toplam n=5150 (çeşitli ülkeler, enlemler ve mevsimler)",
+    "summary": "## Ne söylüyor (kendi cümlelerimizle)\n\n- Karıştırıcı etkenler hesaba katılmadan bakıldığında açık alan sporcularının D vitamini düzeyi salon sporcularından biraz yüksek, fark anlamlılık sınırında.\n- Aynı mevsim içinde kıyaslandığında salon ve açık alan sporcuları arasında anlamlı fark yok.\n- Mevsim, enlem ve köken birlikte modele girince salonda antrenman yapanlarda düzey yaklaşık 4,4 ng/mL düşük çıkıyor; yazarlar bu farkı küçük buluyor.\n- Yazarlara göre takviye ihtiyacı yalnız antrenmanın salonda ya da açık havada yapılmasına göre belirlenmemeli.\n\n## Uygulamada kullanılan sayılar\n\n| Değer | Birim | Bağlam / koşul |\n|---|---|---|\n| 5150 | sporcu | Havuzlanan toplam örneklem (33 çalışma) |\n| 3,73 | ng/mL | Düzeltmesiz analizde açık alan lehine fark (p = 0,052) |\n| 4,446 | ng/mL | Mevsim, enlem ve köken düzeltmeli modelde salon sporcularının daha düşük düzeyi |\n| 29,32 | ng/mL | Bütün sporcuların havuzlanmış ortalama 25(OH)D düzeyi |\n\n## Sınırlılıklar\n\n- Heterojenlik çok yüksek (I² yaklaşık %100); çok değişkenli model 6 belirleyiciyle kuruldu, yorum dikkat ister.\n- Kesitsel çalışmaların havuzu; takviye kullanımı, giyim ve güneş maruziyeti ölçülmedi.\n- Basketbola özgü alt analiz yok.\n- Sayılar tam metinde doğrulandı. Tam metin okundu (PMC10147028)."
   },
   {
     "id": "bellenger-2016",
@@ -343,6 +518,24 @@ export const kbSources: readonly KbSource[] = [
     "journal": "Liver International",
     "population": "Ashwagandha içeren takviyeye bağlanan karaciğer hasarı olguları; 5 hasta (İzlanda ve ABD DILIN)",
     "summary": "## Ne söylüyor (kendi cümlelerimizle)\n\n- Ashwagandha içeren takviyeler, başka nedenler dışlandıktan sonra karaciğer hasarıyla ilişkilendirilmiş; ürünlerde kimyasal analizle ashwagandha doğrulanmış, başka toksik madde bulunmamış.\n- Tablo genellikle kolestatik veya karışık tip; sarılık ve uzun süren kaşıntı ön planda.\n- Belirtiler kullanıma başladıktan birkaç hafta sonra ortaya çıkıyor; karaciğer yetmezliği gelişmemiş, testler aylar içinde normale dönmüş.\n- Yazarlar hasarın doza bağlı olabileceğini öne sürüyor, ama bu kesin değil.\n\n## Uygulamada kullanılan sayılar\n\n| Değer | Birim | Bağlam / koşul |\n|---|---|---|\n| 2-12 | hafta | Kullanıma başlamadan belirtilere kadar geçen süre |\n| 1-5 | ay | Karaciğer testlerinin normale dönme süresi (4 hasta) |\n| 450-1.350 | mg/gün | İzlanda olgularında etiketteki günlük doz (tam metin) |\n\n## Sınırlılıklar\n\n- Vaka serisi; yalnız 5 hasta, sıklık veya risk oranı hesaplanamaz.\n- 4 hasta başka takviyeler de kullanıyordu; birinde rhodiola da olası neden.\n- Dozlar etiketten alınmış, ölçülmemiş.\n- Tam metin okundu (PMC8041491)."
+  },
+  {
+    "id": "black-2018",
+    "title": "Adding omega‐3 fatty acids to a protein‐based supplement during pre‐season training results in reduced muscle soreness and the better maintenance of explosive power in professional Rugby Union players",
+    "authors": [
+      "Black KE",
+      "Witard OC",
+      "Baker D",
+      "Healey P",
+      "Lewis V"
+    ],
+    "year": 2018,
+    "type": "rct",
+    "doi": "10.1080/17461391.2018.1491626",
+    "pmid": "29985775",
+    "journal": "European Journal of Sport Science",
+    "population": "20 profesyonel rugby oyuncusu (Super Rugby), 5 haftalık sezon öncesi kampı; plasebo kontrollü saha çalışması",
+    "summary": "## Ne söylüyor (kendi cümlelerimizle)\n\n- Günde iki kez içilen protein içeceğine balık yağı eklenen grupta, 5 haftanın sonunda alt vücut kas ağrısı plasebo grubuna göre daha iyi seyretti (orta düzeyde fark).\n- Dikey sıçrama (CMJ) tepe kuvveti balık yağı grubunda arttı, plasebo grubunda düştü (orta düzeyde fark).\n- 20. günden sonra öz bildirilen yorgunlukta orta düzeyde yarar görüldü; stres, ruh hali ve uykuda anlamlı bir etki yoktu.\n- Yazarlar bu sonucu maçlar arası süre kısa olduğunda toparlanmaya yardım olarak yorumluyor.\n\n## Uygulamada kullanılan sayılar\n\n| Değer | Birim | Bağlam / koşul |\n|---|---|---|\n| 20 | oyuncu | Örneklem (tam metin, kabul edilmiş el yazması) |\n| 5 | hafta | Takviye süresi (tam metin) |\n| 0,75 | SMD | Alt vücut kas ağrısındaki değişim farkı, 35. gün (tam metin) |\n| +4,6 / -3,4 | % | CMJ tepe kuvvetindeki değişim, balık yağı / plasebo, 35. gün (SMD 0,60) (tam metin) |\n| 551 + 551 | mg EPA + DHA | İçecekteki miktar (toplam omega-3 1.546 mg); günde iki içecek (tam metin) |\n\nGünlük toplam doz: Yöntem bölümü oyuncuların günde iki adet 200 mL içecek içtiğini ve plasebonun besin içeriğini \"200 mL başına\" verdiğini yazıyor. Omega-3 içeriği (1.546 mg omega-3; 551 mg EPA + 551 mg DHA) ise \"içecekler şunu içeriyordu\" diye birimsiz veriliyor. Özetteki \"1546 mg içeren takviye, günde iki kez\" ifadesiyle birlikte okunduğunda bu miktar büyük olasılıkla içecek başına; bu durumda günlük toplam yaklaşık 2,2 g EPA + DHA (3,1 g toplam omega-3) olur. Metin bunu açıkça söylemediği için günlük toplam katalogda kullanılmaz. Yaghoobi 2026 aynı çalışmayı \"yaklaşık 1,1 g/gün\" diye aktarıyor; bu, tek içeceğin miktarı olabilir.\n\n## Sınırlılıklar\n\n- Küçük örneklem (20 oyuncu); analiz tartışmalı \"magnitude-based inference\" yöntemiyle yapıldı (p değeri yerine \"muhtemelen yararlı\" olasılıkları).\n- Balık yağı protein, karbonhidrat ve yağ içeren hazır bir içecekle verildi; etki tek başına omega-3'e ayrıştırılamaz.\n- Ürün ticari bir balık yağlı içecekti (üretici yöntemde adıyla geçiyor); kabul edilmiş el yazmasında finansman bilgisi yok.\n- Tam metin okundu (Stirling Üniversitesi deposundaki kabul edilmiş el yazması; dergi sürümü değil)."
   },
   {
     "id": "blancquaert-2019",
@@ -420,6 +613,42 @@ export const kbSources: readonly KbSource[] = [
     "journal": "International Journal of Sports Physiology and Performance",
     "population": "Sporcular (2016 Doha uzman konferansı, çeşitli sporlar)",
     "summary": "## Ne söylüyor (kendi cümlelerimizle)\n\n- Antrenman ve maç yükünü izlemenin ne olduğunu, neden yapıldığını ve uygulamada nasıl kullanıldığını ortak bir çerçevede topluyor.\n- İzlemenin amacını sakatlık ve hastalık riskini azaltmak ve sporcunun hazırlığını yönetmek olarak tanımlıyor; bunun için hem sporcunun algıladığı zorlanmayı (iç yük, ör. seans RPE) hem yapılan işi (dış yük) kullanan çok yönlü yaklaşımları ele alıyor.\n\n## Uygulamada kullanılan sayılar\n\nDoğrudan sayı alınmadı. Seans yüklerinden günlük ve haftalık yük izlemenin çerçevesi.\n\n## Sınırlılıklar\n\n- Konferans uzlaşısı; belirli eşikler için kanıt düzeyini tek tek değerlendirmiyor.\n- Yalnız özet okundu."
+  },
+  {
+    "id": "brendler-2025",
+    "title": "Ashwagandha: Is It Safe? Part 1: A Regulatory Review",
+    "authors": [
+      "Brendler T",
+      "Al-Mondhiry R",
+      "Lang L",
+      "Marles R",
+      "Tallon M"
+    ],
+    "year": 2025,
+    "type": "narrative-review",
+    "doi": "10.1002/ptr.70151",
+    "pmid": "41420287",
+    "journal": "Phytotherapy Research",
+    "population": "Ülkelerin ve AB'nin ashwagandha düzenlemeleri (insan çalışması değil)",
+    "summary": "## Ne söylüyor (kendi cümlelerimizle)\n\n- Danimarka, kendi gıda enstitüsünün (DTU) 2020 risk değerlendirmesine dayanarak 2023'te ashwagandhayı gıda takviyelerinde yasakladı.\n- Hollanda (RIVM, Mart 2024) tüketicilere kullanmamayı önerdi ve 2025'te takviyelerde yasak önerisi yayımladı; Fransa (ANSES, Nisan 2024) tiroid, karaciğer veya kalp hastalığı olanlara, gebe ve emzirenlere, sedatif (sakinleştirici / uyku ilacı) kullananlara ve 18 yaş altına kullanmamayı önerdi.\n- AB gıda güvenliği kurumları başkanlarının çalışma grubu (HoA) Haziran 2024'te ashwagandhanın AB çapında yasaklanmasına götürebilecek süreci (Madde 8) önceliklendirmeyi önerdi.\n- Avustralya (TGA) Şubat 2024'te karaciğer bildirimleri üzerine uyarı yayımladı; ABD'de diyet takviyesi olarak satılıyor.\n\n## Uygulamada kullanılan sayılar\n\n| Değer | Birim | Bağlam / koşul |\n|---|---|---|\n| 2023 | yıl | Danimarka'nın takviyede yasakladığı yıl (tam metin) |\n| 2024 | yıl | ANSES ve RIVM uyarıları, HoA önerisi, TGA uyarısı (tam metin) |\n| 12 / 7 / 4 | bildirim | TGA'ya gelen karaciğer bildirimi / ashwagandhadan şüphelenilen / başka bileşenin sorumlu olmadığı düşünülen (tam metin) |\n| 10 | mg/gün | Polonya'nın koyduğu en yüksek günlük withanolid miktarı (tam metin) |\n\n## Sınırlılıklar\n\n- Yalnız olgusal düzenleyici bilgi için kullanılır; güvenlik yorumu için kaynak değildir. Metin düzenleyicilerin kararlarını eleştiren bir dil taşıyor.\n- Yazar bağlantıları: makalede \"çıkar çatışması yok\" yazıyor, ama yazarların bağlı olduğu kurumlar arasında takviye sanayisi derneği (Complementary Medicines Australia), bir sanayi hukuk bürosu (Amin Wasserman Gurnani LLP) ve bir düzenleme danışmanlığı şirketi (Legal Foods Ltd.) var.\n- Aktarılan kurum belgelerinin (DTU, ANSES, RIVM, HoA, TGA) kendilerinin DOI'si yok; bilgiler bu derleme üzerinden alınıyor.\n- Düzenlemeler hızlı değişiyor; bilgi makalenin yazıldığı tarihe (2025 sonu) ait.\n- Tam metin okundu (PMC13436186)."
+  },
+  {
+    "id": "brien-2006",
+    "title": "Bromelain as an adjunctive treatment for moderate-to-severe osteoarthritis of the knee: a randomized placebo-controlled pilot study",
+    "authors": [
+      "Brien S",
+      "Lewith G",
+      "Walker AF",
+      "Middleton R",
+      "Prescott P"
+    ],
+    "year": 2006,
+    "type": "rct",
+    "doi": "10.1093/qjmed/hcl118",
+    "pmid": "17121765",
+    "journal": "QJM",
+    "population": "Orta-ağır diz osteoartriti olan hastalar, n=47 (31 tamamladı); çift kör, plasebo kontrollü pilot çalışma; sporcu değil",
+    "summary": "## Ne söylüyor (kendi cümlelerimizle)\n\n- On iki hafta bromelain, diz ağrısı, sertlik ve işlevi ölçen WOMAC skorunda plasebodan farklı bir iyileşme sağlamadı.\n- Yaşam kalitesi (SF-36) ve alt ölçeklerde de fark yok; iki grup da işlev alt ölçeğinde benzer biçimde iyileşti.\n- Yan etkiler genellikle hafifti.\n- Yazarlar bromelaini bu hastalıkta ek tedavi olarak etkili bulmuyor.\n\n## Uygulamada kullanılan sayılar\n\n| Değer | Birim | Bağlam / koşul |\n|---|---|---|\n| 800 | mg/gün | Denenen bromelain dozu, 12 hafta |\n| 0,27 | p değeri | Toplam WOMAC'ta grup farkı; anlamlı değil |\n\n## Sınırlılıklar\n\n- Pilot çalışma, küçük örneklem ve yüksek bırakma oranı (47'den 31).\n- Popülasyon diz osteoartriti olan hastalar; sporcuya aktarılabilirliği sınırlı.\n- Yalnız özet okundu (PubMed özeti)."
   },
   {
     "id": "buchalski-2026",
@@ -555,6 +784,24 @@ export const kbSources: readonly KbSource[] = [
     "summary": "## Ne söylüyor (kendi cümlelerimizle)\n\n- Seans RPE yöntemi profesyonel basketbolda iyi çalışılmış ve kolay uygulanan bir iç yük ölçüsü. Öznel olduğu için sporcunun bilerek ya da bilmeyerek çarpıtabileceği de hatırlatılıyor.\n- İyi oluş için bilimsel altın standart çok boyutlu anketler. Pratikte ise sporcular ve antrenörler kısa, uyarlanmış anketleri tercih ediyor; bunların çoğu doğrulanmamış.\n- Profesyonel erkek basketbolcuların iyi oluşunu inceleyen az sayıdaki çalışma çoğunlukla Hooper ve Mackinnon'un önerilerine dayanan puanlamalar kullanıyor. \"Hooper indeksi\" genellikle yorgunluk, stres, uyku ve kas ağrısı puanlarının toplamı.\n- Uyku kalitesi için basit bir Likert maddesi, uyku süresine ek olarak düşük maliyetli bir seçenek.\n\n## Uygulamada kullanılan sayılar\n\nDoğrudan sayı alınmadı. Bu kaynak iki şeye dayanak: kısa, beş maddelik bir sabah anketi basketboldaki yaygın uygulamayla uyumlu, ama doğrulanmış bir ölçek değil.\n\n## Sınırlılıklar\n\n- Anlatı derlemesi (düzey 4); sistematik arama yok.\n- Kısa anketlerin doğrulanmamış olduğunu kendisi vurguluyor. HoopLab'deki check-in bir izleme aracıdır, tanı aracı değildir.\n- Açık erişimli tam metin okundu (PMC11511587)."
   },
   {
+    "id": "cammilleri-2025",
+    "title": "Toxic metals and metalloids in collagen supplements of fish and jellyfish origin: Risk assessment for daily intake",
+    "authors": [
+      "Cammilleri G",
+      "Tortorici M",
+      "Pantano L",
+      "Galluzzo FG",
+      "Pulvirenti A"
+    ],
+    "year": 2025,
+    "type": "cross-sectional",
+    "doi": "10.1515/med-2025-1141",
+    "pmid": "40292256",
+    "journal": "Open Medicine",
+    "population": "İtalya pazarındaki deniz kaynaklı (balık ve denizanası) kolajen takviyeleri; 65 marka incelendi, türü etikette yazan 4 marka, 120 örnek (ICP-MS)",
+    "summary": "## Ne söylüyor (kendi cümlelerimizle)\n\n- Deniz kaynaklı kolajen takviyelerinde en çok arsenik, ardından kurşun bulundu; cıva örneklerin küçük bir kısmında saptandı.\n- Markalar arasında büyük fark vardı.\n- Hiçbir örnek AB'nin gıdadaki en yüksek sınırlarını aşmadı; önerilen dozda tahmini günlük alım, tolere edilebilir alımın altında kaldı.\n- Yazarlar, birden fazla takviyeden gelen birikimli yükün düzenlemelerde hesaba katılmasını öneriyor.\n\n## Uygulamada kullanılan sayılar\n\n| Değer | Birim | Bağlam / koşul |\n|---|---|---|\n| 0,59 | mg/kg | Arsenik ortalaması (en yüksek örnek 1,11; tam metin) |\n| 0,13-0,14 | mg/kg | Kurşun ortalaması (özette 0,13, tablo toplamında 0,138; tam metin) |\n| 12 | % | Cıvanın saptandığı örnek oranı (tam metin) |\n| 3 | mg/kg | Karşılaştırılan AB sınırı: kurşun ve kadmiyum (tam metin) |\n| 120 | örnek | 4 marka; her markada 5 üretim partisinden 6'şar örnek (tam metin) |\n\n## Sınırlılıklar\n\n- Yalnız deniz kaynaklı ürünler; sığır ve domuz kaynaklı kolajen peptitleri incelenmedi.\n- Yalnız etiketinde tür yazan 4 marka analiz edildi; pazarı temsil etmeyebilir.\n- Ağır metal analizi; doping (yasaklı madde) kontaminasyonu incelenmedi.\n- Finansman İtalya Sağlık Bakanlığı; yazarlardan biri derginin baş editörü (beyan edilmiş).\n- Tam metin okundu (PMC12032979)."
+  },
+  {
     "id": "capling-2017",
     "title": "Validity of Dietary Assessment in Athletes: A Systematic Review",
     "authors": [
@@ -588,6 +835,21 @@ export const kbSources: readonly KbSource[] = [
     "journal": "Healthcare (Basel)",
     "population": "Basketbolda yük ve sakatlık çalışmaları; 14 çalışma (profesyonel, kolej ve genç oyuncular)",
     "summary": "## Ne söylüyor (kendi cümlelerimizle)\n\n- 14 çalışmanın 11'i yük ile sakatlık arasında en azından kısmen anlamlı bir ilişki buluyor; yük iç, dış veya ikisiyle ölçülmüş, çoğu mutlak yük kullanıyor.\n- Düşük kronik yük ve ani yük değişimleri riski artırıyor görünüyor; maç başına oynanan dakikadaki ani artış da sakatlıkla ilişkili.\n- Basketbolda oranı yalnız iki çalışma incelemiş ve sonuçları çelişiyor (weiss-2017, ferioli-2020); \"oranı 1-1,5 arasında tutmak sakatlığı azaltır\" diyen bir kanıt yok. Yazarlar oranın sahada temkinli kullanılmasını istiyor.\n\n## Uygulamada kullanılan sayılar\n\nDoğrudan eşik alınmadı. Basketbolda ani yük artışının izlenmeye değer olduğunun, ama oran eşiklerinin bu sporda doğrulanmadığının dayanağı.\n\n## Sınırlılıklar\n\n- Çalışmaların kalitesi karışık (dördü \"zayıf\"); sakatlık tanımları farklı; anlatı sentezi, meta-analiz yok.\n- Açık erişimli tam metnin ilgili bölümleri okundu (PMC11431307)."
+  },
+  {
+    "id": "chandarana-2026",
+    "title": "Why Serum Magnesium Fails: A Narrative Review of Magnesium Biochemistry, Compartmental Exchange, and Endpoint Selection for Supplementation Trials",
+    "authors": [
+      "Chandarana J",
+      "Butani K"
+    ],
+    "year": 2026,
+    "type": "narrative-review",
+    "doi": "10.1080/27697061.2026.2719468",
+    "pmid": "42647115",
+    "journal": "Journal of the American Nutrition Association",
+    "population": "Magnezyum durumu ölçüm yöntemleri üzerine derleme; sporcuya özgü değil",
+    "summary": "## Ne söylüyor (kendi cümlelerimizle)\n\n- Kandaki (serum) magnezyum vücuttaki toplam magnezyumun yüzde 1'inden azıdır ve böbrekle kemik tarafından sıkı dengelenir.\n- Bu yüzden dokularda belirgin eksikliği olan biri normal serum değeriyle görünebilir.\n- Aynı kişide tekrarlanan ölçümlerdeki doğal oynama, takviyeyle beklenen değişim kadar ya da ondan büyük; tek bir kişinin takviye yanıtını kan testiyle izlemek güvenilir değil.\n- Kırmızı kan hücresi magnezyumu birkaç aylık grup çalışmaları için en uygun gösterge sayılıyor, kişisel izlem için değil.\n\n## Uygulamada kullanılan sayılar\n\n| Değer | Birim | Bağlam / koşul |\n|---|---|---|\n| <1 | % | Serum magnezyumun toplam vücut magnezyumu içindeki payı (yalnız özetten) |\n| yaklaşık 12 | % | Serum Mg için referans değişim değeri (aynı kişide anlamlı sayılacak en küçük değişim; yalnız özetten) |\n| yaklaşık 22 | % | Eritrosit Mg için kritik fark (yalnız özetten) |\n\n## Sınırlılıklar\n\n- Anlatı derlemesi; sistematik tarama değil.\n- Sporculara özgü veri yok.\n- Yalnız özet okundu (tam metin kapalı)."
   },
   {
     "id": "chang-2023",
@@ -681,6 +943,42 @@ export const kbSources: readonly KbSource[] = [
     "summary": "## Ne söylüyor (kendi cümlelerimizle)\n\n- Apple Watch'un enerji harcaması, nabız ve adım ölçümleri referans yöntemlerle kıyaslandı.\n- Nabız ve adım genel olarak doğru; enerji harcamasında bütün alt gruplarda ortalama mutlak yüzde hata %10 geçerlik eşiğini aştı.\n- Doğruluk yaşa, sağlık durumuna, cihaz serisine, etkinliğin türüne ve şiddetine göre değişti.\n\n## Uygulamada kullanılan sayılar\n\n| Değer | Birim | Bağlam / koşul |\n|---|---|---|\n| %10'un üzerinde (bütün alt gruplarda) | MAPE | Apple'ın enerji harcaması geçerlik eşiğinin dışında; \"tahmin\" olarak gösterilir (`enerji-harcamasi-tahmin-apple`) |\n| %10'un altında | MAPE | Apple nabzı geçerlik eşiği içinde (`nabiz-olcu-apple`) |\n\n## Sınırlılıklar\n\n- Çalışmaların çoğu etkinlik sırasında kısa ölçümler; günlük toplam enerji ve uyku nabzı ayrıca incelenmedi.\n- Sporculara özgü değil.\n- Yalnız özet okundu."
   },
   {
+    "id": "chu-2017",
+    "title": "Lower Serum Zinc Concentration Despite Higher Dietary Zinc Intake in Athletes: A Systematic Review and Meta-analysis",
+    "authors": [
+      "Chu A",
+      "Holdaway C",
+      "Varma T",
+      "Petocz P",
+      "Samman S"
+    ],
+    "year": 2017,
+    "type": "meta-analysis",
+    "doi": "10.1007/s40279-017-0818-8",
+    "pmid": "29164533",
+    "journal": "Sports Medicine",
+    "population": "12 kesitsel çalışma; antrenmanlı sporcular ve hareketsiz kontroller (serum çinko analizinde 9, besinle alım analizinde 8 çalışma)",
+    "summary": "## Ne söylüyor (kendi cümlelerimizle)\n\n- Sporcuların çinko durumu kesitsel çalışmalarda hareketsiz kişilerle karşılaştırıldı.\n- Sporcularda serum çinko daha düşük bulundu, oysa sporcular besinlerle daha fazla çinko alıyordu.\n- Yazarlar bunun sporcuların çinko gereksiniminin daha yüksek olabileceğine işaret ettiğini söylüyor; bunun performansa etkisi ya da takviye gerektirip gerektirmediği incelenmedi.\n\n## Uygulamada kullanılan sayılar\n\n| Değer | Birim | Bağlam / koşul |\n|---|---|---|\n| -0,93 (-1,62 ile -0,23) | µmol/L | Sporcularda serum çinko farkı (kontrollere göre; yalnız özetten) |\n| 2,57 (0,97-4,16) | mg/gün | Sporcularda besinle çinko alımı farkı (kontrollere göre; yalnız özetten) |\n\n## Sınırlılıklar\n\n- Kesitsel çalışmalar; neden-sonuç kurulamaz.\n- Serum çinko egzersizden hemen sonra geçici değişebilir; ölçüm zamanı çalışmalar arasında farklı.\n- Crossref yayın yılı 2017 (baskı 2018).\n- Yalnız özet okundu (tam metin kapalı)."
+  },
+  {
+    "id": "clark-2008",
+    "title": "24-Week study on the use of collagen hydrolysate as a dietary supplement in athletes with activity-related joint pain",
+    "authors": [
+      "Clark KL",
+      "Sebastianelli W",
+      "Flechsenhar KR",
+      "Aukermann DF",
+      "Meza F"
+    ],
+    "year": 2008,
+    "type": "rct",
+    "doi": "10.1185/030079908x291967",
+    "pmid": "18416885",
+    "journal": "Current Medical Research and Opinion",
+    "population": "Üniversite takım ve kulüp sporcuları, eklem hastalığı yok, aktiviteyle ilişkili eklem ağrısı; n=147 randomize, 97 analiz edildi",
+    "summary": "## Ne söylüyor (kendi cümlelerimizle)\n\n- Eklem hastalığı olmayan ama sporda eklem ağrısı yaşayan sporcularda 24 hafta kolajen hidrolizatı, ağrıyı plaseboya göre biraz daha fazla azalttı.\n- Fark hem hekim değerlendirmesinde hem sporcunun kendi değerlendirmesinde (yürürken, ayakta, dinlenirken, yük taşırken) görüldü.\n- Diz ağrısı olan alt grupta fark daha belirgindi ve koşu ile yön değiştirmedeki ağrıyı da kapsıyordu.\n\n## Uygulamada kullanılan sayılar\n\n| Değer | Birim | Bağlam / koşul |\n|---|---|---|\n| 10 | g/gün | Kolajen hidrolizatı (sıvı form) (yalnız özetten) |\n| 24 | hafta | Takviye süresi (yalnız özetten) |\n| 97 / 147 | kişi | Analiz edilebilen / randomize edilen sporcu (yalnız özetten) |\n| -1,11 / -0,46 | VAS puanı | Yürürken eklem ağrısındaki değişim: kolajen / plasebo (p = 0,007; yalnız özetten) |\n\n## Sınırlılıklar\n\n- Katılımcıların üçte biri analiz dışı kaldı; bu sonucu yanlı kılabilir.\n- Farklar küçük; ağrı öznel ölçekle (VAS) ölçüldü.\n- Üniversite sporcuları; elit / profesyonel değil. Performans ve sakatlık ölçülmedi.\n- IOC konsensüsünün (maughan-2018) kolajen hidrolizatı için dayandığı kaynaklardan biri.\n- Yalnız özet okundu (tam metin kapalı)."
+  },
+  {
     "id": "clenin-2015",
     "title": "Iron deficiency in sports – definition, influence on performance and therapy",
     "authors": [
@@ -715,6 +1013,23 @@ export const kbSources: readonly KbSource[] = [
     "journal": "Critical Reviews in Food Science and Nutrition",
     "population": "Denetimli antrenman programındaki (≥4 hafta) yetişkinler; aerobik adaptasyon için 9, kuvvet antrenmanı adaptasyonu için 9 randomize kontrollü çalışma",
     "summary": "## Ne söylüyor (kendi cümlelerimizle)\n\n- C ve/veya E vitamini takviyesi aerobik antrenmanla gelen VO2max ve dayanıklılık artışını azaltmamış.\n- Kuvvet antrenmanında yağsız kütle ve kuvvet kazanımında da takviyenin olumsuz etkisi gösterilmemiş.\n- Yaş, sonuçları değiştirmemiş.\n- Yazarlara göre bu vitaminler işlevsel adaptasyonu engellemiyor; yine de daha büyük ve yeterli güçte çalışmalar gerekli.\n\n## Uygulamada kullanılan sayılar\n\n| Değer | Birim | Bağlam / koşul |\n|---|---|---|\n| -0,14 (95% GA -0,43 ile 0,15) | SMD | VO2max kazanımı, vitamin C/E'ye karşı plasebo; anlamlı fark yok |\n| -0,07 (95% GA -0,36 ile 0,23) | SMD | Kuvvet antrenmanında yağsız kütle kazanımı; anlamlı fark yok |\n\n## Sınırlılıklar\n\n- Çalışmalar küçük; hücresel düzeydeki körleşmeyi (ör. mitokondri belirteçleri) değil, işlevsel sonuçları inceliyor.\n- Özetteki kuvvet sonucu (SMD ve güven aralığı) kendi içinde tutarsız görünüyor; tam metin açık erişimde olmadığı için doğrulanamadı ve bu sayı kullanılmıyor.\n- Crossref'te çevrimiçi yayın yılı 2019, basılı sayı 2020.\n- Yalnız özet okundu (PubMed özeti)."
+  },
+  {
+    "id": "coates-2025",
+    "title": "No Effect of Topical Application of a Commercial Magnesium Gel on Exercise Recovery in Active Individuals",
+    "authors": [
+      "Coates AM",
+      "Patel DV",
+      "Binet ER",
+      "Gibala MJ"
+    ],
+    "year": 2025,
+    "type": "rct",
+    "doi": "10.1123/ijsnem.2025-0034",
+    "pmid": "40537122",
+    "journal": "International Journal of Sport Nutrition and Exercise Metabolism",
+    "population": "Sağlıklı, aktif yetişkinler, n=35; 40 dakikalık yokuş aşağı koşu ile kas hasarı oluşturuldu",
+    "summary": "## Ne söylüyor (kendi cümlelerimizle)\n\n- Çift kör, paralel gruplu çalışmada iki uyluğa egzersizden 10 dakika önce ve hemen sonra magnezyum jeli ya da plasebo jel sürüldü.\n- Magnezyum jeli kas ağrısını, diz ekstansör kuvvetini, kas hasarı belirteci CK'yı ve enflamasyon belirteci IL-6'yı plasebodan farklı etkilemedi.\n- Yazarlar jeldeki dozun ya da uygulama şeklinin yetersiz kalmış olabileceğini not ediyor.\n\n## Uygulamada kullanılan sayılar\n\n| Değer | Birim | Bağlam / koşul |\n|---|---|---|\n| 35 | kişi | Katılımcı sayısı |\n| 0,53 | mg/mL | Jeldeki magnezyum konsantrasyonu (yalnız özetten) |\n| 24-48 | saat | Ölçüm zamanları (egzersizden sonra); hiçbir zamanda grup farkı yok |\n\n## Sınırlılıklar\n\n- Tek bir ticari jel ve tek bir uygulama şekli denendi.\n- Sporcu değil, aktif yetişkinler; alışılmamış egzersiz modeli.\n- Ağızdan magnezyum hakkında bilgi vermez.\n- Yalnız özet okundu (tam metin kapalı)."
   },
   {
     "id": "collins-2021",
@@ -778,6 +1093,24 @@ export const kbSources: readonly KbSource[] = [
     "summary": "## Ne söylüyor (kendi cümlelerimizle)\n\n- Antrenman ve maç yükü her seansın sonunda seans RPE yöntemiyle, iyi oluş her seanstan önce kaydedildi.\n- Haftalık toplam yük haftadan haftaya çok dalgalandı (ani artışlar). İyi oluş ise ilk 11'ler ile yedekler arasında ve tek maçlı ile iki maçlı haftalar arasında belirgin farklılaşmadı.\n- Basketbolda seans RPE'yi ve seans öncesi iyi oluşu birlikte, her gün toplamanın uygulanabilir olduğunu gösteriyor.\n\n## Uygulamada kullanılan sayılar\n\nDoğrudan sayı alınmadı. `zhang-2026` iyi oluş anketini bu çalışmaya dayandırıyor.\n\n## Sınırlılıklar\n\n- Küçük örneklem (n=10), tek takım, kolej düzeyi.\n- Yalnız özet okundu; anketin maddeleri ve aralığı bu çalışmanın tam metninden doğrulanmadı."
   },
   {
+    "id": "cook-2011",
+    "title": "Skill execution and sleep deprivation: effects of acute caffeine or creatine supplementation - a randomized placebo-controlled trial",
+    "authors": [
+      "Cook CJ",
+      "Crewther BT",
+      "Kilduff LP",
+      "Drawer S",
+      "Gaviglio CM"
+    ],
+    "year": 2011,
+    "type": "rct",
+    "doi": "10.1186/1550-2783-8-2",
+    "pmid": "21324203",
+    "journal": "Journal of the International Society of Sports Nutrition",
+    "population": "Elit erkek ragbi oyuncuları, n=10; her oyuncu 10 deneme (5'i normal uyku, 5'i kısıtlı uyku)",
+    "summary": "## Ne söylüyor (kendi cümlelerimizle)\n\n- 3-5 saat uyuyan oyuncularda plasebo alındığında basit bir pas becerisinin isabeti, normal uykuya göre belirgin düştü.\n- Testten 1,5 saat önce alınan tek doz kreatin ya da kafein bu düşüşü önledi; iki kreatin dozu ve iki kafein dozu arasında fark yoktu.\n- Yazarlar, saat farkıyla yolculuk gibi uykunun bozulduğu durumlarda tek doz kreatinin beceri kaybını azaltabileceğini öne sürüyor.\n\n## Uygulamada kullanılan sayılar\n\n| Değer | Birim | Bağlam / koşul |\n|---|---|---|\n| 10 | oyuncu | Örneklem (elit ragbi) |\n| 3-5 | saat | Kısıtlı uyku süresi (normal: 7-9 saat) |\n| 50 ve 100 | mg/kg | Test öncesi tek kreatin dozu (çalışma protokolü, öneri değil) |\n| 1,5 | saat | Doz ile test arası süre |\n\n## Sınırlılıklar\n\n- Çok küçük örneklem; tek ve basit bir beceri testi (maç koşulu değil).\n- Uyku kısıtı kısmi ve tek gecelik.\n- Bulgu tekrar edilmedi; uykusuzlukta kreatin kanıtı genel olarak seyrek.\n- Tam metin okundu (PMC3049131)."
+  },
+  {
     "id": "coope-2026",
     "title": "Back to the Roots: Safety and Tolerability of Standardised Ashwagandha (Withania somnifera) Root Extract in Healthy Adults—A Systematic Review of Biomarkers and Adverse Events",
     "authors": [
@@ -795,6 +1128,42 @@ export const kbSources: readonly KbSource[] = [
     "journal": "Pharmaceuticals",
     "population": "Sağlıklı yetişkinler; 23 randomize çalışma, toplam 2.317 katılımcı; yalnız tek bileşenli, standart kök ekstresi",
     "summary": "## Ne söylüyor (kendi cümlelerimizle)\n\n- Standart kök ekstresi incelenen doz ve sürelerde karaciğer, böbrek, kan, hormon ve kalp-damar belirteçlerini normal aralığın dışına çıkarmamış.\n- Ekstreye bağlanan ciddi yan etki yok; hafif mide yakınması, baş ağrısı ve uyku hali seyrek ve plasebo gruplarında da görülmüş.\n- Kortizolde düşüş tutarlı; testosterondaki artış fizyolojik sınırlar içinde.\n- 180 günden uzun kullanım için veri yok.\n\n## Uygulamada kullanılan sayılar\n\n| Değer | Birim | Bağlam / koşul |\n|---|---|---|\n| 125-600 | mg/gün | Güvenliği incelenen doz aralığı |\n| 180 | gün | Verinin bulunduğu en uzun kullanım süresi |\n| 600 | mg/gün, 6-12 hafta | Çalışmaların çoğunda kullanılan doz ve süre (tam metin) |\n\n## Sınırlılıklar\n\n- Randomize çalışmalar, nadir ve kişiye özgü (idiyosenkratik) karaciğer hasarını yakalayacak büyüklükte değil; vaka raporlarındaki riski dışlamaz.\n- Çoğu çalışma tek bir ticari ekstreyle (KSM-66) yapılmış.\n- Çıkar çatışması: iki yazar özel şirketlerde çalışmış; iki yazar takviye sanayisinden danışmanlık ve konuşma ücreti almış (tam metin).\n- Tam metin okundu (PMC13209861)."
+  },
+  {
+    "id": "coope-2026b",
+    "title": "Ashwagandha Root Extract Stabilises Physiological Stress Responses in Male and Female Team Sports Athletes During Pre-Season Training",
+    "authors": [
+      "Coope OC",
+      "Otaegui E",
+      "Suárez M",
+      "Levington A",
+      "Abad-Sangrà M"
+    ],
+    "year": 2026,
+    "type": "rct",
+    "doi": "10.3390/nu18020230",
+    "pmid": "41599843",
+    "journal": "Nutrients",
+    "population": "Yarı profesyonel takım sporcuları (rugby, sutopu, futbol; İspanya), n=56 (her grupta 14 erkek + 14 kadın), sezon öncesi hazırlık dönemi",
+    "summary": "## Ne söylüyor (kendi cümlelerimizle)\n\n- Sezon öncesi 42 gün boyunca günde 600 mg kök ekstresi (KSM-66) alan takım sporcularında, plasebo grubunda görülen stres hormonu artışı görülmedi (kadınlarda tükürük kortizolü, erkeklerde kortizon).\n- Kuvvet ve dayanıklılık testlerinin çoğunda (1-RM squat, bench press, deadlift, clean, durarak uzun atlama, el kavrama, Bronco koşu testi) gruplar arasında fark çıkmadı; iki grup da antrenmanla gelişti.\n- Erkeklerde dikey sıçrama (CMJ) ashwagandha grubunda arttı, plasebo grubunda azaldı. Kadınlarda algılanan toparlanma, kas ağrısı ve yorgunluk puanları iyileşti; erkeklerde algıda fark yok.\n- Tükürük testosteronu, DHEA-S ve testosteron/kortizol oranında fark yok. Her grupta birer yan etki bildirildi.\n\n## Uygulamada kullanılan sayılar\n\n| Değer | Birim | Bağlam / koşul |\n|---|---|---|\n| 600 | mg/gün | Kök ekstresi (KSM-66, %5 üstü withanolid), 42 gün (tam metin) |\n| 56 | kişi | 28 ashwagandha, 28 plasebo; her grupta 14 erkek, 14 kadın (tam metin) |\n| 57,9 → 61,1 / 54,7 → 52,2 | cm | Erkeklerde CMJ, ashwagandha / plasebo, başlangıç → 42. gün; grup × zaman p=0,0003 (tam metin, Tablo 6) |\n| +3,2 / -2,5 | cm | Erkeklerde CMJ değişimi, ashwagandha / plasebo (yukarıdaki ortalamalardan hesaplandı) |\n| 9 | test | Erkeklerde ölçülen kuvvet / performans testi; 7'sinde gruplar arası fark yok, pull-up'ta iki grup da arttı (tam metin, Tablo 6) |\n\n## Sınırlılıklar\n\n- Basketbolcu yok; rugby, sutopu ve futbol oyuncuları. Cinsiyet başına grup 14 kişi; çok sayıda çıktı test edildi, çıktılar arası çoklu karşılaştırma düzeltmesi yok.\n- Kolay ulaşılabilir örneklem; beslenme kaydı tutulmadı; bazı kuvvet testlerinde başlangıçta gruplar farklıydı.\n- Ürün üretici (Ixoreal Biomed) tarafından sağlandı. İki yazar takviye sanayisinden danışmanlık ve konuşma ücreti aldığını beyan ediyor; dış fon yok.\n- Bu çalışma li-2026 meta-analizine dahil.\n- Tam metin okundu (PMC12845468)."
+  },
+  {
+    "id": "cordova-2017",
+    "title": "Effect of magnesium supplementation on muscular damage markers in basketball players during a full season",
+    "authors": [
+      "Córdova Martínez A",
+      "Fernández-Lázaro D",
+      "Mielgo-Ayuso J",
+      "Seco Calvo J",
+      "Caballero García A"
+    ],
+    "year": 2017,
+    "type": "cohort",
+    "doi": "10.1684/mrh.2017.0424",
+    "pmid": "28816171",
+    "journal": "Magnesium Research",
+    "population": "İspanya profesyonel liginden 12 elit erkek basketbolcu (takviye alan) ve 12 amatör üniversite basketbolcusu (karşılaştırma); bir tam sezon",
+    "summary": "## Ne söylüyor (kendi cümlelerimizle)\n\n- Profesyonel basketbolcular sezon boyunca magnezyum laktat aldı; kan örnekleri sekizer hafta arayla dört kez alındı.\n- Serum magnezyumu sezonun ortasında (mart) düştü, sezon sonunda (nisan) yeniden yükseldi.\n- Kas hasarı belirteçleri sezon boyunca değişmedi; yalnız kreatinin dalgalandı.\n- Yazarlar takviyenin doku hasarını önleyebileceğini söylüyor, ama plasebo grubu olmadığı için bu sonuç tasarımla desteklenmiyor.\n\n## Uygulamada kullanılan sayılar\n\n| Değer | Birim | Bağlam / koşul |\n|---|---|---|\n| 400 | mg/gün | Oyunculara verilen magnezyum (laktat formu); yalnız özetten |\n| 1,69 → 1,56 | mg/dL | Serum Mg: ekim → mart (sezon ortası düşüş); yalnız özetten |\n| 1,79 | mg/dL | Serum Mg: nisan (sezon sonu); yalnız özetten |\n| 12 | kişi | Takviye alan profesyonel basketbolcu sayısı |\n\n## Sınırlılıklar\n\n- Plasebo yok; karşılaştırma grubu farklı düzeyde oynayan ve takviye almayan öğrenciler, yani kontrollü değil.\n- Çok küçük örneklem.\n- Serum magnezyumu vücut magnezyumunu iyi yansıtmaz (chandarana-2026).\n- Yalnız özet okundu (tam metin kapalı); tarsitano-2024 tam metnindeki özet de aynı bilgiyi veriyor."
   },
   {
     "id": "costa-2026",
@@ -856,6 +1225,24 @@ export const kbSources: readonly KbSource[] = [
     "summary": "## Ne söylüyor (kendi cümlelerimizle)\n\n- Hamstring yaralanmalarını gerilme tipi ve sprint tipi mekanizmalar olarak sınıflıyor.\n- Sprint tipi yaralanmalar yüksek hızda koşuda, salınım fazının sonunda kas uzarken kasıldığı anda oluyor.\n\n## Uygulamada kullanılan sayılar\n\nSayı alınmadı; yalnız nitel bulgu (eşleme veya gerekçe) için kullanılır.\n\n## Sınırlılıklar\n\n- Çalışmaların çoğu futbol ve atletizmden; basketbola aktarım varsayım."
   },
   {
+    "id": "davis-2021",
+    "title": "Evaluation of Omega-3 Status in Professional Basketball Players",
+    "authors": [
+      "Davis JK",
+      "Freese EC",
+      "Wolfe AS",
+      "Basham SA",
+      "Stein KM"
+    ],
+    "year": 2021,
+    "type": "cross-sectional",
+    "doi": "10.1519/JSC.0000000000004023",
+    "pmid": "34143763",
+    "journal": "Journal of Strength and Conditioning Research",
+    "population": "119 profesyonel basketbolcu, sezon öncesi sağlık taraması; kurutulmuş kan lekesiyle omega-3 indeksi",
+    "summary": "## Ne söylüyor (kendi cümlelerimizle)\n\n- Profesyonel basketbolcularda kandaki omega-3 düzeyi (omega-3 indeksi: kırmızı kan hücresi zarındaki EPA + DHA oranı) ortalama %5 civarında; oyuncuların çoğu %8 hedefinin altında.\n- Oyuncuların yaklaşık üçte biri hiç balık yemiyor, üçte ikiye yakını haftada iki porsiyondan az yiyor.\n- Omega-3 takviyesi kullanan oyuncu çok az; kullananların dozu ve sıklığı çok farklı.\n- Haftalık balık tüketimi arttıkça omega-3 indeksi de artıyor (orta düzeyde ilişki).\n\n## Uygulamada kullanılan sayılar\n\n| Değer | Birim | Bağlam / koşul |\n|---|---|---|\n| 5,02 ± 1,19 | % | Ortalama omega-3 indeksi, 119 profesyonel basketbolcu (yalnız özetten) |\n| 2,84-9,76 | % | Omega-3 indeksi aralığı (yalnız özetten) |\n| 31 | % | Haftada hiç balık yemeyen oyuncu oranı (yalnız özetten) |\n| 12 / 119 | oyuncu | Omega-3 takviyesi kullanan oyuncu (yalnız özetten) |\n| 0,58 | r | Omega-3 indeksi ile haftalık balık tüketimi arasındaki korelasyon (yalnız özetten) |\n\n## Sınırlılıklar\n\n- Kesitsel; takviyenin etkisini değil durumu gösteriyor.\n- Ligin adı özette belirtilmiyor (\"profesyonel\"); yazarlar bir spor içeceği markasının araştırma enstitüsünde (Gatorade Sports Science Institute, PubMed adres bilgisi) çalışıyor; çıkar çatışması tam metinde kontrol edilemedi.\n- Beslenme bilgisi öz bildirime dayanıyor.\n- %8 hedefi kalp sağlığı literatüründen geliyor; sporcu performansı için doğrulanmış bir eşik değil.\n- Yalnız özet okundu (tam metin açık erişimde değil)."
+  },
+  {
     "id": "davis-2022",
     "title": "In-Season Nutrition Strategies and Recovery Modalities to Enhance Recovery for Basketball Players: A Narrative Review",
     "authors": [
@@ -912,6 +1299,24 @@ export const kbSources: readonly KbSource[] = [
     "summary": "## Ne söylüyor (kendi cümlelerimizle)\n\n- Giyilebilir cihazla ölçülen HRV doğal döngüde döngü başında daha yüksek, sonuna doğru daha düşük; zaman alanı ölçülerinde fark yaklaşık %3-9.\n- Hormonal korunma kullananlarda HRV daha düşük, özellikle döngünün sonunda.\n- Menopozdan sonra ve yaşla HRV düşme eğiliminde.\n- Yazarlar bu farkların kadın kullanıcıya HRV gösterilirken hesaba katılmasını öneriyor.\n\n## Uygulamada kullanılan sayılar\n\n| Değer | Birim | Bağlam / koşul |\n|---|---|---|\n| %3-9 | HRV farkı | Döngü başı ile sonu arasında, giyilebilir cihaz; notun \"olabilir\" diliyle yazılmasının dayanağı (`dongu-notu`) |\n\n## Sınırlılıklar\n\n- Evre tanımları çalışmalar arasında farklı; nicel birleştirme (meta-analiz) yapılamadı. Kanıt kalitesi orta.\n- Yaşayan derleme: sonraki sürümlerde bulgular değişebilir.\n- Sayılar özetten ve tam metinden (açık: PMC13198475)."
   },
   {
+    "id": "demay-2024",
+    "title": "Vitamin D for the Prevention of Disease: An Endocrine Society Clinical Practice Guideline",
+    "authors": [
+      "Demay MB",
+      "Pittas AG",
+      "Bikle DD",
+      "Diab DL",
+      "Kiely ME"
+    ],
+    "year": 2024,
+    "type": "consensus",
+    "doi": "10.1210/clinem/dgae290",
+    "pmid": "38828931",
+    "journal": "The Journal of Clinical Endocrinology & Metabolism",
+    "population": "Belirlenmiş bir D vitamini tedavi veya test endikasyonu olmayan genel nüfus; sporcuya özgü değil",
+    "summary": "## Ne söylüyor (kendi cümlelerimizle)\n\n- 75 yaş altı sağlıklı yetişkinlerde, önerilen günlük alımın (DRI) üstünde ve test yapılmadan verilen D takviyesi hastalık önleme amacıyla önerilmiyor.\n- Genel nüfusta ve obezite veya koyu ten gibi gruplarda rutin 25(OH)D testi önerilmiyor; hastalık önleme için hedef kan düzeyi kanıtla tanımlanamadı.\n- Takviye gereken 50 yaş üstü kişilerde aralıklı yüksek doz yerine günlük kullanım öneriliyor.\n- Kılavuz, tedavi veya test endikasyonu olan kişileri (ör. kemik hastalığı) kapsamıyor.\n\n## Uygulamada kullanılan sayılar\n\n| Değer | Birim | Bağlam / koşul |\n|---|---|---|\n| 75 | yaş | Bu yaşın altındaki sağlıklı yetişkinlerde DRI üstü ampirik takviye önerilmiyor |\n\n## Sınırlılıklar\n\n- Sporcular ayrı bir grup olarak ele alınmadı; yoğun antrenman, kapalı salon ve kış koşulları için özel öneri yok.\n- Öneriler GRADE ile \"öneri (suggest)\" düzeyinde, yani koşullu.\n- PubMed'de 2025 yılına ait iki erratum kaydı var; özetteki öneriler değişmemiş görünüyor.\n- Yalnız özet okundu (PubMed özeti)."
+  },
+  {
     "id": "deng-2025",
     "title": "Coenzyme Q10 supplementation increases blood concentrations but shows limited and inconsistent effects on exercise performance: a systematic review and meta-analysis",
     "authors": [
@@ -929,6 +1334,59 @@ export const kbSources: readonly KbSource[] = [
     "journal": "British Journal of Nutrition",
     "population": "Sağlıklı yetişkinler; 24 randomize plasebo kontrollü çalışma (antrenmanlı ve antrenmansız)",
     "summary": "## Ne söylüyor (kendi cümlelerimizle)\n\n- CoQ10 takviyesi kandaki CoQ10 düzeyini güvenilir biçimde yükseltiyor.\n- Performans etkisi küçük ve tutarsız: kronik kullanımda görülen küçük fayda, aykırı çalışmalar çıkarılınca sağlamlığını yitiriyor; akut kullanımda fayda yok.\n- Anaerobik güç ve kuvvette belirgin değişiklik yok; öznel yorgunlukta azalma işareti var.\n- Doza veya süreye bağlı tutarlı bir ilişki bulunamadı; kanıt kesinliği çok düşük ile düşük arası.\n\n## Uygulamada kullanılan sayılar\n\nDoğrudan sayı alınmadı. Dayanak: özet doz aralığı veya etki büyüklüğü vermiyor; koç bu kaynağı \"performans etkisi kanıtlanmadı\" yorumu için kullanır.\n\n## Sınırlılıklar\n\n- Çalışmalar arasında heterojenlik yüksek; yanlılık riski orta ile yüksek arası.\n- Sporcu alt grubundaki fayda kararsız.\n- Yalnız özet okundu (PubMed özeti)."
+  },
+  {
+    "id": "derozas-2025",
+    "title": "l-Carnitine and Alpha-Lipoic Acid Fail to Improve Anaerobic and Aerobic Performance in Trained Cyclists Despite a Reduction in Blood Lactate Concentration",
+    "authors": [
+      "de Rozas A",
+      "Pérez-Díaz JJ",
+      "Muros JJ",
+      "Sánchez-Muñoz C",
+      "Rufían-Henares JÁ"
+    ],
+    "year": 2025,
+    "type": "rct",
+    "doi": "10.3390/nu17132227",
+    "pmid": "40647331",
+    "journal": "Nutrients",
+    "population": "Antrenmanlı erkek bisikletçiler, n=41 (19 takviye, 22 plasebo), yaş 36 ± 12; çift kör",
+    "summary": "## Ne söylüyor (kendi cümlelerimizle)\n\n- Dört hafta asetil-L-karnitin ve ALA birlikte, maksimal aerobik gücü, Wingate tepe gücünü, sıçramayı (CMJ) ve yorgunluk ölçütlerini plasebodan farklı değiştirmedi.\n- Takviye grubunda ikinci Wingate testinden sonra kan laktatı biraz daha düşüktü, ama bu performansa yansımadı.\n- Yazarlar karışımı ergojenik bulmuyor.\n\n## Uygulamada kullanılan sayılar\n\n| Değer | Birim | Bağlam / koşul |\n|---|---|---|\n| 300 | mg/gün | Karışımdaki ALA dozu (1200 mg/gün asetil-L-karnitin, B1 ve B12 ile birlikte), 4 hafta |\n| 41 | kişi | Örneklem |\n\n## Sınırlılıklar\n\n- Karma ürün; etki ALA'ya ayrı ayrı bağlanamaz.\n- Popülasyon orta yaşlı dayanıklılık sporcuları; takım sporu yok.\n- Kamu fonlu; yazarlar çıkar çatışması bildirmiyor (tam metin).\n- Tam metin okundu (PMC12252364)."
+  },
+  {
+    "id": "deruisseau-2002",
+    "title": "Sweat Iron and Zinc Losses during Prolonged Exercise",
+    "authors": [
+      "DeRuisseau KC",
+      "Cheuvront SN",
+      "Haymes EM",
+      "Sharp RG"
+    ],
+    "year": 2002,
+    "type": "cohort",
+    "doi": "10.1123/ijsnem.12.4.428",
+    "pmid": "12500986",
+    "journal": "International Journal of Sport Nutrition and Exercise Metabolism",
+    "population": "9 erkek ve 9 kadın rekreasyonel bisikletçi; ılıman ortamda (23 °C) 2 saat orta şiddette bisiklet",
+    "summary": "## Ne söylüyor (kendi cümlelerimizle)\n\n- İki saatlik egzersiz boyunca terdeki demir ve çinko ölçüldü.\n- Terdeki çinko konsantrasyonu egzersiz sürdükçe azaldı; kadın ve erkek arasında fark yoktu.\n- Besinle alınan çinko terdeki çinkoyla ilişkili değildi.\n- İki saatte terle kaybedilen çinko, önerilen günlük alımın küçük bir kısmıydı.\n\n## Uygulamada kullanılan sayılar\n\n| Değer | Birim | Bağlam / koşul |\n|---|---|---|\n| 9 / 8 | % (önerilen günlük alımın) | 2 saatte terle çinko kaybı: erkek / kadın (yalnız özetten) |\n| 2 | saat | Egzersiz süresi |\n| 18 | kişi | Katılımcı sayısı |\n\n## Sınırlılıklar\n\n- Ilıman ortam ve orta şiddet; sıcakta ve maç temposunda kayıp farklı olabilir.\n- Elit sporcu değil, küçük örneklem.\n- Yalnız özet okundu (tam metin kapalı)."
+  },
+  {
+    "id": "diederichsen-2022",
+    "title": "Vitamin K2 and D in Patients With Aortic Valve Calcification: A Randomized Double-Blinded Clinical Trial",
+    "authors": [
+      "Diederichsen ACP",
+      "Lindholt JS",
+      "Möller S",
+      "Øvrehus KA",
+      "Auscher S"
+    ],
+    "year": 2022,
+    "type": "rct",
+    "doi": "10.1161/CIRCULATIONAHA.121.057008",
+    "pmid": "35465686",
+    "journal": "Circulation",
+    "population": "Aort kapağında kireçlenme (AVC skoru 300 AU üstü) olan toplumdan erkekler, n=365, ortalama yaş 71, 24 ay",
+    "summary": "## Ne söylüyor (kendi cümlelerimizle)\n\n- Günlük MK-7 ile D vitamini birlikte 2 yıl kullanıldığında aort kapağı kireçlenmesinin ilerlemesi plaseboya göre değişmedi.\n- Aort ve koroner arter kireçlenmesi, kapak ameliyatı, ölüm ve kalp-damar olayları da farklı değildi.\n- K vitamini durumunu gösteren kan belirteci (dp-ucMGP) belirgin düştü; yani belirteç değişti ama klinik sonuç değişmedi.\n\n## Uygulamada kullanılan sayılar\n\n| Değer | Birim | Bağlam / koşul |\n|---|---|---|\n| 365 | kişi | Randomize edilen erkek |\n| 720 / 25 | µg/gün | MK-7 ve D vitamini dozu, 24 ay |\n| -212 / 45 | pmol/L | dp-ucMGP değişimi: MK-7 + D / plasebo |\n\n## Sınırlılıklar\n\n- Yaşlı ve kapak kireçlenmesi olan erkekler; genç sporcuya aktarılamaz.\n- Takviye grubu hem K2 hem D aldı; K2'nin ayrı etkisi test edilmedi.\n- PMC'de açık (PMC9047644) ama tam metin bu oturumda indirilemedi.\n- Yalnız özet okundu (PubMed özeti)."
   },
   {
     "id": "ding-2025",
@@ -1061,6 +1519,23 @@ export const kbSources: readonly KbSource[] = [
     "summary": "## Ne söylüyor (kendi cümlelerimizle)\n\n- BCAA, ağır egzersizden 48 saat sonra kandaki kas hasarı belirteçlerini (CK, LDH, miyoglobin) plaseboya göre küçük-orta düzeyde düşürüyor.\n- Kas ağrısı 24. ve 48. saatlerde plaseboya göre daha az; etki küçükten büyüğe değişen bir aralıkta.\n- Kas performansının toparlanmasında (kuvvet, sıçrama vb.) 24. ve 48. saatte plaseboya göre anlamlı fark yok; yani BCAA toparlanmayı performans açısından hızlandırmıyor.\n- Yazarlar doz ile etki arasında bir ilişki bildiriyor, ancak pratikteki değeri belirsiz.\n\n## Uygulamada kullanılan sayılar\n\n| Değer | Birim | Bağlam / koşul |\n|---|---|---|\n| -0,41 | SMD | Kas hasarı belirteçleri, egzersizden 48 saat sonra, BCAA - plasebo (p<0,05) |\n| -0,28 ile -0,61 | SMD aralığı | Kas ağrısı, 24. saat, BCAA - plasebo |\n| -0,41 ile -0,92 | SMD aralığı | Kas ağrısı, 48. saat, BCAA - plasebo (p<0,01) |\n| 0,08 ile 0,21 | SMD aralığı | Kas performansı, 24-48. saat; anlamlı değil (p>0,05) |\n\n## Sınırlılıklar\n\n- Katılımcıların günlük toplam protein alımı kontrol edilmiyor; yeterli protein alan sporcuda ek yarar bu çalışmadan çıkarılamaz.\n- Özette doz aralığı verilmiyor; uygulamada doz önerisi bu kaynağa dayandırılmaz.\n- Popülasyon ortalama vücut ağırlığı yaklaşık 71 kg olan genç yetişkinler; elit basketbolcuya özgü değil.\n- Biyobelirteç ve ağrı azalması, maç performansına aktarılmış bir yarar anlamına gelmiyor.\n- Yalnız özet okundu (PubMed özeti)."
   },
   {
+    "id": "doma-2022",
+    "title": "The Paradoxical Effect of Creatine Monohydrate on Muscle Damage Markers: A Systematic Review and Meta-Analysis",
+    "authors": [
+      "Doma K",
+      "Ramachandran AK",
+      "Boullosa D",
+      "Connor J"
+    ],
+    "year": 2022,
+    "type": "meta-analysis",
+    "doi": "10.1007/s40279-022-01640-z",
+    "pmid": "35218552",
+    "journal": "Sports Medicine",
+    "population": "23 çalışma; kreatin grubunda 240, plasebo grubunda 229 kişi (ortalama yaş yaklaşık 24, yaklaşık %10 kadın)",
+    "summary": "## Ne söylüyor (kendi cümlelerimizle)\n\n- Tek bir kas hasarı yaratan seanstan sonra kreatin alanlarda dolaylı kas hasarı belirteçleri (kandaki kreatin kinaz, laktat dehidrojenaz, miyoglobin) 48-90 saat içinde daha düşük.\n- Haftalarca antrenmanla birlikte kreatin kullanıldığında ise son seanstan 24 saat sonra bu belirteçler kreatin grubunda daha yüksek; yani etki uzun kullanımda tersine dönüyor.\n- İnflamasyon, oksidatif stres ve kas ağrısında (DOMS) gruplar arasındaki farklar anlamlı değil.\n- Yazarlar bunu \"paradoks\" olarak adlandırıyor; uzun kullanımdaki yüksek hasar belirtecinin antrenman uyumunu mu gösterdiği yoksa ek yük mü olduğu bilinmiyor.\n\n## Uygulamada kullanılan sayılar\n\n| Değer | Birim | Bağlam / koşul |\n|---|---|---|\n| 23 | çalışma | Analize giren çalışma sayısı |\n| -1,09 | SMD | Kas hasarı belirteçleri, tek seans sonrası 48-90 saat (kreatinde daha düşük, anlamlı) |\n| 0,95 | SMD | Kas hasarı belirteçleri, haftalarca antrenmanla kullanımda son seanstan 24 saat sonra (kreatinde daha yüksek, anlamlı) |\n| 48-90 | saat | Tek seans sonrası düşüşün görüldüğü zaman aralığı |\n\n## Sınırlılıklar\n\n- Kas hasarı belirteçleri dolaylı ölçümler; performans dönüşüyle birebir örtüşmüyor.\n- Çalışmalar küçük, protokoller farklı; heterojenlik yüksek (I² %67-83).\n- Takım sporu maçına özgü değil; laboratuvar ortamında hasar yaratan egzersizler.\n- Yazarlarda çıkar çatışması yok.\n- Tam metin okundu (PMC9213373)."
+  },
+  {
     "id": "drummond-2023",
     "title": "Is melatonin as an ergogenic hormone a myth? a systematic review and meta-analysis",
     "authors": [
@@ -1118,6 +1593,23 @@ export const kbSources: readonly KbSource[] = [
     "summary": "## Ne söylüyor (kendi cümlelerimizle)\n\n- Giyilebilir cihazla ölçülen HRV'ye göre ayarlanan antrenman, sabit programa göre submaksimal fizyolojik göstergelerde orta düzeyde daha iyi sonuç verdi.\n- Performans ve VO2peak üzerindeki fark küçük ve anlamlı değil; HRV yönlendirmesinde performansta yanıt vermeyen kişi sayısı daha az.\n- HRV grubunda genellikle daha az orta ve yüksek yoğunluklu seans yapıldı.\n\n## Uygulamada kullanılan sayılar\n\n| Değer | Birim | Bağlam / koşul |\n|---|---|---|\n| Giyilebilir cihaz HRV'si karar için kullanılabilir | ilke | Bileklik ölçümüyle bant yaklaşımı; etki küçük, arayüz kesinlik iddia etmez |\n\n## Sınırlılıklar\n\n- Dayanıklılık sporcuları, az sayıda çalışma, farklı protokoller.\n- Yalnız özet okundu."
   },
   {
+    "id": "dutra-2020",
+    "title": "The Effects of Strength Training Combined with Vitamin C and E Supplementation on Skeletal Muscle Mass and Strength: A Systematic Review and Meta-Analysis",
+    "authors": [
+      "Dutra MT",
+      "Martins WR",
+      "Ribeiro ALA",
+      "Bottaro M"
+    ],
+    "year": 2020,
+    "type": "meta-analysis",
+    "doi": "10.1155/2020/3505209",
+    "pmid": "31970196",
+    "journal": "Journal of Sports Medicine",
+    "population": "En az 4 hafta kuvvet antrenmanı yapan genç ve yaşlı yetişkinler; 7 plasebo kontrollü çalışma, kuvvet meta-analizi 3 çalışma; sporcu yok",
+    "summary": "## Ne söylüyor (kendi cümlelerimizle)\n\n- Kuvvet antrenmanıyla birlikte yüksek doz C ve E vitamini, kuvvet artışını plaseboya göre değiştirmedi.\n- Takviye kas büyümesini artırmadı; yaşlı erkeklerde yapılan bir çalışmada kas kalınlığı ve bacak yağsız kütlesi artışı takviye grubunda daha küçüktü.\n- Gençlerdeki iki çalışmada kas kütlesi artışı iki grupta benzerdi; bazı kuvvet ölçümlerinde artış plasebo grubunda daha fazlaydı.\n- Yazarlar bu takviyenin kas büyümesini desteklemediğini ve zamanla azaltabileceğini söylüyor.\n\n## Uygulamada kullanılan sayılar\n\n| Değer | Birim | Bağlam / koşul |\n|---|---|---|\n| 1000 | mg/gün C vitamini | Çalışmaların çoğunda kullanılan doz (tam metin, Tablo 1) |\n| 235-600 | mg/gün E vitamini | Çalışmalarda kullanılan doz aralığı (bir çalışmada 400 IU; tam metin, Tablo 1) |\n| +3,4 / +1,9 | mm | Yaşlı erkeklerde 12 haftada rektus femoris kalınlık artışı: plasebo / C + E (tam metin, Bjørnsen çalışması) |\n\n## Sınırlılıklar\n\n- Az sayıda ve küçük çalışma; kuvvet meta-analizi yalnız 3 çalışma.\n- Hipertrofiyi azaltan en net bulgu sedanter yaşlı erkeklerden; gençlerde kas kütlesi farkı yok.\n- Sporcu veya takım sporu popülasyonu yok.\n- Kamu fonlu; yazarlar çıkar çatışması bildirmiyor (tam metin).\n- Tam metin okundu (PMC6973181)."
+  },
+  {
     "id": "dutta-2026",
     "title": "Zinc-Induced Hematologic Toxicities: A Systematic Review of Descriptive Studies",
     "authors": [
@@ -1169,6 +1661,45 @@ export const kbSources: readonly KbSource[] = [
     "summary": "## Ne söylüyor (kendi cümlelerimizle)\n\n- Veriler EPA, DHA ve DPA için (tek tek ya da birlikte) resmi bir üst sınır (UL) koymaya yetmiyor.\n- Uzun süreli takviyede birlikte alınan EPA+DHA yaklaşık 5 g/gün'e kadar kendiliğinden kanama riskini artırmıyor; ürünün oksidasyona karşı dayanıklı olması şartı var.\n- Yetişkinlerde 5 g/gün'e kadar EPA+DHA ve tek başına 1,8 g/gün'e kadar EPA güvenlik kaygısı doğurmuyor; tek başına DHA için bu düzey yaklaşık 1 g/gün.\n- Yüksek dozlarda LDL kolesterolde küçük bir artış görülüyor.\n\n## Uygulamada kullanılan sayılar\n\n| Değer | Birim | Bağlam / koşul |\n|---|---|---|\n| 5 | g/gün EPA+DHA | Yetişkinlerde güvenlik kaygısı doğurmayan üst düzey (resmi UL değil) |\n| 1,8 | g/gün EPA | Tek başına EPA için güvenlik kaygısı doğurmayan düzey |\n| ~1 | g/gün DHA | Tek başına DHA için güvenlik kaygısı doğurmayan düzey (genel nüfus) |\n| 2-6 | g/gün EPA+DHA | Bu aralıkta LDL kolesterolde yaklaşık %3 artış |\n| 250-500 | mg/gün EPA+DHA | Kalp-damar sağlığı için Avrupa yetişkin beslenme önerisi |\n\n## Sınırlılıklar\n\n- 2012 tarihli; tek başına DHA için güvenli düzey 2026'da yeniden değerlendirildi ve 1 g/gün korundu (EFSA 2026, ayrı kaynak).\n- Bu sayılar resmi bir UL değil, \"güvenlik kaygısı yok\" düzeyi; sporculara özgü veri yok.\n- PubMed'de dizinli değil; özet Crossref kaydından okundu.\n- Yalnız özet okundu (Crossref'teki özet)."
   },
   {
+    "id": "efsa-2014-biotin",
+    "title": "Scientific Opinion on Dietary Reference Values for biotin",
+    "authors": [
+      "EFSA NDA Panel"
+    ],
+    "year": 2014,
+    "type": "consensus",
+    "doi": "10.2903/j.efsa.2014.3580",
+    "journal": "EFSA Journal",
+    "population": "Genel nüfus (AB); sporcuya özgü değil",
+    "summary": "## Ne söylüyor (kendi cümlelerimizle)\n\n- Biotin (B7) birkaç karboksilaz enziminin yardımcısıdır; beslenmeye bağlı eksikliği nadirdir.\n- Gereksinim hesaplanamadığından yeterli alım (AI) gözlenen alımlara göre verildi.\n- SCF üst sınır türetemedi; gözlenen alım düzeylerinin genel nüfus için risk oluşturmadığını belirtti.\n\n## Uygulamada kullanılan sayılar\n\n| Değer | Birim | Bağlam / koşul |\n|---|---|---|\n| 40 | µg/gün | Yetişkin yeterli alım (AI) |\n\n## Sınırlılıklar\n\n- Üst sınırın olmaması veri eksikliğinden; yüksek dozun laboratuvar testlerini bozması bu görüşün konusu değil (li-2017, li-2020).\n- Sporcuya özgü değil.\n- Tam metin okundu (EFSA Journal PDF, EFSA sitesinin arşiv kopyası; PubMed'de dizinli değil)."
+  },
+  {
+    "id": "efsa-2014-niasin",
+    "title": "Scientific Opinion on Dietary Reference Values for niacin",
+    "authors": [
+      "EFSA NDA Panel"
+    ],
+    "year": 2014,
+    "type": "consensus",
+    "doi": "10.2903/j.efsa.2014.3759",
+    "journal": "EFSA Journal",
+    "population": "Genel nüfus (AB); sporcuya özgü değil",
+    "summary": "## Ne söylüyor (kendi cümlelerimizle)\n\n- Niasin, nikotinik asit ve nikotinamid için ortak addır; vücut bir kısmını triptofan amino asidinden üretir.\n- AB'de iki ayrı üst sınır var (SCF 2002, bu görüşte aktarılıyor): serbest nikotinik asit ve nikotinamid için ayrı değerler; gebelik ve emzirmede veri yetersiz olduğundan uygulanmıyor.\n- Nikotinik asit sınırı, düşük dozda görülen ara sıra yüz kızarması (flushing) bulgusuna 3 kat güvenlik payı uygulanarak türetildi.\n- Nikotinamid sınırı, diyabet hastalarında yan etki görülmeyen düzeye 2 kat güvenlik payı uygulanarak türetildi.\n\n## Uygulamada kullanılan sayılar\n\n| Değer | Birim | Bağlam / koşul |\n|---|---|---|\n| 10 | mg/gün | Yetişkin serbest nikotinik asit UL (SCF 2002) |\n| 900 | mg/gün | Yetişkin nikotinamid UL (SCF 2002) |\n| 30 | mg/gün | Ara sıra flushing görülen nikotinik asit alımı (nikotinik asit UL'sinin dayanağı) |\n| 25 | mg/kg/gün | Nikotinamid için diyabet hastalarında yan etki görülmeyen düzey (NOAEL) |\n\n## Sınırlılıklar\n\n- Üst sınırlar bu görüşte türetilmedi; SCF 2002 görüşünden aktarılıyor (SCF görüşünün DOI'si yok).\n- Metin \"serbest nikotinik asit\" diyor; sınırın besindeki niasini kapsamadığı açıkça yazılmamış. Katalogda kapsam \"takviye\" olarak kullanılır (IOM de sentetik formlarla sınırlıyor, iom-1998).\n- Sporcuya özgü değil.\n- Tam metin okundu (EFSA Journal PDF, Wiley sayfasının arşiv kopyası; PubMed'de dizinli değil)."
+  },
+  {
+    "id": "efsa-2014-pantotenik",
+    "title": "Scientific Opinion on Dietary Reference Values for pantothenic acid",
+    "authors": [
+      "EFSA NDA Panel"
+    ],
+    "year": 2014,
+    "type": "consensus",
+    "doi": "10.2903/j.efsa.2014.3581",
+    "journal": "EFSA Journal",
+    "population": "Genel nüfus (AB); sporcuya özgü değil",
+    "summary": "## Ne söylüyor (kendi cümlelerimizle)\n\n- Pantotenik asit (B5) koenzim A'nın yapı taşıdır; besinlerde çok yaygın olduğu için eksikliği nadirdir.\n- Gereksinim hesaplanamadığından yeterli alım (AI) gözlenen alımlara göre verildi.\n- SCF üst sınır türetemedi; toksisitesi düşük ve günde 2 g'a kadar dozların kullanıldığı klinik çalışmalar genel nüfus için risk göstermedi.\n\n## Uygulamada kullanılan sayılar\n\n| Değer | Birim | Bağlam / koşul |\n|---|---|---|\n| 5 | mg/gün | Yetişkin yeterli alım (AI) |\n| 2 | g/gün | Risk görülmeyen klinik çalışmalarda kullanılan en yüksek doz (SCF 2002, bu görüşte aktarılıyor) |\n\n## Sınırlılıklar\n\n- Üst sınırın olmaması veri eksikliğinden.\n- Sporcuya özgü değil.\n- Tam metin okundu (EFSA Journal PDF, EFSA sitesinin arşiv kopyası; PubMed'de dizinli değil)."
+  },
+  {
     "id": "efsa-2014-zn",
     "title": "Scientific Opinion on Dietary Reference Values for zinc",
     "authors": [
@@ -1181,6 +1712,20 @@ export const kbSources: readonly KbSource[] = [
     "journal": "EFSA Journal",
     "population": "Genel nüfus; yetişkin referans ağırlığı erkekte 68,1 kg, kadında 58,5 kg; sporcuya özgü değil",
     "summary": "## Ne söylüyor (kendi cümlelerimizle)\n\n- EFSA, çinko gereksinimini dışkıyla kaybedilen çinkoya dayanarak hesapladı ve beslenmedeki fitatın emilimi azaltıcı etkisini hesaba kattı.\n- Bu yüzden önerilen alım tek bir sayı değil; günlük fitat alımına göre değişen bir aralık.\n- Yetişkinde gereksinim vücut ağırlığıyla ilişkili; ağırlığa göre düzeltildiğinde cinsiyet farkı kalmıyor.\n\n## Uygulamada kullanılan sayılar\n\n| Değer | Birim | Bağlam / koşul |\n|---|---|---|\n| 9,4-16,3 | mg/gün | Yetişkin erkek önerilen alımı (PRI); fitat alımı 300-1200 mg/gün aralığına göre |\n| 7,5-12,7 | mg/gün | Yetişkin erkek ortalama gereksinimi (AR); aynı fitat aralığına göre |\n\n## Sınırlılıklar\n\n- Üst sınır bu görüşün konusu değil (özette yok); üst sınır için schoofs-2024 ikincil aktarımı kullanılır.\n- Sporcunun ter ve antrenman kayıpları ayrıca ele alınmıyor.\n- Yalnız özet okundu (PubMed özeti; PMC13136992 yalnız PDF, indirilemedi)."
+  },
+  {
+    "id": "efsa-2015-b12",
+    "title": "Scientific Opinion on Dietary Reference Values for cobalamin (vitamin B12)",
+    "authors": [
+      "EFSA NDA Panel"
+    ],
+    "year": 2015,
+    "type": "consensus",
+    "doi": "10.2903/j.efsa.2015.4150",
+    "pmid": "42109795",
+    "journal": "EFSA Journal",
+    "population": "Genel nüfus (AB); sporcuya özgü değil",
+    "summary": "## Ne söylüyor (kendi cümlelerimizle)\n\n- B12 için yetişkin yeterli alımı (AI), birkaç kan belirtecinin normal aralıkta kaldığı alım düzeyine göre verildi.\n- Sağlıklı kişide besinden ya da takviyeden fazla B12 ile ilişkili yan etki bulunmadı; bu yüzden üst sınır türetilemedi (SCF 2000).\n- Emilimi bozuk hastalarda uzun süre yüksek doz oral ya da iğne ile B12 kullanımında yan etki görülmedi.\n- Bağırsaktaki özel taşıyıcı sistem doyunca B12 yalnız pasif yolla ve çok az emilir.\n\n## Uygulamada kullanılan sayılar\n\n| Değer | Birim | Bağlam / koşul |\n|---|---|---|\n| 4 | µg/gün | Yetişkin yeterli alım (AI) |\n| 1-5 | mg/gün | Emilimi bozuk hastalarda uzun süre yan etkisiz kullanılan dozlar |\n| 1-2 | % | Taşıyıcı sistem doyduğunda yüksek oral dozdan pasif emilen pay |\n\n## Sınırlılıklar\n\n- Üst sınırın olmaması yan etki bulunamamasından; çok yüksek dozların uzun süreli etkisi sağlıklı kişide sistematik incelenmemiş.\n- Sporcuya özgü değil.\n- Tam metin okundu (EFSA Journal PDF, Wiley sayfasının arşiv kopyası; PMC13151598 kaydı da var)."
   },
   {
     "id": "efsa-2015-mg",
@@ -1197,6 +1742,20 @@ export const kbSources: readonly KbSource[] = [
     "summary": "## Ne söylüyor (kendi cümlelerimizle)\n\n- EFSA, magnezyum için ortalama gereksinim belirleyemedi; sağlıklı nüfusun gözlenen alımlarına dayanan yeterli alım (AI) değerleri koydu.\n- Yetişkin erkek ve kadın için ayrı yeterli alım değeri var; gebelik ve emzirmede ek ihtiyaç kanıtı bulunmadı.\n\n## Uygulamada kullanılan sayılar\n\n| Değer | Birim | Bağlam / koşul |\n|---|---|---|\n| 350 | mg/gün | Yetişkin erkek yeterli alımı (toplam alım hedefi, üst sınır değil) |\n| 300 | mg/gün | Yetişkin kadın yeterli alımı |\n\n## Sınırlılıklar\n\n- Değerler gözlenen alıma dayanıyor; sporcu ihtiyacını özel olarak ele almıyor.\n- Üst sınır bu görüşün konusu değil (üst sınır için efsa-2024-mg).\n- Yalnız özet okundu (PubMed özeti; PMC13151575 yalnız PDF, indirilemedi)."
   },
   {
+    "id": "efsa-2016-tiamin",
+    "title": "Dietary reference values for thiamin",
+    "authors": [
+      "EFSA NDA Panel"
+    ],
+    "year": 2016,
+    "type": "consensus",
+    "doi": "10.2903/j.efsa.2016.4653",
+    "pmid": "42006014",
+    "journal": "EFSA Journal",
+    "population": "Genel nüfus (AB); sporcuya özgü değil",
+    "summary": "## Ne söylüyor (kendi cümlelerimizle)\n\n- Tiamin (B1) gereksinimi enerji alımına bağlı olarak verilir.\n- SCF, ağızdan yüksek tiamin alımının yan etkilerine dair insan verisi kısıtlı ve doz-yanıt çalışması olmadığı için üst sınır (UL) belirleyemedi.\n- Tiamin emilimi günde 5 mg'ın üzerinde azalır; emilen fazla tiamin idrarla atılır.\n\n## Uygulamada kullanılan sayılar\n\n| Değer | Birim | Bağlam / koşul |\n|---|---|---|\n| 5 | mg/gün | Bu alımın üzerinde tiamin emilimi azalır |\n\n## Sınırlılıklar\n\n- Üst sınırın olmaması veri eksikliğinden; yüksek dozun güvenli olduğu kanıtlanmış değil (iom-1998 ile birlikte okunmalı).\n- Sporcuya özgü değil.\n- Tam metin okundu (PMC13088889)."
+  },
+  {
     "id": "efsa-2017-k",
     "title": "Dietary reference values for vitamin K",
     "authors": [
@@ -1209,6 +1768,52 @@ export const kbSources: readonly KbSource[] = [
     "journal": "EFSA Journal",
     "population": "Genel nüfus (tüm yaş ve cinsiyet grupları); sporcuya özgü değil",
     "summary": "## Ne söylüyor (kendi cümlelerimizle)\n\n- EFSA, K vitamini için ortalama gereksinim belirleyemedi; yalnız yeterli alım (AI) değeri koydu.\n- Menakinonlar (K2) hakkındaki kanıt yetersiz bulunduğu için yeterli alım yalnız filokinon (K1) için tanımlandı.\n- K vitamini için bir üst alım sınırı (UL) yok; SCF uygun kanıt bulamamıştı ve bu görüş UL'yi yeniden ele almadı (tam metin).\n\n## Uygulamada kullanılan sayılar\n\n| Değer | Birim | Bağlam / koşul |\n|---|---|---|\n| 1 | µg/kg vücut ağırlığı/gün | Filokinon yeterli alımı (tüm gruplar) |\n| 70 | µg/gün | Yetişkin filokinon yeterli alımı |\n\n## Sınırlılıklar\n\n- K2 için referans değer yok; K2 dozları bu değerle kıyaslanamaz.\n- UL olmaması \"yüksek doz güvenli\" demek değildir; yalnız kanıt yetersizliğini gösterir.\n- Tam metin okundu (PMC7010012)."
+  },
+  {
+    "id": "efsa-2017-riboflavin",
+    "title": "Dietary Reference Values for riboflavin",
+    "authors": [
+      "EFSA NDA Panel"
+    ],
+    "year": 2017,
+    "type": "consensus",
+    "doi": "10.2903/j.efsa.2017.4919",
+    "pmid": "32625611",
+    "journal": "EFSA Journal",
+    "population": "Genel nüfus (AB); sporcuya özgü değil",
+    "summary": "## Ne söylüyor (kendi cümlelerimizle)\n\n- Riboflavin (B2) için resmi üst sınır yok.\n- SCF, yüksek riboflavin alımının yan etkisine dair klinik kanıt yeterli olmadığı için üst sınır türetemedi.\n- Besinden ya da takviyeden yüksek riboflavin alımıyla bildirilmiş yan etki yok.\n\n## Uygulamada kullanılan sayılar\n\nDoğrudan sayı alınmadı. Kaynak \"riboflavin için üst sınır konamadı\" ifadesinin dayanağıdır.\n\n## Sınırlılıklar\n\n- Üst sınırın olmaması veri eksikliğinden (iom-1998 ile birlikte okunmalı).\n- Sporcuya özgü değil.\n- Tam metin okundu (PMC7010026)."
+  },
+  {
+    "id": "efsa-2021-ala",
+    "title": "Scientific opinion on the relationship between intake of alpha-lipoic acid (thioctic acid) and the risk of insulin autoimmune syndrome",
+    "authors": [
+      "EFSA NDA Panel",
+      "Turck D",
+      "Castenmiller J",
+      "de Henauw S",
+      "Hirsch-Ernst KI"
+    ],
+    "year": 2021,
+    "type": "consensus",
+    "doi": "10.2903/j.efsa.2021.6577",
+    "pmid": "34122657",
+    "journal": "EFSA Journal",
+    "population": "Genel nüfus; literatürdeki 49 vaka raporunun ve ilgili verinin değerlendirmesi (Avrupa Komisyonu talebiyle); sporcuya özgü değil",
+    "summary": "## Ne söylüyor (kendi cümlelerimizle)\n\n- Takviye olarak alınan alfa lipoik asit (ALA), belirli doku tipi genlerini (HLA-DRB1*04:06, *04:03) taşıyan kişilerde insülin otoimmün sendromu riskini artırıyor. Bu sendromda vücut insüline karşı antikor üretir ve tekrarlayan, bazen bayılmaya varan kan şekeri düşmeleri olur.\n- Yatkın kişiler genetik test yapılmadan belirlenemiyor.\n- İncelenen bütün vakalarda ALA bırakıldıktan sonra sendrom haftalar ile aylar içinde düzeldi.\n- Sendromun görülmeyeceği bir doz eşiği belirlenemiyor; eşik kişiden kişiye değişiyor olabilir. Besinlerdeki doğal ALA ile ilişkili vaka yok.\n- Sendrom nadir; Avrupa'da Japonya'dakinden (2017-2018'de 100.000 kişide yaklaşık 0,017) daha seyrek olduğu düşünülüyor.\n\n## Uygulamada kullanılan sayılar\n\n| Değer | Birim | Bağlam / koşul |\n|---|---|---|\n| 49 | vaka | Literatürdeki ALA ile ilişkili insülin otoimmün sendromu vakası; 20'si Avrupa'da (tam metin) |\n| 7-120 | gün | ALA başlangıcından belirtilere kadar geçen süre; doz ile süre arasında ilişki yok (tam metin) |\n| yok | — | Güvenli doz eşiği belirlenemedi; resmi üst sınır yok |\n\n## Sınırlılıklar\n\n- Görev yalnız insülin otoimmün sendromu riskiyle sınırlı; ALA'nın öteki olası yan etkileri değerlendirilmedi.\n- Kanıt vaka raporlarına dayanıyor; sıklık kesin hesaplanamıyor ve tanı konmamış vakalar olabilir.\n- Tam metinde Danimarka DTU'nun sıçan verisinden hesapladığı 42 mg/gün \"üst güvenli alım\" alıntılanıyor; bu EFSA'nın kendi değeri değil ve EFSA eşik belirlenemez diyor. Uygulamada üst sınır olarak kullanılmaz.\n- Tam metin okundu (PMC8173454)."
+  },
+  {
+    "id": "efsa-2022-zn",
+    "title": "Safety of zinc l‐carnosine as a Novel food pursuant to Regulation (EU) 2015/2283 and the bioavailability of zinc from this source in the context of Directive 2002/46/EC on food supplements",
+    "authors": [
+      "EFSA NDA Panel"
+    ],
+    "year": 2022,
+    "type": "consensus",
+    "doi": "10.2903/j.efsa.2022.7332",
+    "pmid": "35706682",
+    "journal": "EFSA Journal",
+    "population": "Yetişkinler; yeni gıda (novel food) olarak çinko L-karnozinin güvenlik ve biyoyararlanım değerlendirmesi; sporcuya özgü değil",
+    "summary": "## Ne söylüyor (kendi cümlelerimizle)\n\n- EFSA, takviye kaynağı olarak başvurulan çinko L-karnozinin güvenliğini değerlendirdi.\n- Metin, Avrupa Gıda Bilimsel Komitesi'nin (SCF) 2003'te yetişkinler için koyduğu çinko üst sınırını aktarıyor; sınır 14 haftaya kadar süren takviye çalışmalarına dayanıyor ve gebe ile emzikli kadınları da kapsıyor.\n- Ürünün kendisi için sonuç olumsuz: parçacıklı yapısı yeterince tanımlanmadığı için güvenliği kanıtlanmadı ve bu formdan çinkonun biyoyararlanımı belirlenemedi.\n\n## Uygulamada kullanılan sayılar\n\n| Değer | Birim | Bağlam / koşul |\n|---|---|---|\n| 25 | mg/gün | Yetişkin çinko üst sınırı (UL), SCF 2003; gebe ve emzikliler dahil (tam metin) |\n| 14 | hafta | UL'nin dayandığı takviye çalışmalarının en uzun süresi (tam metin) |\n| yaklaşık 25 | mg Zn | Başvurulan günlük en yüksek kullanım (112,5 mg çinko L-karnozin) içindeki çinko (tam metin) |\n\n## Sınırlılıklar\n\n- Görüş çinko L-karnozin hakkında; UL yalnız aktarılıyor, yeniden değerlendirilmiyor.\n- UL'nin \"besin ve takviye toplamı\" kapsamı bu metinde ayrıca yazmıyor; SCF tanımından geliyor.\n- Sporculara özel değil.\n- Tam metin okundu (PMC9186148)."
   },
   {
     "id": "efsa-2023-b6",
@@ -1281,6 +1886,25 @@ export const kbSources: readonly KbSource[] = [
     "summary": "## Ne söylüyor (kendi cümlelerimizle)\n\n- Magnezyum L-treonat takviye kaynağı olarak güvenli bulundu ve magnezyumun bu formdan emildiği kabul edildi.\n- Önerilen en yüksek günlük 3000 mg L-treonat bileşiğinin yalnız yaklaşık 250 mg'ı magnezyumdur; bu da takviye magnezyumu için üst sınıra eşittir. **Üst sınır bileşiğin (tuzun) ağırlığına değil, içindeki elementel magnezyuma uygulanır.**\n- Görüş, SCF'nin 2001'de koyduğu sınırı aktarıyor: dayanak, takviye magnezyumla görülen hafif ishal. Sınır kolay ayrışan tuzlar (klorür, sülfat, aspartat, laktat) ve magnezyum oksit gibi bileşiklerden gelen takviye magnezyumuna uygulanır; besinlerdeki doğal magnezyumu kapsamaz (tam metin).\n- Aynı metin, EFSA 2015 yeterli alım değerlerini de aktarıyor (erkek 350, kadın 300 mg/gün).\n\n## Uygulamada kullanılan sayılar\n\n| Değer | Birim | Bağlam / koşul |\n|---|---|---|\n| 250 | mg elementel Mg/gün | Takviye magnezyumu üst sınırı (UL), yetişkin; besindeki magnezyum dahil değil |\n| 250 | mg/gün | SCF'nin yan etki görülmeyen dozu (NOAEL), belirsizlik faktörü 1 (tam metin) |\n| 3000 mg ≈ 250 | mg Mg | 3000 mg magnezyum L-treonat içindeki elementel magnezyum |\n| 7,5-8,8 | % | Magnezyum L-treonatın magnezyum içeriği (tam metin, üretim partileri) |\n\n## Sınırlılıklar\n\n- Biyoyararlanım yalnız \"bu formdan magnezyum emiliyor\" düzeyinde değerlendirildi; diğer formlarla kıyas yapılmadı.\n- Üst sınır genel nüfus içindir; sporculara özel değil.\n- Tam metin okundu (PMC10934248)."
   },
   {
+    "id": "efsa-2026-dha",
+    "title": "Scientific Opinion on the tolerable upper intake level for supplemental docosahexaenoic acid",
+    "authors": [
+      "EFSA Panel on Nutrition",
+      "Novel Foods and Food Allergens (NDA)",
+      "Turck D",
+      "Bohn T",
+      "Cámara M",
+      "Castenmiller J"
+    ],
+    "year": 2026,
+    "type": "consensus",
+    "doi": "10.2903/j.efsa.2026.9858",
+    "pmid": "41542352",
+    "journal": "EFSA Journal",
+    "population": "Tüm yaş grupları (bebek, çocuk, ergen, yetişkin, gebe ve emziren); en az 8 hafta yalnız DHA (EPA/DHA < 0,3) verilen insan çalışmalarının sistematik derlemesi",
+    "summary": "## Ne söylüyor (kendi cümlelerimizle)\n\n- Tek başına (ya da ağırlıkla) DHA içeren takviyeler için kendiliğinden kanama riski kritik etki olarak seçildi.\n- Doz-yanıt ilişkisini kuracak veri yetersiz olduğu için resmi üst sınır (UL) konamadı.\n- Bunun yerine, yan etki görülmeyen alımlara dayanan güvenli alım düzeyi 2012'deki gibi günde 1 g DHA olarak korundu.\n- Bu düzey her kimyasal form (trigliserit, etil ester, fosfolipid) ve kaynak (balık yağı konsantresi, alg, kril) için geçerli; EPA/DHA oranı 0,3'ün altındaki ürünleri kapsıyor.\n- 2012 görüşündeki EPA + DHA toplamı için 5 g/gün ve tek başına EPA için 1,8 g/gün \"güvenlik kaygısı yok\" değerleri bu görüşte değiştirilmedi (yalnız DHA değerlendirildi).\n\n## Uygulamada kullanılan sayılar\n\n| Değer | Birim | Bağlam / koşul |\n|---|---|---|\n| 1 | g/gün DHA | Yalnız DHA (EPA/DHA < 0,3) için güvenli alım düzeyi; resmi UL değil (tam metin) |\n| 0,3 | EPA/DHA oranı | Bu oranın altındaki ürünler \"yalnız DHA\" sayılır (tam metin) |\n| 8 | hafta | Değerlendirmeye alınan en kısa takviye süresi (tam metin) |\n\n## Sınırlılıklar\n\n- Güvenli alım düzeyi UL değildir; üstünde zarar kanıtlandığı anlamına gelmez, yalnız bu düzeyin üstü için veri yetersizdir.\n- Sporculara özgü değerlendirme yok; Amerikan futbolcularında 2-6 g/gün DHA çalışmaları derlemede yer alıyor ama güvenli düzeyi değiştirmedi.\n- Tam metin okundu (PMC12802091)."
+  },
+  {
     "id": "elliottsale-2020",
     "title": "The Effects of Oral Contraceptives on Exercise Performance in Women: A Systematic Review and Meta-analysis",
     "authors": [
@@ -1323,6 +1947,23 @@ export const kbSources: readonly KbSource[] = [
     "summary": "## Ne söylüyor (kendi cümlelerimizle)\n\n- Kadınlarla yapılan spor bilimi çalışmalarında döngü, hormonal korunma, gebelik ve menopoz için ortak terim ve yöntem öneriyor.\n- Düzenli (eumenoreik) döngüyü 21-35 gün uzunluk, yılda en az 9 ardışık adet ve hormon / yumurtlama kanıtıyla tanımlıyor; yalnız takvimle izlenen döngüyü ayrı adlandırıyor.\n- 35 günden uzun döngüyü oligomenore, gebelik dışında art arda en az 3 adetin olmamasını ikincil amenore sayıyor.\n- Döngü özelliklerinin en az iki ay takvimle izlenmesini öneriyor.\n\n## Uygulamada kullanılan sayılar\n\n| Değer | Birim | Bağlam / koşul |\n|---|---|---|\n| 21-35 | gün | Döngü uzunluğunun düzenli sayıldığı aralık; dışındaki döngüde evre hesaplanmaz (`dongu-evre`) |\n| > 35 | gün | Oligomenore tanımı; yönlendirme notu (`dongu-duzensiz`) |\n\n## Sınırlılıklar\n\n- Araştırma yöntemi kılavuzu, klinik kılavuz değil; uzman görüşü düzeyinde. Döngü uzunluğu aralığı jinekolojik tanımlara dayanır.\n- HoopLab hormon ölçmez: döngü takvim sayımıyla izlenir ve evre \"tahmin\"dir.\n- Sayılar tam metinden okundu (açık: PMC8053180, Tablo 1)."
   },
   {
+    "id": "elosegui-2022",
+    "title": "Interaction Between Caffeine and Creatine When Used as Concurrent Ergogenic Supplements: A Systematic Review",
+    "authors": [
+      "Elosegui S",
+      "López-Seoane J",
+      "Martínez-Ferrán M",
+      "Pareja-Galeano H"
+    ],
+    "year": 2022,
+    "type": "systematic-review",
+    "doi": "10.1123/ijsnem.2021-0262",
+    "pmid": "35016154",
+    "journal": "International Journal of Sport Nutrition and Exercise Metabolism",
+    "population": "10 çalışma; kafein ve kreatini birlikte kullanan sağlıklı ve aktif kişiler (spor dalı karışık)",
+    "summary": "## Ne söylüyor (kendi cümlelerimizle)\n\n- Kreatin yüklemesinden sonra egzersiz öncesi alınan tek doz kafein, kafeinin performans etkisini bozmuyor gibi görünüyor (3 çalışma); bir çalışmada ise yalnız kafein tek başına yararlı bulundu.\n- Kreatin yüklemesi boyunca her gün kafein de alındığında 2 çalışmada kreatinin yararı kayboldu, 3 çalışmada etkileşim görülmedi, 1 çalışmada iki takviye birbirini güçlendirdi.\n- Önerilen olası sebepler: iki maddenin kasın gevşeme süresine zıt etkisi ve birlikte alındığında artan mide-bağırsak şikayeti.\n\n## Uygulamada kullanılan sayılar\n\n| Değer | Birim | Bağlam / koşul |\n|---|---|---|\n| 10 | çalışma | Derlemeye giren çalışma sayısı |\n| 2 / 3 / 1 | çalışma | Yükleme boyunca günlük kafeinde: yararı bozan / etkileşim yok / sinerji |\n\n## Sınırlılıklar\n\n- Az sayıda ve küçük çalışma; protokoller çok farklı; meta-analiz yapılmadı.\n- Basketbol ya da takım sporuna özgü değil.\n- Yalnız özet okundu (tam metin kapalı); sayılar yalnız özetten."
+  },
+  {
     "id": "farrokhyar-2014",
     "title": "Prevalence of Vitamin D Inadequacy in Athletes: A Systematic-Review and Meta-Analysis",
     "authors": [
@@ -1363,6 +2004,24 @@ export const kbSources: readonly KbSource[] = [
     "summary": "## Ne söylüyor (kendi cümlelerimizle)\n\n- Kontrollü ortamdaki karşılaştırmaların çok azı ölçülen enerji harcamasına ±%3 yakınlıkta.\n- Hatanın yönü hareketin türüne bağlı: düz zeminde sürekli yürüyüşte Fitbit fazla tahmin ederken, dur-kalklı hareketlerde (ev işi ya da spor benzeri etkinlikler) karşılaştırmaların çoğunda az tahmin ediyor; ortalama hata yaklaşık −%12 ile −%19 arasında.\n- Yazarlar Fitbit'in enerji harcamasını tutarlı biçimde doğru ölçmediği sonucuna varıyor.\n\n## Uygulamada kullanılan sayılar\n\n| Değer | Birim | Bağlam / koşul |\n|---|---|---|\n| Dur-kalklı ve spor benzeri harekette çoğunlukla az tahmin | ilke | Basketbol seanslarının kalorisi büyük olasılıkla düşük okunur (açıklama metni) |\n\n## Sınırlılıklar\n\n- Modeller çoğunlukla 2015 öncesi; bilek ve gövdeye takılan cihazlar birlikte sentezlenmiş; karşılaştırmalar eşit ağırlıklı (meta-analiz değil).\n- Basketbol ya da sıçramalı hareket ayrıca incelenmemiş; \"spor benzeri\" etkinliklerden aktarım.\n- Tam metin okundu (Europe PMC, PMC6107736)."
   },
   {
+    "id": "feinberg-2023",
+    "title": "Nutritional Supplement and Dietary Interventions as a Prophylaxis or Treatment of Sub-Concussive Repetitive Head Impact and Mild Traumatic Brain Injury: A Systematic Review",
+    "authors": [
+      "Feinberg C",
+      "Dickerson Mayes K",
+      "Jarvis RC",
+      "Carr C",
+      "Mannix R"
+    ],
+    "year": 2023,
+    "type": "systematic-review",
+    "doi": "10.1089/neu.2022.0498",
+    "pmid": "36680752",
+    "journal": "Journal of Neurotrauma",
+    "population": "15 çalışma (10 RCT), 1.139 kişi; hafif beyin hasarı geçirenler ya da tekrarlayan kafa darbesine maruz kalanlar (çoğunlukla Amerikan futbolcuları)",
+    "summary": "## Ne söylüyor (kendi cümlelerimizle)\n\n- Hafif beyin hasarı ve tekrarlayan kafa darbeleri için incelenen 8 besin / takviye müdahalesinden yalnız omega-3, melatonin ve bir çam kabuğu özütü birden fazla çalışmada sınandı.\n- Kafa darbesine maruz kalan sporcularda nörotravmayı önlemek için en güçlü kanıt omega-3 için.\n- Melatonin ve çam kabuğu özütü uzun süren sarsıntı belirtilerinde yararlı olabilir; daha fazla çalışma gerekli.\n- 15 çalışmanın 7'si düşük yanlılık riskli.\n\n## Uygulamada kullanılan sayılar\n\n| Değer | Birim | Bağlam / koşul |\n|---|---|---|\n| 15 / 10 | çalışma / RCT | Dahil edilen çalışmalar (yalnız özetten) |\n| 1.139 | kişi | Toplam katılımcı (yalnız özetten) |\n\n## Sınırlılıklar\n\n- Omega-3 kanıtı çoğunlukla Amerikan futbolunda bir kan belirtecine (nörofilament hafif zincir, NfL: sinir hücresi hasarında kana geçen bir protein) dayanıyor; sarsıntı sıklığı ya da iyileşme süresi gibi klinik sonuçlar ölçülmedi.\n- Basketbolda kafa darbesi maruziyeti çok daha düşük; basketbolda çalışma yok.\n- Amerikan futbolu çalışmalarında kullanılan DHA dozları (2-6 g/gün) EFSA'nın yalnız DHA için güvenli düzeyinin (1 g/gün) üstünde.\n- Yalnız özet okundu (tam metin açık erişimde değil)."
+  },
+  {
     "id": "ferioli-2020",
     "title": "Determining the relationship between load markers and non-contact injuries during the competitive season among professional and semi-professional basketball players",
     "authors": [
@@ -1379,6 +2038,24 @@ export const kbSources: readonly KbSource[] = [
     "journal": "Research in Sports Medicine",
     "population": "Profesyonel ve yarı profesyonel erkek basketbolcular, n=35 (yaş 24 ± 6), 1-2 sezon; seans RPE iç yükü",
     "summary": "## Ne söylüyor (kendi cümlelerimizle)\n\n- Haftalık ortalama RPE, haftalık yük, maruziyet, haftadan haftaya yük değişimi ve 1:2, 1:3, 1:4 haftalık akut / kronik oranlar incelendi; sonraki haftadaki temassız sakatlıkla ilişki arandı.\n- Hiçbir yük göstergesi temassız sakatlıkla ilişkili çıkmadı ve hiçbiri sakatlığı tahmin edemedi (eğri altındaki alan yaklaşık 0,5, yani şans düzeyi).\n\n## Uygulamada kullanılan sayılar\n\n| Değer | Birim | Bağlam / koşul |\n|---|---|---|\n| Haftadan haftaya yük değişimi | AU | Basketbolda kullanılan bir gösterge; HoopLab'de eşiksiz, yalnız gösterilir |\n\n## Sınırlılıklar\n\n- Küçük örneklem; yalnız temassız sakatlıklar.\n- Yalnız özet okundu. Çevrimiçi yayını 2020, basılı sayısı 2021."
+  },
+  {
+    "id": "fernandez-landa-2023",
+    "title": "Effects of Creatine Monohydrate on Endurance Performance in a Trained Population: A Systematic Review and Meta-analysis",
+    "authors": [
+      "Fernández-Landa J",
+      "Santibañez-Gutierrez A",
+      "Todorovic N",
+      "Stajer V",
+      "Ostojic SM"
+    ],
+    "year": 2023,
+    "type": "meta-analysis",
+    "doi": "10.1007/s40279-023-01823-2",
+    "pmid": "36877404",
+    "journal": "Sports Medicine",
+    "population": "Antrenmanlı kişiler; 13 plasebo kontrollü çalışma",
+    "summary": "## Ne söylüyor (kendi cümlelerimizle)\n\n- Antrenmanlı kişilerde kreatin monohidrat dayanıklılık performansını değiştirmiyor; etki sıfıra çok yakın.\n- Yayın yanlılığına karşı yapılan düzeltmeden sonra da sonuç aynı kalıyor.\n- Kreatinin yararı kısa ve yüksek şiddetli eforlarla sınırlı; uzun süreli aerobik performans için kullanılmasını destekleyen kanıt yok.\n\n## Uygulamada kullanılan sayılar\n\n| Değer | Birim | Bağlam / koşul |\n|---|---|---|\n| 13 | çalışma | Analize giren çalışma sayısı |\n| -0,07 | SMD | Dayanıklılık performansı (%95 GA -0,32 ile 0,18; anlamsız) |\n\n## Sınırlılıklar\n\n- Dayanıklılık testleri çeşitli (zamana karşı, tükenene kadar vb.); takım sporuna özgü değil.\n- Örneklemler küçük.\n- Yazarlarda kreatin sektörü bağlantısı özette bildirilmemiş.\n- Yalnız özet okundu (tam metin kapalı); sayılar yalnız özetten."
   },
   {
     "id": "finnern-2026",
@@ -1403,6 +2080,40 @@ export const kbSources: readonly KbSource[] = [
     "journal": "British journal of sports medicine",
     "population": "21 video analizi çalışması, 728 temassız veya dolaylı kas zorlanması, çeşitli sporlar",
     "summary": "## Ne söylüyor (kendi cümlelerimizle)\n\n- Kas zorlanmalarının çoğu koşuyla ilgili ya da kasın aktifken boyunun değiştiği spora özgü hareketlerde oluyor.\n- Hamstringde dizin tam açılmaya yakın olduğu an, adduktorlarda kalçanın açılıp dışa dönmesiyle hızlı uzama, baldırda diz düzken ayak bileğinin bükülmesi tipik örüntüler.\n\n## Uygulamada kullanılan sayılar\n\nSayı alınmadı; yalnız nitel bulgu (eşleme veya gerekçe) için kullanılır.\n\n## Sınırlılıklar\n\n- Yalnız özet okundu; çalışmaların çoğu futbol."
+  },
+  {
+    "id": "fischer-1984",
+    "title": "Effect of zinc supplementation on copper status in adult man",
+    "authors": [
+      "Fischer PW",
+      "Giroux A",
+      "L'Abbé MR"
+    ],
+    "year": 1984,
+    "type": "rct",
+    "doi": "10.1093/ajcn/40.4.743",
+    "pmid": "6486080",
+    "journal": "The American Journal of Clinical Nutrition",
+    "population": "Sağlıklı yetişkin erkekler (Kanada); çinko ya da plasebo, 6 hafta; örneklem sayısı özette yok",
+    "summary": "## Ne söylüyor (kendi cümlelerimizle)\n\n- Sağlıklı erkeklere 6 hafta boyunca günde iki kez çinko ya da plasebo verildi ve bakır durumu bakıra bağlı enzimlerle izlendi.\n- Çinko grubunda kırmızı kan hücresindeki bakır-çinko süperoksit dismutaz (bakıra bağlı bir enzim) aktivitesi 6. haftada plaseboya göre anlamlı düştü.\n- Plazma bakırı ve bakıra bağlı başka bir kan enzimi değişmedi; yani bakır durumu kan bakırı normalken bozulmaya başlayabiliyor.\n\n## Uygulamada kullanılan sayılar\n\n| Değer | Birim | Bağlam / koşul |\n|---|---|---|\n| 2 × 25 | mg/gün | Verilen çinko (toplam 50 mg/gün); yalnız özetten |\n| 50 | mg/gün | Günlük toplam çinko dozu |\n| 6 | hafta | Süre; enzim düşüşü 6. haftada anlamlı (yalnız özetten) |\n\n## Sınırlılıklar\n\n- Örneklem sayısı ve randomizasyon özette belirtilmemiş (PubMed \"kontrollü klinik çalışma\" olarak sınıflıyor).\n- Kısa süre; klinik bakır eksikliği değil, erken biyokimyasal belirteç.\n- Yalnız özet okundu (tam metin kapalı)."
+  },
+  {
+    "id": "fornalik-2026",
+    "title": "Hormonal Modulation with Withania somnifera: Systematic Review and Meta-Analysis of Randomized-controlled Trials",
+    "authors": [
+      "Fornalik M",
+      "Malkiewicz A",
+      "Adamczak D",
+      "Nawrocki F",
+      "Zielinska A"
+    ],
+    "year": 2026,
+    "type": "meta-analysis",
+    "doi": "10.1055/a-2802-8363",
+    "pmid": "41740946",
+    "journal": "Planta Medica",
+    "population": "Yetişkinler; 23 plasebo kontrollü randomize çalışma, toplam 1.706 katılımcı",
+    "summary": "## Ne söylüyor (kendi cümlelerimizle)\n\n- Ashwagandha kortizolü belirgin biçimde düşürüyor.\n- TSH ve T3 değişmiyor, ama tiroid hormonu T4 küçük bir miktar artıyor.\n- Testosteron erkeklerde artıyor, kadınlarda artmıyor; östradiol iki cinsiyette de değişmiyor.\n- Etkiler ürünün withanolid içeriğine göre değişiyor olabilir; çalışmalar arası farklılık yüksek.\n\n## Uygulamada kullanılan sayılar\n\n| Değer | Birim | Bağlam / koşul |\n|---|---|---|\n| -1,18 | SMD | Kortizol (yalnız özetten) |\n| 0,61 | µg/dL | T4'teki ortalama artış (yalnız özetten) |\n| 57,43 / 5,09 | ng/dL | Testosterondaki ortalama fark: erkek / kadın (kadında anlamsız) (yalnız özetten) |\n\n## Sınırlılıklar\n\n- Heterojenlik yüksek; bazı hormonlar için az çalışma var.\n- Katılımcılar sporcu değil; çoğu stresli ya da klinik popülasyon.\n- PROSPERO'da kayıtlı (CRD42024611576); yazarlar çıkar çatışması beyan etmemiş.\n- Yalnız özet okundu; tam metne erişilemedi."
   },
   {
     "id": "foster-1998",
@@ -1543,6 +2254,24 @@ export const kbSources: readonly KbSource[] = [
     "summary": "## Ne söylüyor (kendi cümlelerimizle)\n\n- Dokuların yüke verdiği yanıt ve toparlanma süresi birbirinden çok farklıdır; toparlanma burada benzer bir uyarıyı zarar görmeden yeniden alabilmeye hazır olmak diye tanımlanıyor.\n- Çok sıçrama ve sekme (gerilme-kısalma döngüsü) yüklenmesi almış tendonlar için benzer bir dozdan önce yaklaşık 48 saatlik ara öneriliyor.\n- Eksantrik egzersizin yol açtığı kas hasarında benzer büyüklükte iki yük arasında 72 saat veya daha uzun süre gerekebiliyor.\n\n## Uygulamada kullanılan sayılar\n\n| Değer | Birim | Bağlam / koşul |\n|---|---|---|\n| Tendon: benzer yük öncesi ara | 48 saat | çok sıçramalı / gerilme-kısalma döngüsü yüklenmesi sonrası |\n| Kas: benzer yük öncesi ara | ≥ 72 saat | eksantrik egzersize bağlı kas hasarı sonrası |\n\n## Sınırlılıklar\n\n- Derleme; süreler farklı çalışmalardan derlenmiş, bireysel farklar büyük.\n- Yalnız özet okundu (açık erişimde değil); kullanılan iki süre özette açıkça yazıyor."
   },
   {
+    "id": "gallagher-2024",
+    "title": "Effects of Supplementing Zinc Magnesium Aspartate on Sleep Quality and Submaximal Weightlifting Performance, following Two Consecutive Nights of Partial Sleep Deprivation",
+    "authors": [
+      "Gallagher C",
+      "Austin V",
+      "Dunlop KA",
+      "Dally J",
+      "Taylor K"
+    ],
+    "year": 2024,
+    "type": "rct",
+    "doi": "10.3390/nu16020251",
+    "pmid": "38257144",
+    "journal": "Nutrients",
+    "population": "16 antrenmanlı erkek; iki gece üst üste 4 saat uyku (kısmi uykusuzluk); ZMA, plasebo ve hapsız kontrol koşulları",
+    "summary": "## Ne söylüyor (kendi cümlelerimizle)\n\n- Çift kör, randomize ve dengelenmiş sıralı çalışmada kısmi uykusuz iki gece öncesinde ZMA, plasebo ya da hiçbir şey verilmedi.\n- ZMA, hareket ölçerle ölçülen uyku süresini, uyku verimini, uykuya dalma süresini ve uykunun bölünmesini değiştirmedi.\n- Ertesi sabah bench press ve squatta güç ve hız değerleri, yorgunluk algısı koşullar arasında farklı değildi.\n\n## Uygulamada kullanılan sayılar\n\n| Değer | Birim | Bağlam / koşul |\n|---|---|---|\n| 30 / 450 / 10,5 | mg | Kullanılan ZMA'nın içeriği: çinko / magnezyum / B6 (tam metin) |\n| 16 | kişi | Katılımcı sayısı |\n| 4 | saat | Her iki gecedeki uyku süresi |\n\n## Sınırlılıklar\n\n- Kısa süre (iki gece) ve küçük örneklem.\n- Uyku hareket ölçerle (aktigrafi) ölçüldü, uyku laboratuvarında değil.\n- Çıkar çatışması beyanı yok.\n- Tam metin okundu (PMC10820214)."
+  },
+  {
     "id": "gallo-2016",
     "title": "Pre-training perceived wellness impacts training output in Australian football players",
     "authors": [
@@ -1634,6 +2363,24 @@ export const kbSources: readonly KbSource[] = [
     "summary": "## Ne söylüyor (kendi cümlelerimizle)\n\n- Tek doz veya kısa süreli sodyum bikarbonat, takım sporlarındaki yüksek şiddetli aralıklı egzersiz performansında küçük bir ortalama yarar sağlıyor; tahmin aralığı sıfırı kestiği için bazı sporcularda yarar görülmeyebilir.\n- Tekrarlı sprint, ortalama güç, aralıklı dayanıklılık ve iş kapasitesinde net bir etki yok.\n- Cinsiyet, doz, alım sıklığı ve form gibi etkenlerin sonucu değiştirdiği gösterilemedi.\n- Yazarlar kullanımın işe, kişinin yanıtına ve sindirim toleransına göre bireyselleştirilmesini öneriyor.\n\n## Uygulamada kullanılan sayılar\n\n| Değer | Birim | Bağlam / koşul |\n|---|---|---|\n| 0,23 | Hedges' g | Aralıklı yüksek şiddetli performansa ortalama etki (%95 GA 0,07-0,39; kanıt kesinliği düşük) |\n| -0,22 ile 0,68 | Hedges' g | %95 tahmin aralığı; sıfırı kestiği için bireysel yanıt değişken |\n| 0,2-0,5 | g/kg | Dahil edilen çalışmalardaki doz aralığı (20 çalışmanın 13'ünde 0,3 g/kg) |\n\n## Sınırlılıklar\n\n- Çalışmaların örneklemleri küçük (7-25 kişi); toplam örneklem önceden belirlenen yeterli bilgi büyüklüğünün altında.\n- Basketbol yalnız 3 çalışmada var; popülasyon gençlerden profesyonellere kadar karışık.\n- Kanıt kesinliği performans için düşük, kan belirteçleri için düşük ile çok düşük arasında.\n- Etki büyüklüğü özetten; doz aralığı, 13 çalışmada 0,3 g/kg kullanımı, örneklem büyüklükleri ve spor dağılımı tam metinden alındı.\n- Tam metin okundu (PMC13599727)."
   },
   {
+    "id": "gencer-2021",
+    "title": "Effect of Long-Term Marine ɷ-3 Fatty Acids Supplementation on the Risk of Atrial Fibrillation in Randomized Controlled Trials of Cardiovascular Outcomes: A Systematic Review and Meta-Analysis",
+    "authors": [
+      "Gencer B",
+      "Djousse L",
+      "Al-Ramady OT",
+      "Cook NR",
+      "Manson JE"
+    ],
+    "year": 2021,
+    "type": "meta-analysis",
+    "doi": "10.1161/CIRCULATIONAHA.121.055654",
+    "pmid": "34612056",
+    "journal": "Circulation",
+    "population": "7 kardiyovasküler sonuç RCT'si, 81.210 kişi (ortalama yaş 65, %39 kadın), ağırlıklı ortalama izlem 4,9 yıl; dozlar 1-4 g/gün aralığında",
+    "summary": "## Ne söylüyor (kendi cümlelerimizle)\n\n- Uzun süreli omega-3 takviyesi alan gruplarda atriyal fibrilasyon (AF: kulakçıkların düzensiz kasıldığı ritim bozukluğu) plaseboya göre daha sık görüldü.\n- Risk artışı günde 1 g'ın üzerindeki dozları sınayan çalışmalarda daha büyüktü; dozla birlikte risk de arttı.\n- Günde 1 g ve altındaki dozlarda artış küçük ve bir duyarlılık analizinde istatistiksel olarak anlamsızlaştı.\n- Yazarlar AF riskinin kalp-damar yararıyla birlikte tartılması gerektiğini söylüyor.\n\n## Uygulamada kullanılan sayılar\n\n| Değer | Birim | Bağlam / koşul |\n|---|---|---|\n| 1,25 (GA 1,07-1,46) | HR | AF riski, tüm dozlar (tam metin) |\n| 1,49 (GA 1,04-2,15) | HR | AF riski, günde 1 g üzerini sınayan çalışmalar (tam metin) |\n| 1,12 (GA 1,03-1,22) | HR | AF riski, günde 1 g ve altı (Knapp-Hartung ile 1,08, anlamsız) (tam metin) |\n| 1,11 (GA 1,06-1,15) | HR | Her ek 1 g/gün için AF riski (meta-regresyon, 1-4 g/gün aralığında) (tam metin) |\n| %25 / %49 | göreli artış | HR 1,25 ve 1,49'un yüzde karşılığı (tüm dozlar / günde 1 g üzeri) |\n| 65 | yaş | Katılımcıların ortalama yaşı (tam metin) |\n\n## Sınırlılıklar\n\n- Katılımcılar yaşlı ve kalp-damar riski taşıyan kişiler; genç sporculara doğrudan taşınamaz.\n- Yüksek doz kollarının bir kısmı ilaç olarak saf EPA (etil ester) kullanıyor; besin takviyesi ürünlerinden farklı.\n- AF bazı çalışmalarda önceden tanımlı sonuç değil, yan etki ya da hastaneye yatış nedeni olarak kaydedildi.\n- Bazı yazarların ilaç ve cihaz şirketlerinden hibe beyanı var.\n- Tam metin okundu (PMC9109217)."
+  },
+  {
     "id": "gentle-2014",
     "title": "A randomised trial of pre-exercise meal composition on performance and muscle damage in well-trained basketball players",
     "authors": [
@@ -1691,6 +2438,39 @@ export const kbSources: readonly KbSource[] = [
     "summary": "## Ne söylüyor (kendi cümlelerimizle)\n\n- Katılımcılar önceden tartılmış 42 besinin miktarını el ölçüleriyle (parmak genişliği, yumruk, başparmak ucu) ve mutfak ölçüleriyle (bardak, kaşık) tahmin etti.\n- Geometrik şekilli besinlerde parmak genişliği yöntemi daha isabetliydi: tahminlerin %80'i gerçek ağırlığın ±%25'i içinde kaldı, mutfak ölçüsünde bu oran %29'du.\n- Şekilsiz besinlerde (pilav, püre, mısır gevreği) yumruk yöntemi de bardak yöntemi de çoğunlukla fazla tahmin etti.\n- Yumruk ortalama yaklaşık 1 bardak (250 mL) geldi, ama erkeklerin yumruğu kadınlarınkinden yaklaşık 100 mL büyüktü; el ölçüsü kişiye göre değişiyor.\n\n## Uygulamada kullanılan sayılar\n\nSayı kullanılmıyor. El ölçüsü yöntemini seçmeme gerekçesi (karar 0030).\n\n| Değer | Birim | Bağlam / koşul |\n|---|---|---|\n| — | — | — |\n\n## Sınırlılıklar\n\n- Tek çalışma, laboratuvar ortamı, sporcu değil; tahminler hacimden yoğunluk katsayısıyla ağırlığa çevrildi.\n- Tam metin okundu (Europe PMC, PMC4976119)."
   },
   {
+    "id": "gierczuk-2025",
+    "title": "Effects of Ashwagandha (Withania somnifera) Supplementation on Special Endurance and Response Time of Elite Wrestlers",
+    "authors": [
+      "Gierczuk D",
+      "Jówko E",
+      "Zawadzki W",
+      "Cieśliński I",
+      "Sadowski J"
+    ],
+    "year": 2025,
+    "type": "rct",
+    "doi": "10.1519/JSC.0000000000005234",
+    "pmid": "40845216",
+    "journal": "Journal of Strength and Conditioning Research",
+    "population": "Milli takım düzeyinde güreşçiler, hazırlık dönemi (örneklem büyüklüğü özette yok)",
+    "summary": "## Ne söylüyor (kendi cümlelerimizle)\n\n- Çift kör, plasebo kontrollü bu çalışmada elit güreşçiler 8 hafta boyunca günde 600 mg ashwagandha ekstresi ya da plasebo aldı.\n- Güreşe özgü dayanıklılık (kukla ile tekrarlı atış testi), doğru tepki sayısı ve seçimli tepki süresi iki grupta da antrenmanla iyileşti.\n- Ashwagandha grubunun plasebodan daha fazla geliştiği hiçbir çıktı yok; yazarlar antrenmanın ötesinde ek fayda görmüyor.\n\n## Uygulamada kullanılan sayılar\n\n| Değer | Birim | Bağlam / koşul |\n|---|---|---|\n| 600 | mg/gün | Ekstre dozu (yalnız özetten) |\n| 8 | hafta | Kullanım süresi (yalnız özetten) |\n\n## Sınırlılıklar\n\n- Örneklem büyüklüğü, ekstrenin türü ve fon kaynağı özette yok; tam metne erişilemedi.\n- Dövüş sporu; basketbola aktarımı dolaylı. Tepki süresi testi bilgisayar tabanlı, sahadaki karar hızının birebir ölçüsü değil.\n- li-2026 meta-analizine dahil değil.\n- Yalnız özet okundu."
+  },
+  {
+    "id": "glaister-2022",
+    "title": "Short-Term Creatine Supplementation and Repeated Sprint Ability—A Systematic Review and Meta-Analysis",
+    "authors": [
+      "Glaister M",
+      "Rhodes L"
+    ],
+    "year": 2022,
+    "type": "meta-analysis",
+    "doi": "10.1123/ijsnem.2022-0072",
+    "pmid": "36041731",
+    "journal": "International Journal of Sport Nutrition and Exercise Metabolism",
+    "population": "14 çift kör plasebo kontrollü RCT, 18-60 yaş; tekrarlı sprint testi (5-20 sprint, her biri en çok 10 saniye, araları en çok 90 saniye); spor dalı sınırlaması yok",
+    "summary": "## Ne söylüyor (kendi cümlelerimizle)\n\n- 3-7 günlük yüksek doz kreatin (yükleme) tekrarlı sprint testlerinde ortalama gücü artırıyor.\n- En yüksek güçte ve sprintler boyunca yorulmada (performans düşüşünde) anlamlı fark yok; yani sporcu ilk sprintte daha güçlü olmuyor ve son sprintlerde daha az yorulmuyor.\n- Yükleme vücut ağırlığını yaklaşık 0,8 kg artırıyor.\n- Yazarlar, kas kreatini ölçülmeden yapılan çalışmalar yüzünden sonucun doğrulanması gerektiğini söylüyor.\n\n## Uygulamada kullanılan sayılar\n\n| Değer | Birim | Bağlam / koşul |\n|---|---|---|\n| 14 | RCT | Analize giren çalışma sayısı |\n| 0,61 | SMD | Tekrarlı sprintte ortalama güç, kreatin lehine (anlamlı) |\n| 0,41 | SMD | Tepe güç (anlamsız) |\n| 0,08 | SMD | Yorgunluk / performans düşüşü (anlamsız) |\n| 0,79 | kg | Vücut ağırlığı artışı, plaseboya göre |\n| ~20 | g/gün | Çalışmalardaki doz, 3-7 gün (çalışma protokolü, öneri değil) |\n\n## Sınırlılıklar\n\n- Yalnız kısa süreli yükleme incelendi; uzun süreli düşük doz kapsam dışı.\n- Çalışmaların çoğu küçük; spor dalı ve test biçimi (koşu, bisiklet) karışık; basketbola özgü değil.\n- Yazarlar kreatin sektörüyle bağlantı bildirmemiş (özette çıkar beyanı yok).\n- Yalnız özet okundu (tam metin kapalı); sayılar yalnız özetten."
+  },
+  {
     "id": "goncalves-2026",
     "title": "Chat, Gemini and Claude at the dinner table: assessing general-purpose AI tools for carbohydrate counting in the context of type 1 diabetes",
     "authors": [
@@ -1731,6 +2511,24 @@ export const kbSources: readonly KbSource[] = [
     "summary": "## Ne söylüyor (kendi cümlelerimizle)\n\n- Antioksidanlar toparlanmayı destekleyebilir, ama fizyolojik düzeyin çok üstündeki dozlarda antrenman adaptasyonunu engelleyebilir; kronik yüksek doz kullanım adaptasyonu körleştirebilir.\n- Önce düzenli egzersizin artırdığı vücudun kendi antioksidan savunması ve tam besinler gelir; takviye yetersizlik, yetersiz beslenme veya yoğun yüklenme dönemleri için ayrılmalı.\n- Karar verirken hedef (toparlanma mı adaptasyon mu) ve sezon dönemi gözetilmeli.\n- Adaptasyonu bozmadan kullanılabilecek en iyi kanıtlı seçenekler arasında omega-3, kreatin, vişne (tart cherry) ve astaksantin sayılıyor; çoğu diğer bileşiğin etkinliği zayıf veya düşük.\n- C ve E vitamini için performans ve toparlanma verileri karışık veya sınırlı (tam metin).\n\n## Uygulamada kullanılan sayılar\n\nÖNEMLİ: Tablo 2 aralıklarının öneri mi yoksa yayınlanmış çalışmaların kapsamı mı olduğu belirsiz. Tablonun dipnotu \"çalışmaların kapsamı\" der ama yalnız alfa lipoik asit, ashwagandha ve kurkumini anar; ardından gelen cümle yazar beyanından çok yayımlanmış metinde kalmış bir hakem yorumuna benziyor (2026-12-05 tam metin okuması). Bu yüzden koenzim Q10 aralığı doz kıyasında kullanılmadı. Kanıt düzeyleri tablodaki \"performans / antioksidan\" sütunlarından alınmıştır (tam metin).\n\n| Değer | Birim | Bağlam / koşul |\n|---|---|---|\n| 1.000-6.000 | mg/gün EPA+DHA, 6-12 hafta | Omega-3; kanıt düzeyi performans orta, antioksidan orta-yüksek; adaptasyonu bozmayanlar arasında (özet ve tablo) |\n| 100-1.800 | mg/gün, 6 aya kadar | Alfa lipoik asit; çalışma kapsamı, kanıt düzeyi performans ve antioksidan için zayıf/düşük (tablo ve metin) |\n| 240-1.250 | mg/gün, ≥4-12 hafta | Ashwagandha; çalışma kapsamı, kanıt düzeyi performans zayıf-orta, antioksidan zayıf/düşük (tablo) |\n| 30-600 | mg/gün, 2-12 hafta | Koenzim Q10; tablo aralığı (öneri mi kapsam mı belirsiz, yukarıdaki not), kanıt düzeyi performans zayıf/düşük, antioksidan orta (tablo) |\n| 30-300 | mg/gün | Koenzim Q10; sağlıklı sporcu çalışmalarında kullanılan aralık (tam metin) |\n| 0,1 | g/kg/gün | Kreatin; adaptasyonu bozmayanlar arasında (özet) |\n| 60-90 | mL/gün | Vişne (tart cherry) konsantresi, suyla seyreltilmiş, 7-14 gün; bölüm 11.22 bunu öneri olarak sunuyor (\"should aim for\"; tabloda \"juice\"). Doz kıyasında kullanılır (takviye-visne) (tam metin) |\n\n## Sınırlılıklar\n\n- Bir position stand; derlenen bileşiklerin çoğunda kanıt az sayıda ve küçük çalışmaya dayanıyor (ör. ALA için egzersiz çalışması yalnız birkaç tane).\n- Tablodaki doz aralıkları öneri değil, yayınlanmış çalışmaların kapsamı; koç bunları \"önerilen doz\" diye sunmamalı.\n- Bromelain ele alınmıyor.\n- Çıkar çatışması: yazarların çoğu takviyelerle ilgili araştırma hibesi veya dış fon almış; bazıları sanayiye danışmanlık yapmış (tam metin).\n- Tam metin okundu (PMC12915426)."
   },
   {
+    "id": "grabs-2017",
+    "title": "Rutoside and Hydrolytic Enzymes Do Not Attenuate Marathon-Induced Inflammation",
+    "authors": [
+      "Grabs V",
+      "Kersten A",
+      "Haller B",
+      "Braun S",
+      "Nieman DC"
+    ],
+    "year": 2017,
+    "type": "rct",
+    "doi": "10.1249/MSS.0000000000001116",
+    "pmid": "27753739",
+    "journal": "Medicine & Science in Sports & Exercise",
+    "population": "Sağlıklı erkek maratoncular (elit değil), n=138, yaş 42 ± 11; Münih Maratonu 2013; çift kör, plasebo kontrollü",
+    "summary": "## Ne söylüyor (kendi cümlelerimizle)\n\n- Yarıştan bir hafta önce ve iki hafta sonra alınan rutozid + bromelain + tripsin karışımı, yarış sonrası enflamasyon artışını plasebodan farklı değiştirmedi (IL-6, IL-10, hs-CRP, lökosit).\n- Yarış sonrası iki haftada üst solunum yolu enfeksiyonu geçiren kişi oranı iki grupta neredeyse aynıydı.\n\n## Uygulamada kullanılan sayılar\n\n| Değer | Birim | Bağlam / koşul |\n|---|---|---|\n| 540-1080 | mg/gün | Karışımdaki bromelain dozu (rutozid 600-1200, tripsin 288-576 mg/gün ile) |\n| 50,0 / 51,5 | % | Yarış sonrası 2 haftada en az bir üst solunum yolu enfeksiyonu: karışım / plasebo |\n| 138 | kişi | Örneklem |\n\n## Sınırlılıklar\n\n- Karma ürün; etki bromelaine ayrı bağlanamaz.\n- Elit olmayan, orta yaşlı dayanıklılık koşucuları.\n- Finansman bilgisi okunmadı; aynı denemenin alt analizi (schoenfeld-2026) üreticinin (MUCOS Pharma) kısmi destek verdiğini bildiriyor.\n- Yalnız özet okundu (PubMed özeti)."
+  },
+  {
     "id": "grgic-2021",
     "title": "International Society of Sports Nutrition position stand: sodium bicarbonate and exercise performance",
     "authors": [
@@ -1765,6 +2563,24 @@ export const kbSources: readonly KbSource[] = [
     "summary": "## Ne söylüyor (kendi cümlelerimizle)\n\n- Sağlıklı kişilerde gece boyunca ölçülen oksijen doygunluğunun ortanca (medyan) değeri yaklaşık %96-97; gecenin en düşük değeri ise olağan olarak %90 civarına iniyor.\n- Cinsiyet, ırk ve beden kitle indeksi ile ilişki bulunmadı; 60 yaş üstünde değerler daha düşük.\n- Uyku apnesi olanlarda değerler düşük, stabil astımı olanlarda farksız.\n\n## Uygulamada kullanılan sayılar\n\n| Değer | Birim | Bağlam / koşul |\n|---|---|---|\n| Gece medyan doygunluğu 96,5 ± 1,5 (ortalama ± SD) | % | Sağlıklı kişiler, uyku laboratuvarı |\n| 93,5 = 96,5 − 2 × 1,5 (türetilmiş) | % | Gece SpO2 notunun mutlak alt sınırı: gece ortalaması bunun altında (tahmin; makalede eşik olarak geçmiyor) |\n| Gecenin en düşük değeri 90,4 ± 3,1 | % | Tek başına anlamlı değil: gecenin alt sınırı not için kullanılmaz |\n\n## Sınırlılıklar\n\n- Yalnız özet okundu (açık erişim değil). 1996, tek merkez, örneklemde çocuklar da var; genç yetişkinler için ayrı değer yok.\n- Medyan doygunluk Fitbit'in gece ortalamasıyla aynı ölçü değil; laboratuvar oksimetresi ile bileklik farklı."
   },
   {
+    "id": "grieshober-2018",
+    "title": "Vitamin D Insufficiency Among Professional Basketball Players: A Relationship to Fracture Risk and Athletic Performance",
+    "authors": [
+      "Grieshober JA",
+      "Mehran N",
+      "Photopolous C",
+      "Fishman M",
+      "Lombardo SJ"
+    ],
+    "year": 2018,
+    "type": "cross-sectional",
+    "doi": "10.1177/2325967118774329",
+    "pmid": "29845086",
+    "journal": "Orthopaedic Journal of Sports Medicine",
+    "population": "NBA Combine katılımcıları 2009-2013 (elit erkek basketbol adayları), n=279",
+    "summary": "## Ne söylüyor (kendi cümlelerimizle)\n\n- NBA'e aday elit basketbolcuların yaklaşık dörtte üçünde kandaki 25(OH)D düzeyi 30 ng/mL'nin altında; üçte birinde 20 ng/mL'nin de altında.\n- D vitamini düzeyi kırık öyküsünü öngörmedi; beklenenin tersine, stres kırığı geçirmiş oyuncuların ortalama düzeyi daha yüksekti.\n- Düzeyi düşük oyuncuların draft edilme oranı daha düşüktü; bu bir ilişki, D vitamininin performansı belirlediğini göstermez.\n\n## Uygulamada kullanılan sayılar\n\n| Değer | Birim | Bağlam / koşul |\n|---|---|---|\n| 279 | oyuncu | Ölçüm yapılan NBA Combine katılımcısı |\n| 73,5 | % | 30 ng/mL altı (eksik + yetersiz) |\n| 32,3 | % | Eksik: 20 ng/mL altı |\n| 41,2 | % | Yetersiz: 20-30 ng/mL |\n| 26,5 | % | Yeterli: 30 ng/mL üstü |\n| 30,7 / 25,1 | ng/mL | Ortalama 25(OH)D: stres kırığı öyküsü olan / olmayan (p = 0,04) |\n\n## Sınırlılıklar\n\n- Geriye dönük tanımlayıcı çalışma; kırık öyküsü ile D düzeyi aynı anda ölçüldü, sıra ve nedensellik bilinmiyor.\n- Draft durumu performansın dolaylı bir göstergesi; karıştırıcı etkenler (ten rengi, boy, kökeni) ayrıca incelenmedi.\n- Eşikler Endocrine Society 2011 kesim değerleri; başka kılavuzlar farklı eşik kullanıyor.\n- Aynı veri setinin yaygınlık analizi Fishman 2016'da (eşik 32 ng/mL) yayımlandı.\n- Sayılar tam metinde doğrulandı. Tam metin okundu (PMC5964858)."
+  },
+  {
     "id": "griffin-2019",
     "title": "The Association Between the Acute:Chronic Workload Ratio and Injury and its Application in Team Sports: A Systematic Review",
     "authors": [
@@ -1780,6 +2596,22 @@ export const kbSources: readonly KbSource[] = [
     "journal": "Sports Medicine",
     "population": "Takım sporlarında akut / kronik oran ve sakatlık çalışmaları (22 makale)",
     "summary": "## Ne söylüyor (kendi cümlelerimizle)\n\n- Oranın temassız sakatlıklarla ilişkili olduğunu ve tek başına değil, başka yöntemlerle birlikte çok yönlü bir izleme sisteminin parçası olarak kullanılabileceğini söylüyor.\n- Kayan ortalama ve EWMA yöntemlerinin ikisini de destekleyen çalışmalar var; yazarlar daha duyarlı olduğu için EWMA'yı daha uygun buluyor.\n- En uygun pencere uzunluğu ve yük ölçüsü spora göre değişebilir.\n\n## Uygulamada kullanılan sayılar\n\nDoğrudan eşik alınmadı. EWMA seçiminin sistematik derleme düzeyindeki dayanağı.\n\n## Sınırlılıklar\n\n- Çalışmalar arası yöntem farkı büyük; basketbol çalışması az.\n- Yalnız özet okundu."
+  },
+  {
+    "id": "gu-2026",
+    "title": "Effects of vitamin D supplementation on vitamin D status and physical performance in football players: A systematic review and meta-analysis",
+    "authors": [
+      "Gu J",
+      "Zhang Y",
+      "Xiao L"
+    ],
+    "year": 2026,
+    "type": "meta-analysis",
+    "doi": "10.1371/journal.pone.0362552",
+    "pmid": "42993750",
+    "journal": "PLOS One",
+    "population": "Futbol ve futsal oyuncuları; 9 bağımsız çalışma (7 RCT, 2 randomize olmayan), n=312",
+    "summary": "## Ne söylüyor (kendi cümlelerimizle)\n\n- D takviyesi futbolcularda kan düzeyini belirgin yükseltti.\n- Sıçrama, sprint, aerobik kapasite ve kas performansında plaseboya göre anlamlı bir değişiklik olmadı.\n- Kanıtın kesinliği (GRADE) sıçrama ve kas performansında düşük, sprint ve aerobik kapasitede çok düşük.\n- Çalışmaların çoğu kış döneminde, 6-8 hafta süren, günlük birkaç bin IU'luk takviyeyle yapıldı.\n\n## Uygulamada kullanılan sayılar\n\n| Değer | Birim | Bağlam / koşul |\n|---|---|---|\n| 9 / 312 | çalışma / oyuncu | Bağımsız çalışma ve katılımcı sayısı |\n| 1,41 (0,90 ile 1,92) | Hedges g | 25(OH)D artışı (yalnız RCT'ler) |\n| 0,21 (-0,10 ile 0,53) | Hedges g | Sıçrama performansı (anlamsız) |\n| -0,03 (-0,40 ile 0,34) | Hedges g | Sprint performansı (anlamsız) |\n| 0,00 (-0,45 ile 0,45) | Hedges g | Aerobik kapasite (anlamsız) |\n| 5000-6000 | IU/gün | Tablodaki çalışmaların çoğunda kullanılan doz, 6-8 hafta |\n\n## Sınırlılıklar\n\n- Her sonuçta 4-6 çalışma ve küçük örneklemler; kesinlik düşük.\n- Futbol ve futsal; basketbol dahil değil, ama tekrarlı sprint ve sıçrama içeren bir takım sporu.\n- PROSPERO'da önceden kayıtlı; yazarlar çıkar çatışması beyan etmemiş.\n- Sayılar tam metinde doğrulandı. Tam metin okundu (PMC13742961)."
   },
   {
     "id": "guest-2021",
@@ -1844,6 +2676,24 @@ export const kbSources: readonly KbSource[] = [
     "journal": "Frontiers in Neuroscience",
     "population": "Seans RPE geçerlik ve güvenirlik çalışmaları (çeşitli sporlar, basketbol dahil)",
     "summary": "## Ne söylüyor (kendi cümlelerimizle)\n\n- Foster ve arkadaşlarının (2001) değiştirilmiş CR-10 ölçeğini tablo olarak veriyor. Sözel çapalar: 0 dinlenme, 1 çok çok kolay, 2 kolay, 3 orta, 4 biraz zor, 5 zor, 7 çok zor, 10 maksimal. 6, 8 ve 9'un sözel karşılığı yok.\n- Seans yükü, seansın şiddet puanı ile süresinin çarpımıyla tek bir keyfi birim (AU) olarak hesaplanıyor.\n- Yöntemin farklı sporlarda geçerliğini ve güvenirliğini gösteren çalışmaları derliyor; sporcunun ölçeğe önce alışması gerektiğini not ediyor.\n\n## Uygulamada kullanılan sayılar\n\n| Değer | Birim | Bağlam / koşul |\n|---|---|---|\n| 0-10, sözel çapalar 0, 1, 2, 3, 4, 5, 7, 10'da | RPE | Seans kaydı formundaki ölçek |\n| RPE × dakika | AU | Seans yükü (`packages/engine` → `sessionLoad`) |\n\n## Sınırlılıklar\n\n- Anlatı derlemesi (düzey 4); ölçeğin birincil kaynağı `foster-2001`.\n- Açık erişimli tam metin okundu (PMC5673663)."
+  },
+  {
+    "id": "han-2024",
+    "title": "Effects of vitamin D3 supplementation on strength of lower and upper extremities in athletes: an updated systematic review and meta-analysis of randomized controlled trials",
+    "authors": [
+      "Han Q",
+      "Xiang M",
+      "An N",
+      "Tan Q",
+      "Shao J"
+    ],
+    "year": 2024,
+    "type": "meta-analysis",
+    "doi": "10.3389/fnut.2024.1381301",
+    "pmid": "38860160",
+    "journal": "Frontiers in Nutrition",
+    "population": "Sağlıklı sporcular, 10 RCT, n=354 (D3 185, plasebo 169); çeşitli spor dalları ve ülkeler",
+    "summary": "## Ne söylüyor (kendi cümlelerimizle)\n\n- D3 takviyesi sporcularda kandaki 25(OH)D düzeyini plaseboya göre belirgin yükseltti.\n- El kavrama, bench press 1-RM, dikey sıçrama ve quadriceps kuvveti birlikte değerlendirildiğinde anlamlı bir artış yok.\n- Tek tek bakıldığında yalnız quadriceps (diz ekstansiyon) kasılma kuvvetinde küçük-orta, anlamlı bir artış var; dikey sıçrama ve bench press değişmedi.\n- Yazarlar çalışma sayısı az olduğu için genel bir yarar iddia edilemeyeceğini belirtiyor.\n\n## Uygulamada kullanılan sayılar\n\n| Değer | Birim | Bağlam / koşul |\n|---|---|---|\n| 10 / 354 | RCT / sporcu | Dahil edilen çalışma ve katılımcı sayısı |\n| 0,18 (-0,02 ile 0,37) | SMD | Dört kuvvet ölçümünün toplam etkisi (p = 0,08, anlamsız) |\n| 0,57 (0,04 ile 1,11) | SMD | Quadriceps kasılma kuvveti (p = 0,04) |\n| 0,21 (-0,09 ile 0,50) | SMD | Dikey sıçrama (p = 0,17, anlamsız) |\n\n## Sınırlılıklar\n\n- Çalışmalar küçük (10-57 katılımcı) ve başlangıç D düzeyleri farklı; eksik ve yeterli sporcular ayrı analiz edilemedi.\n- 25(OH)D farkı (MD 14,76) raporlanıyor; birim metinde açık yazılmadığı için bu sayı uygulamada kullanılmaz.\n- Yazarlar bir devlet spor beslenmesi merkezinde çalışıyor; ticari çıkar beyan edilmemiş.\n- Basketbola özgü alt analiz yok.\n- Sayılar tam metinde doğrulandı. Tam metin okundu (PMC11163122)."
   },
   {
     "id": "harper-2022",
@@ -1917,6 +2767,23 @@ export const kbSources: readonly KbSource[] = [
     "summary": "## Ne söylüyor (kendi cümlelerimizle)\n\n- Mineral ve eser element takviyesinin sporcuda performansı artırdığına dair kanıt genel olarak zayıf.\n- Kalitesi \"güçlü\" sayılabilecek çalışma yalnız demir ve magnezyum için var; bunlar olası istisnalar (demir belirli biyolojik durumlarda).\n- Çinko için yalnız 9 deney var ve kalitesi güçlü değil; bakır için uygun çalışma bulunamadı.\n\n## Uygulamada kullanılan sayılar\n\nDoğrudan sayı alınmadı. Kaynak \"mineral takviyesi eksiklik yoksa performans için önerilmez\" ifadesinin dayanağıdır; etki büyüklüğü birleştirilmedi.\n\n## Sınırlılıklar\n\n- Meta-analiz yok; çalışmalar çok farklı popülasyon ve protokollerde.\n- Yazarlardan biri bir firmadan araştırma fonu aldığını beyan ediyor.\n- Tam metin okundu (PMC6471179); aktarılan bulgular özetle aynı."
   },
   {
+    "id": "hemila-2017a",
+    "title": "Zinc Acetate Lozenges May Improve the Recovery Rate of Common Cold Patients: An Individual Patient Data Meta-Analysis",
+    "authors": [
+      "Hemilä H",
+      "Fitzgerald JT",
+      "Petrus EJ",
+      "Prasad A"
+    ],
+    "year": 2017,
+    "type": "meta-analysis",
+    "doi": "10.1093/ofid/ofx059",
+    "pmid": "28480298",
+    "journal": "Open Forum Infectious Diseases",
+    "population": "3 randomize plasebo kontrollü çalışmanın bireysel hasta verisi; soğuk algınlığı olan 199 yetişkin; sporcuya özgü değil",
+    "summary": "## Ne söylüyor (kendi cümlelerimizle)\n\n- Çinko asetat pastili kullanan hastalar soğuk algınlığından plasebo grubuna göre yaklaşık üç kat daha hızlı iyileşti.\n- 5. günde çinko grubunda iyileşenlerin oranı plasebo grubundakinin yaklaşık 2,6 katıydı.\n- Etki yaşa, cinsiyete, sigaraya, alerjiye ve başlangıçtaki hastalık şiddetine göre değişmedi; ciddi yan etki görülmedi.\n- Çalışmaların ikisi yalnız belirtileri 24 saatten kısa süredir olan hastaları aldı.\n\n## Uygulamada kullanılan sayılar\n\n| Değer | Birim | Bağlam / koşul |\n|---|---|---|\n| 80-92 | mg/gün | Pastillerden alınan elementel çinko (tam metin) |\n| 3,1 (2,1-4,7) | oran | İyileşme hızı oranı (tam metin) |\n| 70 / 27 | % | 5. günde iyileşen: çinko / plasebo (tam metin) |\n| 24 | saat | Çalışmaların ikisinde belirti başlangıcından tedaviye en fazla süre (tam metin) |\n\n## Sınırlılıklar\n\n- Yalnız 3 çalışma ve 199 hasta; çalışmaların ikisi aynı araştırma grubundan.\n- Doz üst sınırın üstünde; yalnız birkaç günlük kullanım incelendi.\n- Fon yok, çıkar çatışması beyanı yok.\n- Tam metin okundu (PMC5410113)."
+  },
+  {
     "id": "heneghan-2026",
     "title": "Assessing the impact of menstrual cycle phase on respiration rate, resting heart rate, heart rate variability, nocturnal oxygenation and sleep time using wearable devices",
     "authors": [
@@ -1970,6 +2837,23 @@ export const kbSources: readonly KbSource[] = [
     "journal": "Clinical Journal of Sport Medicine",
     "population": "Egzersizle ilişkili hiponatremi konusunda uluslararası uzman paneli (16 yazar); egzersiz yapan bireyler",
     "summary": "## Ne söylüyor (kendi cümlelerimizle)\n\n- Egzersizle ilişkili hiponatremi (kan sodyumunun düşmesi) için üçüncü uluslararası konsensüs bildirgesidir (Carlsbad, 2015).\n- Başlığa göre kapsamı, bu durumun tanımı, önlenmesi ve yönetimi üzerine uzman uzlaşısıdır; içerik bu oturumda doğrulanmadı.\n- Aynı bildirge British Journal of Sports Medicine'de de yayımlanmıştır (DOI 10.1136/bjsports-2015-095004).\n\n## Uygulamada kullanılan sayılar\n\nDoğrudan sayı alınmadı. PubMed kaydında özet yok ve tam metin açık erişimde değil; sayı ancak tam metin okunduktan sonra eklenebilir.\n\n## Sınırlılıklar\n\n- 2015 tarihli; sonraki bulgularla güncellenmesi gerekebilir.\n- Tam metin ve özet okunamadı; sayı alınmadı."
+  },
+  {
+    "id": "hijlkema-2022",
+    "title": "The impact of nutrition on tendon health and tendinopathy: a systematic review",
+    "authors": [
+      "Hijlkema A",
+      "Roozenboom C",
+      "Mensink M",
+      "Zwerver J"
+    ],
+    "year": 2022,
+    "type": "systematic-review",
+    "doi": "10.1080/15502783.2022.2104130",
+    "pmid": "35937777",
+    "journal": "Journal of the International Society of Sports Nutrition",
+    "population": "Tendinopati veya tendon sağlığı üzerine 19 insan çalışması (9 RCT); sporcular ve genel yetişkinler; Aşil, patellar, omuz (rotator manşet) ve dirsek tendonları",
+    "summary": "## Ne söylüyor (kendi cümlelerimizle)\n\n- Beslenmenin tendinopatiyi (aşırı kullanıma bağlı tendon ağrısı ve bozulması) önleme ve tedavideki etkisine bakan çalışmalar az ve birbirinden çok farklı; meta-analiz yapılamadı.\n- 14 takviye çalışmasında en sık kullanılan bileşen kolajen kaynaklı peptitlerdi; çoğu ürün birden fazla bileşen içeriyordu.\n- Takviyeyi egzersiz tedavisiyle birleştirmek klinik ve fonksiyonel sonuçlarda daha iyi görünüyor; ama yazarlar kesin bir beslenme önerisi verilemeyeceğini söylüyor.\n\n## Uygulamada kullanılan sayılar\n\n| Değer | Birim | Bağlam / koşul |\n|---|---|---|\n| 19 | çalışma | Derlemeye alınan toplam çalışma (tam metin) |\n| 14 | çalışma | Takviye inceleyen çalışma (tam metin) |\n| 9 / 2 | çalışma | RCT sayısı / bunlardan düşük yanlılık riskli olan (tam metin) |\n| 4 | çalışma | Patellar tendonu inceleyen çalışma (biri tek vaka; tam metin) |\n\n## Sınırlılıklar\n\n- Çalışmaların çoğu küçük ve yanlılık riski taşıyor; ürünler çok bileşenli olduğundan kolajenin tek başına etkisi ayrılamıyor.\n- Patellar tendinopatide (jumper's knee) kolajeni tek başına sınayan sonuçlanmış RCT yok.\n- Yazarlardan biri (Mensink M), sonradan başlayan JUMPFOOD (patellar tendinopatide kolajen ve C vitamini) çalışmasının protokolünde de yazar.\n- Tam metin okundu (PMC9354648)."
   },
   {
     "id": "hirshkowitz-2015",
@@ -2041,6 +2925,23 @@ export const kbSources: readonly KbSource[] = [
     "summary": "## Ne söylüyor (kendi cümlelerimizle)\n\n- Apple Watch'un gün boyu kaydettiği SDNN'nin günlük ritmi COVID-19 olan ve olmayan katılımcılar arasında farklıydı.\n- Tanıdan önceki ve sonraki haftalarda ve ilk belirti gününde SDNN'nin ortalaması ve günlük ritminin genliği değişti.\n- Yani Apple'ın SDNN'si, tek tek değerleri hatalı olsa da uzun süreli kişisel izlemede fizyolojik bir değişimi taşıyabiliyor.\n\n## Uygulamada kullanılan sayılar\n\n| Değer | Birim | Bağlam / koşul |\n|---|---|---|\n| Uzun süreli kişisel SDNN izlemesi sinyal taşır (eşik yok) | ilke | Apple'da HRV kişisel bantla gösterilir ama yalnız uyku nabzıyla birlikte duruma girer (`hrv-olcu-apple`) |\n\n## Sınırlılıklar\n\n- Konu enfeksiyon, antrenman yükü değil; model istatistiksel, bireysel karar eşiği vermiyor.\n- Sporcu değil; ölçümler gün boyu, gece penceresine özgü değil.\n- Yazarların çoğunun ticari ilişkileri var (makalede belirtilmiş).\n- Yalnız özet okundu (tam metin açık: PMC7901594)."
   },
   {
+    "id": "hoffman-2017",
+    "title": "A Placebo-Controlled Trial of Riboflavin for Enhancement of Ultramarathon Recovery",
+    "authors": [
+      "Hoffman MD",
+      "Valentino TR",
+      "Stuempfle KJ",
+      "Hassid BV"
+    ],
+    "year": 2017,
+    "type": "rct",
+    "doi": "10.1186/s40798-017-0081-4",
+    "pmid": "28349501",
+    "journal": "Sports Medicine - Open",
+    "population": "161 km Western States ultramaratonu koşucuları; analiz edilen 32 bitiren (18 riboflavin, 14 plasebo)",
+    "summary": "## Ne söylüyor (kendi cümlelerimizle)\n\n- Koşucular yarış başlamadan hemen önce ve 90. km'de riboflavin ya da plasebo kapsülü aldı (çift kör).\n- Riboflavin grubunda yarış sırasında ve bitişte kas ağrısı daha düşüktü.\n- Yarıştan 3 ve 5 gün sonra 400 m koşu süreleri riboflavin grubunda daha iyiydi; iki grupta da ağrı 5. günde, performans 10. günde başlangıca döndü.\n- Yazarlar sonucu ön bulgu olarak sunuyor.\n\n## Uygulamada kullanılan sayılar\n\n| Değer | Birim | Bağlam / koşul |\n|---|---|---|\n| 100 | mg | Kapsül başına riboflavin; iki kez (yarış öncesi ve 90. km) |\n| 32 | kişi | Analize giren bitiren koşucu |\n| 3 ve 5 | gün | 400 m koşunun riboflavin grubunda daha hızlı olduğu yarış sonrası günler |\n\n## Sınırlılıklar\n\n- Küçük örneklem; tekrarlanmamış tek çalışma.\n- Ultra dayanıklılık yarışı; basketbol gibi kısa ve tekrarlı yüklenmelere aktarımı belirsiz.\n- Finansman: yarış vakfı ve bir aile vakfı; yazarlar çıkar çatışması bildirmiyor.\n- Tam metin okundu (PMC5368102)."
+  },
+  {
     "id": "hooper-1995",
     "title": "Markers for monitoring overtraining and recovery",
     "authors": [
@@ -2096,6 +2997,54 @@ export const kbSources: readonly KbSource[] = [
     "summary": "## Ne söylüyor (kendi cümlelerimizle)\n\n- Akut yükü gerçek kronik yük yerine sabit veya rastgele üretilmiş \"kronik\" değerlere bölünce de oranla sakatlık arasında benzer büyüklükte ilişkiler çıkıyor. Yani bulunan ilişkinin çoğu kronik yükten değil, akut yükün yeniden ölçeklenmesinden geliyor.\n- Ne oran ne akut yük tek başına, hiçbir değişken kullanmayan bir modele göre anlamlı bir tahmin üstünlüğü sağlıyor.\n- Yazarlar oranın ve arkasındaki kuramın bırakılmasını, önerilerin ve uzlaşı metinlerinin buna göre güncellenmesini öneriyor.\n\n## Uygulamada kullanılan sayılar\n\nSayı alınmadı. Oranın HoopLab'de sakatlık tahmini olarak kullanılmamasının, yalnız \"alıştığın seviyeye göre\" bağlam olarak gösterilmesinin gerekçesi.\n\n## Sınırlılıklar\n\n- Tek bir yayımlanmış veri setinin yeniden analizi; tür alanı bu yüzden `cohort`.\n- Çevrimiçi yayını 2020, basılı sayısı 2021.\n- Yalnız özet okundu."
   },
   {
+    "id": "iom-1998",
+    "title": "Dietary Reference Intakes for Thiamin, Riboflavin, Niacin, Vitamin B6, Folate, Vitamin B12, Pantothenic Acid, Biotin, and Choline",
+    "authors": [
+      "Institute of Medicine"
+    ],
+    "year": 1998,
+    "type": "consensus",
+    "doi": "10.17226/6015",
+    "pmid": "23193625",
+    "journal": "National Academies Press",
+    "population": "ABD ve Kanada genel nüfusu (yaş ve yaşam evresi gruplarına göre); sporcuya özgü değil",
+    "summary": "## Ne söylüyor (kendi cümlelerimizle)\n\n- ABD / Kanada resmi referans raporu; B vitaminleri ve kolin için gereksinim ve üst sınırları (UL) veriyor.\n- Yetişkinde yalnız niasin, B6, folat ve kolin için üst sınır konabildi; niasin ve folat sınırları yalnız takviye ve zenginleştirilmiş besindeki formlara uygulanıyor.\n- Tiamin, riboflavin, B12, pantotenik asit ve biotin için uygun veri olmadığından üst sınır konmadı.\n- Rapor, üst sınır konamamasının yüksek alımın güvenli olduğu anlamına gelmediğini, veri ihtiyacını gösterdiğini açıkça belirtiyor.\n\n## Uygulamada kullanılan sayılar\n\n| Değer | Birim | Bağlam / koşul |\n|---|---|---|\n| 35 | mg/gün | Yetişkin (19 yaş ve üstü) niasin UL; takviye ve zenginleştirilmiş besindeki formlar |\n| 100 | mg/gün | Yetişkin B6 UL (AB değeri 12 mg/gün; katalogda EFSA esas) |\n| 1000 | µg/gün | Yetişkin folat UL; takviye ve zenginleştirilmiş besindeki formlar |\n\n## Sınırlılıklar\n\n- 1998 tarihli; AB değerleri (EFSA) bazı vitaminlerde farklı ve daha ihtiyatlı (ör. B6, nikotinik asit). Katalogda AB değerleri esas alınır.\n- Genel nüfus için; sporcuya özgü değil.\n- Özet bölümü tam metin okundu (NAP \"Summary\" sayfasının arşiv kopyası; Tablo S-2 ve üst sınır bölümü). Bölüm ayrıntıları okunmadı."
+  },
+  {
+    "id": "isenmann-2020",
+    "title": "The effects of alpha lipoic acid on muscle strength recovery after a single and a short-term chronic supplementation - a study in healthy well-trained individuals after intensive resistance and endurance training",
+    "authors": [
+      "Isenmann E",
+      "Trittel L",
+      "Diel P"
+    ],
+    "year": 2020,
+    "type": "rct",
+    "doi": "10.1186/s12970-020-00389-y",
+    "pmid": "33261642",
+    "journal": "Journal of the International Society of Sports Nutrition",
+    "population": "Kuvvet ve dayanıklılık antrenmanı deneyimli sağlıklı erkekler, n=17; çift kör, plasebo kontrollü çapraz desen",
+    "summary": "## Ne söylüyor (kendi cümlelerimizle)\n\n- Tek bir yoğun antrenmandan sonra ALA, kas hasarı ve kuvvet toparlanmasında plasebodan farklı değildi.\n- Altı günlük yoğun antrenman haftasında plasebo grubunda squat maksimal kuvveti başlangıca göre düştü, ALA grubunda düşmedi; enflamasyon belirteci IL-6 yalnız plasebo grubunda arttı.\n- Kas hasarı belirteçlerinde (CK, miyoglobin) gruplar arası anlamlı fark yok; antioksidan belirteçlerde etki görülmedi (tam metin).\n- Yazarlar sonucu \"olası etki\" diye sunuyor ve daha fazla çalışma istiyor.\n\n## Uygulamada kullanılan sayılar\n\n| Değer | Birim | Bağlam / koşul |\n|---|---|---|\n| 150 | mg | Tek uygulamada denenen ALA dozu (tam metin) |\n| 300 | mg/gün | 6 günlük yoğun antrenman haftasında, antrenmandan 2 saat önce ve hemen sonra bölünmüş (tam metin) |\n| 17 | kişi | Örneklem |\n\n## Sınırlılıklar\n\n- Küçük örneklem ve çok kısa süre.\n- Farklar çoğunlukla grup içi değişimlere dayanıyor; CK ve miyoglobinde grup x zaman etkileşimi anlamlı değil (tam metin).\n- Sporcu düzeyi antrenmanlı amatör; takım sporu yok.\n- Yazarlar çıkar çatışması bildirmiyor.\n- Tam metin okundu (PMC7708149)."
+  },
+  {
+    "id": "jacinto-2022",
+    "title": "Whey Protein Supplementation Is Superior to Leucine-Matched Collagen Peptides to Increase Muscle Thickness During a 10-Week Resistance Training Program in Untrained Young Adults",
+    "authors": [
+      "Jacinto JL",
+      "Nunes JP",
+      "Gorissen SH",
+      "Capel DM",
+      "Bernardes AG"
+    ],
+    "year": 2022,
+    "type": "rct",
+    "doi": "10.1123/ijsnem.2021-0265",
+    "pmid": "35042187",
+    "journal": "International Journal of Sport Nutrition and Exercise Metabolism",
+    "population": "Antrenmansız sağlıklı genç yetişkinler, n=22; 10 hafta direnç antrenmanı",
+    "summary": "## Ne söylüyor (kendi cümlelerimizle)\n\n- Kolajene lösin eklenerek iki takviyenin lösin miktarı eşitlendi; buna rağmen 10 haftalık antrenmanda kas kalınlığı whey grubunda daha fazla arttı.\n- Kuvvet ve güç artışı iki grupta benzerdi.\n- Kolajen, kas büyümesi açısından whey'in yerini tutmadı.\n\n## Uygulamada kullanılan sayılar\n\n| Değer | Birim | Bağlam / koşul |\n|---|---|---|\n| 35 | g | Whey veya kolajen (kolajene 2 g serbest lösin eklenmiş) dozu, antrenman sonrası ve dinlenme günlerinde akşam (yalnız özetten) |\n| 10 | hafta | Antrenman süresi (yalnız özetten) |\n| 8,4 / 5,6 | % | Uyluk dış kası (vastus lateralis) kalınlık artışı: whey / kolajen (yalnız özetten) |\n| 10,1 / 6,0 | % | Pazı kası (biceps) kalınlık artışı: whey / kolajen (yalnız özetten) |\n\n## Sınırlılıklar\n\n- Örneklem küçük ve antrenmansız; sporcu değil.\n- Plasebo grubu yok; yalnız iki protein karşılaştırıldı.\n- Yalnız özet okundu (tam metin kapalı)."
+  },
+  {
     "id": "jager-2017",
     "title": "International Society of Sports Nutrition Position Stand: protein and exercise",
     "authors": [
@@ -2148,6 +3097,24 @@ export const kbSources: readonly KbSource[] = [
     "journal": "Journal of the International Society of Sports Nutrition",
     "population": "Sağlıklı yetişkinler ve sporcular; literatür taramasına dayalı ISSN görüşü (tek bir örneklem yok)",
     "summary": "## Ne söylüyor (kendi cümlelerimizle)\n\n- Sporcular omega-3 yetersizliği açısından daha riskli olabilir; balık ağırlıklı beslenme ve takviye, kandaki düzeyi yükseltmenin etkili yolları.\n- EPA ve DHA aerobik egzersizde dayanıklılığı ve kalp-damar işlevini destekleyebilir; gençlerde kas büyümesine ek katkısı beklenmez, kuvvet etkisi doza ve süreye bağlı.\n- Toparlanma bölümünün özeti: dolaylı kas hasarı belirteçleri azalabilir, öznel kas ağrısı üzerindeki etki belirsiz, egzersiz sonrası inflamasyon belirteçleri düşmüyor (tam metin). Özet bölümündeki \"ağrıyı azaltabilir\" ifadesi bu temkinli sonuçla birlikte okunmalı.\n- Uyku kalitesi ve kafa darbelerine karşı koruma için de olumlu işaretler var, ama kanıt sınırlı.\n\n## Uygulamada kullanılan sayılar\n\n| Değer | Birim | Bağlam / koşul |\n|---|---|---|\n| ~1,4 | g/gün EPA+DHA | Omega-3 Index'i gözlenen düzeyden %8 hedefine çıkarmak için gereken ek alım (tam metin) |\n| 8 | % | Omega-3 Index hedef değeri (tam metin) |\n| 2,145 + 0,858 | g/gün EPA + DHA | 4 hafta; yokuş aşağı koşu sonrası 24. saatte ağrı plaseboya göre daha az olan çalışma örneği (tam metin) |\n| 4,5 | g/gün balık yağı (2,28 g EPA + 1,58 g DHA) | 10 hafta kuvvet antrenmanı; yağsız kütlede plaseboya göre fark yok (tam metin) |\n\n## Sınırlılıklar\n\n- Bir position stand; sistematik derleme yöntemi ve kanıt derecelendirmesi kullanılmamış.\n- Tek bir önerilen doz aralığı açıkça verilmiyor; tablodaki dozlar tek tek çalışmalardan.\n- Yazarların bir kısmı takviye sanayisiyle bağlantılı (danışmanlık, sanayi çalışanı, araştırma hibeleri); çıkar çatışması beyanı uzun.\n- Tam metin okundu (PMC11737053)."
+  },
+  {
+    "id": "jagim-2023",
+    "title": "International society of sports nutrition position stand: energy drinks and energy shots",
+    "authors": [
+      "Jagim AR",
+      "Harty PS",
+      "Tinsley GM",
+      "Kerksick CM",
+      "Gonzalez AM"
+    ],
+    "year": 2023,
+    "type": "position-stand",
+    "doi": "10.1080/15502783.2023.2171314",
+    "pmid": "36862943",
+    "journal": "Journal of the International Society of Sports Nutrition",
+    "population": "Enerji içeceği ve enerji shot'ı çalışmalarının derlemesi; sağlıklı yetişkinler ve sporcular",
+    "summary": "## Ne söylüyor (kendi cümlelerimizle)\n\n- Enerji içeceklerinin performans etkisinin ana kaynağı kafein (ve şekerli olanlarda karbonhidrat); diğer bileşenlerin ek katkısı belirlenmemiş.\n- B vitaminleri bu ürünlerde çok yaygın; en sık bulunan B6 ve porsiyon başına miktarı günlük referans değerin birkaç katı.\n- Yüksek doz niasinin egzersiz kapasitesini düşürüp yağ kullanımını köreltebileceğine dair sınırlı kanıt var.\n- Nikotinik asit flushing yapar, nikotinamid yapmaz.\n\n## Uygulamada kullanılan sayılar\n\n| Değer | Birim | Bağlam / koşul |\n|---|---|---|\n| 6,2 | mg | En çok satan enerji içecek / shot'larında porsiyon başına ortalama B6 (ürünlerin %72'sinde B6 var) |\n| 280 | mg | Egzersiz kapasitesini düşürdüğü bildirilen yüksek niasin dozu (sınırlı kanıt) |\n\n## Sınırlılıklar\n\n- Yazarların çoğunun takviye ve içecek sektörüyle danışmanlık, fon veya bilim kurulu bağları beyanlı; ISSN sektörden destek alıyor.\n- Ürün verisi ABD pazarından.\n- Tam metin okundu (PMC9987737)."
   },
   {
     "id": "janse-van-rensburg-2020",
@@ -2234,6 +3201,42 @@ export const kbSources: readonly KbSource[] = [
     "summary": "## Ne söylüyor (kendi cümlelerimizle)\n\n- Aynı kişide dinlenik nabız ve RMSSD döngü boyunca düzenli bir desenle iniş çıkış gösteriyor.\n- Toplulukta dinlenik nabız en düşük ve RMSSD en yüksek döngünün 5. gününde; nabız en yüksek 26., RMSSD en düşük 27. günde, yani bir sonraki adetten hemen önce.\n- Bu dalgalanmanın genliği yaşla ve hormonal korunma kullananlarda küçülüyor.\n\n## Uygulamada kullanılan sayılar\n\n| Değer | Birim | Bağlam / koşul |\n|---|---|---|\n| Gün 26 / 27 | döngü günü | Nabız en yüksek / RMSSD en düşük (topluluk ortalaması, ~27 günlük döngü); notun adet öncesi evrede verilmesinin dayanağı (`dongu-notu`) |\n| daha küçük genlik | — | Hormonal korunmada (`dongu-notu`) |\n\n## Sınırlılıklar\n\n- Yazarlar WHOOP çalışanı; şirket bu bulguya dayanan ürün geliştiriyor ve \"üreme evresine göre koçluk\" patent başvurusu var (makalede belirtilmiş).\n- Evreler kullanıcı kaydından; hormonla doğrulanmamış. WHOOP verisi; Apple Watch'a aktarım varsayımdır.\n- Sayılar özetten ve tam metinden (açık: PMC11666598)."
   },
   {
+    "id": "javaid-2024",
+    "title": "Bleeding Risk in Patients Receiving Omega‐3 Polyunsaturated Fatty Acids: A Systematic Review and Meta‐Analysis of Randomized Clinical Trials",
+    "authors": [
+      "Javaid M",
+      "Kadhim K",
+      "Bawamia B",
+      "Cartlidge T",
+      "Farag M"
+    ],
+    "year": 2024,
+    "type": "meta-analysis",
+    "doi": "10.1161/JAHA.123.032390",
+    "pmid": "38742535",
+    "journal": "Journal of the American Heart Association",
+    "population": "11 RCT, 120.643 hasta (kardiyovasküler çalışmalar; arka planda antiplatelet ilaç kullanan çok sayıda hasta)",
+    "summary": "## Ne söylüyor (kendi cümlelerimizle)\n\n- Omega-3 alan ve almayan gruplar arasında toplam kanama olaylarında fark yok; beyin içi kanama, hemorajik inme ve mide-bağırsak kanamasında da fark yok.\n- Riskin arttığı tek alt grup yüksek dozda saf EPA (ilaç) alan hastalar; burada göreli risk yaklaşık %50 artıyor ama mutlak artış küçük.\n- Kanama riski EPA dozuyla ilişkili; aspirin gibi antiplatelet ilaçların birlikte kullanılmasıyla ilişkili değil.\n\n## Uygulamada kullanılan sayılar\n\n| Değer | Birim | Bağlam / koşul |\n|---|---|---|\n| 1,09 (GA 0,91-1,31) | RR | Toplam kanama, omega-3'e karşı kontrol (tam metin) |\n| 2,6 / 2,4 | % | Kanama sıklığı, omega-3 / kontrol (tam metin) |\n| 1,50 (GA 1,13-1,99) | RR | Toplam kanama, yüksek doz saf EPA alt grubu (tam metin) |\n| 0,6 | % | Yüksek doz saf EPA'da mutlak kanama artışı (zarar için gereken sayı 166) (tam metin) |\n\n## Sınırlılıklar\n\n- Popülasyon kalp hastaları; sporcuya özgü değil.\n- Çalışma düzeyinde meta-analiz; hasta düzeyinde ilaç etkileşimi incelenemedi. Varfarin gibi antikoagülanlar ayrıca analiz edilmedi.\n- Çalışma, ilaç olarak saf EPA üreten bir şirketin (Amarin) eğitim hibesiyle desteklendi.\n- Tam metin okundu (PMC11179820)."
+  },
+  {
+    "id": "jolliffe-2025",
+    "title": "Vitamin D supplementation to prevent acute respiratory infections: systematic review and meta-analysis of stratified aggregate data",
+    "authors": [
+      "Jolliffe DA",
+      "Camargo CA",
+      "Sluyter JD",
+      "Aglipay M",
+      "Aloia JF"
+    ],
+    "year": 2025,
+    "type": "meta-analysis",
+    "doi": "10.1016/S2213-8587(24)00348-6",
+    "pmid": "39993397",
+    "journal": "The Lancet Diabetes & Endocrinology",
+    "population": "Genel nüfus, bütün yaş grupları; 40 çift kör RCT, n=61.589 (sporcuya özgü değil)",
+    "summary": "## Ne söylüyor (kendi cümlelerimizle)\n\n- Yeni büyük denemeler eklenince D takviyesinin akut solunum yolu enfeksiyonunu önleyici etkisi istatistiksel olarak anlamlı olmaktan çıktı.\n- Yaş, başlangıç D düzeyi, doz büyüklüğü ve sıklığı etkiyi değiştirmedi; düzeyi en düşük olanlarda da yarar görülmedi.\n- Ciddi yan etki sıklığı D ve plasebo arasında aynı.\n- Huni grafiğinde yayın yanlılığı işareti var.\n\n## Uygulamada kullanılan sayılar\n\n| Değer | Birim | Bağlam / koşul |\n|---|---|---|\n| 40 / 61.589 | çalışma / kişi | Ana karşılaştırma |\n| 0,94 (0,88 ile 1,00) | OR | En az bir solunum yolu enfeksiyonu, D vs plasebo (p = 0,057) |\n| 0,98 (0,80 ile 1,20) | OR | Başlangıç 25(OH)D 25 nmol/L altı olanlar (tam metin) |\n| 0,96 (0,90 ile 1,04) | OR | En az bir ciddi yan etki |\n\n## Sınırlılıklar\n\n- Sporcuya özgü alt analiz yok; yoğun antrenman yükü olanlarda sonuç farklı olabilir.\n- Enfeksiyon tanımları çalışmadan çalışmaya değişiyor.\n- 2025'te bir erratum yayımlandı (10.1016/S2213-8587(25)00158-5); ana sonuçlar bu oturumda tam metinde okundu.\n- Sayılar tam metinde doğrulandı. Tam metin okundu (PMC12056739)."
+  },
+  {
     "id": "juliff-2015",
     "title": "Understanding sleep disturbance in athletes prior to important competitions",
     "authors": [
@@ -2285,6 +3288,58 @@ export const kbSources: readonly KbSource[] = [
     "summary": "## Ne söylüyor (kendi cümlelerimizle)\n\n- BCAA (özellikle lösin) kas protein sentezini başlatan mTOR sinyal yolunu harekete geçiriyor ve protein yıkımı göstergelerini azaltıyor.\n- Yeni çalışmalar BCAA'nın kas protein sentezini geçici olarak artırabildiğini gösteriyor; eski çalışmalarda bu artış görülmemişti.\n- Ancak BCAA'nın sentez üzerindeki etkisi, tüm esansiyel amino asitleri içeren tam bir protein kaynağının (ör. süt proteini) etkisinden daha küçük.\n- Pratik sonuç: amaç kas protein sentezi ise BCAA, tam proteinin yerini tutmuyor.\n\n## Uygulamada kullanılan sayılar\n\nDoğrudan sayı alınmadı. Özette sayısal değer yok; kaynak, \"tam protein BCAA'dan üstündür\" gerekçesi için nitel dayanak olarak kullanılır.\n\n## Sınırlılıklar\n\n- Sistematik derleme veya meta-analiz değil, anlatı derlemesi.\n- Çoğu çalışma akut (saatler süren) sentez ölçümü; uzun vadeli kas kazanımı veya performans sonucu değil.\n- Yayın çevrimiçi 2023'te çıktı (Crossref yılı 2023), basılı sayısı 2024.\n- Yalnız özet okundu (PubMed özeti)."
   },
   {
+    "id": "kazeminasab-2025",
+    "title": "The Effects of Creatine Supplementation on Upper- and Lower-Body Strength and Power: A Systematic Review and Meta-Analysis",
+    "authors": [
+      "Kazeminasab F",
+      "Kerchi AB",
+      "Sharafifard F",
+      "Zarreh M",
+      "Forbes SC"
+    ],
+    "year": 2025,
+    "type": "meta-analysis",
+    "doi": "10.3390/nu17172748",
+    "pmid": "40944139",
+    "journal": "Nutrients",
+    "population": "69 RCT, 1937 yetişkin (antrenmanlı ve antrenmansız, kadın ve erkek, genç ve yaşlı); basketbola veya takım sporuna özgü değil",
+    "summary": "## Ne söylüyor (kendi cümlelerimizle)\n\n- Kreatin, direnç antrenmanıyla birlikte kullanıldığında squat ve bench press gibi çok eklemli hareketlerde, dikey sıçramada ve kısa sprint gücünde (Wingate testi) plaseboya göre küçük ama anlamlı artış sağlıyor.\n- El kavrama kuvvetinde ve leg press'te anlamlı fark çıkmıyor; yani etki her testte görülmüyor.\n- Antrenman geçmişine göre bakıldığında artışlar antrenmanlı katılımcılarda anlamlı, antrenmansızlarda anlamlı değil; \"antrenmanlı sporcuda kreatin işe yaramaz\" görüşünü desteklemiyor.\n- Kadınlarda ve yaşlılarda etkiler daha küçük ya da anlamsız.\n\n## Uygulamada kullanılan sayılar\n\n| Değer | Birim | Bağlam / koşul |\n|---|---|---|\n| 69 | RCT | Analize giren çalışma sayısı (1937 katılımcı) |\n| 1,48 | cm | Dikey sıçramada plaseboya göre ortalama fark, kreatin + egzersiz (tüm katılımcılar) |\n| 1,61 | cm | Dikey sıçramada fark, yalnız antrenmanlı katılımcılar (30 müdahale); antrenmansızlarda 0,47 cm, anlamsız |\n| 5,64 | kg | Squat kuvvetinde fark (tüm katılımcılar) |\n| 6,46 | kg | Squat kuvvetinde fark, antrenmanlı katılımcılar (20 müdahale); antrenmansızlarda anlamsız |\n| 47,8 | W | Wingate tepe gücünde fark (tüm katılımcılar) |\n| 74,8 | W | Wingate tepe gücünde fark, antrenmanlı katılımcılar (13 müdahale); antrenmansızlarda anlamsız |\n\n## Sınırlılıklar\n\n- Popülasyon karışık; elit ya da profesyonel sporcu ayrı analiz edilmiyor, \"antrenmanlı\" geniş bir tanım.\n- Çalışmaların doz, süre ve antrenman protokolleri farklı.\n- Bir yazar (Forbes) kreatin satan şirketlere danışmanlık yapmış, kreatin bağışı almış ve ISSN danışmanı.\n- Tam metin okundu (PMC12430374); antrenmanlı / antrenmansız alt grup sayıları tam metinden, diğerleri özetten ve tam metinde aynı."
+  },
+  {
+    "id": "kennedy-2020",
+    "title": "Effect of Coenzyme Q10 on statin-associated myalgia and adherence to statin therapy: A systematic review and meta-analysis",
+    "authors": [
+      "Kennedy C",
+      "Köller Y",
+      "Surkova E"
+    ],
+    "year": 2020,
+    "type": "meta-analysis",
+    "doi": "10.1016/j.atherosclerosis.2020.03.006",
+    "pmid": "32179207",
+    "journal": "Atherosclerosis",
+    "population": "Statine bağlı kas ağrısı olan yetişkin hastalar; 8 RCT incelendi, 7'si (321 hasta) meta-analizde; sporcu değil",
+    "summary": "## Ne söylüyor (kendi cümlelerimizle)\n\n- Statine bağlı kas ağrısı olan hastalarda CoQ10 ağrıyı plasebodan anlamlı biçimde azaltmadı.\n- Statin tedavisine devam eden hasta oranında da fark yok.\n- Dahil edilen sekiz çalışmadan yalnız ikisi olumlu sonuç bildirmiş.\n\n## Uygulamada kullanılan sayılar\n\n| Değer | Birim | Bağlam / koşul |\n|---|---|---|\n| -0,42 (%95 GA -1,47 ile 0,62) | ağrı skorunda ortalama fark | CoQ10'a karşı plasebo; anlamlı değil |\n| 0,99 (%95 GA 0,81 ile 1,20) | göreli risk | Statine devam oranı; fark yok |\n\n## Sınırlılıklar\n\n- Küçük çalışmalar (37-76 kişi); popülasyon sporcu değil.\n- Daha yeni kovacic-2025 küçük bir azalma buluyor; iki meta-analiz çelişiyor.\n- Yalnız özet okundu (PubMed özeti)."
+  },
+  {
+    "id": "kerkhoffs-2004",
+    "title": "A double blind, randomised, parallel group study on the efficacy and safety of treating acute lateral ankle sprain with oral hydrolytic enzymes",
+    "authors": [
+      "Kerkhoffs GMMJ",
+      "Struijs PAA",
+      "de Wit C",
+      "Rahlfs VW",
+      "Zwipp H"
+    ],
+    "year": 2004,
+    "type": "rct",
+    "doi": "10.1136/bjsm.2002.004150",
+    "pmid": "15273178",
+    "journal": "British Journal of Sports Medicine",
+    "population": "Akut tek taraflı dış bilek burkulması olan 721 hasta, 16-53 yaş; 27 Avrupa hastanesi; sporcuya özgü değil",
+    "summary": "## Ne söylüyor (kendi cümlelerimizle)\n\n- Bilek burkulmasında rutozid + bromelain + tripsin karışımı (Phlogenzym), ikili karışımlar, maddelerin tek tek kullanımı (bromelain tek başına dahil) ve plasebo sekiz grupta karşılaştırıldı.\n- Yedinci gündeki ağrı, hareket açıklığı ve şişlik sonuçlarında karışım plasebodan, ikililerden veya tek maddelerden üstün değildi; plasebo grubunun ağrı azalması karışımdan bile biraz fazlaydı.\n- Yalnız bileklik kullanmayan küçük alt grupta karışım lehine sonuç çıktı; yazarlar bunun ayrıca araştırılmasını öneriyor.\n- Bütün tedavilerin toleransı iyi bulundu.\n\n## Uygulamada kullanılan sayılar\n\n| Değer | Birim | Bağlam / koşul |\n|---|---|---|\n| 721 | hasta | Örneklem |\n| 60,3 / 73,3 | % | 7. günde yürürken ağrıdaki medyan azalma: karışım / plasebo |\n\n## Sınırlılıklar\n\n- Hastalar genel popülasyondan; elit sporcu yok.\n- Ürün dozları ve finansman bilgisi özette yok (karışım üreticisinin desteği olası, okunmadı).\n- Alt grup bulgusu önceden planlanmış ana sonuç değil.\n- Yalnız özet okundu (PubMed özeti; PMC1724873 kaydında gövde metni alınamadı)."
+  },
+  {
     "id": "kerksick-2018",
     "title": "ISSN exercise & sports nutrition review update: research & recommendations",
     "authors": [
@@ -2313,6 +3368,58 @@ export const kbSources: readonly KbSource[] = [
     "summary": "## Ne söylüyor (kendi cümlelerimizle)\n\n- Belirli bir performans hedefi olmadan genel fitness yapan biri karbonhidrat ihtiyacını normal bir beslenmeyle (yaklaşık 3-5 g/kg/gün) karşılayabilir.\n- Günde 2-3 saat yoğun antrenman yapan sporcunun karbonhidrat ihtiyacı yaklaşık 5-8 g/kg/gün.\n- Günde 3-6 saat, bir ya da iki seansta yoğun antrenman yapan sporcunun karbonhidrat ihtiyacı yaklaşık 8-10 g/kg/gün (metinde birim \"g/day\" yazılmış; bağlam ve verilen gram aralığı g/kg/gün olduğunu gösteriyor).\n- Protein için orta yoğun antrenmanda 1,2-2,0 g/kg/gün, yüksek hacimli yoğun antrenmanda 1,7-2,2 g/kg/gün; günün içine 3-4 saatte bir dağıtılması öneriliyor.\n\n## Uygulamada kullanılan sayılar\n\n| Değer | Birim | Bağlam / koşul |\n|---|---|---|\n| 3-5 | g/kg/gün karbonhidrat | Dinlenme günü (genel düzey) |\n| 8-10 | g/kg/gün karbonhidrat | Yoğun gün: maç ya da toplam 3 saat ve üstü seans |\n\n## Sınırlılıklar\n\n- Derneğin derleme güncellemesi (kanıt düzeyi 4); öneriler alıntılanan çalışmalara ve uzman görüşüne dayanıyor.\n- Dinlenme günü için doğrudan bir sayı vermiyor; 3-5 g/kg genel fitness için verilmiş, sporcunun dinlenme gününe aktarım bir varsayım.\n- Tam metin okundu (açık erişim)."
   },
   {
+    "id": "kirmse-2024",
+    "title": "Collagen Peptide Supplementation during Training Does Not Further Increase Connective Tissue Protein Synthesis Rates",
+    "authors": [
+      "Kirmse M",
+      "Lottmann TM",
+      "Volk NR",
+      "De Marées M",
+      "Holwerda AM"
+    ],
+    "year": 2024,
+    "type": "rct",
+    "doi": "10.1249/MSS.0000000000003519",
+    "pmid": "39086044",
+    "journal": "Medicine & Science in Sports & Exercise",
+    "population": "Rekreasyonel sporcu genç erkekler, n=25; 1 hafta yoğun direnç antrenmanı",
+    "summary": "## Ne söylüyor (kendi cümlelerimizle)\n\n- Bir haftalık yoğun direnç antrenmanında günde iki kez kolajen peptidi almak, kanda kolajene özgü amino asitleri (glisin, prolin, hidroksiprolin) artırdı.\n- Buna rağmen kastaki bağ dokusu proteinlerinin ve kas liflerinin yapım hızı plaseboyla aynı kaldı.\n- Kolajenin \"bağ dokusunu besleyerek\" yapımı artırdığı düşüncesi bu doğrudan ölçümde desteklenmedi.\n\n## Uygulamada kullanılan sayılar\n\n| Değer | Birim | Bağlam / koşul |\n|---|---|---|\n| 2 × 15 | g/gün | Kolajen peptidi dozu (yalnız özetten) |\n| 1 | hafta | Antrenman ve takviye süresi (yalnız özetten) |\n| 1,97 / 2,00 | %/gün | Kas bağ dokusu protein yapım hızı: kolajen / plasebo, fark yok (yalnız özetten) |\n\n## Sınırlılıklar\n\n- Süre kısa (1 hafta); uzun dönem etkisi bu çalışmadan çıkarılamaz.\n- Kas içindeki bağ dokusu ölçüldü; tendon ölçülmedi.\n- Rekreasyonel sporcular; elit sporcu değil.\n- Yalnız özet okundu (tam metin kapalı)."
+  },
+  {
+    "id": "koehler-2007",
+    "title": "Serum testosterone and urinary excretion of steroid hormone metabolites after administration of a high-dose zinc supplement",
+    "authors": [
+      "Koehler K",
+      "Parr MK",
+      "Geyer H",
+      "Mester J",
+      "Schänzer W"
+    ],
+    "year": 2007,
+    "type": "cohort",
+    "doi": "10.1038/sj.ejcn.1602899",
+    "pmid": "17882141",
+    "journal": "European Journal of Clinical Nutrition",
+    "population": "Düzenli egzersiz yapan 14 sağlıklı erkek, 22-33 yaş; çalışma öncesi besinle çinko alımı 11,9-23,2 mg/gün (yeterli)",
+    "summary": "## Ne söylüyor (kendi cümlelerimizle)\n\n- Çinko içeren ZMA ürünü verildikten sonra serum testosteronu ve idrarla atılan steroid hormon ürünleri ölçüldü.\n- ZMA kanda ve idrarda çinkoyu artırdı.\n- Serum toplam ve serbest testosteron ile idrardaki testosteron yıkım ürünleri değişmedi.\n- Yazarlar, besinle çinkosu yeterli kişilerde ZMA'nın testosteronu etkilemediği sonucuna varıyor.\n\n## Uygulamada kullanılan sayılar\n\n| Değer | Birim | Bağlam / koşul |\n|---|---|---|\n| 14 | kişi | Katılımcı sayısı (yalnız özetten) |\n| 11,9-23,2 | mg/gün | Başlangıçta besinle çinko alımı (yalnız özetten) |\n\n## Sınırlılıklar\n\n- Özet kontrol grubu ya da randomizasyon bilgisi vermiyor (PubMed \"klinik çalışma\" olarak sınıflıyor); bu yüzden kohort olarak işaretlendi.\n- Küçük örneklem, kısa süre; performans ölçülmedi.\n- Crossref yayın yılı 2007 (çevrim içi), baskı 2009.\n- Yalnız özet okundu (tam metin kapalı)."
+  },
+  {
+    "id": "kovacic-2025",
+    "title": "Effects of coenzyme Q10 supplementation on myopathy in statin-treated patients: a systematic review and meta-analysis",
+    "authors": [
+      "Kovacic S",
+      "Habicht SD",
+      "Eckert GP"
+    ],
+    "year": 2025,
+    "type": "meta-analysis",
+    "doi": "10.1017/jns.2025.10043",
+    "pmid": "41158831",
+    "journal": "Journal of Nutritional Science",
+    "population": "Statin kullanan yetişkin hastalar; 7 RCT (389 hasta); sporcu değil",
+    "summary": "## Ne söylüyor (kendi cümlelerimizle)\n\n- Statine bağlı kas yakınmaları olan hastalarda CoQ10, kas ağrısının şiddetini küçük ölçüde azalttı.\n- Yedi çalışmanın dördünde anlamlı düşüş, üçünde değişiklik yok.\n- Denenen dozlar 100-600 mg/gün, süre 30-90 gün.\n- Yazarlar öneri için daha fazla araştırma gerektiğini söylüyor.\n\n## Uygulamada kullanılan sayılar\n\n| Değer | Birim | Bağlam / koşul |\n|---|---|---|\n| -0,96 (%95 GA -1,88 ile -0,03) | puan (0-10 ağrı ölçeği) | Kas ağrısı şiddetinde ortalama fark, rastgele etkiler modeli |\n| 100-600 | mg/gün | Çalışmalarda denenen CoQ10 dozu (öneri değil) |\n\n## Sınırlılıklar\n\n- Etki kırılgan: tek bir çalışma çıkarıldığında birkaç analizde anlamlılık kayboluyor (tam metin, Tablo 3 duyarlılık analizi).\n- Popülasyon statin kullanan hastalar; sporcuya aktarılamaz.\n- Finansman: Society for Applied Vitamin Research (GVF, Jena); yazarlar çıkar çatışması bildirmiyor (tam metin).\n- Aynı soruyu soran kennedy-2020 etki bulmuyor.\n- Tam metin okundu (PMC12554813)."
+  },
+  {
     "id": "kreider-2017",
     "title": "International Society of Sports Nutrition position stand: safety and efficacy of creatine supplementation in exercise, sport, and medicine",
     "authors": [
@@ -2336,6 +3443,22 @@ export const kbSources: readonly KbSource[] = [
     "summary": "## Ne söylüyor (kendi cümlelerimizle)\n\n- Kreatin monohidrat, antrenman sırasında yüksek yoğunluklu egzersiz kapasitesini ve yağsız kütleyi artırmak için sporcuların kullanabildiği en etkili besin takviyesi olarak değerlendiriliyor; en çok çalışılmış biçim de monohidrat.\n- Kas kreatin depolarını en hızlı artırma yolu yaklaşık 0,3 g/kg/gün kreatin monohidratı 5-7 gün almak, ardından 3-5 g/gün ile sürdürmek. Baştan 3-5 g/gün almak da depoları 3-4 haftada artırıyor, ama bu yolun ilk dönemdeki performans etkisi daha az destekleniyor.\n- Karbonhidrat ya da karbonhidrat ve proteinle birlikte almak kasa geçişi artırıyor gibi görünüyor; performansa ek katkısı belirsiz.\n- Literatürde tutarlı olarak bildirilen tek yan etki kilo artışı; yükleme sırasında kısa süreli su tutulması olabiliyor. Sağlıklı kişilerde uzun süreli kullanımda zararlı bir etki gösteren güçlü kanıt bulunmuyor.\n\n## Uygulamada kullanılan sayılar\n\nDoğrudan sayı alınmadı. Kreatin sorularında koçun dayanağı (soru-cevap, karar 0037); uygulama doz hesaplamaz.\n\n## Sınırlılıklar\n\n- Çalışmaların çoğu erkeklerde; bazı çalışmalar kadınlarda kuvvet ve kas kazanımının daha az olabileceğini gösteriyor.\n- Yazarların bir kısmı takviye sektörüyle bağlantılı (bildirgedeki çıkar beyanı); güvenlik ve etkinlik bulguları IOC uzlaşısıyla (maughan-2018) birlikte okunur.\n- Basketbola özgü bir bulgu değil; takım sporlarına aktarım IOC'nin \"tekrarlı yüksek yoğunluklu efor\" değerlendirmesine dayanıyor.\n- Takviye doping açısından ayrıca değerlendirilir (maughan-2018).\n- Tam metin okundu (açık erişim, PMC5469049)."
   },
   {
+    "id": "kreider-2022",
+    "title": "Bioavailability, Efficacy, Safety, and Regulatory Status of Creatine and Related Compounds: A Critical Review",
+    "authors": [
+      "Kreider RB",
+      "Jäger R",
+      "Purpura M"
+    ],
+    "year": 2022,
+    "type": "narrative-review",
+    "doi": "10.3390/nu14051035",
+    "pmid": "35268011",
+    "journal": "Nutrients",
+    "population": "Kreatin formları üzerine insan ve hayvan çalışmalarının eleştirel derlemesi; tek bir örneklem yok",
+    "summary": "## Ne söylüyor (kendi cümlelerimizle)\n\n- Biyoyararlanım, etkinlik ve güvenlik için güçlü kanıtı olan tek kreatin kaynağı monohidrat; profesyonel kuruluşların önerdiği ve dünya genelinde onaylı form da bu.\n- Diğer formların (HCl, tamponlu kreatin, etil ester, sitrat, piruvat vb.) monohidrattan daha iyi emildiği ya da daha etkili olduğu insan çalışmasıyla gösterilmemiş; bazıları aynı ağırlıkta daha az kreatin içeriyor.\n- Kreatin HCl'nin çok daha yüksek biyoyararlanım iddiası, çok farklı asitlikte ölçülmüş bir suda çözünürlük farkına ve sıçanlarda yapılan bir modellemeye dayanıyor; çözünürlük biyoyararlanım demek değil.\n- Kontrolsüz üretimde disiyandiamid, dihidrotriazin, dimetil sülfat, tiyoüre gibi üretim artıkları ve cıva, kurşun gibi ağır metaller bildirilmiş; üretim kalitesi kaynağa göre değişiyor.\n\n## Uygulamada kullanılan sayılar\n\n| Değer | Birim | Bağlam / koşul |\n|---|---|---|\n| 87,9 | % | Monohidratın ağırlıkça kreatin içeriği |\n| 78,2 | % | Kreatin HCl'nin ağırlıkça kreatin içeriği |\n\n## Sınırlılıklar\n\n- Sistematik derleme değil; yazarların eleştirel değerlendirmesi.\n- Güçlü çıkar çatışması: Kreider kreatin üreticisi Alzchem'in bilim kurulu başkanı; Jäger ve Purpura bu şirkette çalışırken kreatin patentleri almış ve sektöre danışmanlık yapıyor. Monohidratı (özellikle tek bir üreticinin ürününü) öne çıkaran yorumlar bu bağlamda okunmalı.\n- HCl ile ilgili \"indeksli insan çalışması yok\" tespiti 2022 tarihli; sonrasında küçük karşılaştırmalı çalışmalar yayımlandı.\n- Tam metin okundu (PMC8912867)."
+  },
+  {
     "id": "kreider-2025",
     "title": "Safety of creatine supplementation: analysis of the prevalence of reported side effects in clinical trials and adverse event reports",
     "authors": [
@@ -2354,6 +3477,24 @@ export const kbSources: readonly KbSource[] = [
     "summary": "## Ne söylüyor (kendi cümlelerimizle)\n\n- Kreatin alan gruplarda yan etki bildiren çalışma oranı, plasebo gruplarındakiyle pratikte aynı.\n- Çalışma bazında sindirim şikayeti ve kas krampı/ağrısı kreatinde biraz daha sık görünüyor; katılımcı bazında bakıldığında bu fark anlamlı değil.\n- Böbrek fonksiyon belirteçleri dahil incelenen 49 yan etkinin hiçbirinde gruplar arasında anlamlı fark yok.\n- Yan etki bildirim veritabanlarında kreatinin adı çok nadir geçiyor; geçtiği kayıtların çoğunda başka kreatin türleri veya başka takviyeler de var.\n\n## Uygulamada kullanılan sayılar\n\n| Değer | Birim | Bağlam / koşul |\n|---|---|---|\n| 0,166 | g/kg/gün | Çalışmalarda kullanılan ortalama kreatin monohidrat dozu (yaklaşık 12,5 g/gün) |\n| 64,7 | gün | Ortalama kullanım süresi (çalışmalar 14 yıla kadar) |\n| 13,2 / 13,7 | % | Yan etki bildiren çalışma oranı: plasebo / kreatin (fark anlamlı değil) |\n| 4,21 / 4,60 | % | Yan etki bildiren katılımcı oranı: plasebo / kreatin (fark anlamlı değil) |\n\n## Sınırlılıklar\n\n- Çalışmalar dozda, sürede ve popülasyonda çok heterojen; sporculara özgü bir alt analiz yok.\n- Yan etki bildirim veritabanı ve sosyal medya analizi gözlemsel ve seçilim yanlılığına açık.\n- İlk yazar kreatin üreticisi bir şirketin (Alzchem) bilim kurulu başkanı; bir yazar da aynı şirketin danışma kurulunda.\n- Sayılar özetten alındı ve tam metinde aynı oldukları doğrulandı.\n- Tam metin okundu (PMC11983583)."
   },
   {
+    "id": "krzywanski-2020",
+    "title": "Vitamin B12 Status and Optimal Range for Hemoglobin Formation in Elite Athletes",
+    "authors": [
+      "Krzywański J",
+      "Mikulski T",
+      "Pokrywka A",
+      "Młyńczak M",
+      "Krysztofiak H"
+    ],
+    "year": 2020,
+    "type": "cross-sectional",
+    "doi": "10.3390/nu12041038",
+    "pmid": "32283824",
+    "journal": "Nutrients",
+    "population": "Polonyalı elit atletizm sporcuları, 243 kişi (189 kuvvet, 54 dayanıklılık), 6 yılda 1131 aç karnına kan örneği",
+    "summary": "## Ne söylüyor (kendi cümlelerimizle)\n\n- Elit atletlerde B12 eksikliğine hiç rastlanmadı; ortalama düzey yüksekti.\n- Sporcuların yaklaşık üçte biri B12 iğnesi kullandığını bildirdi; dayanıklılık sporcularında daha sık.\n- Hemoglobin, B12 çok düşük düzeylerden yaklaşık 400 pg/mL'ye kadar artıyor; 700 pg/mL'den sonra değişmiyor.\n- Yazarlar düzenli B12 izlemini ve 400 pg/mL altında dikkat edilmesini öneriyor (kurum eşiği değil).\n\n## Uygulamada kullanılan sayılar\n\n| Değer | Birim | Bağlam / koşul |\n|---|---|---|\n| 243 | kişi | Elit atlet sayısı (1131 örnek) |\n| 739 | pg/mL | Ortalama serum B12 (eksiklik yok) |\n| 34 | % | B12 iğnesi kullandığını bildiren sporcular |\n| 400 / 700 | pg/mL | Hemoglobinin arttığı üst düzey / bu düzeyden sonra değişmediği düzey |\n\n## Sınırlılıklar\n\n- Gözlemsel; neden-sonuç göstermez. 400-700 pg/mL aralığı yazarların önerisi, kural eşiği olarak kullanılmaz.\n- Atletizm sporcuları; basketbolcuya aktarım dolaylı.\n- Tam metin okundu (PMC7230602)."
+  },
+  {
     "id": "kuang-2020",
     "title": "The combination effect of vitamin K and vitamin D on human bone quality: a meta-analysis of randomized controlled trials",
     "authors": [
@@ -2370,7 +3511,43 @@ export const kbSources: readonly KbSource[] = [
     "pmid": "32219282",
     "journal": "Food & Function",
     "population": "8 RCT, 971 kişi; sporcu değil (popülasyon özette belirtilmiyor)",
-    "summary": "## Ne söylüyor (kendi cümlelerimizle)\n\n- K ve D vitaminleri birlikte verildiğinde toplam kemik mineral yoğunluğunda küçük bir artış görülüyor.\n- Karboksillenmemiş osteokalsin (K vitamini yetersizliği belirteci) birlikte kullanımda düşüyor.\n- Yazarlar K2 formunun daha olumlu olabileceğini öne sürüyor.\n- Sporcularda D3 + K2 birlikte kullanımına dair bu kaynakta veri yok.\n\n## Uygulamada kullanılan sayılar\n\n| Değer | Birim | Bağlam / koşul |\n|---|---|---|\n| 0,316 (0,031 ile 0,601) | etki büyüklüğü | K + D birlikte, toplam kemik mineral yoğunluğu |\n| < 500 | µg/gün | Anlamlı artış görülen K2 / belirtilmemiş K vitamini alt grubunun dozu |\n\n## Sınırlılıklar\n\n- Sporcu değil; popülasyon özetten doğrulanamadı, basketbolcuya aktarılamaz.\n- Çalışma sayısı az, kemik sonuçları vekil ölçüm (kırık değil).\n- Yalnız özet okundu (PubMed özeti)."
+    "summary": "## Ne söylüyor (kendi cümlelerimizle)\n\n- K ve D vitaminleri birlikte verildiğinde toplam kemik mineral yoğunluğunda küçük bir artış görülüyor.\n- Karboksillenmemiş osteokalsin (K vitamini yetersizliği belirteci) birlikte kullanımda düşüyor.\n- Yazarlar K2 formunun daha olumlu olabileceğini öne sürüyor.\n- Sporcularda D3 + K2 birlikte kullanımına dair bu kaynakta veri yok.\n\n## Uygulamada kullanılan sayılar\n\n| Değer | Birim | Bağlam / koşul |\n|---|---|---|\n| 0,316 (0,031 ile 0,601) | etki büyüklüğü | K + D birlikte, toplam kemik mineral yoğunluğu |\n| < 500 | µg/gün | Anlamlı artış görülen K2 / belirtilmemiş K vitamini alt grubunun dozu |\n\n## Sınırlılıklar\n\n- Sporcu değil; popülasyon özetten doğrulanamadı, basketbolcuya aktarılamaz.\n- Çalışma sayısı az, kemik sonuçları vekil ölçüm (kırık değil).\n- Yalnız özet okundu (PubMed özeti).\n- Geri çekilmiş çalışma kontrolü (2026-12-06): tam metin erişilemedi (yayıncı 403, PMC yok); dahil edilen denemeler Crossref'teki kaynakça listesinden çıkarıldı (8 deneme: Iwamoto 2000, Ushiroyama 2002, Braam 2003, Panis 2006, Bolton-Smith 2007, Je 2011, Moschonis 2011, Kanellakis 2012). Bunların hiçbiri suistimal nedeniyle geri çekilen MK-4 denemelerinden değil; PubMed'de \"Retracted Publication\" etiketi ve Crossref'te geri çekme bildirimi yok.\n- Aynı kontrolde görülen: denemelerin üçü K1 (filokinon), en az ikisi ilaç dozunda MK-4 (45 mg/gün), ikisi K1 veya MK-7 (100 µg/gün) eklenmiş süt ürünü kullanıyor (özetlerden). Takviye dozunda MK-7 kapsülüyle yapılmış deneme yok; bulgu MK-7 takviyesine doğrudan aktarılamaz."
+  },
+  {
+    "id": "laaksonen-1995",
+    "title": "Ubiquinone supplementation and exercise capacity in trained young and older men",
+    "authors": [
+      "Laaksonen R",
+      "Fogelholm M",
+      "Himberg JJ",
+      "Laakso J",
+      "Salorinne Y"
+    ],
+    "year": 1995,
+    "type": "rct",
+    "doi": "10.1007/BF00964121",
+    "pmid": "8789577",
+    "journal": "European Journal of Applied Physiology and Occupational Physiology",
+    "population": "Antrenmanlı erkekler, n=19 (11 genç, 22-38 yaş; 8 yaşlı, 60-74 yaş); çift kör, plasebo kontrollü çapraz desen",
+    "summary": "## Ne söylüyor (kendi cümlelerimizle)\n\n- Altı hafta günde 120 mg ubikinon (CoQ10) kandaki CoQ10'u yükseltti, ama VO2max'ı değiştirmedi.\n- Uzun süreli testte (60 dakika orta şiddet, ardından tükenene kadar artan yük) tükenme süresi plaseboda CoQ10'dan daha uzundu.\n- Oksidatif hasar belirteci MDA ne takviyeden ne egzersizden etkilendi.\n- Yazarlar CoQ10'u antrenmanlı erkeklerde ergojenik bulmuyor.\n\n## Uygulamada kullanılan sayılar\n\n| Değer | Birim | Bağlam / koşul |\n|---|---|---|\n| 120 | mg/gün | Denenen ubikinon dozu, 6 hafta |\n| 85,7 / 82,1 | dakika | Gençlerde tükenme süresi: plasebo / CoQ10 (tedavi etkisi p=0,0003) |\n| 58,5 / 59,0 | mL/kg/dk | Gençlerde VO2max: plasebo / CoQ10 (fark yok) |\n\n## Sınırlılıklar\n\n- Küçük örneklem, eski çalışma, görece düşük doz.\n- Dayanıklılık testi; sprint veya kuvvet ölçülmedi.\n- Yalnız özet okundu (Europe PMC özeti; açık tam metin yok)."
+  },
+  {
+    "id": "lak-2025",
+    "title": "Does creatine cause hair loss? A 12-week randomized controlled trial",
+    "authors": [
+      "Lak M",
+      "Forbes SC",
+      "Ashtary-Larky D",
+      "Dadkhahfar S",
+      "Robati RM"
+    ],
+    "year": 2025,
+    "type": "rct",
+    "doi": "10.1080/15502783.2025.2495229",
+    "pmid": "40265319",
+    "journal": "Journal of the International Society of Sports Nutrition",
+    "population": "Direnç antrenmanlı sağlıklı erkekler, 18-40 yaş; 45 kişi randomize, 38 kişi tamamladı",
+    "summary": "## Ne söylüyor (kendi cümlelerimizle)\n\n- 12 hafta boyunca günde 5 g kreatin monohidrat ya da plasebo verildi; yükleme yapılmadı.\n- Toplam ve serbest testosteron, DHT ve DHT/testosteron oranında gruplar arasında fark yok.\n- Saç yoğunluğu, folikül sayısı ve saç kalınlığı gibi doğrudan saç ölçümlerinde de fark yok.\n- Saçı doğrudan ölçen ilk çalışma; daha önceki DHT artışı bulgusundan farklı olarak yükleme içermiyor ve daha uzun.\n\n## Uygulamada kullanılan sayılar\n\n| Değer | Birim | Bağlam / koşul |\n|---|---|---|\n| 12 | hafta | Çalışma süresi |\n| 5 | g/gün | Çalışmadaki doz, yüklemesiz (çalışma protokolü, öneri değil) |\n| 38 | kişi | Çalışmayı tamamlayan katılımcı (saç analizinde 37) |\n\n## Sınırlılıklar\n\n- Tek ve orta büyüklükte bir çalışma; yazarların \"güçlü kanıt\" yorumu tek RCT için iddialı.\n- Yükleme dozu denenmedi; DHT artışı bildirilen çalışma yükleme içeriyordu.\n- Kadınlar ve genetik saç dökülmesi yatkınlığı ayrıca incelenmedi.\n- Çıkar çatışması: Forbes, Antonio ve Tinsley kreatin ya da takviye sektörüyle bağlantılı.\n- Tam metin okundu (PMC12020143)."
   },
   {
     "id": "lambe-2026",
@@ -2413,6 +3590,24 @@ export const kbSources: readonly KbSource[] = [
     "summary": "## Ne söylüyor (kendi cümlelerimizle)\n\n- Apple Watch'un ölçtüğü her şeyi kriter yöntemlerle kıyaslayan, güncellenen bir meta-analiz (repodaki `lambe-2026`'dan ayrı makale).\n- Nabız ortalamada çok az düşük ölçülüyor (yaklaşık −0,3 atım/dk) ama tek ölçümde ±7 atım/dk'ya varan oynama olabiliyor.\n- Uyku ve adımda doğruluk orta; enerji harcamasında hata tutarsız ve çoğu zaman büyük.\n- Doğruluk ölçüye, ölçüm koşuluna ve kişinin fizyolojisine göre değişiyor.\n\n## Uygulamada kullanılan sayılar\n\n| Değer | Birim | Bağlam / koşul |\n|---|---|---|\n| Ortalama fark −0,27, uyum sınırı yaklaşık −7 / +7 | atım/dk | Apple nabzı ortalamada doğru; tek gecelik değer değil bant kullanılır (`nabiz-olcu-apple`) |\n| Enerji harcaması hatası tutarsız ve büyük | ilke | Apple'da yakılan enerji \"tahmin\" olarak gösterilir, durum ve beslenme hedefiyle kıyaslanmaz (`enerji-harcamasi-tahmin-apple`) |\n\n## Sınırlılıklar\n\n- Çalışmaların çoğu laboratuvar ve kısa süreli; uzun süreli saha doğrulaması az.\n- Sporculara özgü değil.\n- Yalnız özet okundu (tam metin açık: PMC12823594)."
   },
   {
+    "id": "lappe-2008",
+    "title": "Calcium and Vitamin D Supplementation Decreases Incidence of Stress Fractures in Female Navy Recruits",
+    "authors": [
+      "Lappe J",
+      "Cullen D",
+      "Haynatzki G",
+      "Recker R",
+      "Ahlf R"
+    ],
+    "year": 2008,
+    "type": "rct",
+    "doi": "10.1359/jbmr.080102",
+    "pmid": "18433305",
+    "journal": "Journal of Bone and Mineral Research",
+    "population": "ABD Deniz Kuvvetleri kadın acemileri, 8 haftalık temel eğitim, n=5201 (protokolü tamamlayan 3700)",
+    "summary": "## Ne söylüyor (kendi cümlelerimizle)\n\n- Ağır temel eğitim sırasında günlük kalsiyum ve D vitamini alan kadın acemilerde stres kırığı plaseboya göre yaklaşık beşte bir daha az görüldü.\n- Etki hem bütün katılımcılarda hem de eğitimi tamamlayanlarda benzer.\n- Kalsiyum ve D birlikte verildiği için etkinin hangisinden geldiği ayrılamıyor.\n\n## Uygulamada kullanılan sayılar\n\n| Değer | Birim | Bağlam / koşul |\n|---|---|---|\n| 5201 | kişi | Randomize edilen kadın acemi |\n| 2000 / 800 | mg/gün / IU/gün | Kalsiyum ve D vitamini dozu |\n| 5,3 / 6,6 | % | Stres kırığı sıklığı: takviye / plasebo (tüm katılımcılar, p = 0,0026) |\n| 20 | % | Göreli azalma |\n\n## Sınırlılıklar\n\n- Sporcu değil, asker; kadın; erkek basketbolcuya doğrudan aktarılamaz.\n- D vitamini tek başına test edilmedi; başlangıç D düzeyine göre analiz özette yok.\n- Katılımcıların yaklaşık üçte biri çalışmayı tamamlamadı.\n- Yalnız özet okundu (PubMed özeti)."
+  },
+  {
     "id": "latshang-2013",
     "title": "Are nocturnal breathing, sleep, and cognitive performance impaired at moderate altitude (1,630-2,590 m)?",
     "authors": [
@@ -2448,6 +3643,22 @@ export const kbSources: readonly KbSource[] = [
     "journal": "Sports Medicine - Open",
     "population": "Sağlıklı katılımcılar, her yaş; 118 çalışma nitel sentezde, 75 çalışma (99 grup) meta-analizde",
     "summary": "## Ne söylüyor (kendi cümlelerimizle)\n\n- Kuvvet antrenmanında algılanan zorluk puanı (RPE), yoğunluk ve fizyolojik zorlanma ölçüleriyle (yük, nabız, laktat, tansiyon, kas elektriği) güçlü ilişkili.\n- Ortalama geçerlilik katsayısı büyük (r = 0,88; %95 GA 0,84-0,91), aerobik egzersizde görülenle aynı düzeyde ya da daha yüksek.\n- Cinsiyet, yaş, antrenman durumu ve kullanılan RPE ölçeği sonucu anlamlı değiştirmedi; çalışmalar arası farklılık çok büyük.\n- RPE kuvvet antrenmanını planlamak ve izlemek için kolay bir yol olabilir.\n\n## Uygulamada kullanılan sayılar\n\n| Değer | Birim | Bağlam / koşul |\n|---|---|---|\n| 0,88 | r | Kuvvet antrenmanında RPE'nin geçerliliği; fitness profilinde seans RPE'sinin dayanağı (`seans-rpe-olcek-fitness`) |\n\n## Sınırlılıklar\n\n- Çalışmalar arası heterojenlik çok yüksek (I² %96,1).\n- Çoğunlukla set sonrası RPE'yi inceliyor; tüm seans için tek puanın (seans RPE) güvenilirliği day-2004'te.\n- Sayılar özetten okundu."
+  },
+  {
+    "id": "lee-2024b",
+    "title": "High-intensity resistance training and collagen supplementation improve patellar tendon adaptations in professional female soccer athletes",
+    "authors": [
+      "Lee J",
+      "Robshaw DC",
+      "Erskine RM"
+    ],
+    "year": 2024,
+    "type": "rct",
+    "doi": "10.1113/EP092106",
+    "pmid": "39207908",
+    "journal": "Experimental Physiology",
+    "population": "İngiltere Kadınlar Championship profesyonel futbolcuları, n=11 (kolajen 6, plasebo 5); 10 haftalık sezon öncesi (haftada 3 gün kuvvet, pliometrik veya saha antrenmanı)",
+    "summary": "## Ne söylüyor (kendi cümlelerimizle)\n\n- Profesyonel kadın futbolcularda sezon öncesi antrenmanlardan hemen önce kolajen ve C vitamini alan grupta patellar tendon sertliği ve Young modülü (tendon dokusunun kendi sertliği) plaseboya göre daha fazla arttı.\n- Tendon kalınlığı antrenmanla arttı ama gruplar arasında fark yoktu.\n- Yazarlar sonucun performans ve sakatlık riski için olumlu olabileceğini söylüyor; ancak bunlar ölçülmedi.\n\n## Uygulamada kullanılan sayılar\n\n| Değer | Birim | Bağlam / koşul |\n|---|---|---|\n| 30 | g | Antrenmandan hemen önce hidrolize kolajen (tam metin) |\n| 500 | mg | Kolajenle birlikte C vitamini (tam metin) |\n| 10 | hafta | Sezon öncesi süre (tam metin) |\n| 11 | kişi | Toplam oyuncu (6 kolajen, 5 plasebo; tam metin) |\n| +15,4 / +4,6 | % | Patellar tendon sertliği artışı: kolajen / plasebo (P = 0,002; tam metin) |\n\n## Sınırlılıklar\n\n- Örneklem çok küçük (11 oyuncu); rastgele atama eşleştirilmiş çiftlerle yapıldı.\n- Kadın futbolcular; erkek ve basketbol oyuncusuna genellenmesi belirsiz.\n- Sakatlık, ağrı veya saha performansı ölçülmedi.\n- Finansman yok, çıkar çatışması yok beyanı (tam metin).\n- `lee-2024` kimliği aynı laboratuvarın J Nutr çalışmasına (yedekte) ayrıldığı için `b` eki kullanıldı.\n- Tam metin okundu (PMC12576002)."
   },
   {
     "id": "lee-2026",
@@ -2502,6 +3713,60 @@ export const kbSources: readonly KbSource[] = [
     "journal": "Frontiers in Physiology",
     "population": "NBA normal sezonu, 2011/12-2020/21 arası 10 sezon, 30 takım, 11.481 maç (takım düzeyinde veri, bireysel oyuncu ölçümü yok)",
     "summary": "## Ne söylüyor (kendi cümlelerimizle)\n\n- Jet lag, maçlar arasındaki dinlenme günleri boyunca günde 1 saat uyum varsayılarak hesaplanmış; kalan saat farkına göre maçlar \"doğu jet lag'i\", \"batı jet lag'i\" ve \"jet lag yok\" diye ayrılmış.\n- Ev sahibi takımlar doğu jet lag'iyle oynadığında sayı farkı, ribaund farkı ve isabet oranı farkı (eFG%) kötüleşmiş, galibiyet oranı da sınırda anlamlı biçimde düşmüş. Batı jet lag'inde böyle bir ilişki yok.\n- Doğu jet lag'i büyüdükçe (1 saatten 2 saate) ev sahibinin sayı farkı daha çok düşmüş.\n- Doğuya gidilen ama araya yeterli dinlenme günü giren maçlarda performans, hiç yolculuk yapılmayan maçlardan farklı değil: yeterli toparlanma penceresi doğu dezavantajını ortadan kaldırıyor.\n- Deplasman takımlarında jet lag ile performans arasında anlamlı ilişki bulunmamış.\n\n## Uygulamada kullanılan sayılar\n\n| Değer | Birim | Bağlam / koşul |\n|---|---|---|\n| 1 | saat/gün | Çalışmanın jet lag hesabında kullandığı uyum hızı (her iki yön); bir model varsayımı, ölçüm değil |\n| -6,03 | % | Doğu jet lag'iyle ev sahibi galibiyet oranı değişimi (p = 0,051, sınırda) |\n| -1,29 | sayı | Doğu jet lag'iyle ev sahibi sayı farkı değişimi |\n| -4,53 / -0,72 | sayı | 2 saat / 1 saat doğu jet lag'inde ev sahibi sayı farkı değişimi (1 saat sınırda, p = 0,07) |\n\nBu sayılar takım düzeyinde ortalamalardır; uygulama bunları kişiye tahmin olarak aktarmaz, yalnız \"doğu yönü ve kısa toparlanma basketbolda daha zararlı\" bulgusunu kaynaklı anlatmak için kullanır.\n\n## Sınırlılıklar\n\n- Gözlemsel, geriye dönük lig verisi; nedensellik kurulamaz.\n- Gerçek yolculuk bilgisi yok: her takımın maçtan hemen sonra bir sonraki şehre gittiği varsayılmış (yazarlar da belirtiyor).\n- Bireysel uyku, iç saat veya yük ölçülmemiş; kronotip hesaba katılmamış.\n- Kuzey Amerika içi yolculuk, en fazla 3 saat fark; maç anında hiç 3 saatlik jet lag yok. Kıtalar arası 4+ saatlik yolculuğa doğrudan aktarılamaz.\n- Etki yalnız ev sahibi takımlarda görülmüş; deplasmanda neden görülmediği belirsiz.\n- Bazı yazarların uyku ve giyilebilir şirketlerle (ör. WHOOP, Vanda) bu çalışmayla ilgisiz bağları bildirilmiş.\n- Tam metin Europe PMC'den (PMC9245584) okundu."
+  },
+  {
+    "id": "lewis-2020",
+    "title": "Are There Benefits from the Use of Fish Oil Supplements in Athletes? A Systematic Review",
+    "authors": [
+      "Lewis NA",
+      "Daniels D",
+      "Calder PC",
+      "Castell LM",
+      "Pedlar CR"
+    ],
+    "year": 2020,
+    "type": "systematic-review",
+    "doi": "10.1093/advances/nmaa050",
+    "pmid": "32383739",
+    "journal": "Advances in Nutrition",
+    "population": "32 plasebo kontrollü RCT; rekreasyonelden elit / profesyonele sporcular (ortalama yaş 24,9; RCT'lerin %70'i erkeklerde); arama Nisan 2019'a kadar",
+    "summary": "## Ne söylüyor (kendi cümlelerimizle)\n\n- Sporculara özgü ilk sistematik derleme; yalnız sporcularda yapılmış plasebo kontrollü çalışmaları kapsıyor.\n- Reaksiyon zamanı, ruh hali, bisikletçilerde kalp-damar yanıtı, kas toparlanması, bir enflamasyon belirteci (TNF-α) ve egzersiz sonrası nitrik oksit yanıtında tutarlı etkiler bildirildi.\n- Dayanıklılık performansı, akciğer fonksiyonu, kas kuvveti ve antrenmanın sağladığı gelişim (adaptasyon) üzerinde belirgin etki görülmedi.\n- Çalışmalarda olumsuz etki az bildirildi; yalnız 4 RCT etki büyüklüğü raporladı.\n\n## Uygulamada kullanılan sayılar\n\n| Değer | Birim | Bağlam / koşul |\n|---|---|---|\n| 32 | RCT | Sporcularda yapılmış dahil edilen çalışma (yalnız özetten) |\n| 24,9 ± 4,5 | yaş | Katılımcıların ortalama yaşı (yalnız özetten) |\n\n## Sınırlılıklar\n\n- Meta-analiz yapılmadı; sonuçlar çalışma sayımına dayanıyor ve etki büyüklüğü verilmiyor.\n- Çalışmaların çoğu küçük; yöntem kalitesi (PEDro) 6 ile 11 arasında değişiyor.\n- Arama 2019'da bitiyor; sonraki çalışmalar yok.\n- Yalnız özet okundu (PMC kaydında tam metin açık değil)."
+  },
+  {
+    "id": "li-2017",
+    "title": "Association of Biotin Ingestion With Performance of Hormone and Nonhormone Assays in Healthy Adults",
+    "authors": [
+      "Li D",
+      "Radulescu A",
+      "Shrestha RT",
+      "Root M",
+      "Karger AB"
+    ],
+    "year": 2017,
+    "type": "cohort",
+    "doi": "10.1001/jama.2017.13705",
+    "pmid": "28973622",
+    "journal": "JAMA",
+    "population": "6 sağlıklı yetişkin (2 kadın, 4 erkek; ortalama yaş 38); 4 analiz cihazında 37 laboratuvar testi",
+    "summary": "## Ne söylüyor (kendi cümlelerimizle)\n\n- Katılımcılar bir hafta boyunca, piyasadaki takviyelerde yaygın olan günlük 10 mg biotin aldı; testler önce, 7. gün ve bıraktıktan bir hafta sonra ölçüldü.\n- Biotin-streptavidin bağlanmasını kullanan testlerin bir kısmında klinik önemde sapma görüldü; bu yöntemi kullanmayan testlerde hiç görülmedi.\n- Sapma test tipine göre yön değiştirdi: yarışmalı testler yanlış yüksek, sandviç testler yanlış düşük sonuç verdi.\n- Etkilenebilen testler arasında TSH ve tiroid hormonları, paratiroid hormonu, 25(OH) D vitamini ve ferritin var.\n\n## Uygulamada kullanılan sayılar\n\n| Değer | Birim | Bağlam / koşul |\n|---|---|---|\n| 10 | mg/gün | Denenen biotin dozu (7 gün); makaleye göre takviyelerde yaygın doz |\n| 9 / 23 | test | Biotinli testlerden sapma gösterenler (%39); biotinsiz 14 testte hiç |\n\n## Sınırlılıklar\n\n- Randomize olmayan, çok küçük (n=6) çapraz düzen; sonuç cihaza ve üreticiye göre değişir.\n- 2017'de bir düzeltme (erratum) yayımlandı; geri çekme yok.\n- Yalnız özet ve \"Key Points\" okundu (PMC5818818 kaydında gövde metni alınamadı)."
+  },
+  {
+    "id": "li-2020",
+    "title": "AACC Guidance Document on Biotin Interference in Laboratory Tests",
+    "authors": [
+      "Li D",
+      "Ferguson A",
+      "Cervinski MA",
+      "Lynch KL",
+      "Kyle PB"
+    ],
+    "year": 2020,
+    "type": "consensus",
+    "doi": "10.1093/jalm/jfz010",
+    "pmid": "32445355",
+    "journal": "The Journal of Applied Laboratory Medicine",
+    "population": "Laboratuvar uzmanları ve klinisyenler için kılavuz (AACC Academy); vaka raporları ve in vivo / in vitro çalışmaların derlemesi",
+    "summary": "## Ne söylüyor (kendi cümlelerimizle)\n\n- Kanda yüksek biotin, biotin-streptavidin yöntemi kullanan testlerde yarışmalı testleri yanlış yüksek, sandviç testleri yanlış düşük gösterebilir.\n- Hatanın başladığı biotin düzeyi testten teste ve üreticiden üreticiye değişir.\n- Vaka raporları ve çalışmalar, takviye biotinin klinik önemde test hatalarına yol açabildiğini gösteriyor.\n- Kılavuz, laboratuvarların ve hekimlerin bu hatayı önlemesi ve tanıması için öneriler veriyor.\n\n## Uygulamada kullanılan sayılar\n\nDoğrudan sayı alınmadı. Kaynak \"biotin hatası test ve üreticiye göre değişir\" ifadesinin dayanağıdır.\n\n## Sınırlılıklar\n\n- Kılavuz düzeyinde; testten önce biotini bırakma süresi gibi ayrıntılar tam metinde, okunmadı (uygulamada süre kullanılmaz).\n- Yalnız özet okundu."
   },
   {
     "id": "li-2026",
@@ -2669,6 +3934,22 @@ export const kbSources: readonly KbSource[] = [
     "summary": "## Ne söylüyor (kendi cümlelerimizle)\n\n- Tek başına verilen magnezyumun uykuya etkisi çalışmalar arasında tutarsız; kanıtın kesinliği düşük ile çok düşük arası.\n- Uykusuzlukta rutin tedavi olarak önerilmesini destekleyen kanıt yok.\n- Bazı yetişkinlerde öznel uyku ölçümlerinde küçük yarar olabilir, ama bu da tutarlı değil.\n- Formlar, elementel dozlar ve süreler çalışmalar arasında çok farklı.\n\n## Uygulamada kullanılan sayılar\n\nDoğrudan sayı alınmadı. Koç uyku için magnezyum sorusunda bu kaynağa dayanarak \"kanıt zayıf ve tutarsız\" der; doz önerisi verilmez.\n\n## Sınırlılıklar\n\n- Sporcu değil; sonuçlar meta-analizle değil anlatısal olarak birleştirildi.\n- Tüketici giyilebilir cihaz ölçümleri dahil farklı ölçüm yöntemleri karışık.\n- Yalnız özet okundu (PubMed özeti)."
   },
   {
+    "id": "lu-2026",
+    "title": "The effects of coenzyme Q10 supplementation on exercise-induced oxidative stress and related physiological outcomes in athletes: a systematic review and meta-analysis",
+    "authors": [
+      "Lu S",
+      "Zhong W",
+      "Wang H"
+    ],
+    "year": 2026,
+    "type": "meta-analysis",
+    "doi": "10.1007/s13205-026-05076-4",
+    "pmid": "42798689",
+    "journal": "3 Biotech",
+    "population": "Sporcular ve sporcuya yakın antrenmanlı bireyler; 24 randomize çalışma (613 kişi), 15'i (330 kişi) en az bir nicel analizde",
+    "summary": "## Ne söylüyor (kendi cümlelerimizle)\n\n- Sporcularda CoQ10 takviyesi VO2max'ı değiştirmiyor; kas hasarı belirteci CK, enflamasyon belirteçleri (IL-6, TNF-α), toplam antioksidan kapasite, kan basıncı ve anaerobik eşikte de birleşik etki yok.\n- Oksidatif hasar belirteci MDA ana analizde anlamlı değil; yalnız duyarlılık analizinde CoQ10 lehine çıkıyor ve yazarlar bu sinyali \"kırılgan\" buluyor.\n- Oksidatif stresin veya toparlanma yükünün çok yüksek olduğu çalışmalarda anlatısal olarak daha tutarlı işaretler var, ama genel bir ergojenik ya da fizyolojik yarar desteklenmiyor.\n- Protokol önceden kayıtlı (PROSPERO CRD420261370320); 24 çalışmanın 23'ünde yanlılık riski \"bazı endişeler\", birinde yüksek.\n\n## Uygulamada kullanılan sayılar\n\n| Değer | Birim | Bağlam / koşul |\n|---|---|---|\n| 24 | çalışma | Sistematik derlemeye alınan sporcu / antrenmanlı birey çalışması (613 kişi) |\n| 0,03 (%95 GA -0,32 ile 0,39) | SMD | VO2max, CoQ10'a karşı kontrol (7 çalışma); etki yok |\n| -0,96 (%95 GA -2,07 ile 0,15) | SMD | MDA ana analiz (5 çalışma); anlamlı değil |\n\n## Sınırlılıklar\n\n- Çalışmaların çoğu küçük; heterojenlik yüksek (MDA için I² %73).\n- Doz, form (ubikinon / ubikinol) ve süre çalışmalar arasında farklı; dozlar özette verilmiyor.\n- Basketbol veya takım sporuna özgü alt analiz yok.\n- Aynı soruyu soran qu-2025 kas hasarı belirteçlerinde düşüş buluyor; iki meta-analiz çelişiyor.\n- Yalnız özet okundu (PubMed özeti; PMC13612792 kaydında gövde metni alınamadı)."
+  },
+  {
     "id": "lukaski-2004",
     "title": "Vitamin and mineral status: effects on physical performance",
     "authors": [
@@ -2697,6 +3978,23 @@ export const kbSources: readonly KbSource[] = [
     "journal": "Nature reviews. Rheumatology",
     "population": "Derleme; insan ve hayvan tendon çalışmaları",
     "summary": "## Ne söylüyor (kendi cümlelerimizle)\n\n- Mekanik yük tendonda kollajen yapımını artırır; bu artış egzersizden yaklaşık 24 saat sonra zirve yapar ve yaklaşık 3 gün yüksek kalır.\n- Kollajen yıkımı da artar ama yapımdan önce zirve yapar; yüklenmenin hemen ardından net denge geçici olarak yıkım yönündedir.\n- Tendon uyum sağlayabilse de tekrarlayan kullanım tendinopatiye yol açabilir.\n\n## Uygulamada kullanılan sayılar\n\n| Değer | Birim | Bağlam / koşul |\n|---|---|---|\n| Kollajen yapımı zirvesi | ~24 saat | egzersiz sonrası |\n| Kollajen yapımının yüksek kaldığı süre | ~3 gün | egzersiz sonrası |\n\n## Sınırlılıklar\n\n- Derleme; zaman çizelgesi sınırlı sayıda deneysel çalışmadan."
+  },
+  {
+    "id": "malm-1997",
+    "title": "Effects of ubiquinone-10 supplementation and high intensity training on physical performance in humans",
+    "authors": [
+      "Malm C",
+      "Svensson M",
+      "Ekblom B",
+      "Sjödin B"
+    ],
+    "year": 1997,
+    "type": "rct",
+    "doi": "10.1046/j.1365-201X.1997.00198.x",
+    "pmid": "9401591",
+    "journal": "Acta Physiologica Scandinavica",
+    "population": "Genç sağlıklı erkekler, n=18 (9 CoQ10, 9 plasebo); 22 günlük takviye içinde 5 gün yüksek yoğunluklu anaerobik (sprint) antrenman",
+    "summary": "## Ne söylüyor (kendi cümlelerimizle)\n\n- Kısa süreli yoğun sprint antrenmanı döneminde CoQ10 alan grubun tekrarlı sprint (10 × 10 saniye bisiklet) performansındaki artış, plasebo grubununkinden anlamlı biçimde küçük kaldı.\n- Antrenman seanslarında yapılan toplam iş artışı da CoQ10 grubunda daha düşüktü.\n- VO2max, submaksimal oksijen tüketimi, algılanan zorluk, laktat ve nabızda gruplar arasında fark yoktu.\n- Yazarların yorumu: yüksek yoğunluklu antrenmanla birlikte CoQ10, performans gelişimini plaseboya göre azaltabilir.\n\n## Uygulamada kullanılan sayılar\n\n| Değer | Birim | Bağlam / koşul |\n|---|---|---|\n| 10 × 10 | saniye | Tekrarlı sprint testi; plasebo grubunun gelişimi daha büyük (p<0,001) |\n| 22 | gün | Takviye süresi (5 gün yoğun antrenman dahil) |\n\n## Sınırlılıklar\n\n- Çok küçük örneklem (grup başı 9) ve eski çalışma.\n- Özette randomizasyon yöntemi ve CoQ10 dozu yazmıyor; PubMed türü \"Controlled Clinical Trial\".\n- Sporcu değil, genç sağlıklı erkekler; kısa süre.\n- Mekanizma ölçülmedi; aynı grubun 1999 çalışmasında (Svensson ve ark., doi 10.1123/ijsn.9.2.166) takviye kas içi CoQ10 düzeyini artırmadı.\n- Yalnız özet okundu (Europe PMC özeti; açık tam metin yok)."
   },
   {
     "id": "mancin-2026",
@@ -2734,6 +4032,60 @@ export const kbSources: readonly KbSource[] = [
     "journal": "International Journal of Environmental Research and Public Health",
     "population": "8 kontrollü çalışma; sedanter, fiziksel olarak aktif ve dayanıklılık sporcusu yetişkinler",
     "summary": "## Ne söylüyor (kendi cümlelerimizle)\n\n- HRV'ye göre yönlendirilen antrenman, önceden sabitlenmiş programa göre vagal HRV'yi daha çok artırdı; dinlenik nabızda fark yoktu. Aerobik kapasite ve performansta HRV yönlendirmesi lehine küçük ama anlamlı olmayan farklar bulundu.\n- Derleme yöntem odaklı: çalışmaların yarısı tek günlük HRV değerini hareketli bir referansla, diğer yarısı yuvarlanan ortalamayı (üçü 7 gün, biri 3 gün) sabit bir başlangıç döneminden hesaplanan referansla karşılaştırdı.\n- Yuvarlanan ortalama kullanan çalışmaların hepsi referansı 3-4 haftalık bir başlangıç döneminden hesapladı; üçü referansı müdahalenin ortasında bir kez güncelledi.\n- Referans sınırı üç çalışmada ortalama ± 0,5 SD (en küçük anlamlı değişim), üç çalışmada ortalama − 1 SD olarak tanımlandı. Yazarlar en iyi yöntemin (indeks, kayıt pozisyonu, referans) henüz belli olmadığını vurguluyor.\n- Gece (uyku sırasında) HRV ölçümü kullanan çalışma az; çoğu sabah ayakta veya yatarak kısa kayıt kullandı.\n\n## Uygulamada kullanılan sayılar\n\n| Değer | Birim | Bağlam / koşul |\n|---|---|---|\n| 7 günlük yuvarlanan ortalama | gün | HRV değeri; tek gece yerine (3 çalışma: Javaloyes 2019 ve 2020, Vesterinen 2016) |\n| Başlangıç dönemi 3-4 hafta | hafta | Kişisel referansın hesaplandığı dönem |\n| Bant = ortalama ± 0,5 SD | SD | Aynı üç çalışmada en küçük anlamlı değişim; bant dışı \"olağan değil\" |\n\n## Sınırlılıklar\n\n- Çalışmalar dayanıklılık sporlarından; takım sporu veya basketbol yok. Yöntem basketbola aktarılıyor (kural notunda belirtildi).\n- Örneklemler küçük, protokoller farklı. Yazarlardan biri HRV ürünlerinden bir kerelik ücret almış.\n- Açık erişimli tam metin okundu (PMC8507742)."
+  },
+  {
+    "id": "markun-2021",
+    "title": "Effects of Vitamin B12 Supplementation on Cognitive Function, Depressive Symptoms, and Fatigue: A Systematic Review, Meta-Analysis, and Meta-Regression",
+    "authors": [
+      "Markun S",
+      "Gravestock I",
+      "Jäger L",
+      "Rosemann T",
+      "Pichierri G"
+    ],
+    "year": 2021,
+    "type": "meta-analysis",
+    "doi": "10.3390/nu13030923",
+    "pmid": "33809274",
+    "journal": "Nutrients",
+    "population": "16 RCT, 6276 katılımcı; belirgin B12 eksikliği veya ileri nörolojik hastalığı olmayan yetişkinler (çoğu orta yaş ve yaşlı); sporcu değil",
+    "summary": "## Ne söylüyor (kendi cümlelerimizle)\n\n- B12 tek başına ya da folik asitle (B kompleks) verildiğinde bilişsel işlevin hiçbir alanında etki bulunmadı.\n- Depresyon belirtilerinde genel bir etki görülmedi.\n- Nedeni bilinmeyen yorgunluk için yalnız bir çalışma bulundu; bu yüzden yorgunluk analizi yapılamadı.\n\n## Uygulamada kullanılan sayılar\n\n| Değer | Birim | Bağlam / koşul |\n|---|---|---|\n| 16 | RCT | Derlemeye alınan çalışma sayısı |\n| 6276 | kişi | Toplam katılımcı |\n\n## Sınırlılıklar\n\n- Sporcu değil; çalışmaların çoğu daha yaşlı kişilerde.\n- Yorgunluk için kanıt yokluğu, etkisizlik kanıtı değil.\n- Tam metin okundu (PMC8000524)."
+  },
+  {
+    "id": "martinez-ferran-2023",
+    "title": "Antioxidant vitamin supplementation on muscle adaptations to resistance training: A double-blind, randomized controlled trial",
+    "authors": [
+      "Martínez-Ferrán M",
+      "Berlanga LA",
+      "Barcelo-Guido O",
+      "Matos-Duarte M",
+      "Vicente-Campos D"
+    ],
+    "year": 2023,
+    "type": "rct",
+    "doi": "10.1016/j.nut.2022.111848",
+    "pmid": "36283241",
+    "journal": "Nutrition",
+    "population": "Kuvvet antrenmanlı erkekler, n=23 (12 C + E vitamini, 11 plasebo); 10 hafta hipertrofi programı, günlük 300 kcal enerji fazlası ve yeterli protein",
+    "summary": "## Ne söylüyor (kendi cümlelerimizle)\n\n- On haftalık hipertrofi programında bench press ve squat maksimal kuvveti her iki grupta benzer biçimde arttı.\n- Üst gövde yağsız kütle artışı ve dominant el kavrama kuvveti artışı yalnız plasebo grubunda anlamlıydı; takviye grubunda toplam veya bölgesel yağsız kütle artmadı.\n- Yazarlar C ve E vitamininin üst gövde kuvvet ve kas büyümesi uyumunu körleştirmiş olabileceğini söylüyor.\n- Takviye grubunda enerji fazlasına bağlı iç organ yağı artışı görülmedi; plasebo grubunda görüldü.\n\n## Uygulamada kullanılan sayılar\n\n| Değer | Birim | Bağlam / koşul |\n|---|---|---|\n| 23 | kişi | Örneklem (antrenmanlı erkek) |\n| 10 | hafta | Antrenman ve takviye süresi |\n\n## Sınırlılıklar\n\n- Küçük örneklem; gruplar arası farklar çoğunlukla küçük etki büyüklüğünde.\n- Vitamin dozları özette yok.\n- Takım sporu yok.\n- Yalnız özet okundu (PubMed özeti)."
+  },
+  {
+    "id": "martinez-negrin-2020",
+    "title": "The effect of dietary (poly)phenols on exercise-induced physiological adaptations: A systematic review and meta-analysis of human intervention trials",
+    "authors": [
+      "Martinez-Negrin G",
+      "Acton JP",
+      "Cocksedge SP",
+      "Bailey SJ",
+      "Clifford T"
+    ],
+    "year": 2020,
+    "type": "meta-analysis",
+    "doi": "10.1080/10408398.2020.1860898",
+    "pmid": "33356471",
+    "journal": "Critical Reviews in Food Science and Nutrition",
+    "population": "En az 2 hafta denetimli egzersiz yapan yetişkinler; 22 çalışma; sporcuya özgü değil",
+    "summary": "## Ne söylüyor (kendi cümlelerimizle)\n\n- Polifenol takviyesi, antrenmanla gelen kas kuvveti, tepe güç ve VO2max artışını değiştirmedi.\n- Egzersiz kapasitesi (dayanıklılık süresi gibi) ölçümlerinde orta düzey artış görüldü.\n- Yağ kaybı ve yağsız kütle artışında genel etki yok; izoflavonlar yağsız kütlede küçük artışa işaret ediyor.\n- Resveratrol iki çalışmada antrenman uyumunu bozma eğilimi gösterdi (anlamlılık sınırında).\n\n## Uygulamada kullanılan sayılar\n\n| Değer | Birim | Bağlam / koşul |\n|---|---|---|\n| 0,67 (%95 GA 0,25 ile 1,09) | SMD | Egzersiz kapasitesi, polifenol lehine |\n| -0,54 (%95 GA -1,15 ile 0,07) | SMD | Resveratrolün uyuma etkisi (2 çalışma); anlamlı değil (p=0,08) |\n| 22 | çalışma | Dahil edilen çalışma sayısı |\n\n## Sınırlılıklar\n\n- En sık incelenen polifenoller izoflavon ve yeşil çay; sporcu popülasyonu az.\n- Resveratrol bulgusu yalnız iki çalışmaya dayanıyor.\n- Yalnız özet okundu (PubMed özeti)."
   },
   {
     "id": "martinho-2022",
@@ -2790,7 +4142,7 @@ export const kbSources: readonly KbSource[] = [
     "pmid": "29540367",
     "journal": "British Journal of Sports Medicine",
     "population": "Yüksek performans sporcuları (IOC uzlaşı bildirgesi; yazarlar arasında WADA temsilcisi var)",
-    "summary": "## Ne söylüyor (kendi cümlelerimizle)\n\n- Beslenme performansa küçük ama değerli bir katkı yapar; takviyelerin bu programa katkısı daha da küçüktür. Takviye kararından önce beslenmenin tam bir değerlendirmesi yapılmalı.\n- Performansı doğrudan artırdığı iddia edilen takviyelerin çoğunun kanıtı yok; belirli kullanım senaryolarında iyi kanıtı olanlar kafein, kreatin monohidrat, nitrat, sodyum bikarbonat ve olasılıkla beta-alanin. Yanıt kişiden kişiye çok değişir (genetik, bağırsak florası, alışılmış beslenme).\n- Kafein: tipik kullanım egzersizden yaklaşık 60 dakika önce vücut ağırlığının kilogramı başına 3-6 mg; tekrarlı sprint ve takım oyunu etkinliklerinde performansa katkısı bildirilmiş. 9 mg/kg ve üstü dozlar yararı artırmıyor; bulantı, kaygı ve uykusuzluk gibi yan etkileri artırıyor.\n- Kreatin monohidrat: yükleme yaklaşık 20 g/gün (dörde bölünmüş) 5-7 gün, ardından 3-5 g/gün sürdürme; tekrarlı yüksek yoğunluklu eforlu sporlarda (takım sporları gibi) ve kuvvet antrenmanı uyumlarında yararlı. Yüklemeden sonra çoğunlukla su tutulmasına bağlı 1-2 kg kilo artışı olabilir; uygun protokolle uzun süreli kullanımda olumsuz sağlık etkisi bildirilmemiş.\n- Performans takviyesi yarışmada kullanılmadan önce antrenmanda ya da yarışmayı taklit eden koşullarda denenmeli.\n- Doping riski: takviyeler etiketinde yazmayan yasaklı madde içerebilir. WADA kurallarında kesin sorumluluk geçerli olduğu için bilmeden alınan yasaklı madde de doping ihlali sayılır; fizyolojik etkisi olmayacak kadar küçük bir miktar bile pozitif sonuç verebilir. Bağımsız kuruluşların denetim programları riski azaltır ama hiçbir ürün için tam güvence yoktur. Sporcu, olası küçük kazancın bir doping ihlali riskine değip değmediğini dikkatle tartmalı; takviyeye başlamadan önce uzman desteği alınması güçlü biçimde öneriliyor.\n- Sağlık amaçlı takviyelerde en umut verici adaylar D vitamini ve probiyotikler; tek başına yüksek doz antioksidanlar (C ve E vitamini) antrenman uyumunu köreltebilir.\n\n## Uygulamada kullanılan sayılar\n\nDoğrudan sayı alınmadı. Takviye sorularında koçun dayanağı (soru-cevap, karar 0037) ve doping uyarısının kaynağı (karar 0038). Uygulama doz hesaplamaz.\n\n## Sınırlılıklar\n\n- Uzman uzlaşısı; bulgular yazarların taradığı çalışmalara dayanıyor, çoğu basketbola özgü değil.\n- Kontaminasyonun gerçek yaygınlığı bilinmiyor; incelenen ürün örneklemleri rastgele değil.\n- 2018 tarihli; WADA yasaklılar listesi her yıl güncellenir.\n- Tam metin okundu (açık erişim, PMC5867441)."
+    "summary": "## Ne söylüyor (kendi cümlelerimizle)\n\n- Beslenme performansa küçük ama değerli bir katkı yapar; takviyelerin bu programa katkısı daha da küçüktür. Takviye kararından önce beslenmenin tam bir değerlendirmesi yapılmalı.\n- Performansı doğrudan artırdığı iddia edilen takviyelerin çoğunun kanıtı yok; belirli kullanım senaryolarında iyi kanıtı olanlar kafein, kreatin monohidrat, nitrat, sodyum bikarbonat ve olasılıkla beta-alanin. Yanıt kişiden kişiye çok değişir (genetik, bağırsak florası, alışılmış beslenme).\n- Kafein: tipik kullanım egzersizden yaklaşık 60 dakika önce vücut ağırlığının kilogramı başına 3-6 mg; tekrarlı sprint ve takım oyunu etkinliklerinde performansa katkısı bildirilmiş. 9 mg/kg ve üstü dozlar yararı artırmıyor; bulantı, kaygı ve uykusuzluk gibi yan etkileri artırıyor.\n- Kreatin monohidrat: yükleme yaklaşık 20 g/gün (dörde bölünmüş) 5-7 gün, ardından 3-5 g/gün sürdürme; tekrarlı yüksek yoğunluklu eforlu sporlarda (takım sporları gibi) ve kuvvet antrenmanı uyumlarında yararlı. Yüklemeden sonra çoğunlukla su tutulmasına bağlı 1-2 kg kilo artışı olabilir; uygun protokolle uzun süreli kullanımda olumsuz sağlık etkisi bildirilmemiş.\n- Performans takviyesi yarışmada kullanılmadan önce antrenmanda ya da yarışmayı taklit eden koşullarda denenmeli.\n- Doping riski: takviyeler etiketinde yazmayan yasaklı madde içerebilir. WADA kurallarında kesin sorumluluk geçerli olduğu için bilmeden alınan yasaklı madde de doping ihlali sayılır; fizyolojik etkisi olmayacak kadar küçük bir miktar bile pozitif sonuç verebilir. Bağımsız kuruluşların denetim programları riski azaltır ama hiçbir ürün için tam güvence yoktur. Sporcu, olası küçük kazancın bir doping ihlali riskine değip değmediğini dikkatle tartmalı; takviyeye başlamadan önce uzman desteği alınması güçlü biçimde öneriliyor.\n- Sağlık amaçlı takviyelerde en umut verici adaylar D vitamini ve probiyotikler; tek başına yüksek doz antioksidanlar (C ve E vitamini) antrenman uyumunu köreltebilir.\n\n## Uygulamada kullanılan sayılar\n\nTakviye sorularında koçun dayanağı (soru-cevap, karar 0037) ve doping uyarısının kaynağı (karar 0038). 2026-12-06'dan beri kolajen kaleminin doz aralığı (`takviye-kolajen`; motor dozu kıyaslar, önermez):\n\n| Değer | Birim | Bağlam / koşul |\n|---|---|---|\n| 5-15 | g | Jelatin, 50 mg C vitaminiyle; kolajen / jelatin bölümü (2026-12-06 tam metinde okundu, PMC5867441) |\n| 10 | g/gün | Kolajen hidrolizatı için yaklaşık doz; kolajen / jelatin bölümü (2026-12-06 tam metinde okundu) |\n\n## Sınırlılıklar\n\n- Uzman uzlaşısı; bulgular yazarların taradığı çalışmalara dayanıyor, çoğu basketbola özgü değil.\n- Kontaminasyonun gerçek yaygınlığı bilinmiyor; incelenen ürün örneklemleri rastgele değil.\n- 2018 tarihli; WADA yasaklılar listesi her yıl güncellenir.\n- Tam metin okundu (açık erişim, PMC5867441)."
   },
   {
     "id": "maupin-2020",
@@ -2860,6 +4212,24 @@ export const kbSources: readonly KbSource[] = [
     "summary": "## Ne söylüyor (kendi cümlelerimizle)\n\n- Ter kaybı = egzersiz öncesi kilo − egzersiz sonrası kilo + egzersizde içilen sıvı − (varsa) idrar; ter oranı bunun egzersiz süresine bölümü (L/saat).\n- Egzersiz sonunda vücut ağırlığı kaybı %2'nin altında tutulmalı (öneri gücü A); en iyi performans için ±%1 aralığı öneriliyor (B).\n- Egzersiz sırasında kilo artmamalı; fazla içmek fizyolojik ya da performans yararı sağlamaz ve hiponatremiye yol açabilir (A).\n- 4 saatten kısa toparlanmada kaybın %100-150'si kadar sıvı alınması gerekebilir. Ter oranını bilmeyen biri için egzersiz sırasında susadıkça içmek, fazla içmeyi önleyen güvenli bir yol.\n\n## Uygulamada kullanılan sayılar\n\n| Değer | Birim | Bağlam / koşul |\n|---|---|---|\n| Ter kaybı formülü (idrar dahil, girilmezse 0) | L | Ter testi |\n| %2 | vücut ağırlığı | Kayıp notu |\n| Kilo artışı > 0 | kg | Fazla içme notu (hiponatremi riski; tanı değil) |\n| %100-150 | kayıp | Sonraki seansa 4 saatten az varsa sıvı hedefi |\n\n## Sınırlılıklar\n\n- Genel aktif bireyler için; basketbola özgü değil (bkz. baker-2007, osterberg-2009).\n- Tam metin okundu (PMC)."
   },
   {
+    "id": "mcglory-2019",
+    "title": "Omega‐3 fatty acid supplementation attenuates skeletal muscle disuse atrophy during two weeks of unilateral leg immobilization in healthy young women",
+    "authors": [
+      "Mcglory C",
+      "Gorissen SHM",
+      "Kamal M",
+      "Bahniwal R",
+      "Hector AJ"
+    ],
+    "year": 2019,
+    "type": "rct",
+    "doi": "10.1096/fj.201801857RRR",
+    "pmid": "30629458",
+    "journal": "The FASEB Journal",
+    "population": "20 sağlıklı genç kadın (yaş 22 ± 3); immobilizasyondan 4 hafta önce başlayan takviye, 2 hafta tek bacak immobilizasyonu, 2 hafta toparlanma",
+    "summary": "## Ne söylüyor (kendi cümlelerimizle)\n\n- Bacak 2 hafta hareketsiz bırakıldığında kas hacmi kaybı omega-3 grubunda kontrol grubuna (ayçiçek yağı) göre daha azdı.\n- Omega-3 grubunda kas hacmi 2 haftalık toparlanmanın sonunda başlangıç düzeyine döndü; kontrol grubunda dönmedi.\n- Kas protein sentezi hızı omega-3 grubunda bütün ölçüm noktalarında daha yüksekti; yazarlar etkiyi buna bağlıyor.\n\n## Uygulamada kullanılan sayılar\n\n| Değer | Birim | Bağlam / koşul |\n|---|---|---|\n| 14 / 8 | % | 2 haftalık immobilizasyonda kas hacmi kaybı, kontrol / omega-3 (yalnız özetten) |\n| 5 | g/gün n-3 yağ asidi | Denenen doz, immobilizasyondan 4 hafta önce başlayarak (öneri değil) (yalnız özetten) |\n| 20 | kişi | Örneklem (yalnız özetten) |\n\n## Sınırlılıklar\n\n- Tek, küçük çalışma; yalnız genç kadınlar, sporcu değil.\n- Takviye sakatlıktan önce başlıyor; sakatlık sonrası başlanan kullanım sınanmadı.\n- Doz yüksek (5 g/gün); EPA ve DHA dağılımı özette verilmiyor.\n- Yalnız özet okundu (tam metin açık erişimde değil)."
+  },
+  {
     "id": "mcgowan-2015",
     "title": "Warm-Up Strategies for Sport and Exercise: Mechanisms and Applications",
     "authors": [
@@ -2875,6 +4245,23 @@ export const kbSources: readonly KbSource[] = [
     "journal": "Sports Medicine",
     "population": "Bireysel ve takım sporları sporcuları (derleme)",
     "summary": "## Ne söylüyor (kendi cümlelerimizle)\n\n- Aktif ve pasif ısınmanın vücut ısısı, metabolizma, sinir sistemi ve psikoloji üzerinden etki ettiğini anlatıyor.\n- Aktif ısınma bir sonraki efora daha fazla hazırlık sağlıyor; pasif ısıtma enerji depolarını harcamadan vücut ısısını yükseltebiliyor.\n- Isınmanın bitişi ile yarışmanın başlangıcı arasındaki bekleme süresinde vücut ve kas ısısını korumanın önemine dikkat çekiyor.\n- Isınma uygulamalarının uzun süre deneme yanılmayla geliştiğini, son yıllarda kanıtın arttığını; bireysel ve takım sporları için tasarım önerileri sunduğunu belirtiyor.\n\n## Uygulamada kullanılan sayılar\n\n| Değer | Birim | Bağlam / koşul |\n|---|---|---|\n| (sayı kullanılmıyor) | | Koç maç günü ısınma ve bekleme süresinde sıcak kalmayı kaynaklı anlatır |\n\n## Sınırlılıklar\n\n- Anlatı derlemesi; sistematik bir arama ve nicel birleştirme yok.\n- Basketbola özgü veri sınırlı; öneriler genel takım sporu bağlamında."
+  },
+  {
+    "id": "mckenney-1994",
+    "title": "A Comparison of the Efficacy and Toxic Effects of Sustained- vs Immediate-Release Niacin in Hypercholesterolemic Patients",
+    "authors": [
+      "McKenney JM",
+      "Proctor JD",
+      "Harris S",
+      "Chinchili VM"
+    ],
+    "year": 1994,
+    "type": "rct",
+    "doi": "10.1001/jama.1994.03510330050033",
+    "pmid": "8309029",
+    "journal": "JAMA",
+    "population": "Yüksek kolesterollü 46 yetişkin (23 sürekli salımlı, 23 hemen salımlı nikotinik asit); sporcu değil",
+    "summary": "## Ne söylüyor (kendi cümlelerimizle)\n\n- Nikotinik asidin yavaş (sürekli) salımlı ve hemen salımlı formları 500 mg'dan 3000 mg/gün'e kademeli artan dozlarla, her basamak 6 hafta, karşılaştırıldı.\n- Yavaş salımlı formu alanların yarısından fazlasında karaciğer toksisitesi gelişti; hemen salımlı formda hiç görülmedi.\n- Hemen salımlı formda çalışmayı bırakmanın başlıca nedeni damar genişlemesine bağlı belirtiler (flushing) ve yorgunluktu; yavaş salımlıda sindirim şikayetleri ve karaciğer enzimlerinde artış.\n- Yazarlar yavaş salımlı formun karaciğer için zararlı olduğu sonucuna varıyor.\n\n## Uygulamada kullanılan sayılar\n\n| Değer | Birim | Bağlam / koşul |\n|---|---|---|\n| 12 / 23 | kişi | Yavaş salımlı nikotinik asit kolunda karaciğer toksisitesi gelişenler (%52) |\n| 500-3000 | mg/gün | Çalışmada kademeli kullanılan dozlar (ilaç dozları) |\n\n## Sınırlılıklar\n\n- Hasta popülasyonu ve ilaç dozları; takviye dozlarının çok üstünde.\n- Küçük örneklem (n=46); eski çalışma.\n- PubMed kaydında DOI yok; DOI Crossref'te başlıkla eşlendi.\n- Yalnız özet okundu."
   },
   {
     "id": "mclean-2010",
@@ -2930,6 +4317,23 @@ export const kbSources: readonly KbSource[] = [
     "journal": "Applied Sciences",
     "population": "Sağlıklı bireyler (antrenmansız, fiziksel olarak aktif ve iyi antrenmanlı); 8 randomize kontrollü çalışma",
     "summary": "## Ne söylüyor (kendi cümlelerimizle)\n\n- HRV'ye göre yönlendirilen antrenman, dayanıklılık ölçülerini (VO2max, aerobik güç, eşik hızları) kendi içinde iyileştirdi.\n- Ama önceden planlanmış antrenmanla karşılaştırıldığında hiçbir ölçüde anlamlı üstünlük göstermedi.\n\n## Uygulamada kullanılan sayılar\n\nDoğrudan sayı alınmadı. Fitness profilinde günün durumunun bir antrenman reçetesi gibi değil, temkinli bir izleme özeti olarak yazılmasının dayanağı (`gunun-durumu-dil-fitness`).\n\n## Sınırlılıklar\n\n- Yalnız 8 çalışma ve dayanıklılık sonuçları; kuvvet antrenmanı yok.\n- PubMed'de dizinli değil; DOI Crossref'te doğrulandı.\n- Özetten okundu."
+  },
+  {
+    "id": "mendes-2018",
+    "title": "Efficacy of proteolytic enzyme bromelain on health outcomes after third molar surgery. Systematic review and meta-analysis of randomized clinical trials",
+    "authors": [
+      "Mendes M",
+      "do Nascimento-Junior E",
+      "Reinheimer D",
+      "Martins-Filho P"
+    ],
+    "year": 2018,
+    "type": "meta-analysis",
+    "doi": "10.4317/medoral.22731",
+    "pmid": "30573710",
+    "journal": "Medicina Oral Patología Oral y Cirugia Bucal",
+    "population": "Gömülü yirmi yaş dişi çekilen sağlıklı genç yetişkinler; 6 RCT; sporcu değil",
+    "summary": "## Ne söylüyor (kendi cümlelerimizle)\n\n- Diş cerrahisinden sonra bromelain, ilk 24 saatte ve 7. günde ağrıyı plasebo ya da tedavisizliğe göre küçük-orta düzeyde azalttı.\n- İlk hafta yaşam kalitesinin bazı alanlarında (görünüm, sosyal yalnızlık, uyku) iyileşme var.\n- Yüz şişliğinde ve ağız açıklığı kısıtlılığında etki bulunmadı.\n- Yazarlar doğrudan karşılaştırmalı, daha kaliteli çalışmalar istiyor.\n\n## Uygulamada kullanılan sayılar\n\n| Değer | Birim | Bağlam / koşul |\n|---|---|---|\n| -0,49 (%95 GA -0,82 ile -0,17) | SMD | İlk 24 saatte ağrı, bromelain lehine |\n| -0,52 (%95 GA -0,79 ile -0,24) | SMD | 7. günde ağrı, bromelain lehine |\n\n## Sınırlılıklar\n\n- Cerrahi model; spor yaralanmasına aktarılabilirliği bilinmiyor.\n- Çalışmalar arasında doz ve kullanım süresi farklı.\n- Yazarlar çıkar çatışması bildirmiyor (tam metin).\n- Tam metin okundu (PMC6344017)."
   },
   {
     "id": "mesas-2023",
@@ -3031,6 +4435,93 @@ export const kbSources: readonly KbSource[] = [
     "summary": "## Ne söylüyor (kendi cümlelerimizle)\n\n- Apple Watch S6 dahil altı cihaz, uyku laboratuvarında tek gece polisomnografi ve EKG ile kıyaslandı.\n- Uyku / uyanıklık ayrımında bütün cihazlar geçerliydi; uyku evrelerini ayırmada hepsi zayıftı (Apple Watch evre uyumu ~%53).\n- Uykuda ve uykudan hemen önce Apple Watch'un nabzı EKG ile çok uyumluydu (ICC 0,96, ortalama fark ~0,5 atım/dk).\n- Aynı koşulda Apple Watch HRV'yi EKG'den hesaplanan RMSSD'ye göre ortalama ~9,6 ms düşük verdi; mutlak fark ~22,5 ms, ICC 0,67; düşük değerlerde fazla, yüksek değerlerde az tahmin etti (orantılı sapma).\n\n## Uygulamada kullanılan sayılar\n\n| Değer | Birim | Bağlam / koşul |\n|---|---|---|\n| 0,96 | ICC | Uykuda Apple Watch nabzı EKG'ye karşı; uyku nabzı Apple'da güvenilir işaret (`nabiz-olcu-apple`, `gunun-durumu-apple`) |\n| 0,67 | ICC | Uykuda Apple Watch HRV'si EKG RMSSD'sine karşı; HRV Apple'da tek başına durum tetiklemez (`gunun-durumu-apple`) |\n| Evre uyumu ~%53 | % | Uyku evreleri güvenilir değil; uyku nabzı evreye göre değil bütün uyku penceresinden hesaplanır (`nabiz-olcu-apple`) |\n\n## Sınırlılıklar\n\n- Tek gece, genç ve sağlıklı yetişkinler; sporcu değil.\n- Apple Watch'un HRV değeri SDNN iken referans RMSSD; fark kısmen ölçü farkından gelir.\n- Araştırma grubu WHOOP'tan destek alıyor (makalede belirtilmiş; WHOOP çalışmaya katılmamış).\n- Sayılar tam metinden okundu (açık: PMC9412437, Tablo 6)."
   },
   {
+    "id": "minto-2017",
+    "title": "Definition of a tolerable upper intake level of niacin: a systematic review and meta-analysis of the dose-dependent effects of nicotinamide and nicotinic acid supplementation",
+    "authors": [
+      "Minto C",
+      "Vecchio MG",
+      "Lamprecht M",
+      "Gregori D"
+    ],
+    "year": 2017,
+    "type": "meta-analysis",
+    "doi": "10.1093/nutrit/nux011",
+    "pmid": "28541582",
+    "journal": "Nutrition Reviews",
+    "population": "47 çalışma, 11.741 kişi; çoğu dislipidemi veya kalp-damar hastası, bir kısmı sağlıklı yetişkin",
+    "summary": "## Ne söylüyor (kendi cümlelerimizle)\n\n- Nikotinik asit ve nikotinamid takviyesinde yan etkilerin hangi dozlarda başladığını doz-yanıt modeliyle inceliyor.\n- Kolesterol hastalarında nikotinik asidin yan etkileri, diğer tedavilerde kullanılanlardan daha yüksek dozlarda ortaya çıkıyor.\n- Yalnız nikotinik asit alan sağlıklı kişilerde ciddi yan etkiler 1000 mg/gün'ün altındaki dozlarda da görüldü.\n- Yazarlar ABD ve AB üst sınırlarının çok ihtiyatlı olabileceğini, sağlıklı ve hasta kişiler için ayrı sınır düşünülebileceğini öne sürüyor.\n\n## Uygulamada kullanılan sayılar\n\n| Değer | Birim | Bağlam / koşul |\n|---|---|---|\n| 47 | çalışma | Derlemeye alınan çalışma sayısı (11.741 kişi) |\n| 1000 | mg/gün | Sağlıklı kişilerde ciddi yan etkilerin görüldüğü dozların üst ucu (bu dozun altında da görüldü) |\n| 35 / 10 | mg/gün | Makalenin aktardığı nikotinik asit üst sınırları: ABD / AB |\n\n## Sınırlılıklar\n\n- Çalışmaların çoğu hasta popülasyonunda ve ilaç dozlarında; sağlıklı sporcuya aktarımı sınırlı.\n- Yazarlardan biri özel bir araştırma şirketinde (ZETA Research); finansman ayrıntısı özetten görülmüyor.\n- Resmi üst sınırı değiştirmez; yalnız bağlam verir.\n- Yalnız özet okundu."
+  },
+  {
+    "id": "miyamoto-2025",
+    "title": "Collagen Peptide Supplementation Enhances Muscle–Tendon Stiffness and Explosive Strength: A 16-wk Randomized Controlled Trial",
+    "authors": [
+      "Miyamoto N",
+      "Ishihara K",
+      "Oshima T",
+      "Kawai M",
+      "Oritani Y"
+    ],
+    "year": 2025,
+    "type": "rct",
+    "doi": "10.1249/MSS.0000000000003814",
+    "pmid": "40623147",
+    "journal": "Medicine & Science in Sports & Exercise",
+    "population": "Sağlıklı sedanter genç erkekler, n=50 (kolajen 25, plasebo 25); 16 hafta, antrenman yok",
+    "summary": "## Ne söylüyor (kendi cümlelerimizle)\n\n- Antrenman yapmayan genç erkeklerde 16 hafta her gün kolajen peptidi içeceği, baldır kasının ve Aşil tendonunun sertliğini artırdı; plasebo grubunda değişiklik olmadı.\n- Hızlı kuvvet üretimi (kuvvet gelişim hızı) yalnız kolajen grubunda arttı; maksimal kuvvet ve kas / tendon kalınlığı iki grupta da değişmedi.\n- Yazarlar, kas sertliğindeki artışın hızlı kuvvet üretimine katkı yaptığını düşünüyor.\n\n## Uygulamada kullanılan sayılar\n\n| Değer | Birim | Bağlam / koşul |\n|---|---|---|\n| 10 | g/gün | Kolajen peptidi dozu (yalnız özetten) |\n| 16 | hafta | Takviye süresi (yalnız özetten) |\n| 0,38 | Cohen d | Aşil tendonu sertliğindeki grup içi artışın etki büyüklüğü (yalnız özetten) |\n| 0,53 | Cohen d | Normalize kuvvet gelişim hızındaki grup içi artışın etki büyüklüğü (yalnız özetten) |\n\n## Sınırlılıklar\n\n- Katılımcılar sedanter ve antrenman yapmadı; sporcuya genellenmesi belirsiz.\n- Özetteki anlamlılıklar grup içi değişim; gruplar arası etkileşim özette verilmemiş.\n- Yazarların bir kısmı kolajen üreten bir firmanın (Morinaga) Ar-Ge biriminden.\n- Yalnız özet okundu (tam metin kapalı)."
+  },
+  {
+    "id": "mohammadi-2026",
+    "title": "Effects of alpha-lipoic acid supplementation on cardiometabolic risk factors: A systematic review and dose-response meta-analysis",
+    "authors": [
+      "Mohammadi S",
+      "Ashtary-Larky D",
+      "Alaghemand N",
+      "Alavi I",
+      "Erfanian-Salim M"
+    ],
+    "year": 2026,
+    "type": "meta-analysis",
+    "doi": "10.1016/j.numecd.2025.104370",
+    "pmid": "41077538",
+    "journal": "Nutrition, Metabolism and Cardiovascular Diseases",
+    "population": "Yetişkinler, çoğu metabolik risk taşıyan veya hastalığı olan; 63 RCT; sporcu değil",
+    "summary": "## Ne söylüyor (kendi cümlelerimizle)\n\n- ALA takviyesi insülin direncini (HOMA-IR), açlık kan şekerini, HbA1c'yi ve açlık insülinini küçük ölçüde düşürdü.\n- Vücut ağırlığı, beden kitle indeksi, bel çevresi ve yağ kütlesinde de küçük azalma var.\n- LDL, HDL kolesterol ve kan basıncında anlamlı etki yok.\n- Kan şekerini düşüren bu etki, şeker düşürücü ilaç kullananlarda ilaçla birlikte düşünülmesi gereken bir noktadır (bizim çıkarımımız; kaynak etkileşim incelemiyor).\n\n## Uygulamada kullanılan sayılar\n\n| Değer | Birim | Bağlam / koşul |\n|---|---|---|\n| -0,74 (%95 GA -1,17 ile -0,31) | HOMA-IR birimi | İnsülin direncindeki ortalama fark |\n| -5,28 | mg/dL | Açlık kan şekerindeki ortalama fark |\n| 63 | RCT | Dahil edilen çalışma sayısı |\n\n## Sınırlılıklar\n\n- Popülasyon ağırlıklı olarak metabolik hastalık veya risk taşıyan yetişkinler; sağlıklı genç sporcuya aktarılamaz.\n- Fazla kilolu yetişkinlerdeki daha sıkı bir meta-analiz (Luo ve ark. 2025, BMJ Open) HOMA-IR ve açlık şekerinde anlamlı etki bulmadı.\n- Heterojenlik ve dozlar özette verilmiyor.\n- Yalnız özet okundu (PubMed özeti)."
+  },
+  {
+    "id": "montain-2007",
+    "title": "Sweat Mineral-Element Responses during 7 h of Exercise-Heat Stress",
+    "authors": [
+      "Montain SJ",
+      "Cheuvront SN",
+      "Lukaski HC"
+    ],
+    "year": 2007,
+    "type": "cohort",
+    "doi": "10.1123/ijsnem.17.6.574",
+    "pmid": "18156662",
+    "journal": "International Journal of Sport Nutrition and Exercise Metabolism",
+    "population": "Sıcağa alışık 7 kişi (6 erkek, 1 kadın); 5 × 60 dakika koşu bandı, iki farklı sıcaklıkta",
+    "summary": "## Ne söylüyor (kendi cümlelerimizle)\n\n- Yedi saate yayılan sıcakta egzersiz boyunca terdeki mineraller tekrar tekrar ölçüldü.\n- Terdeki sodyum, potasyum, kalsiyum, magnezyum ve bakır saatler boyunca başlangıçtaki düzeyde kaldı.\n- Terdeki çinko ilk saatten sonra belirgin azaldı; vücut çinkoyu korur gibi davranıyor.\n- Ter hızı eser element konsantrasyonunu etkilemedi; ilk ölçüme dayanarak yapılan çinko kaybı hesapları kaybı abartır.\n\n## Uygulamada kullanılan sayılar\n\n| Değer | Birim | Bağlam / koşul |\n|---|---|---|\n| 1265 | ng/mL | Terde ortalama magnezyum (27 °C; yaklaşık 1,3 mg/L), 7 saat boyunca sabit (yalnız özetten) |\n| 42-45 | % | İlk saatten sonra terdeki çinkonun azalması (yalnız özetten) |\n| 7 | kişi | Katılımcı sayısı |\n\n## Sınırlılıklar\n\n- Çok küçük örneklem; ter sırttan alınan tek bölgeden toplandı.\n- Koşu bandında sabit tempo; takım sporu yükü değil.\n- Yalnız özet okundu (tam metin kapalı)."
+  },
+  {
+    "id": "moraes-2026",
+    "title": "Vitamin D and the Risk of Stress Fractures in Athletes and Military Personnel: A Systematic Review and Meta-analysis",
+    "authors": [
+      "Moraes BF",
+      "Leitão CVFS",
+      "Rodrigues VMS",
+      "Dressler HB",
+      "Paixão JC"
+    ],
+    "year": 2026,
+    "type": "meta-analysis",
+    "doi": "10.1177/03635465261441254",
+    "pmid": "42226402",
+    "journal": "The American Journal of Sports Medicine",
+    "population": "Asker ve sporcular; stres kırığı olan ve olmayan grupları kıyaslayan 15 gözlemsel çalışma, n=4183",
+    "summary": "## Ne söylüyor (kendi cümlelerimizle)\n\n- Stres kırığı geçirenlerde kandaki 25(OH)D düzeyi, geçirmeyenlerden ortalama biraz daha düşük.\n- Bu fark askerlerde ve erkeklerde anlamlı; sporcu ve kadın alt gruplarında anlamlı fark bulunamadı.\n- Çalışmalar arasındaki farkın yarısından fazlasını kontrol grubunun başlangıç D durumu açıklıyor.\n- Çalışma bir ilişki gösteriyor; takviyenin kırığı önlediğini test etmiyor.\n\n## Uygulamada kullanılan sayılar\n\n| Değer | Birim | Bağlam / koşul |\n|---|---|---|\n| 15 / 4183 | çalışma / kişi | Dahil edilen gözlemsel çalışma ve katılımcı |\n| -5,82 (-10,35 ile -1,29) | nmol/L | Stres kırığı olanlarda ortalama 25(OH)D farkı (tüm örnek) |\n| -7,33 | nmol/L | Askerlerde fark |\n| -9,14 | nmol/L | Erkeklerde fark |\n| 53,8 | % | Başlangıç D durumunun açıkladığı heterojenlik (meta-regresyon) |\n\n## Sınırlılıklar\n\n- Gözlemsel çalışmalar (kanıt düzeyi 3); D düzeyi çoğu zaman kırıktan sonra ölçüldü.\n- Sporcu alt grubunda çalışma ve katılımcı az; \"ilişki yok\" sonucu güç yetersizliğinden de kaynaklanabilir.\n- Basketbola özgü veri ayrı verilmemiş.\n- Yalnız özet okundu (PubMed özeti)."
+  },
+  {
     "id": "morello-2025",
     "title": "Reliability and Validity of Nutrient Assessment Applications for Canadian Endurance Athletes: MyFitnessPal and Cronometer",
     "authors": [
@@ -3073,6 +4564,24 @@ export const kbSources: readonly KbSource[] = [
     "summary": "## Ne söylüyor (kendi cümlelerimizle)\n\n- Direnç antrenmanı sırasında protein takviyesi kas kütlesi ve kuvvet kazanımını küçük ama anlamlı ölçüde artırdı.\n- Günlük toplam protein yaklaşık 1,6 g/kg'ı geçtikten sonra yağsız kütle kazanımında ek artış görülmedi (kırılma noktası 1,62 g/kg/gün; güven aralığı geniş, 1,03-2,20).\n- Etki yaşla azalıyor, antrenmanlı kişilerde daha belirgin.\n\n## Uygulamada kullanılan sayılar\n\n| Değer | Birim | Bağlam / koşul |\n|---|---|---|\n| ≈ 1,6 | g/kg/gün protein | Açıklama metni: aralığın ortası; üstü ek kas kazanımı getirmedi (tavan değil) |\n\n## Sınırlılıklar\n\n- Direnç antrenmanı ve kas kütlesi odaklı; basketbol toparlanmasına özgü değil.\n- Kırılma noktasının güven aralığı geniş; bir alt sınır ya da tavan olarak değil, rehber olarak okunur.\n- Tam metin okundu (açık erişim)."
   },
   {
+    "id": "mott-2019",
+    "title": "Effect of vitamin K on bone mineral density and fractures in adults: an updated systematic review and meta-analysis of randomised controlled trials",
+    "authors": [
+      "Mott A",
+      "Bradley T",
+      "Wright K",
+      "Cockayne ES",
+      "Shearer MJ"
+    ],
+    "year": 2019,
+    "type": "meta-analysis",
+    "doi": "10.1007/s00198-019-04949-0",
+    "pmid": "31076817",
+    "journal": "Osteoporosis International",
+    "population": "Ağız yoluyla K vitamini (K1 veya K2) veren 36 RCT; ağırlıkla menopoz sonrası veya osteoporozlu yetişkinler; sporcu yok",
+    "summary": "## Ne söylüyor (kendi cümlelerimizle)\n\n- Menopoz sonrası veya osteoporozlu kişilerde K vitamini klinik kırıkları azaltıyor gibi görünüyor, ama yalnız yanlılık riski düşük çalışmalara bakılınca etki sınırda anlamsız.\n- Omur kırığında fark yok.\n- Bel omurgası kemik yoğunluğunda görülen küçük artış, yanlılık riski yüksek çalışmalar çıkarılınca anlamlılığını kaybediyor.\n- Diğer gruplar (erkekler, gençler) için sonuç çıkaracak kadar çalışma yok.\n\n## Uygulamada kullanılan sayılar\n\n| Değer | Birim | Bağlam / koşul |\n|---|---|---|\n| 36 | RCT | Dahil edilen çalışma |\n| 0,72 (0,55 ile 0,95) | OR | Herhangi bir klinik kırık, K vitamini vs kontrol |\n| 0,76 (0,58 ile 1,01) | OR | Aynı sonuç, yalnız düşük yanlılık riskli çalışmalar |\n| 0,96 (0,83 ile 1,11) | OR | Omur kırığı |\n| 1,63 | % | Bel omurgası kemik yoğunluğu, 2. yıl farkı (yanlılık riski yüksek çalışmalar çıkınca anlamsız) |\n\n## Sınırlılıklar\n\n- Sporcu, genç yetişkin veya erkek popülasyonu yok denecek kadar az; basketbolcuya aktarılamaz.\n- K1, MK-4 (ilaç dozu dahil) ve MK-7 birlikte değerlendirildi; MK-7 takviyesine özgü sonuç özette yok.\n- 2020'de bir düzeltme yayımlandı (10.1007/s00198-020-05586-8); içeriği bu oturumda okunmadı.\n- Yalnız özet okundu (PubMed özeti)."
+  },
+  {
     "id": "mountjoy-2023",
     "title": "2023 International Olympic Committee's (IOC) consensus statement on Relative Energy Deficiency in Sport (REDs)",
     "authors": [
@@ -3101,6 +4610,24 @@ export const kbSources: readonly KbSource[] = [
     "journal": "British Journal of Sports Medicine",
     "population": "Kadın ve erkek sporcular (IOC uzman paneli)",
     "summary": "## Ne söylüyor (kendi cümlelerimizle)\n\n- REDs, düşük enerji yeterliliğine (egzersiz harcamasına göre yetersiz enerji alımı) maruz kalan kadın ve erkek sporcularda görülen sağlık ve performans sonuçlarının toplamı.\n- 2018'den bu yana düşük karbonhidrat alımının rolü, ruh sağlığıyla etkileşim ve erkeklerdeki etkiler üzerine kanıt arttı.\n- Tanı ve risk sınıflaması için klinik bir değerlendirme aracı (REDs CAT2) tanıtılıyor; tanı klinisyen işidir.\n- Vücut kompozisyonu ölçümünün güvenli yapılması ve önleme / tedavi ilkeleri ayrıca ele alınıyor.\n\n## Uygulamada kullanılan sayılar\n\nDoğrudan sayı alınmadı. HoopLab enerji yeterliliğini hesaplamaz (kalori ve yağsız kütle yok); kaynak, uyarı yerine bilgilendirme ve sağlık ekibine yönlendirmenin dayanağı (karar 0029).\n\n## Sınırlılıklar\n\n- Tam metne erişilemedi (yayıncı sayfası otomatik erişime kapalı); yalnız özet okundu. Eşik değerleri bu yüzden kullanılmadı.\n- 2024'te bir düzeltme yayımlandı."
+  },
+  {
+    "id": "muhamad-2023",
+    "title": "The Role of Vitamin B6 in Peripheral Neuropathy: A Systematic Review",
+    "authors": [
+      "Muhamad R",
+      "Akrivaki A",
+      "Papagiannopoulou G",
+      "Zavridis P",
+      "Zis P"
+    ],
+    "year": 2023,
+    "type": "systematic-review",
+    "doi": "10.3390/nu15132823",
+    "pmid": "37447150",
+    "journal": "Nutrients",
+    "population": "20 makale (vaka raporları ve klinik çalışmalar); periferik nöropatili hastalar, sporcuya özgü değil",
+    "summary": "## Ne söylüyor (kendi cümlelerimizle)\n\n- Kanda yüksek B6, genellikle takviye kullanımından sonra, ağırlıkla duyu sinirlerini etkileyen aksonal tipte bir nöropatiye yol açabiliyor.\n- Piridoksin bırakılınca hastalar belirtilerinde düzelme bildiriyor.\n- Düşük B6 düzeyinin nöropatiye doğrudan yol açtığına dair sağlam kanıt yok.\n- İzin verilen günlük dozlardaki B6, zaten nöropatisi olan hastalarda zararlı bulunmamış.\n\n## Uygulamada kullanılan sayılar\n\n| Değer | Birim | Bağlam / koşul |\n|---|---|---|\n| 20 | makale | Derlemeye alınan makale sayısı |\n\n## Sınırlılıklar\n\n- Yalnız PubMed taranmış; çalışmaların çoğu vaka raporu, nicel sentez yok.\n- Sporcuya özgü değil.\n- Tam metin okundu (PMC10343656)."
   },
   {
     "id": "munoz-2015",
@@ -3144,6 +4671,21 @@ export const kbSources: readonly KbSource[] = [
     "summary": "## Ne söylüyor (kendi cümlelerimizle)\n\n- Aynı veride akut / kronik oran iki yolla hesaplandı: kayan ortalama ve üstel ağırlıklı ortalama (EWMA). İki yöntemin oranları özellikle orta ve yüksek aralıklarda belirgin biçimde ayrıştı.\n- İki yöntemde de çok yüksek oran (2'nin üstü) temassız sakatlık riskindeki artışla ilişkiliydi; EWMA bu artışı daha duyarlı yakaladı ve sakatlıktaki değişkenliğin daha fazlasını açıkladı.\n\n## Uygulamada kullanılan sayılar\n\nDoğrudan eşik alınmadı. EWMA'nın kayan ortalamaya tercih edilmesinin dayanağı.\n\n## Sınırlılıklar\n\n- Tek kulüp, başka spor, dış yük (GPS); HoopLab iç yük (seans RPE) kullanıyor.\n- Oranla ilgili genel yöntem eleştirileri bu çalışma için de geçerli (impellizzeri-2021).\n- Yalnız özet okundu."
   },
   {
+    "id": "myung-2023",
+    "title": "Effects of intermittent or single high-dose vitamin D supplementation on risk of falls and fractures: a systematic review and meta-analysis",
+    "authors": [
+      "Myung SK",
+      "Cho H"
+    ],
+    "year": 2023,
+    "type": "meta-analysis",
+    "doi": "10.1007/s00198-023-06761-3",
+    "pmid": "37120684",
+    "journal": "Osteoporosis International",
+    "population": "Aralıklı veya tek seferlik yüksek doz D vitamini veren 15 RCT; katılımcılar çoğunlukla yaşlı yetişkinler",
+    "summary": "## Ne söylüyor (kendi cümlelerimizle)\n\n- Aralıklı (ör. aylık, yıllık) veya tek seferlik yüksek doz D vitamini düşme ve kırık riskini azaltmadı.\n- Kırıkta yarar yalnız küçük çalışmalarda görüldü; 1000 ve üstü katılımcılı çalışmalarda kayboluyor.\n- D3 ile yapılan çalışmalarda düşme riskinde istatistiksel sınırda bir artış var.\n\n## Uygulamada kullanılan sayılar\n\n| Değer | Birim | Bağlam / koşul |\n|---|---|---|\n| 15 | RCT | Dahil edilen çalışma |\n| 1,03 (0,98 ile 1,09) | RR | Düşme (11 çalışma) |\n| 0,99 (0,87 ile 1,14) | RR | Kırık (11 çalışma) |\n| 1,06 (0,99 ile 1,15) | RR | D3 ile düşme (7 çalışma, p = 0,051) |\n\n## Sınırlılıklar\n\n- Çalışmalar çoğunlukla yaşlılarda; genç sporcuda düşme ve kırık riski farklı.\n- Doz şemaları (aylık, yıllık, tek doz) ve miktarlar çok farklı; heterojenlik orta.\n- Yalnız özet okundu (PubMed özeti)."
+  },
+  {
     "id": "natarajan-2021",
     "title": "Measurement of respiratory rate using wearable devices and applications to COVID-19 detection",
     "authors": [
@@ -3163,6 +4705,42 @@ export const kbSources: readonly KbSource[] = [
     "summary": "## Ne söylüyor (kendi cümlelerimizle)\n\n- Fitbit, solunum hızını uykudaki kalp atımı aralıklarından (solunumun nabzı dalgalandırmasından) hesaplıyor; uyku laboratuvarı ölçümüyle ortalama mutlak hata yaklaşık 0,5 nefes/dk.\n- Sağlıklı yetişkinlerde gece solunum hızının ortalaması yaklaşık 15 nefes/dk; kişiler arası fark büyük (yaş, cinsiyet, beden kitle indeksi ve gece nabzıyla değişiyor). Bu yüzden popülasyon aralığı kişisel değerlendirmeye uygun değil.\n- Kişi içinde ise çok kararlı: 20-24 yaşta 14 günlük değişim katsayısının %90 aralığı yaklaşık %2-9,5 (60 yaş altında ortalama %4-6).\n- COVID-19'da gece solunumu sık sık yükseliyor: belirtilerin başladığı günün çevresindeki bir haftada semptomlu kişilerin yaklaşık üçte birinde en az bir gece olağan değerin 3 nefes/dk üstünde ölçüm görüldü. Tam metindeki ikinci analiz kişinin kendi ortalaması ve SD'sine göre z-skoru kullanıyor (referans, belirtilerden 30-90 gün önceki dönem).\n\n## Uygulamada kullanılan sayılar\n\n| Değer | Birim | Bağlam / koşul |\n|---|---|---|\n| Kişi içi kararlılık (14 günde CV %2-9,5, 20-24 yaş) | % | Kişisel bant yaklaşımının dayanağı; popülasyon aralığı kullanılmaz |\n| Olağanın 3 nefes/dk üstü | nefes/dk | Tek gece notu: son gece kişisel 4 haftalık ortalamanın bu kadar üstündeyse (tanı değil) |\n\n## Sınırlılıklar\n\n- Yazarların hepsi Fitbit çalışanı; çalışma Fitbit tarafından finanse edildi.\n- Popülasyon sporcu değil. Hastalık analizi COVID-19'a özgü; 3 nefes/dk tanımlayıcı bir sayı, doğrulanmış bir uyarı eşiği değil ve özgüllüğü (yanlış alarm oranı) verilmedi.\n- HoopLab'in kullandığı Google Health solunum değeri bu algoritmanın ürün sürümü olabilir, ama sürüm farkı bilinmiyor."
   },
   {
+    "id": "nault-2024",
+    "title": "Zinc for prevention and treatment of the common cold",
+    "authors": [
+      "Nault D",
+      "Machingo TA",
+      "Shipper AG",
+      "Antiporta DA",
+      "Hamel C"
+    ],
+    "year": 2024,
+    "type": "meta-analysis",
+    "doi": "10.1002/14651858.CD014914.pub2",
+    "pmid": "38719213",
+    "journal": "Cochrane Database of Systematic Reviews",
+    "population": "34 RCT (15 önleme, 19 tedavi), 8526 katılımcı; 22 çalışma yetişkinlerde, 12 çalışma çocuklarda; sporcuya özgü değil",
+    "summary": "## Ne söylüyor (kendi cümlelerimizle)\n\n- Cochrane derlemesi çinkonun soğuk algınlığını önleme ve tedavi etkisini plaseboyla karşılaştırdı.\n- Önlemede çinkonun soğuk algınlığına yakalanma riskini azalttığı gösterilemedi (düşük kesinlik).\n- Tedavide hastalık süresi kısalabilir, ama çalışmalar arasında çok büyük tutarsızlık var (düşük kesinlik).\n- Tedavi amaçlı kullanımda bulantı ve ağızda kötü tat gibi ciddi olmayan yan etkiler arttı (orta kesinlik).\n\n## Uygulamada kullanılan sayılar\n\n| Değer | Birim | Bağlam / koşul |\n|---|---|---|\n| 0,93 (0,85-1,01) | RR | Önleme: soğuk algınlığı riski (düşük kesinlik; yalnız özetten) |\n| -2,37 (-4,21 ile -0,53) | gün | Tedavi: hastalık süresinde ortalama fark; I² yüzde 97, düşük kesinlik (yalnız özetten) |\n| 1,34 (1,15-1,55) | RR | Tedavi: ciddi olmayan yan etki riski (orta kesinlik; yalnız özetten) |\n| 34 | RCT | Dahil edilen çalışma sayısı |\n\n## Sınırlılıklar\n\n- Çinko formu, yolu (pastil, şurup, burun spreyi) ve dozu çok farklı; sonuçlar bu çeşitlilikten etkileniyor.\n- Çocuk ve yetişkin çalışmaları birlikte.\n- Hemilä ve arkadaşları derlemenin yöntemini ayrı bir yazıda eleştirdi (bu yazı kütüphaneye eklenmedi).\n- Yalnız özet okundu (PMC11078591 tam metni Europe PMC üzerinden alınamadı)."
+  },
+  {
+    "id": "neubronner-2010",
+    "title": "Enhanced increase of omega-3 index in response to long-term n-3 fatty acid supplementation from triacylglycerides versus ethyl esters",
+    "authors": [
+      "Neubronner J",
+      "Schuchardt JP",
+      "Kressel G",
+      "Merkel M",
+      "von Schacky C"
+    ],
+    "year": 2010,
+    "type": "rct",
+    "doi": "10.1038/ejcn.2010.239",
+    "pmid": "21063431",
+    "journal": "European Journal of Clinical Nutrition",
+    "population": "150 gönüllü yetişkin, 6 ay; aynı EPA + DHA dozu trigliserit ya da etil ester formunda, ya da plasebo (mısır yağı)",
+    "summary": "## Ne söylüyor (kendi cümlelerimizle)\n\n- Aynı miktarda EPA + DHA, trigliserit (balıktaki doğal yapıya yakın) ya da etil ester (konsantre takviyelerde sık kullanılan) formunda verildi.\n- İki form da omega-3 indeksini (kırmızı kan hücresindeki EPA + DHA oranı) 3. ve 6. ayda anlamlı olarak artırdı.\n- Trigliserit formunda artış daha hızlı ve daha büyüktü.\n\n## Uygulamada kullanılan sayılar\n\n| Değer | Birim | Bağlam / koşul |\n|---|---|---|\n| 1,01 + 0,67 | g/gün EPA + DHA | Her iki formda verilen doz (öneri değil) (yalnız özetten) |\n| 186 / 161 | % | 3. ayda omega-3 indeksindeki artış, trigliserit / etil ester (yalnız özetten) |\n| 197 / 171 | % | 6. ayda omega-3 indeksindeki artış, trigliserit / etil ester (yalnız özetten) |\n\n## Sınırlılıklar\n\n- Tek RCT; sporcu değil. Form farkının performans ya da toparlanmaya yansıyıp yansımadığı ölçülmedi.\n- Yazarlardan biri (von Schacky) omega-3 indeksi kavramını ilk tanımlayanlardan (Harris ve von Schacky 2004); çıkar çatışması tam metinde kontrol edilemedi.\n- Crossref yayın yılı 2010 (çevrimiçi), basılı sayı 2011.\n- Yalnız özet okundu (açık erişim kopyası bot doğrulaması arkasında, açılmadı)."
+  },
+  {
     "id": "nicolo-2020",
     "title": "The Importance of Respiratory Rate Monitoring: From Healthcare to Sport and Exercise",
     "authors": [
@@ -3178,6 +4756,21 @@ export const kbSources: readonly KbSource[] = [
     "journal": "Sensors",
     "population": "Sağlık, iş ve spor alanlarında solunum hızı izleme üzerine literatür (derleme)",
     "summary": "## Ne söylüyor (kendi cümlelerimizle)\n\n- Solunum hızı temel bir yaşamsal bulgu; hastalıkların yanı sıra duygusal stres, bilişsel yük, sıcak, soğuk, fiziksel efor ve egzersize bağlı yorgunluk gibi pek çok etkene duyarlı.\n- Bu etkenlere duyarlılığı diğer yaşamsal bulguların çoğundan yüksek, ama sporda hala rutin izlenmiyor.\n- Derleme, sporda ve sağlıkta solunum izlemenin amaçlarını ve uygun ölçüm yöntemlerini topluyor.\n\n## Uygulamada kullanılan sayılar\n\nDoğrudan sayı alınmadı. Kaynak, solunumdaki bir artışın tek bir nedene (ör. hastalık) bağlanamayacağının dayanağı: not, olası nedenleri sayar ve tanı koymaz.\n\n## Sınırlılıklar\n\n- Anlatı derlemesi (kanıt düzeyi 4); sistematik bir tarama değil.\n- Gece bileklik ölçümüne özgü değil; çoğunlukla egzersiz sırasındaki solunumu ele alıyor.\n- Yalnız özet okundu."
+  },
+  {
+    "id": "nielsen-2004",
+    "title": "A moderately high intake compared to a low intake of zinc depresses magnesium balance and alters indices of bone turnover in postmenopausal women",
+    "authors": [
+      "Nielsen FH",
+      "Milne DB"
+    ],
+    "year": 2004,
+    "type": "cohort",
+    "doi": "10.1038/sj.ejcn.1601867",
+    "pmid": "15116072",
+    "journal": "European Journal of Clinical Nutrition",
+    "population": "Menopoz sonrası 25 kadın (21'i protokolü tam tamamladı), metabolik ünitede; 90 gün yüksek çinko; sporcu değil",
+    "summary": "## Ne söylüyor (kendi cümlelerimizle)\n\n- Kontrollü diyetle beslenen kadınlarda düşük ve orta-yüksek çinko alımı dönemleri karşılaştırıldı.\n- Orta-yüksek çinko alımı dışkı ve idrarla magnezyum kaybını artırdı ve magnezyum dengesini düşürdü.\n- Bu dozda bakır metabolizmasında kemik açısından olumsuz bir değişiklik görülmedi.\n- Yazarlar, magnezyum alımı düşük kişilerde yüksek çinkonun sorun olabileceğini not ediyor.\n\n## Uygulamada kullanılan sayılar\n\n| Değer | Birim | Bağlam / koşul |\n|---|---|---|\n| 53 | mg/gün | Orta-yüksek çinko alımı (yalnız özetten) |\n| 90 | gün | Yüksek çinko dönemi (yalnız özetten) |\n| 25 | kişi | Katılımcı sayısı |\n\n## Sınırlılıklar\n\n- Menopoz sonrası kadınlar; genç erkek sporcuya genellenmesi sınırlı.\n- Dönemler sıralı; çinko karşılaştırması randomize değil (randomizasyon bakır grupları için).\n- Yalnız özet okundu (tam metin kapalı)."
   },
   {
     "id": "nielsen-2014",
@@ -3265,6 +4858,22 @@ export const kbSources: readonly KbSource[] = [
     "journal": "Journal of Athletic Training",
     "population": "NBA Yaz Ligi oyuncuları, 5 takım, n=29; her biri iki maçta",
     "summary": "## Ne söylüyor (kendi cümlelerimizle)\n\n- Maç öncesi ve sonrası tartıyla ölçülen ter kaybı maç başına 1,0 ile 4,6 L arasındaydı (ortalama yaklaşık 2,2 L); yaklaşık 20 dakika oynayan oyuncularda 2 L'yi aştı.\n- Maç sırasında içilen sıvı ortalama yaklaşık 1 L'ydi; kaybın ancak yarısı kadar.\n- Oyuncuların yaklaşık yarısı maça idrar yoğunluğuna göre sıvı açığıyla başladı ve maç içindeki içme bunu kapatmadı.\n\n## Uygulamada kullanılan sayılar\n\nDoğrudan sayı alınmadı. Basketbolda ter kaybının kişiden kişiye ve maçtan maça çok değiştiğinin, bu yüzden kişisel ter testinin dayanağı.\n\n## Sınırlılıklar\n\n- Yaz Ligi; normal sezon maçlarından farklı olabilir. Yazarlar Gatorade Sports Science Institute çalışanı.\n- Yalnız özet okundu."
+  },
+  {
+    "id": "owens-2018",
+    "title": "Vitamin D and the Athlete: Current Perspectives and New Challenges",
+    "authors": [
+      "Owens DJ",
+      "Allison R",
+      "Close GL"
+    ],
+    "year": 2018,
+    "type": "narrative-review",
+    "doi": "10.1007/s40279-017-0841-9",
+    "pmid": "29368183",
+    "journal": "Sports Medicine",
+    "population": "Sporcular (derleme; kendi çalışmaları ve başka sporcu çalışmaları)",
+    "summary": "## Ne söylüyor (kendi cümlelerimizle)\n\n- Kan düzeyini yeterli kabul edilen sınırın çok üstüne çıkaran yüksek dozların sporcuda ek bir performans yararı gösterilmedi.\n- Sporcularda 25(OH)D ile kemik sağlığı arasında tutarlı bir ilişki bulunmuyor; egzersizin kemiğe etkisi bunu örtüyor olabilir.\n- Çok yüksek kan düzeyleri toksik olabilir; yüksek doz takviyenin vitamin D metabolizmasını ters yönde etkileyebildiğine dair veri var.\n- Siyah sporcularda toplam 25(OH)D düşük görünse de serbest (kullanılabilir) D benzer olabilir; patoloji yoksa rutin tarama yanlış takviyeye yol açabilir.\n\n## Uygulamada kullanılan sayılar\n\n| Değer | Birim | Bağlam / koşul |\n|---|---|---|\n| 75 | nmol/L | Yeterlilik sınırı; bunun çok üstüne çıkarmanın ergojenik etkisi yok (tam metin) |\n| 180 | nmol/L | US IOM'a göre bu düzeyin üstü toksik olabilir (tam metin) |\n\n## Sınırlılıklar\n\n- Anlatı derlemesi (uzman görüşü); sistematik arama yok.\n- Gatorade Sports Science Institute destekli ek sayıda yayımlandı.\n- Hedef düzey önerisi sporcuya özgü bir konsensüs değil; yazarlar yeni eşikler gerektiğini söylüyor.\n- Tam metin okundu (PMC5790847)."
   },
   {
     "id": "paluch-2022",
@@ -3359,6 +4968,24 @@ export const kbSources: readonly KbSource[] = [
     "summary": "## Ne söylüyor (kendi cümlelerimizle)\n\n- Magnezyum takviyesi formlarının biyoyararlanımını karşılaştıran tek sistematik derleme.\n- İnorganik formlar (ör. oksit) organik formlardan (ör. sitrat) daha az biyoyararlı görünüyor.\n- Emilen magnezyum oranı alınan doza bağlı.\n- Önceden eksikliği olmayan sağlıklı kişilerde her form fizyolojik düzeyi koruyabiliyor; yaşlılar, hastalar veya düzeyi düşük olanlar için bu kesin değil.\n\n## Uygulamada kullanılan sayılar\n\nDoğrudan sayı alınmadı. Özette form bazında sayı verilmiyor; kaynak yalnız \"organik formlar genelde daha biyoyararlı\" ve \"eksikliği olmayanda form farkı sınırlı\" ifadelerinin dayanağı.\n\n## Sınırlılıklar\n\n- Hangi formların (glisinat, treonat, malat vb.) dahil edildiği özetten bilinmiyor; bu formlar için ayrı karşılaştırma iddia edilemez.\n- Çalışmalar küçük ve yöntemleri (idrar, serum) farklı.\n- Yalnız özet okundu (PubMed özeti)."
   },
   {
+    "id": "pashayee-khamene-2024",
+    "title": "Creatine supplementation protocols with or without training interventions on body composition: a GRADE-assessed systematic review and dose-response meta-analysis",
+    "authors": [
+      "Pashayee-Khamene F",
+      "Heidari Z",
+      "Asbaghi O",
+      "Ashtary-Larky D",
+      "Goudarzi K"
+    ],
+    "year": 2024,
+    "type": "meta-analysis",
+    "doi": "10.1080/15502783.2024.2380058",
+    "pmid": "39042054",
+    "journal": "Journal of the International Society of Sports Nutrition",
+    "population": "143 RCT (154 etki büyüklüğü); aktif, antrenmanlı ve sedanter, kadın ve erkek, genç ve yaşlı katılımcılar karışık",
+    "summary": "## Ne söylüyor (kendi cümlelerimizle)\n\n- Kreatin vücut ağırlığını plaseboya göre ortalama 1 kg'ın biraz altında artırıyor; bu artış yaş, cinsiyet ve aktivite düzeyinden bağımsız.\n- Yağsız kütle tahmini de benzer miktarda artıyor; ama bu artış yalnız direnç antrenmanıyla (ya da direnç ve aerobik antrenman birlikte) yapılan çalışmalarda belirgin.\n- Vücut yağ yüzdesi hafifçe düşüyor.\n- Sürdürme dozu içeren protokollerde etkiler daha büyük.\n\n## Uygulamada kullanılan sayılar\n\n| Değer | Birim | Bağlam / koşul |\n|---|---|---|\n| 143 | RCT | Analize giren çalışma sayısı |\n| 0,86 | kg | Vücut ağırlığı artışı, plaseboya göre (%95 GA 0,76-0,96; I² %0) |\n| 0,82 | kg | Yağsız kütle tahmini artışı (%95 GA 0,57-1,06) |\n| -0,28 | puan (%) | Vücut yağ yüzdesi değişimi |\n\n## Sınırlılıklar\n\n- Yağsız kütle DXA, biyoimpedans gibi yöntemlerle tahmin ediliyor; artan vücut suyu da bu tahmine giriyor.\n- Popülasyon çok karışık; elit sporcuya özgü alt analiz yok.\n- Yazarlardan bazıları (Ashtary-Larky, Forbes, Candow) kreatin sektörüyle bağlantılı.\n- Tam metin okundu (PMC11268231)."
+  },
+  {
     "id": "paulsen-2014",
     "title": "Vitamin C and E supplementation hampers cellular adaptation to endurance training in humans: a double-blind, randomised, controlled trial",
     "authors": [
@@ -3376,6 +5003,22 @@ export const kbSources: readonly KbSource[] = [
     "journal": "The Journal of Physiology",
     "population": "Genç kadın ve erkekler; 54 kişi, 11 haftalık dayanıklılık antrenmanı (çoğunlukla koşu); elit sporcu değil",
     "summary": "## Ne söylüyor (kendi cümlelerimizle)\n\n- Günlük C ve E vitamini, antrenmanla gelen VO2max ve koşu performansı artışını plaseboya göre değiştirmemiş.\n- Buna karşın kastaki mitokondri oluşumu belirteçleri (COX4, PGC-1α) yalnız plasebo grubunda artmış, vitamin grubunda artmamış.\n- Yazarlar bu hücresel körleşme nedeniyle dayanıklılık antrenmanı sırasında antioksidan takviyesinde temkin öneriyor.\n\n## Uygulamada kullanılan sayılar\n\n| Değer | Birim | Bağlam / koşul |\n|---|---|---|\n| 1.000 + 235 | mg/gün C vitamini + mg/gün E vitamini | Hücresel adaptasyonu körelten günlük doz, 11 hafta |\n| 8 ± 5 | % | VO2max artışı; vitamin ve plasebo gruplarında aynı |\n\n## Sınırlılıklar\n\n- Körleşme hücresel belirteçlerde görüldü; ölçülen performans testlerine yansımadı.\n- Dayanıklılık antrenmanı; basketbol veya kuvvet antrenmanına doğrudan genellenemez.\n- PMC kaydı (PMC4001759) var, ama tam metin indirilemedi.\n- Yalnız özet okundu (PubMed özeti)."
+  },
+  {
+    "id": "peeling-2023",
+    "title": "Considerations for the Consumption of Vitamin and Mineral Supplements in Athlete Populations",
+    "authors": [
+      "Peeling P",
+      "Sim M",
+      "McKay AKA"
+    ],
+    "year": 2023,
+    "type": "narrative-review",
+    "doi": "10.1007/s40279-023-01875-4",
+    "pmid": "37358750",
+    "journal": "Sports Medicine",
+    "population": "Sporcular (elit dahil); derleme",
+    "summary": "## Ne söylüyor (kendi cümlelerimizle)\n\n- Sporcuda vitamin ve minerallerde öncelik besindir; enerji alımı yetersiz olan sporcu, B vitaminleri gibi kullanılan besin öğelerini yerine koyamayabilir.\n- B12 ve folat, demirle birlikte kan yapımı için önemlidir.\n- Takviye gerekiyorsa ürün batch test edilmiş olmalı; doz, zamanlama ve etkileşimler değerlendirilmeli.\n- İğne veya serum (damar yolu) ile vitamin vermek ağır ve süren eksikliklere bırakılır; spor hekimiyle düşünülmeli, uygulama yolu anti-doping kuralları açısından değerlendirilmelidir.\n\n## Uygulamada kullanılan sayılar\n\nDoğrudan sayı alınmadı. Kaynak \"önce besin; damar yolu ile vitamin yalnız ağır eksiklikte\" ifadesinin dayanağıdır.\n\n## Sınırlılıklar\n\n- Anlatı derlemesi; sistematik değil.\n- Makale bir sektör bilim enstitüsünün (GSSI) uzman paneline sunulan konuşmaya dayanıyor; toplantı katılımı ve yazım ücreti bu kurumca karşılanmış.\n- Tam metin okundu (PMC10721676)."
   },
   {
     "id": "pernigoni-2024",
@@ -3396,6 +5039,42 @@ export const kbSources: readonly KbSource[] = [
     "journal": "Journal of Sports Sciences",
     "population": "Basketbolcular (farklı düzey ve cinsiyetler); 44 çalışma, 23 Ocak 2024'e kadar",
     "summary": "## Ne söylüyor (kendi cümlelerimizle)\n\n- Basketbol maçı sonrasında ve yoğun maç takviminde yorgunluk tepkilerini performans, fizyolojik belirteç, sporcu bildirimi ve uyku açısından derliyor.\n- Sıçrama ve sürat maç bitiminde düşüyor; düşüş sıçramada (yalnız erkeklerde) ve süratte 24-48 saat sürebiliyor.\n- Kas hasarı belirteçleri ağırlıkla maçtan 13-72 saat sonra, inflamasyon 13-48 saat sonra yüksek; kas ağrısı en çok 24-48 saatte.\n- Uyku ölçütlerinde belirgin bir maç etkisi bulunmamış.\n- Yoğun takvim üzerine çalışma az; erkeklerde kas hasarı, inflamasyon, yorgunluk ve iyi oluşta kötüleşme işaretleri var.\n\n## Uygulamada kullanılan sayılar\n\n| Değer | Birim | Bağlam / koşul |\n|---|---|---|\n| 24-48 | saat | Maç sonrası sıçrama (erkeklerde) ve süratte süren düşüş; MD+1 notunda \"toparlanma ertesi gün sürüyor olabilir\" bağlamı |\n| 24-48 | saat | Kas ağrısının en belirgin olduğu aralık |\n| 13-72 | saat | Kas hasarı belirteçlerinin ağırlıkla yüksek olduğu aralık |\n\nBu aralıklar maç sonrası günler için açıklama bağlamıdır; kullanıcının kendi check-in ve nabız verisi yerine geçmez.\n\n## Sınırlılıklar\n\n- Dahil edilen çalışmalar düzey, cinsiyet ve ölçüm yöntemi bakımından farklı; özette birleşik (meta-analitik) bir etki büyüklüğü verilmiyor.\n- Uykuda etki görülmemesi Roberts 2019 ve Fox 2020 ile çelişiyor gibi; uyku ölçen çalışma sayısı ve yöntemleri özetten okunamıyor.\n- Yoğun takvim (arka arkaya maç) kanıtı sınırlı ve yalnız erkek oyunculardan.\n- Yalnız özet okundu (Taylor & Francis, Europe PMC'de tam metin yok)."
+  },
+  {
+    "id": "philips-2023",
+    "title": "Ashwagandha-induced liver injury—A case series from India and literature review",
+    "authors": [
+      "Philips CA",
+      "Valsan A",
+      "Theruvath AH",
+      "Ravindran R",
+      "Oommen TT"
+    ],
+    "year": 2023,
+    "type": "cross-sectional",
+    "doi": "10.1097/HC9.0000000000000270",
+    "pmid": "37756041",
+    "journal": "Hepatology Communications",
+    "population": "Hindistan'da birden çok merkezde, tek bileşenli ashwagandha ürünüyle ilişkilendirilen karaciğer hasarı olguları; 8 hasta (23 olgudan seçilmiş)",
+    "summary": "## Ne söylüyor (kendi cümlelerimizle)\n\n- Başka bitki ya da ilaç içermeyen, saf ashwagandha ürünleriyle karaciğer hasarı gelişmiş; ürün analizinde katkı veya kirlilik bulunmamış.\n- Tablo çoğunlukla sarılık ve kaşıntıyla giden, safra akışının bozulduğu (kolestatik) bir hepatit.\n- Önceden kronik karaciğer hastalığı olan hastalarda ağır seyretmiş; bu grupta kronik hastalık üzerine akut karaciğer yetmezliğiyle gelen 3 hasta ölmüş.\n- Karaciğeri önceden sağlıklı olanlarda hasar uzun sürmüş ama kendiliğinden düzelmiş.\n\n## Uygulamada kullanılan sayılar\n\n| Değer | Birim | Bağlam / koşul |\n|---|---|---|\n| 8 | hasta | Tek bileşenli ürünle ilişkili olgu sayısı (tam metin) |\n| 5 / 3 | hasta | Önceden kronik karaciğer hastalığı olan / ölen (ölenlerin hepsi bu gruptan) (tam metin) |\n| 41 (14-540) | gün | Kullanıma başlamadan belirtilere kadar ortanca süre (en kısa-en uzun) (tam metin) |\n\n## Sınırlılıklar\n\n- Retrospektif vaka serisi; sıklık veya risk hesaplanamaz.\n- Dozlar ürüne göre çok farklı (toz halinde günde 10-15 g'dan ekstre olarak 500 mg'a); çoğu etiket bilgisi.\n- Nedensellik RUCAM ile 6 hastada \"olası\", 2 hastada \"mümkün\".\n- Yazarlar çıkar çatışması beyan etmemiş.\n- Tam metin okundu (PMC10531359)."
+  },
+  {
+    "id": "pitman-2019",
+    "title": "Revisiting Oral Fluoroquinolone and Multivalent Cation Drug-Drug Interactions: Are They Still Relevant?",
+    "authors": [
+      "Pitman SK",
+      "Hoang UTP",
+      "Wi CH",
+      "Alsheikh M",
+      "Hiner DA"
+    ],
+    "year": 2019,
+    "type": "narrative-review",
+    "doi": "10.3390/antibiotics8030108",
+    "pmid": "31370320",
+    "journal": "Antibiotics",
+    "population": "Ağızdan alınan kinolon antibiyotikleri ile çok değerlikli katyon (Mg, Ca, Al, Fe, Zn) etkileşimi çalışmalarının derlemesi",
+    "summary": "## Ne söylüyor (kendi cümlelerimizle)\n\n- Magnezyum, kalsiyum, alüminyum, demir ve çinko gibi iki ve üç değerlikli mineraller, kinolon antibiyotiklerle bağırsakta birleşerek antibiyotiğin emilimini azaltıyor.\n- Etki en büyük alüminyum ve magnezyumlu antasitlerle; çinkolu multivitaminlerle de belirgin.\n- Mineral ve antibiyotik arasına yeterli zaman bırakmak etkileşimi gideriyor; zamanlama ilaca göre değişiyor.\n- Emilim azalınca tedavi başarısızlığı ve direnç gelişimi riski artıyor.\n\n## Uygulamada kullanılan sayılar\n\n| Değer | Birim | Bağlam / koşul |\n|---|---|---|\n| 85 | % | Siprofloksasin + alüminyum-magnezyumlu antasit: AUC ortalama azalması (tam metin, Tablo 1) |\n| 22 | % | Levofloksasin + magnezyum oksit: AUC ortalama azalması (tam metin, Tablo 1) |\n| 23 | % | Siprofloksasin + çinko ve bakır içeren multivitamin: AUC ortalama azalması (tam metin, Tablo 1) |\n| 6 | saat | Antasit siprofloksasinden 6 saat sonra alındığında biyoyararlanım değişmedi (tam metin) |\n\n## Sınırlılıklar\n\n- Derleme; sporculara özgü değil.\n- Tetrasiklinleri kapsamıyor.\n- Fon ve çıkar çatışması yok.\n- Tam metin okundu (PMC6784105)."
   },
   {
     "id": "plews-2013",
@@ -3433,6 +5112,90 @@ export const kbSources: readonly KbSource[] = [
     "journal": "International Journal of Sports Physiology and Performance",
     "population": "Antrenmanlı triatlonlular (normal antrenman, fonksiyonel aşırı yüklenme, toparlanma dönemleri)",
     "summary": "## Ne söylüyor (kendi cümlelerimizle)\n\n- Haftalık ln rMSSD ortalaması haftanın 1 ila 7 rastgele gününden hesaplandığında ne kadar bilgi kaybedildiği karşılaştırıldı.\n- Aşırı yüklenmeyi yakalama gücü ve performansla ilişki 3-4 günden sonra neredeyse değişmiyor; 1-2 günlük ortalama zayıf kalıyor.\n- Öneri: haftalık değerlendirme için en az 3 geçerli ölçüm.\n\n## Uygulamada kullanılan sayılar\n\n| Değer | Birim | Bağlam / koşul |\n|---|---|---|\n| Haftada en az 3 geçerli ölçüm | gün / 7 gün | 7 günlük ortalama ancak bu kadar değer varsa hesaplanır; 4 haftalık başlangıç bandı için en az 12 |\n\n## Sınırlılıklar\n\n- Triatlonlular, sabah ölçümü. Sayı basketbolcuya ve gece bileklik ölçümüne aktarılıyor.\n- Yalnız özet okundu."
+  },
+  {
+    "id": "prasad-1996",
+    "title": "Zinc status and serum testosterone levels of healthy adults",
+    "authors": [
+      "Prasad AS",
+      "Mantzoros CS",
+      "Beck FWJ",
+      "Hess JW",
+      "Brewer GJ"
+    ],
+    "year": 1996,
+    "type": "cross-sectional",
+    "doi": "10.1016/s0899-9007(96)80058-x",
+    "pmid": "8875519",
+    "journal": "Nutrition",
+    "population": "40 sağlıklı erkek (20-80 yaş, kesitsel); 4 genç erkekte deneysel çinko kısıtlaması; hafif çinko eksikliği olan 9 yaşlı erkekte çinko takviyesi",
+    "summary": "## Ne söylüyor (kendi cümlelerimizle)\n\n- Hücre içi çinko ile kandaki testosteron arasında olumlu bir ilişki bulundu.\n- Genç erkeklerde 20 hafta çinkodan fakir beslenme testosteronu belirgin düşürdü.\n- Hafif çinko eksikliği olan yaşlı erkeklerde 6 ay çinko takviyesi testosteronu yükseltti.\n- Bulgu, testosteron etkisinin eksiklikte ortaya çıktığını gösteriyor; çinkosu yeterli kişilerde artış gösterilmedi.\n\n## Uygulamada kullanılan sayılar\n\n| Değer | Birim | Bağlam / koşul |\n|---|---|---|\n| 20 | hafta | Gençlerde çinko kısıtlaması süresi (yalnız özetten) |\n| 4 / 9 | kişi | Kısıtlama yapılan genç erkek / takviye alan eksik yaşlı erkek sayısı (yalnız özetten) |\n\n## Sınırlılıklar\n\n- Deneysel kollar çok küçük ve kontrolsüz.\n- Eski çalışma; sporcu yok.\n- Yalnız özet okundu (tam metin kapalı)."
+  },
+  {
+    "id": "prokopidis-2022",
+    "title": "Effects of creatine supplementation on memory in healthy individuals: a systematic review and meta-analysis of randomized controlled trials",
+    "authors": [
+      "Prokopidis K",
+      "Giannos P",
+      "Triantafyllidis KK",
+      "Kechagias KS",
+      "Forbes SC"
+    ],
+    "year": 2022,
+    "type": "meta-analysis",
+    "doi": "10.1093/nutrit/nuac064",
+    "pmid": "35984306",
+    "journal": "Nutrition Reviews",
+    "population": "Sağlıklı kişiler; 10 RCT (8'i meta-analizde), yaş aralığı 11-76",
+    "summary": "## Ne söylüyor (kendi cümlelerimizle)\n\n- Kreatin, sağlıklı kişilerde hafıza ölçümlerinde plaseboya göre küçük bir iyileşme gösteriyor.\n- Bu etki yaşlılardan (66-76 yaş) geliyor; genç grupta (11-31 yaş) fark yok.\n- Doz, süre ve cinsiyet sonucu değiştirmiyor.\n\n## Uygulamada kullanılan sayılar\n\n| Değer | Birim | Bağlam / koşul |\n|---|---|---|\n| 0,29 | SMD | Hafıza, tüm sağlıklı katılımcılar (anlamlı) |\n| 0,88 | SMD | Hafıza, 66-76 yaş (anlamlı) |\n| 0,03 | SMD | Hafıza, 11-31 yaş (anlamsız; %95 GA -0,14 ile 0,20) |\n| 66-76 | yaş | Etkinin görüldüğü yaş grubu |\n| 11-31 | yaş | Etkinin görülmediği yaş grubu |\n\n## Sınırlılıklar\n\n- Az sayıda ve küçük çalışma; genel analizde heterojenlik yüksek (I² %66).\n- Dergide istatistiksel \"çift sayım\" eleştirisi yayımlandı (yazara mektup, DOI 10.1093/nutrit/nuac108); genel etki ihtiyatla okunmalı.\n- Sporculara özgü değil; uykusuzluk gibi stres koşulları ayrı analiz edilmedi.\n- Çıkar çatışması: Candow ve Forbes kreatin sektörüyle bağlantılı (danışmanlık, bağış).\n- Tam metin okundu (PMC9999677)."
+  },
+  {
+    "id": "qu-2025",
+    "title": "Can coenzyme Q10 supplementation reduce exercise-induced muscle damage and oxidative stress in athletes? A systematic review and meta-analysis",
+    "authors": [
+      "Qu H",
+      "Qu Y"
+    ],
+    "year": 2025,
+    "type": "meta-analysis",
+    "doi": "10.1016/j.ctcp.2025.102001",
+    "pmid": "40367843",
+    "journal": "Complementary Therapies in Clinical Practice",
+    "population": "Sporcular; 17 kontrollü çalışma (440 kişi)",
+    "summary": "## Ne söylüyor (kendi cümlelerimizle)\n\n- Sporcularda CoQ10, egzersize bağlı kas hasarı belirteçleri CK ve LDH'yi ve oksidatif hasar belirteci MDA'yı küçük ölçüde düşürüyor.\n- Toplam antioksidan kapasitede anlamlı değişiklik yok.\n- CK düşüşü günde 300 mg ve üstü dozların alt grubunda, LDH düşüşü 14 günlük kullanımda belirgin.\n- Kanıt kalitesi düşük ile çok düşük arası; yazarlar bulguyu \"umut verici ama doğrulanmalı\" diye sunuyor.\n\n## Uygulamada kullanılan sayılar\n\n| Değer | Birim | Bağlam / koşul |\n|---|---|---|\n| -71,8 (%95 GA -124,3 ile -19,3) | IU/L | CK'deki ortalama fark, CoQ10'a karşı kontrol |\n| -70,0 (%95 GA -131,9 ile -8,1) | IU/L | LDH'deki ortalama fark |\n| 17 | çalışma | Meta-analize alınan sporcu çalışması (440 kişi) |\n\n## Sınırlılıklar\n\n- Kanıt kalitesi düşük-çok düşük; çalışmalar küçük.\n- Yalnız kan belirteçleri; performans veya işlevsel toparlanma sonucu yok.\n- Daha yeni ve kayıtlı protokollü lu-2026 aynı belirteçlerde etki bulmuyor; iki meta-analiz çelişiyor.\n- Yalnız özet okundu (PubMed özeti; açık tam metin yok)."
+  },
+  {
+    "id": "raihan-2026",
+    "title": "Creatine supplementation and kidney function in healthy, physically active adults: a systematic review and meta-analysis and the evidence gap in directly measured glomerular filtration",
+    "authors": [
+      "Raihan FA",
+      "Supriyanta A"
+    ],
+    "year": 2026,
+    "type": "meta-analysis",
+    "doi": "10.1007/s11255-026-05495-5",
+    "pmid": "43050022",
+    "journal": "International Urology and Nephrology",
+    "population": "Sağlıklı, fiziksel olarak aktif yetişkinler (18-45 yaş); 12 RCT (356 randomize, 325 analiz)",
+    "summary": "## Ne söylüyor (kendi cümlelerimizle)\n\n- Kreatin, kandaki kreatinin değerini güvenilir biçimde yükseltiyor; bu artış kullanılan doz protokolünden bağımsız görünüyor.\n- Üre değişmiyor.\n- Önceki \"böbreğe zararsız\" sonuçlarının çoğu, kreatininden hesaplanan böbrek filtrasyonu tahminlerine dayanıyor; kreatin bu değeri kendisi yükselttiği için bu tahminler yanıltıcı olabilir.\n- Kreatinine dayanmadan filtrasyonu doğrudan ölçen yalnız bir küçük çalışma var ve değişiklik bulmadı. Yazarlara göre veriler böbreğe etkisizlikle uyumlu, ama güvenliği kanıtlamıyor.\n\n## Uygulamada kullanılan sayılar\n\n| Değer | Birim | Bağlam / koşul |\n|---|---|---|\n| 12,1 | µmol/L | Serum kreatinin artışı, plaseboya göre (%95 GA 8,4-15,8) |\n| 0,14 | mg/dL | Aynı artışın yaklaşık mg/dL karşılığı (yazarların çevirisi) |\n| 1 | çalışma | Filtrasyonu kreatinine dayanmadan ölçen çalışma sayısı (51Cr-EDTA; %43 kayıp) |\n\n## Sınırlılıklar\n\n- Kanıt kesinliği düşük ile çok düşük arası; 46 raporun 32'sine ulaşılamamış.\n- Çalışmalar kısa süreli; uzun vadeli böbrek verisi yok.\n- Yazarlar kreatin sektörüyle bağlantı olmadığını beyan ediyor (bağımsız).\n- Yalnız özet okundu (tam metin kapalı); sayılar yalnız özetten."
+  },
+  {
+    "id": "rajaie-2026",
+    "title": "A GRADE-Assessed Dose-Response Meta-Analysis on the Effects of Ashwagandha and Withanolides on Thyroid Hormones, Morning Serum Cortisol, and Morning Salivary Cortisol Levels",
+    "authors": [
+      "Rajaie SH",
+      "Mohseni-Takalloo S",
+      "Sangsefidi ZS",
+      "Nimrouzi M",
+      "Hashempur MH"
+    ],
+    "year": 2026,
+    "type": "meta-analysis",
+    "doi": "10.1080/19390211.2026.2768187",
+    "pmid": "43127897",
+    "journal": "Journal of Dietary Supplements",
+    "population": "Yetişkinler; en az 2 hafta süren 13 randomize kontrollü çalışma",
+    "summary": "## Ne söylüyor (kendi cümlelerimizle)\n\n- Ashwagandha sabah kan kortizolünü düşürüyor ve düşüş doz ile withanolid miktarı arttıkça büyüyor.\n- Tükürük kortizolü ve TSH için doz ilişkisi zayıf ve keşif düzeyinde.\n- Tiroid hormonlarına etkisi için kanıt sınırlı ve sonuçsuz; yazarlar bunu hipotez üretici olarak görüyor.\n\n## Uygulamada kullanılan sayılar\n\n| Değer | Birim | Bağlam / koşul |\n|---|---|---|\n| -0,42 | µg/dL / 100 mg/gün | Sabah serum kortizolünde doz başına değişim (yalnız özetten) |\n| 13 | RCT | Analize giren çalışma sayısı (yalnız özetten) |\n\n## Sınırlılıklar\n\n- Az sayıda çalışma; tiroid ve tükürük kortizolü sonuçları kırılgan.\n- Katılımcılar sporcu değil.\n- Çıktı başına GRADE düzeyleri özette yok; tam metne erişilemedi.\n- Yalnız özet okundu."
   },
   {
     "id": "ramezani-2019",
@@ -3537,6 +5300,21 @@ export const kbSources: readonly KbSource[] = [
     "summary": "## Ne söylüyor (kendi cümlelerimizle)\n\n- Sporcuların yaklaşık iki haftalık enfeksiyonsuz günleri kişisel başlangıç düzeyi olarak alındı; pozitif testten önceki günler bununla karşılaştırıldı.\n- Gece solunum hızı pozitif testten üç gün önce yükselmeye başladı; dinlenik nabız yükselmesi ve HRV düşüşü testten bir gün önce görüldü.\n- Bileklik verisinin, takım sağlığını izleyen çok yönlü bir yaklaşımın parçası olarak kullanılabileceği sonucuna varıldı.\n\n## Uygulamada kullanılan sayılar\n\nDoğrudan sayı alınmadı. Sporcularda da gece solunumunun kişisel başlangıç düzeyine göre okunmasının ve diğer ölçümlerden önce değişebileceğinin dayanağı.\n\n## Sınırlılıklar\n\n- Çok küçük örneklem (n=14), yalnız kadın sporcular, tek takım ve tek hastalık.\n- Grup ortalaması düzeyinde anlamlılık; kişi düzeyinde doğruluk verilmedi.\n- Yalnız özet okundu."
   },
   {
+    "id": "rhodes-2017",
+    "title": "Performance and Side Effects of Supplementation with N-Acetylcysteine: A Systematic Review and Meta-Analysis",
+    "authors": [
+      "Rhodes K",
+      "Braakhuis A"
+    ],
+    "year": 2017,
+    "type": "meta-analysis",
+    "doi": "10.1007/s40279-017-0677-3",
+    "pmid": "28102488",
+    "journal": "Sports Medicine",
+    "population": "Egzersiz performansı ölçülen yetişkinler ve sporcular; performans analizi 7 çalışma, yan etki analizi 17 çalışma",
+    "summary": "## Ne söylüyor (kendi cümlelerimizle)\n\n- N-asetilsistein (NAC; vücudun kendi antioksidanı glutatyonun yapı taşı) takviyesi spor performansını anlamlı biçimde artırmadı.\n- Yan etki olasılığı plaseboya göre anlamlı farklı değil, ama doz arttıkça yan etkilerin arttığına dair bir işaret var.\n- Yazarlar NAC'ı şu aşamada performans için önermiyor.\n\n## Uygulamada kullanılan sayılar\n\n| Değer | Birim | Bağlam / koşul |\n|---|---|---|\n| 0,29 (%95 GA -0,67 ile 1,25) | % | Ortalama performans değişimi (zaman denemesi güç eşdeğeri); anlamlı değil |\n| 1,2-20,0 | g/gün | Çalışmalarda denenen NAC dozu aralığı (ortalama 5,8 g/gün; öneri değil) |\n| 1,11 (%95 GA 0,88 ile 1,39) | olasılık oranı | Yan etki, NAC'a karşı plasebo |\n\n## Sınırlılıklar\n\n- Az sayıda ve küçük çalışma; raporlama kalitesi zayıf.\n- Takım sporu yok.\n- Yalnız özet okundu (PubMed özeti)."
+  },
+  {
     "id": "risch-2022",
     "title": "Investigation of the use of a sensor bracelet for the presymptomatic detection of changes in physiological parameters related to COVID-19: an interim analysis of a prospective cohort study (COVI-GAPP)",
     "authors": [
@@ -3621,6 +5399,75 @@ export const kbSources: readonly KbSource[] = [
     "summary": "## Ne söylüyor (kendi cümlelerimizle)\n\n- İşlevsel aşırı yüklenmeyi gösterebilen ölçümler: güç çıktısı, egzersiz sırasındaki (maksimal ve submaksimal) nabız ve nabız toparlanması, algılanan zorluk ve bazı anketler.\n- Maksimal oksijen tüketimi ve HRV parametreleri bu durumu yansıtmadı. Dinlenik nabız geçerli göstergeler arasında yer almıyor.\n- Ruh hali anketi (POMS) aşırı yüklenmeyi akut yorgunluktan ayıramadı.\n\n## Uygulamada kullanılan sayılar\n\n| Değer | Birim | Bağlam / koşul |\n|---|---|---|\n| Dinlenik ölçümler tek başına aşırı yüklenmeyi göstermez | ilke | Günün durumu bir izleme özeti; nabız tek başına durumu değiştirmez (karar 0041) |\n\n## Sınırlılıklar\n\n- Dayanıklılık sporcuları, küçük çalışma sayısı; takım sporu yok. Egzersiz içi ölçümler HoopLab'de standart bir testle alınmıyor.\n- Yalnız özet okundu."
   },
   {
+    "id": "rojano-ortega-2022",
+    "title": "Effects of vitamin D supplementation on muscle function and recovery after exercise-induced muscle damage: A systematic review",
+    "authors": [
+      "Rojano-Ortega D",
+      "Berral-de la Rosa FJ"
+    ],
+    "year": 2022,
+    "type": "systematic-review",
+    "doi": "10.1111/jhn.13084",
+    "pmid": "36149089",
+    "journal": "Journal of Human Nutrition and Dietetics",
+    "population": "Kas hasarı oluşturan egzersiz yapan sağlıklı kişiler ve sporcular; 11 çalışma (orta metodolojik kalite)",
+    "summary": "## Ne söylüyor (kendi cümlelerimizle)\n\n- Bir haftadan uzun süren düzenli D takviyesi, egzersiz sonrası kas hasarı ve enflamasyon belirteçlerini azaltıyor görünüyor.\n- Kas fonksiyonu, kas ağrısı ve oksidatif stres üzerindeki olası olumlu etkiler doğrulanmış değil.\n- Yazarlar etkili ve güvenli doz için yeni çalışmalar gerektiğini söylüyor.\n\n## Uygulamada kullanılan sayılar\n\n| Değer | Birim | Bağlam / koşul |\n|---|---|---|\n| 11 | çalışma | Dahil edilen çalışma (10'u 7 günden uzun takviye, 1'i egzersizden 24 saat önce tek doz) |\n| 2000 | IU/gün | Olumlu etki görülen en düşük doz (yalnız özetten) |\n\n## Sınırlılıklar\n\n- Meta-analiz yok; sonuç nitel sentez.\n- Çalışmalar küçük ve orta kalitede; başlangıç D düzeyi ve egzersiz modeli farklı.\n- Belirteç değişimi (kas hasarı enzimleri, sitokinler) performansın geri dönüşüyle aynı şey değil.\n- Yalnız özet okundu (PubMed özeti)."
+  },
+  {
+    "id": "ronn-2020",
+    "title": "The effect of vitamin MK-7 on bone mineral density and microarchitecture in postmenopausal women with osteopenia, a 3-year randomized, placebo-controlled clinical trial",
+    "authors": [
+      "Rønn SH",
+      "Harsløf T",
+      "Oei L",
+      "Pedersen SB",
+      "Langdahl BL"
+    ],
+    "year": 2020,
+    "type": "rct",
+    "doi": "10.1007/s00198-020-05638-z",
+    "pmid": "33030563",
+    "journal": "Osteoporosis International",
+    "population": "Osteopenik menopoz sonrası kadınlar, n=142, 3 yıl; iki grup da D3 (ve kalsiyum) aldı",
+    "summary": "## Ne söylüyor (kendi cümlelerimizle)\n\n- D3 ve kalsiyuma eklenen günlük MK-7, K vitamini durumunu gösteren karboksillenmemiş osteokalsini belirgin düşürdü.\n- Buna rağmen 3 yılın sonunda kemik yoğunluğu, kemik yıkım belirteçleri ve kemik mikromimarisi gruplar arasında farklı değildi.\n- Bir yıllık ara analizde görülen mikromimari iyileşmesi 3. yılda kayboldu.\n\n## Uygulamada kullanılan sayılar\n\n| Değer | Birim | Bağlam / koşul |\n|---|---|---|\n| 142 | kişi | Randomize edilen kadın |\n| 375 | µg/gün | MK-7 dozu, 3 yıl, D3 üzerine eklenmiş |\n| -65,2 / -0,03 | % | Karboksillenmemiş osteokalsin değişimi, 1. yıl: MK-7 / plasebo |\n\n## Sınırlılıklar\n\n- Menopoz sonrası osteopenik kadınlar; genç erkek sporcuya aktarılamaz.\n- Sonuç vekil ölçümler (kemik yoğunluğu, mikromimari); kırık sonucu yok.\n- Yalnız özet okundu (PubMed özeti)."
+  },
+  {
+    "id": "santoandre-2023",
+    "title": "The Influence of n-3PUFA Supplementation on Muscle Strength, Mass, and Function: A Systematic Review and Meta-Analysis",
+    "authors": [
+      "Santo André HC",
+      "Esteves GP",
+      "Barreto GC",
+      "Longhini F",
+      "Dolan E"
+    ],
+    "year": 2023,
+    "type": "meta-analysis",
+    "doi": "10.1016/j.advnut.2022.11.005",
+    "pmid": "36811583",
+    "journal": "Advances in Nutrition",
+    "population": "14 RCT, 1.443 sağlıklı genç ve yaşlı yetişkin (913 kadın, 520 erkek); sporcuya özgü değil",
+    "summary": "## Ne söylüyor (kendi cümlelerimizle)\n\n- Omega-3 takviyesi kas kütlesini ve kas fonksiyonunu (yürüme, kalkma gibi testler) plaseboya göre değiştirmedi.\n- Kas kuvvetinde çok küçük ama istatistiksel olarak anlamlı bir artış görüldü.\n- Sonuç yaşa (60 altı / üstü), doza (günde 2 g altı / üstü) ve direnç antrenmanıyla birlikte kullanılıp kullanılmamasına göre değişmedi.\n- Çalışmaların yanlılık riski yüksek; kanıt kesinliği \"orta\" olarak değerlendirildi.\n\n## Uygulamada kullanılan sayılar\n\n| Değer | Birim | Bağlam / koşul |\n|---|---|---|\n| 0,07 (GA -0,02 / 0,17) | SMD | Kas kütlesi; anlamsız (tam metin) |\n| 0,03 (GA -0,09 / 0,15) | SMD | Kas fonksiyonu; anlamsız (tam metin) |\n| 0,12 (GA 0,004 / 0,24) | SMD | Kas kuvveti; çok küçük, anlamlı (tam metin) |\n| 14 / 1.443 | RCT / kişi | Dahil edilen çalışma ve katılımcı sayısı (tam metin) |\n\n## Sınırlılıklar\n\n- Sporculara özgü alt analiz yok; katılımcıların çoğu kadın ve önemli kısmı yaşlı.\n- Çalışmaların genel yanlılık riski yüksek.\n- Yazarlar çalışma için finansman almadıklarını ve çıkar çatışması olmadığını beyan ediyor.\n- Tam metin okundu (PMC10103001)."
+  },
+  {
+    "id": "santos-2011",
+    "title": "Magnesium intake is associated with strength performance in elite basketball, handball and volleyball players",
+    "authors": [
+      "Aguiar Santos D",
+      "Nunes Matias C",
+      "Monteiro CP",
+      "Silva AM",
+      "Rocha PM"
+    ],
+    "year": 2011,
+    "type": "cross-sectional",
+    "doi": "10.1684/mrh.2011.0290",
+    "pmid": "21983266",
+    "journal": "Magnesium Research",
+    "population": "Elit erkek basketbol, hentbol ve voleybol oyuncuları (Portekiz); örneklem sayısı özette yok",
+    "summary": "## Ne söylüyor (kendi cümlelerimizle)\n\n- Elit takım sporcularında 7 günlük besin kaydına göre magnezyum alımı, önerilen günlük alımın anlamlı biçimde altındaydı.\n- Magnezyum alımı yüksek olan oyuncular gövde ve el kavrama kuvvetinde, sıçrama testlerinde ve izokinetik diz kuvvetinde daha iyiydi; ilişki toplam enerji alımından bağımsızdı.\n- Bu bir ilişki çalışması; magnezyum takviyesinin performansı artırdığını göstermez.\n\n## Uygulamada kullanılan sayılar\n\n| Değer | Birim | Bağlam / koşul |\n|---|---|---|\n| önerilenin altında | - | Ortalama magnezyum alımı önerilen günlük alımla kıyas (sayısal değer özette yok; yalnız özetten) |\n| 0,1 | p eşiği | Regresyon modellerinde anlamlılık eşiği p<0,1 (yalnız özetten) |\n\n## Sınırlılıklar\n\n- Kesitsel; nedensellik kurulamaz.\n- Anlamlılık eşiği gevşek (p<0,1); örneklem sayısı özette verilmemiş.\n- Besin kaydına dayalı alım tahmini; kan veya doku magnezyumu ölçülmedi.\n- Yalnız özet okundu (tam metin kapalı)."
+  },
+  {
     "id": "saunders-2016",
     "title": "β-alanine supplementation to improve exercise capacity and performance: a systematic review and meta-analysis",
     "authors": [
@@ -3695,6 +5542,24 @@ export const kbSources: readonly KbSource[] = [
     "summary": "## Ne söylüyor (kendi cümlelerimizle)\n\n- Aynı kişide tekrarlanan ölçümlerde, vagal kalp aktivitesi (parasempatik HRV) foliküler evreden luteal evreye düşüyor (küçük-orta etki).\n- Düşüş en çok adet öncesi evrede belirgin: adet evresine ve orta-geç foliküler evreye göre büyük etki, ama güven aralıkları geniş ve az çalışmaya dayanıyor.\n- Döngü evresini belirlemek için iki sayım yöntemi var: adetin ilk gününden ileri sayım (yalnız adet ve foliküler evre için güvenilir) ve bir sonraki adetten geri sayım (yumurtlama, luteal ve adet öncesi evreler için gerekli). Luteal evre görece sabit, ~14 gün sayılıyor.\n- Yazarlar HRV kullanan çalışmaların döngü evresini hesaba katmasını öneriyor.\n\n## Uygulamada kullanılan sayılar\n\n| Değer | Birim | Bağlam / koşul |\n|---|---|---|\n| d = −0,39 (%95 GA −0,67 / −0,11) | etki büyüklüğü | Foliküler → luteal vagal HRV düşüşü (37 çalışma); döngü notunun dayanağı (`dongu-notu`) |\n| d = −1,17 ve −1,32 | etki büyüklüğü | Adet → adet öncesi ve orta-geç foliküler → adet öncesi (5 ve 8 çalışma); not yalnız adet öncesi evrede (`dongu-notu`) |\n| Gün 1-7 | döngü günü | Adet evresi, ileri sayım (Tablo 2; `dongu-evre`) |\n| Gün −11 / −8 | bir sonraki adete göre | Erken-orta luteal, geri sayım (Tablo 2; `dongu-evre`) |\n| Gün −7 / −1 | bir sonraki adete göre | Adet öncesi evre, geri sayım (Tablo 2; `dongu-evre`) |\n| Gün −15 / −12 | bir sonraki adete göre | Yumurtlama evresi, geri sayım (Tablo 2); HoopLab'in kaba evresinde foliküler içinde sayılır (`dongu-evre`) |\n\n## Sınırlılıklar\n\n- Sporcu değil; ölçümler çoğunlukla laboratuvarda, kısa kayıtlarla. Giyilebilir cihazın gece HRV'sine aktarım varsayımdır (dejager-2026 giyilebilir çalışmalarını derler).\n- Adet öncesi kıyasları az çalışmaya dayanıyor, güven aralıkları geniş.\n- Evre tanımları hormon ölçümüyle değil, takvim sayımıyla; HoopLab da takvim sayımı yapar ve evreyi \"tahmin\" olarak gösterir.\n- Sayılar tam metinden okundu (açık: PMC6912442, özet ve Tablo 2)."
   },
   {
+    "id": "schoenfeld-2026",
+    "title": "Exercise-induced changes in hemostasis markers in marathon runners: effects of enzyme supplementation and determinants",
+    "authors": [
+      "Schoenfeld J",
+      "Grabs V",
+      "Nieman DC",
+      "Holdenrieder S",
+      "Haller B"
+    ],
+    "year": 2026,
+    "type": "rct",
+    "doi": "10.3389/fphys.2026.1843994",
+    "pmid": "42369610",
+    "journal": "Frontiers in Physiology",
+    "population": "Erkek maratoncular, n=118 (64 enzim, 54 plasebo), yaş 42 ± 11; grabs-2017 denemesinin önceden tanımlı alt analizi",
+    "summary": "## Ne söylüyor (kendi cümlelerimizle)\n\n- Bromelain içeren enzim + flavonoid karışımı, maraton sonrası pıhtılaşma ve pıhtı çözme belirteçlerini (D-dimer, PAI-1, tPA, protrombin parçası, trombin üretimi), trombosit kümelenmesini ve trombosit sayısını plasebodan farklı değiştirmedi.\n- Maraton koşmak bu belirteçleri geçici olarak yükseltti; değişimler yaş, bitirme süresi ve vücut yağıyla ilişkiliydi, takviyeyle değil.\n- Bromelainin laboratuvarda trombosit işlevini baskıladığı biliniyor; bu sağlıklı koşucularda ölçülebilir bir pıhtılaşma değişikliğine dönüşmedi.\n\n## Uygulamada kullanılan sayılar\n\n| Değer | Birim | Bağlam / koşul |\n|---|---|---|\n| 540-1080 | mg/gün | Karışımdaki bromelain dozu, yarıştan 1 hafta önce ve 2 hafta sonra |\n| 118 | kişi | Alt analiz örneklemi |\n\n## Sınırlılıklar\n\n- Karma ürün; antikoagülan (kan sulandırıcı) ilaç kullananlar incelenmedi, bu kişiler için güvence değildir.\n- Çalışmaya üretici MUCOS Pharma GmbH kısmi destek vermiş; sponsorun analize katılmadığı bildiriliyor (tam metin).\n- Elit olmayan, orta yaşlı erkekler.\n- Tam metin okundu (PMC13303608)."
+  },
+  {
     "id": "schoofs-2024",
     "title": "Zinc Toxicity: Understanding the Limits",
     "authors": [
@@ -3724,6 +5589,22 @@ export const kbSources: readonly KbSource[] = [
     "journal": "Current Nutrition & Food Science",
     "population": "İnsan ve hayvan emilim çalışmalarının anlatı derlemesi; sporcuya özgü değil",
     "summary": "## Ne söylüyor (kendi cümlelerimizle)\n\n- Magnezyum biyoyararlanımını en çok alınan doz ve kişinin magnezyum durumu belirliyor; tuz türünün etkisi sanıldığından küçük.\n- Bazı çalışmalarda organik tuzlar biraz daha iyi emiliyor, bazılarında fark yok; hangi formun en iyi olduğu belirsiz.\n- Gün içine bölünmüş küçük dozların göreli emilimi tek seferlik büyük dozdan daha yüksek.\n- Lif, fitat ve oksalat emilimi azaltıyor; protein ve bazı sindirilmeyen karbonhidratlar artırıyor.\n- Vücut magnezyumu depolamadığı için fazla emilen kısım idrarla atılıyor.\n\n## Uygulamada kullanılan sayılar\n\n| Değer | Birim | Bağlam / koşul |\n|---|---|---|\n| 30-50 | % | Günde yaklaşık 370 mg alımda bağırsaktan emilim oranı (tam metin) |\n| 64,0 / 54,3 | % | Bebeklerde aynı 20 mg yükün bölünmüş / tek seferde verildiğindeki emilimi (tam metin; yetişkine aktarılmaz) |\n\n## Sınırlılıklar\n\n- Sistematik değil; seçilen çalışmalar yazarlara bağlı.\n- Glisinat / bisglisinat gibi formlar için ayrı veri yok.\n- Tam metin okundu (PMC5652077)."
+  },
+  {
+    "id": "schuette-1994",
+    "title": "Bioavailability of Magnesium Diglycinate vs Magnesium Oxide in Patients with Ileal Resection",
+    "authors": [
+      "Schuette SA",
+      "Lashner BA",
+      "Janghorbani M"
+    ],
+    "year": 1994,
+    "type": "rct",
+    "doi": "10.1177/0148607194018005430",
+    "pmid": "7815675",
+    "journal": "Journal of Parenteral and Enteral Nutrition",
+    "population": "İnce bağırsağın son kısmı (ileum) ameliyatla çıkarılmış 12 hasta; sağlıklı kişi ya da sporcu değil",
+    "summary": "## Ne söylüyor (kendi cümlelerimizle)\n\n- Çift kör, randomize çapraz çalışmada izotopla işaretli magnezyum diglisinat ile magnezyum oksidin emilimi karşılaştırıldı.\n- Tüm hastalarda ortalama emilim iki formda neredeyse aynıydı.\n- Oksidi en kötü emen 4 hastada diglisinat yaklaşık iki kat daha iyi emildi; diglisinat tüm hastalarda daha iyi tolere edildi.\n- Yazarlar glisinatın bir kısmının bağırsakta farklı bir yolla (dipeptit taşıyıcısı) emildiğini düşünüyor.\n\n## Uygulamada kullanılan sayılar\n\n| Değer | Birim | Bağlam / koşul |\n|---|---|---|\n| 12 | hasta | Katılımcı sayısı |\n| 100 | mg | Tek seferlik test dozu (yalnız özetten) |\n| yüzde 23,5 / 22,8 | emilim | Diglisinat / oksit, tüm grup (fark yok; yalnız özetten) |\n| yüzde 23,5 / 11,8 | emilim | Diglisinat / oksit, emilimi en bozuk 4 hasta (yalnız özetten) |\n\n## Sınırlılıklar\n\n- Hasta grubu (bağırsak rezeksiyonu); sağlıklı kişiye ve sporcuya genellenemez.\n- Çok küçük örneklem, tek doz.\n- Yalnız özet okundu (tam metin kapalı)."
   },
   {
     "id": "schwellnus-2016",
@@ -3862,6 +5743,23 @@ export const kbSources: readonly KbSource[] = [
     "journal": "Journal of Personalized Medicine",
     "population": "Gönüllü yetişkinler, n=60 (29 erkek, 31 kadın); 7 bileklik (aralarında Fitbit Surge); referans dolaylı kalorimetri; oturma, yürüme, koşu, bisiklet",
     "summary": "## Ne söylüyor (kendi cümlelerimizle)\n\n- Bilekliklerin nabız ölçümü çoğu etkinlikte kabul edilebilir doğrulukta, enerji harcaması tahmini ise belirgin biçimde daha hatalı.\n- Hiçbir cihaz enerji harcamasında %20'nin altında hataya inmemiş. Görevler genelinde medyan hata en düşük Fitbit Surge'de (%27,4), en yüksek %92,6.\n- Hata kişinin özelliklerine göre değişmiş (cinsiyet, beden kitle indeksi, ten rengi).\n- Yazarlar enerji harcaması değerlerinin dikkatle kullanılmasını öneriyor.\n\n## Uygulamada kullanılan sayılar\n\n| Değer | Birim | Bağlam / koşul |\n|---|---|---|\n| 27,4 | % | Fitbit Surge'ün görevler genelindeki medyan hatası; tipik hata aralığının üst ucuna yakın (`enerji-harcamasi-tahmin`) |\n\n## Sınırlılıklar\n\n- Yalnız sürekli tempolu etkinlikler; aralıklı egzersiz yok. Eski modeller.\n- Tam metin okundu (Europe PMC, PMC5491979)."
+  },
+  {
+    "id": "shing-2015",
+    "title": "Acute protease supplementation effects on muscle damage and recovery across consecutive days of cycle racing",
+    "authors": [
+      "Shing CM",
+      "Chong S",
+      "Driller MW",
+      "Fell JW"
+    ],
+    "year": 2015,
+    "type": "rct",
+    "doi": "10.1080/17461391.2014.1001878",
+    "pmid": "25604346",
+    "journal": "European Journal of Sport Science",
+    "population": "Yüksek düzeyde antrenmanlı yarışmacı bisikletçiler, n=15 (8 bromelain, 7 plasebo), yaş yaklaşık 22; 6 günlük etap yarışı; çift kör",
+    "summary": "## Ne söylüyor (kendi cümlelerimizle)\n\n- Altı gün süren yarış boyunca kas hasarı belirteçleri (CK, LDH, miyoglobin) her iki grupta da benzer biçimde yükseldi; bromelain bu artışı azaltmadı.\n- Bromelain grubunda dördüncü gün yorgunluk hissi daha düşüktü.\n- Testosteronun yarış boyunca korunmasında bromelain lehine sınırda bir eğilim vardı (p=0,05).\n\n## Uygulamada kullanılan sayılar\n\n| Değer | Birim | Bağlam / koşul |\n|---|---|---|\n| 1000 | mg/gün | Denenen bromelain dozu, yarış boyunca |\n| 15 | kişi | Örneklem |\n\n## Sınırlılıklar\n\n- Çok küçük örneklem; öznel yorgunluktaki fark tek bir günde.\n- Bisiklet; takım sporu yok.\n- Yalnız özet okundu (PubMed özeti)."
   },
   {
     "id": "silbernagel-2007",
@@ -4016,6 +5914,22 @@ export const kbSources: readonly KbSource[] = [
     "summary": "## Ne söylüyor (kendi cümlelerimizle)\n\n- Uluslararası Olimpiyat Komitesi'nin topladığı uzman grubu, yük ile sakatlık arasındaki kanıtı derledi. Yükü geniş tanımlıyor: antrenman ve maç yükündeki ani değişimler, sıkışık maç takvimi, psikolojik yük ve seyahat.\n- Kötü yük yönetimini sakatlık için önemli bir risk etkeni olarak görüyor; sporcu, antrenör ve destek ekibi için yük yönetimi ilkeleri veriyor.\n- Yükün, sporcunun iyi oluşu ve sakatlık kayıtlarıyla birlikte izlenmesini öneriyor.\n\n## Uygulamada kullanılan sayılar\n\nDoğrudan sayı alınmadı. Yükü izlemenin ve ani yük artışlarını görünür kılmanın en üst düzeydeki gerekçesi.\n\n## Sınırlılıklar\n\n- 2016 tarihli; akut / kronik oranına yönelik sonraki eleştirilerden (lolli-2017, impellizzeri-2020, impellizzeri-2021) önce yazıldı.\n- Yalnız özet okundu. 2017'de yayımlanmış bir düzeltmesi var (10.1136/bjsports-2016-097153); geri çekme değil."
   },
   {
+    "id": "spencer-1994",
+    "title": "Inhibitory effects of zinc on magnesium balance and magnesium absorption in man.",
+    "authors": [
+      "Spencer H",
+      "Norris C",
+      "Williams D"
+    ],
+    "year": 1994,
+    "type": "cohort",
+    "doi": "10.1080/07315724.1994.10718438",
+    "pmid": "7836627",
+    "journal": "Journal of the American College of Nutrition",
+    "population": "Yetişkin erkekler, metabolik araştırma ünitesinde üç grup (farklı kalsiyum alımlarıyla); örneklem sayısı özette yok",
+    "summary": "## Ne söylüyor (kendi cümlelerimizle)\n\n- Metabolik ünitede yatan erkeklerde yüksek dozda çinko eklenmesinin magnezyum emilimine ve magnezyum dengesine etkisi ölçüldü.\n- Üç grup birlikte değerlendirildiğinde yüksek çinko magnezyum emilimini ve dengesini anlamlı azalttı.\n- Tek tek gruplarda etki yalnız orta kalsiyum alımında anlamlıydı.\n\n## Uygulamada kullanılan sayılar\n\n| Değer | Birim | Bağlam / koşul |\n|---|---|---|\n| 142 | mg/gün | Verilen çinko (çinko sülfat; yalnız özetten) |\n| 230 / 500 / 800 | mg/gün | Gruplardaki kalsiyum alımı (yalnız özetten) |\n\n## Sınırlılıklar\n\n- Doz, ürünlerdeki olağan dozların çok üstünde.\n- Örneklem küçük; randomizasyon yok.\n- Yalnız özet okundu (tam metin kapalı)."
+  },
+  {
     "id": "sprague-2018",
     "title": "Modifiable risk factors for patellar tendinopathy in athletes: a systematic review and meta-analysis",
     "authors": [
@@ -4105,6 +6019,24 @@ export const kbSources: readonly KbSource[] = [
     "summary": "## Ne söylüyor (kendi cümlelerimizle)\n\n- CoQ10, egzersize bağlı kas hasarı belirteçlerini (CK, LDH, miyoglobin) ve lipid peroksidasyonunu (MDA) düşürüyor.\n- Total antioksidan kapasitede anlamlı değişiklik yok.\n- Etki doza bağlı: günlük doz arttıkça belirteçlerdeki düşüş de artıyor.\n- Fiziksel performans sonuçlarında anlamlı etki yok.\n\n## Uygulamada kullanılan sayılar\n\n| Değer | Birim | Bağlam / koşul |\n|---|---|---|\n| -50,6 | IU/L | CK'deki ortalama fark, CoQ10'a karşı kontrol |\n| -52,1 | IU/L | LDH'deki ortalama fark |\n| -23,1 | IU/L CK, her 100 mg/gün için | Doz-yanıt eğimi |\n\n## Sınırlılıklar\n\n- Çalışmaların çoğu Asya'da yapılmış; yazarlar genellenebilirlik konusunda uyarıyor.\n- Yalnız kan belirteçleri; toparlanmanın işlevsel karşılığı (performans) gösterilmedi.\n- Yalnız özet okundu (PubMed özeti)."
   },
   {
+    "id": "tarsitano-2024",
+    "title": "Effects of magnesium supplementation on muscle soreness in different type of physical activities: a systematic review",
+    "authors": [
+      "Tarsitano MG",
+      "Quinzi F",
+      "Folino K",
+      "Greco F",
+      "Oranges FP"
+    ],
+    "year": 2024,
+    "type": "systematic-review",
+    "doi": "10.1186/s12967-024-05434-x",
+    "pmid": "38970118",
+    "journal": "Journal of Translational Medicine",
+    "population": "4 çalışma, toplam 73 katılımcı (60 erkek, 13 kadın), 19-27 yaş; rekreasyonel koşucular ve takım sporcuları dahil",
+    "summary": "## Ne söylüyor (kendi cümlelerimizle)\n\n- Yalnız magnezyumun tek başına verildiği, sağlıklı fiziksel aktif kişilerde kas ağrısını inceleyen çalışmalar tarandı; ölçütlere 4 çalışma uydu.\n- Çalışmalar magnezyumun kas ağrısını azalttığını, toparlanmayı ve performansı desteklediğini bildiriyor.\n- Dahil edilen çalışmalardan biri plasebosuz basketbol çalışması (cordova-2017); meta-analiz yapılmadı.\n- Yazarların zamanlama ve gereksinim üzerine önerileri bu kadar az veriyle güçlü değil.\n\n## Uygulamada kullanılan sayılar\n\n| Değer | Birim | Bağlam / koşul |\n|---|---|---|\n| 4 | çalışma | Dahil edilen çalışma sayısı (tam metin) |\n| 73 | kişi | Toplam katılımcı (tam metin) |\n\n## Sınırlılıklar\n\n- Çok az ve küçük çalışma; meta-analiz yok.\n- Çalışmaların biri kontrolsüz; formlar ve dozlar farklı.\n- Sonuç bölümü verinin taşıyabileceğinden iddialı.\n- Tam metin okundu (PMC11227245)."
+  },
+  {
     "id": "task-force-1996",
     "title": "Heart rate variability: standards of measurement, physiological interpretation and clinical use. Task Force of the European Society of Cardiology and the North American Society of Pacing and Electrophysiology",
     "authors": [
@@ -4117,6 +6049,24 @@ export const kbSources: readonly KbSource[] = [
     "journal": "Circulation",
     "population": "Ölçüm standardı (iki kardiyoloji derneğinin ortak bildirgesi); belirli bir örneklem yok",
     "summary": "## Ne söylüyor (kendi cümlelerimizle)\n\n- HRV ölçülerinin tanımlarını ve ölçüm koşullarını standartlaştıran temel bildirge.\n- SDNN (normal atımlar arası sürelerin standart sapması) toplam değişkenliği yansıtır ve kaydın süresi uzadıkça büyür; bu yüzden farklı sürelerde alınmış SDNN değerleri birbiriyle kıyaslanmamalıdır.\n- RMSSD (ardışık farkların karekök ortalaması) kısa süreli, ağırlıkla vagal değişkenliği yansıtır; SDNN ile aynı ölçü değildir ve birinin bandı ötekine taşınamaz.\n- PubMed kaydında özet yok; bu maddeler bildirgenin herkesçe bilinen tanımlarıdır, sayısal eşik buradan alınmadı.\n\n## Uygulamada kullanılan sayılar\n\n| Değer | Birim | Bağlam / koşul |\n|---|---|---|\n| SDNN ile RMSSD ayrı ölçü | ilke | Apple yolunda HRV ayrı sütunda tutulur, Fitbit'in RMSSD bandıyla karıştırılmaz (`hrv-olcu-apple`, karar 0061) |\n\n## Sınırlılıklar\n\n- 1996 tarihli; giyilebilir cihazlar ve gece boyu fırsatçı ölçüm o dönemde yoktu.\n- Yalnız künye ve tanımlar kullanıldı; tam metin telifli, okunmadı."
+  },
+  {
+    "id": "theuwissen-2013",
+    "title": "Effect of low-dose supplements of menaquinone-7 (vitamin K2) on the stability of oral anticoagulant treatment: dose–response relationship in healthy volunteers",
+    "authors": [
+      "Theuwissen E",
+      "Teunissen KJ",
+      "Spronk HMH",
+      "Hamulyák K",
+      "Ten Cate H"
+    ],
+    "year": 2013,
+    "type": "cohort",
+    "doi": "10.1111/jth.12203",
+    "pmid": "23530987",
+    "journal": "Journal of Thrombosis and Haemostasis",
+    "population": "Sağlıklı gönüllüler, n=18 (15'i hedef INR'ye ulaştı); 4 hafta asenokumarol (K vitamini antagonisti) sonrası artan dozda MK-7",
+    "summary": "## Ne söylüyor (kendi cümlelerimizle)\n\n- K vitamini antagonisti (varfarin grubundan kan sulandırıcı) kullanan kişilerde günlük düşük doz MK-7 bile ilacın etkisini azaltabiliyor.\n- Günde 45 µg MK-7, grubun ortalama INR değerini (pıhtılaşma süresinin ölçüsü) yaklaşık %40 düşürdü.\n- 10 ve 20 µg/gün dozlar bile katılımcıların en az %40 ve %60'ında klinik olarak anlamlı INR düşüşüne yol açtı.\n- Yazarlar bu ilaçları kullananların MK-7 takviyesinden kaçınmasını öneriyor.\n\n## Uygulamada kullanılan sayılar\n\n| Değer | Birim | Bağlam / koşul |\n|---|---|---|\n| 10 / 20 / 45 | µg/gün | Sırayla verilen MK-7 dozları (her biri 2 hafta) |\n| 40 | % | 45 µg/gün ile grup ortalamasında INR düşüşü (yaklaşık) |\n| 40 / 60 | % | 10 / 20 µg/gün ile klinik olarak anlamlı INR düşüşü görülen katılımcı oranı (en az) |\n\n## Sınırlılıklar\n\n- Randomize olmayan, tek gruplu artan doz çalışması; kontrol grubu yok (bu yüzden `cohort` olarak sınıflandı).\n- Hasta değil, ilacı çalışma için kullanan sağlıklı gönüllüler; ilaç asenokumarol (varfarin değil, aynı grup).\n- İlk yazarın kurumu K vitamini üzerine çalışan bir Ar-Ge şirketi (VitaK); çıkar çatışması olasılığı.\n- Yalnız özet okundu (PubMed özeti)."
   },
   {
     "id": "thomas-2016",
@@ -4192,6 +6142,57 @@ export const kbSources: readonly KbSource[] = [
     "summary": "## Ne söylüyor (kendi cümlelerimizle)\n\n- Beta-alanin kastaki karnozini artırarak hücre içi asit tamponlamasına katkı veriyor; bu artış birkaç haftalık düzenli kullanım gerektiriyor.\n- Önerilen dozlarda sağlıklı kişilerde güvenli görünüyor; bildirilen tek yan etki karıncalanma (parestezi).\n- Karıncalanma, günlük dozu küçük porsiyonlara bölerek veya yavaş salımlı form kullanarak azaltılabiliyor; tek seferde büyük doz önerilmiyor.\n- Performans etkisi en çok 1-4 dakika süren, sonu açık işlerde belirgin; kuvvet ve uzun dayanıklılık için kanıt yetersiz.\n\n## Uygulamada kullanılan sayılar\n\n| Değer | Birim | Bağlam / koşul |\n|---|---|---|\n| 4-6 | g/gün | Önerilen günlük doz |\n| 2-4 | hafta (en az) | Performans etkisi için gereken en kısa kullanım süresi |\n| 4 | hafta | Karnozinin belirgin arttığı süre; başka takviyeyle birlikte kullanımda da en az bu süre |\n| 1,6 | g | Karıncalanmayı azaltmak için bölünmüş porsiyon büyüklüğü |\n| 1-4 | dk | Etkinin en belirgin olduğu iş süresi |\n\n## Sınırlılıklar\n\n- 10 yıldan eski; daha yeni bir ISSN, IOC veya ACSM beta-alanin görüşü bulunamadı.\n- Takım sporlarına özgü bir sonuç maddesi yok; tekrarlı sprint için daha yeni meta-analiz yarar göstermedi (liang-2026c).\n- Yazarlardan bazıları takviye endüstrisiyle bağlantılı.\n- Dozlar özetten alındı ve tam metinde aynı oldukları doğrulandı.\n- Tam metin okundu (PMC4501114)."
   },
   {
+    "id": "van-der-beek-1994",
+    "title": "Thiamin, riboflavin and vitamin B6: impact of restricted intake on physical performance in man",
+    "authors": [
+      "van der Beek EJ",
+      "van Dokkum W",
+      "Wedel M",
+      "Schrijver J",
+      "van den Berg H"
+    ],
+    "year": 1994,
+    "type": "rct",
+    "doi": "10.1080/07315724.1994.10718459",
+    "pmid": "7706598",
+    "journal": "Journal of the American College of Nutrition",
+    "population": "24 sağlıklı erkek; 11 hafta kontrollü diyet; sporcu değil",
+    "summary": "## Ne söylüyor (kendi cümlelerimizle)\n\n- Çift kör, faktöriyel düzende B1, B2 ve B6 tek tek ya da birlikte kısıtlandı; diyet bu vitaminleri Hollanda önerilerinin en çok %55'i kadar sağladı, diğer vitaminler takviye edildi.\n- Kısıtlanan kişilerde kandaki vitamin düzeyleri ve enzim belirteçleri bozuldu; sağlığa zarar görülmedi.\n- Aerobik kapasite (VO2max), laktat birikme eşiği ve bu eşikteki oksijen kullanımı belirgin düştü.\n- Düşüş tek bir vitamine bağlanamadı; üç vitaminin benzer ama toplanmayan etkisi olduğu düşünüldü.\n\n## Uygulamada kullanılan sayılar\n\n| Değer | Birim | Bağlam / koşul |\n|---|---|---|\n| 11 | hafta | Kısıtlama süresi |\n| 55 | % | Diyetin B1, B2, B6'yı karşıladığı en yüksek oran (Hollanda önerilerine göre) |\n| 11,6 | % | VO2max düşüşü |\n| 7,0 | % | Laktat birikme eşiğinde (OBLA) düşüş |\n\n## Sınırlılıklar\n\n- Deneysel eksiklik modeli; takviyenin yeterli beslenen kişide yararını göstermez.\n- Küçük örneklem, sporcu olmayan erkekler; eski çalışma.\n- Yalnız özet okundu."
+  },
+  {
+    "id": "van-der-merwe-2009",
+    "title": "Three Weeks of Creatine Monohydrate Supplementation Affects Dihydrotestosterone to Testosterone Ratio in College-Aged Rugby Players",
+    "authors": [
+      "van der Merwe J",
+      "Brooks NE",
+      "Myburgh KH"
+    ],
+    "year": 2009,
+    "type": "rct",
+    "doi": "10.1097/JSM.0b013e3181b8b52f",
+    "pmid": "19741313",
+    "journal": "Clinical Journal of Sport Medicine",
+    "population": "Üniversite çağında erkek ragbi oyuncuları, n=20; çift kör plasebo kontrollü çapraz desen, yarışma sezonunda",
+    "summary": "## Ne söylüyor (kendi cümlelerimizle)\n\n- Oyuncular 7 gün yükleme (25 g/gün kreatin, glikozla), ardından 14 gün sürdürme (5 g/gün) yaptı.\n- Testosteron değişmedi, ama daha güçlü etkili bir androjen olan DHT yüklemeden sonra belirgin arttı ve sürdürme döneminde de yüksek kaldı.\n- DHT/testosteron oranı da arttı; yazarlar kreatinin testosteronun DHT'ye dönüşümünü artırıyor olabileceğini öne sürüyor.\n- Saç ölçülmedi; \"kreatin saç döker\" iddiası bu hormon bulgusundan türetildi.\n\n## Uygulamada kullanılan sayılar\n\n| Değer | Birim | Bağlam / koşul |\n|---|---|---|\n| 20 | oyuncu | Örneklem |\n| 56 | % | Yüklemeden (7 gün) sonra DHT artışı |\n| 40 | % | Sürdürmeden (14 gün daha) sonra DHT'nin başlangıca göre yüksekliği |\n| 36 / 22 | % | DHT/testosteron oranı artışı: yükleme sonrası / sürdürme sonrası |\n| 25 | g/gün | Yükleme dozu (çalışma protokolü, öneri değil) |\n\n## Sınırlılıklar\n\n- Küçük örneklem, kısa süre; bulgu sonraki bir çalışmada (lak-2025, yüklemesiz) tekrar edilmedi.\n- DHT değerleri normal fizyolojik aralıkta kaldı (lak-2025 tam metnindeki aktarım).\n- Saç dökülmesi ölçülmedi.\n- Yalnız özet okundu (tam metin kapalı); sayılar yalnız özetten."
+  },
+  {
+    "id": "van-hunsel-2025",
+    "title": "Impact of Regulatory Action on Dose Maximalization for Vitamin B6 Dietary Supplements on the Reporting Pattern for Neuropathy",
+    "authors": [
+      "van Hunsel F",
+      "Scholl J",
+      "Vrolijk M",
+      "Ekhart C"
+    ],
+    "year": 2025,
+    "type": "cross-sectional",
+    "doi": "10.1002/pds.70108",
+    "pmid": "39888171",
+    "journal": "Pharmacoepidemiology and Drug Safety",
+    "population": "Hollanda farmakovijilans merkezi (Lareb) spontan bildirim sistemine 2023 sonuna kadar gelen B6 ve nöropati bildirimleri (224 bildirim); genel nüfus",
+    "summary": "## Ne söylüyor (kendi cümlelerimizle)\n\n- Hollanda, Ekim 2018'de takviyelerde günlük B6 dozunu en çok 21 mg ile sınırladı.\n- Bu düzenlemeden sonra çok yüksek dozlu nöropati bildirimleri neredeyse kayboldu; 2019'un ikinci yarısından itibaren bildirim sayısı azaldı.\n- Daha düşük dozlu ürünlerle ilişkilendirilen nöropati vakaları bildirilmeye devam ediyor.\n- Bildirilen günlük doz, kandaki B6 düzeyinin değişkenliğinin yalnız küçük bir kısmını açıklıyor.\n\n## Uygulamada kullanılan sayılar\n\n| Değer | Birim | Bağlam / koşul |\n|---|---|---|\n| 21 | mg/gün | Hollanda'nın 2018'de takviyeye getirdiği günlük azami B6 dozu (ulusal düzenleme, AB üst sınırı değil) |\n| 224 | bildirim | B6 ve nöropati bildirimleri (2023 sonuna kadar) |\n| 15 | % | Kan B6 düzeyindeki değişkenliğin bildirilen dozla açıklanan payı |\n\n## Sınırlılıklar\n\n- Spontan bildirimler; nedensellik kanıtlamaz, eksik ve seçici bildirim olabilir.\n- Sporcuya özgü değil.\n- Tam metin okundu (PMC11779544)."
+  },
+  {
     "id": "vanrenterghem-2017",
     "title": "Training Load Monitoring in Team Sports: A Novel Framework Separating Physiological and Biomechanical Load-Adaptation Pathways",
     "authors": [
@@ -4227,6 +6228,38 @@ export const kbSources: readonly KbSource[] = [
     "journal": "Medicine & Science in Sports & Exercise",
     "population": "Rekreasyonel dayanıklılık koşucuları, n=40 (HRV grubu ve klasik program grubu)",
     "summary": "## Ne söylüyor (kendi cümlelerimizle)\n\n- 4 haftalık hazırlık döneminden sonra 8 haftalık yoğun dönemde, HRV grubunda orta ve yüksek yoğunluklu seans yalnız sabah HRV'si kişisel en küçük anlamlı değişim bandı içindeyken yapıldı; bant dışındaysa düşük yoğunluk yapıldı.\n- HRV grubu daha az yoğun seansla 3000 m performansını geliştirdi; klasik grupta anlamlı gelişme yoktu. Maksimal oksijen tüketimi iki grupta da arttı.\n- Çıkarım: dinlenik HRV, yoğun seansların zamanlamasını kişiselleştirmek için kullanılabilir.\n\n## Uygulamada kullanılan sayılar\n\n| Değer | Birim | Bağlam / koşul |\n|---|---|---|\n| Bant içinde → planlanan yoğunluk; bant dışında → düşük yoğunluk | kural | Karar kuralı. Bant yöntemi (7 günlük ort., ± 0,5 SD) Manresa-Rocamora 2021'deki tabloya göre bu çalışmada da kullanıldı |\n| Başlangıç dönemi 4 hafta | hafta | Kişisel referans |\n\n## Sınırlılıklar\n\n- Rekreasyonel koşucular; elit basketbolcu değil. Ölçüm sabah ve göğüs bandıyla; HoopLab gece bileklik ölçümü kullanıyor.\n- Yalnız özet ve derleme tablosu okundu (tam metin ücretli)."
+  },
+  {
+    "id": "wall-2012",
+    "title": "Acute pantothenic acid and cysteine supplementation does not affect muscle coenzyme A content, fuel selection, or exercise performance in healthy humans",
+    "authors": [
+      "Wall BT",
+      "Stephens FB",
+      "Marimuthu K",
+      "Constantin-Teodosiu D",
+      "Macdonald IA"
+    ],
+    "year": 2012,
+    "type": "rct",
+    "doi": "10.1152/japplphysiol.00807.2011",
+    "pmid": "22052867",
+    "journal": "Journal of Applied Physiology",
+    "population": "8 sağlıklı genç erkek (ortalama yaş ~23); sporcu değil",
+    "summary": "## Ne söylüyor (kendi cümlelerimizle)\n\n- Bir hafta boyunca yüksek doz pantotenik asit ve sistein ile kastaki koenzim A (enerji üretiminde gereken yardımcı molekül) artırılmaya çalışıldı; çift kör, plaseboyla, sıralı tasarım.\n- Takviye dinlenmedeki kas koenzim A düzeyini değiştirmedi.\n- Yüksek tempolu bisiklet sırasında yakıt kullanımı (yağ / karbonhidrat), kas metabolitleri ve iş çıktısı plaseboyla aynı kaldı.\n\n## Uygulamada kullanılan sayılar\n\n| Değer | Birim | Bağlam / koşul |\n|---|---|---|\n| 1,5 | g/gün | Pantotenik asit dozu (aynı miktarda sisteinle birlikte, 1 hafta) |\n| 8 | kişi | Katılımcı sayısı |\n\n## Sınırlılıklar\n\n- Çok küçük örneklem ve kısa süre; sporcu değil.\n- Pantotenik asit sisteinle birlikte verildi; tek başına etkisi ayrılamaz.\n- Yalnız özet okundu."
+  },
+  {
+    "id": "walsh-2019",
+    "title": "Nutrition and Athlete Immune Health: New Perspectives on an Old Paradigm",
+    "authors": [
+      "Walsh NP"
+    ],
+    "year": 2019,
+    "type": "narrative-review",
+    "doi": "10.1007/s40279-019-01160-3",
+    "pmid": "31691927",
+    "journal": "Sports Medicine",
+    "population": "Sporcu bağışıklığı ve beslenme üzerine uzman derlemesi; sporcular",
+    "summary": "## Ne söylüyor (kendi cümlelerimizle)\n\n- Bağışıklığı \"güçlendirme\" amacıyla kullanılan takviyelerin sporcularda yararı sınırlı; antrenmanın bağışıklığı baskıladığına dair eski görüşün kanıtı zayıf.\n- Belirgin çinko eksikliği bağışıklığı azaltır; dengeli beslenme bu yüzden temel.\n- Yazar, soğuk algınlığı başladığında kısa süreli çinko pastili kullanımını bu genel kuralın istisnası sayıyor.\n- Piyasadaki birçok pastilde çinko çok az ya da emilimi bozan katkılar var.\n\n## Uygulamada kullanılan sayılar\n\n| Değer | Birim | Bağlam / koşul |\n|---|---|---|\n| 75 | mg/gün | Aktarılan meta-analizde pastillerle alınan elementel çinko (tam metin) |\n| yaklaşık 3 gün (%33) | süre | Belirtiler başladıktan sonraki 24 saat içinde başlanınca soğuk algınlığı süresindeki kısalma, aktarılan meta-analiz (tam metin) |\n\n## Sınırlılıklar\n\n- Uzman derlemesi; sistematik değil.\n- Gatorade Sports Science Institute uzman paneli sunumuna dayanıyor; GSSI toplantı masrafı ve yazım ücreti ödedi.\n- Tam metin okundu (PMC6901425)."
   },
   {
     "id": "walsh-2021",
@@ -4423,6 +6456,22 @@ export const kbSources: readonly KbSource[] = [
     "summary": "## Ne söylüyor (kendi cümlelerimizle)\n\n- Kadın sporcu triadının (enerji yetersizliği, adet bozukluğu, kemik sağlığı) taranması, tanısı, tedavisi ve sahaya dönüşü için güncel klinik kılavuz.\n- Adetin kesilmesi (birincil / ikincil amenore) ya da uzamış seyrek adet (oligomenore) için öykü, muayene, laboratuvar ve tanının hekim tarafından yapılmasını öneriyor; hekim deneyimli değilse endokrinoloğa yönlendirme.\n- Enerji yetersizliğine bağlı adet bozukluğu yeterli beslenmeyle geri dönebilir; ama tek bir adetin dönmesi hormonların düzeldiği anlamına gelmez.\n\n## Uygulamada kullanılan sayılar\n\nDoğrudan sayı alınmadı. Uzun ya da kesilmiş adette yorum yapmadan hekime yönlendirme notunun dayanağı (`dongu-duzensiz`). Teşhis ve tedavi HoopLab'in kapsamında değil (CLAUDE.md §3).\n\n## Sınırlılıklar\n\n- Klinik kılavuz; uygulama tanı koymaz, yalnız yönlendirir. Takvimdeki boşluk (kaydedilmemiş adet) uzun döngü gibi görünebilir; not bu yüzden \"kayıt eksik değilse\" diye yazılır.\n- Tam metinden okundu (açık: PMC12982345, Şekil 4 açıklaması)."
   },
   {
+    "id": "witkowski-2011",
+    "title": "Methods of assessment of magnesium status in humans: a systematic review",
+    "authors": [
+      "Witkowski M",
+      "Hubert J",
+      "Mazur A"
+    ],
+    "year": 2011,
+    "type": "systematic-review",
+    "doi": "10.1684/mrh.2011.0292",
+    "pmid": "22064327",
+    "journal": "Magnesium Research",
+    "population": "Sağlıklı insanlarda magnezyum takviyesi ve kısıtlaması çalışmaları; 21 yayın, 20 aday gösterge",
+    "summary": "## Ne söylüyor (kendi cümlelerimizle)\n\n- Magnezyum durumunu gösterdiği öne sürülen 20 farklı ölçüm, takviye ve kısıtlama deneylerinde sistematik olarak değerlendirildi.\n- Serum/plazma magnezyumu, kırmızı kan hücresi magnezyumu ve idrarla magnezyum atılımı beslenme değişikliğine yanıt verdi.\n- Diğer göstergeler için sonuç çıkaracak kadar veri yoktu; çalışmaların çoğu takviye çalışmasıydı.\n\n## Uygulamada kullanılan sayılar\n\n| Değer | Birim | Bağlam / koşul |\n|---|---|---|\n| 21 | yayın | Dahil edilen yayın sayısı (yalnız özetten) |\n| 20 | gösterge | Değerlendirilen aday gösterge sayısı (yalnız özetten) |\n\n## Sınırlılıklar\n\n- Tarama 2008'de bitiyor.\n- Sporcu ya da yoğun terleyen kişiler ayrıca incelenmedi.\n- Yalnız özet okundu (tam metin kapalı)."
+  },
+  {
     "id": "xie-2026",
     "title": "Acute caffeine and carbohydrate strategies for fatigue-related sport-specific performance in team-sport athletes: a systematic review and multilevel meta-analysis",
     "authors": [
@@ -4436,6 +6485,41 @@ export const kbSources: readonly KbSource[] = [
     "journal": "Journal of the International Society of Sports Nutrition",
     "population": "Takım sporcuları; 23 nicel çalışma kümesi, toplam ~341 sporcu, 11 kümesi futbol (basketbol dahil diğer dallar 4 ya da daha az küme)",
     "summary": "## Ne söylüyor (kendi cümlelerimizle)\n\n- Kafeinin bilinen fiziksel performans yararı, yorgunluk altında karar verme ve spora özgü beceriye (teknik, taktik, algı-motor görevler) taşınmıyor görünüyor: birleşik etki sıfıra yakın.\n- Egzersiz sırasında içilen karbonhidratın beceriye küçük bir yararı olabilir, ama tahmin belirsiz ve tek bir çalışma kümesine duyarlı.\n- Altı karşılaştırmanın hepsinde kanıtın kesinliği \"çok düşük\" (GRADE). Bulgular ağız çalkalama ya da jel biçimlerine genellenmemeli; iki stratejinin birlikte daha iyi olduğu da gösterilmedi.\n\n## Uygulamada kullanılan sayılar\n\nDoğrudan sayı alınmadı. Koçun kafein sorularında sınırlayıcı dayanağı: kafeinin şut isabeti, karar verme ya da yorgunken beceriyi artırdığı söylenmez (takım sporlarında kanıt yok).\n\n## Sınırlılıklar\n\n- Çalışmaların çoğu futbol; basketbola aktarım varsayım.\n- Kanıt kesinliği çok düşük; \"etki yok\" değil, \"etki gösterilmedi\" olarak okunur.\n- Kafeinin fiziksel performans yararı için guest-2021 ve basketbolda liu-2026.\n- Yalnız özet okundu (PubMed özeti; açık erişim PMC13715326)."
+  },
+  {
+    "id": "yaghoobi-2026",
+    "title": "Effects of LC n-3 PUFA Supplementation on Muscle Pain, Function, and Damage Markers in Healthy Young to Middle-Aged Adults Following Acute or Chronic Exercise: A Systematic Review and Meta-Analysis of Randomized Controlled Trials",
+    "authors": [
+      "Yaghoobi E",
+      "Pashaei F",
+      "Allsopp GL",
+      "Retallack M",
+      "Charalambous N"
+    ],
+    "year": 2026,
+    "type": "meta-analysis",
+    "doi": "10.3390/nu18091447",
+    "pmid": "42124047",
+    "journal": "Nutrients",
+    "population": "Sağlıklı genç ve orta yaşlı yetişkinler (antrenmanlı ve antrenmansız); sistematik derlemede 43 çalışma, meta-analizde 9 plasebo kontrollü eksantrik egzersiz RCT'si",
+    "summary": "## Ne söylüyor (kendi cümlelerimizle)\n\n- Kas hasarı yaratan eksantrik egzersiz modellerinde omega-3 (EPA + DHA), plaseboya göre gecikmiş kas ağrısını (DOMS) orta düzeyde, CK'yı küçük-orta düzeyde azalttı; kuvvet ve hareket açıklığı en kötü anda daha iyi korundu.\n- 43 çalışmanın tümüne bakıldığında sonuçlar tutarsız (\"belirsiz\"); çalışmaların çoğu küçük ve yöntem sorunları taşıyor.\n- Dozlar (günde birkaç on mg'dan 6 g'a kadar) ve süreler (aynı gün ile 10 hafta arası) o kadar farklı ki etkili doz ya da süre çıkarılamadı.\n- Yazarlar gelecekteki çalışmaların başlangıç omega-3 durumunu (omega-3 indeksi) ölçmesini öneriyor; mevcut çalışmaların çoğu ölçmemiş.\n\n## Uygulamada kullanılan sayılar\n\n| Değer | Birim | Bağlam / koşul |\n|---|---|---|\n| -0,75 (GA -1,14 / -0,36) | Hedges g | DOMS, 9 eksantrik egzersiz RCT'si, plaseboya göre (tam metin) |\n| -0,40 (GA -0,70 / -0,10) | Hedges g | CK, plaseboya göre; heterojenlik yok (tam metin) |\n| 0,45 (GA 0,07 / 0,83) | Hedges g | En kötü andaki kas kuvveti (tam metin) |\n| 9 / 43 | çalışma | Meta-analize giren / sistematik derlemedeki çalışma sayısı (tam metin) |\n| 18,8 mg - 6,4 g | /gün EPA + DHA | Çalışmalarda denenen doz aralığı (öneri değil) (tam metin) |\n\n## Sınırlılıklar\n\n- Etki laboratuvarda kas hasarı yaratılan modellerde; elit sporcu ve maç / antrenman yükü altında doğrudan ölçülmedi.\n- Meta-analiz yalnız 9 küçük RCT'ye dayanıyor; DOMS'ta orta heterojenlik (I² %45).\n- Yazarlardan biri omega-3 indeksi test şirketiyle ücretli hizmet ilişkisi ve bir kril yağı üreticisinden ürün / plasebo desteği beyan ediyor.\n- Tam metin okundu (PMC13165459)."
+  },
+  {
+    "id": "zdzieblik-2017",
+    "title": "Improvement of activity-related knee joint discomfort following supplementation of specific collagen peptides",
+    "authors": [
+      "Zdzieblik D",
+      "Oesser S",
+      "Gollhofer A",
+      "König D"
+    ],
+    "year": 2017,
+    "type": "rct",
+    "doi": "10.1139/apnm-2016-0390",
+    "pmid": "28177710",
+    "journal": "Applied Physiology, Nutrition, and Metabolism",
+    "population": "Sporda fonksiyonel diz ağrısı olan genç sporcular, n=139; 12 hafta",
+    "summary": "## Ne söylüyor (kendi cümlelerimizle)\n\n- Sporda diz ağrısı yaşayan genç sporcularda 12 hafta kolajen peptidi, aktivite sırasındaki ağrıyı plaseboya göre biraz daha fazla azalttı; hekim değerlendirmesi de aynı yöndeydi.\n- Dinlenme sırasındaki ağrıda gruplar arası fark yoktu.\n- Kolajen grubunda ek tedavi (ör. fizyoterapi) kullanımı azaldı.\n\n## Uygulamada kullanılan sayılar\n\n| Değer | Birim | Bağlam / koşul |\n|---|---|---|\n| 5 | g/gün | Kolajen peptidi dozu (yalnız özetten) |\n| 12 | hafta | Takviye süresi (yalnız özetten) |\n| 19,5 / 13,9 | VAS puanı | Aktivite sırasındaki ağrı azalması: kolajen / plasebo (p = 0,046; ölçek özette belirtilmemiş; yalnız özetten) |\n\n## Sınırlılıklar\n\n- Fark küçük ve istatistiksel sınırda (p = 0,046); klinik önemi belirsiz.\n- Yazarlardan biri Collagen Research Institute'ten (Kiel; üretici bağlantılı).\n- Elit sporcu değil; performans ve sakatlık ölçülmedi.\n- Düzeltme (erratum) yayımlandı: 10.1139/apnm-2017-0693; geri çekme değil.\n- Yalnız özet okundu (tam metin kapalı)."
   },
   {
     "id": "zhang-2019",
@@ -4513,6 +6597,41 @@ export const kbSources: readonly KbSource[] = [
     "journal": "Frontiers in Nutrition",
     "population": "Takım sporcuları; 97 randomize çapraz çalışma, toplam 1.516 sporcu",
     "summary": "## Ne söylüyor (kendi cümlelerimizle)\n\n- Tek seferlik kafein sprint, tekrarlı sprint, çeviklik, sıçrama, kuvvet ve güçte küçük yararlar gösteriyor; üst ekstremite becerilerinde ve maçtaki fiziksel performansta da küçük bir yarar var.\n- Alt ekstremite becerileri, maç içi teknik performans, dayanıklılık ve algılanan yorgunlukta birleşik etki bulunmadı.\n- Doz, form, spor dalı, cinsiyet ve antrenman düzeyinin hiçbiri çoklu karşılaştırma düzeltmesinden sonra etkiyi anlamlı biçimde değiştirmedi; yazarlara göre en iyi protokol ya da kişiye özel öneri için kanıt yetmiyor.\n\n## Uygulamada kullanılan sayılar\n\nDoğrudan sayı alınmadı. Koçun kafein sorularında sınırlayıcı dayanağı: kafeinin maç içi teknik performansı ya da yorgunluk hissini iyileştirdiği söylenmez; kişiye göre doz ya da protokol önerilmez (doz yalnız guest-2021'de yazdığı gibi aktarılır).\n\n## Sınırlılıklar\n\n- Basketbola özgü değil; basketbolculardaki meta-analiz için liu-2026.\n- \"Etki bulunmadı\" sonuçları \"etki yok\" diye okunmaz; bazı alt grupların çalışma sayısı az.\n- Yalnız özet okundu (PubMed özeti; açık erişim PMC13809963)."
+  },
+  {
+    "id": "zhu-2026",
+    "title": "Does chronic polyphenol supplementation modify resistance training-induced strength and muscle morphology adaptations in adults? A systematic review and multilevel meta-analysis of randomized controlled trials",
+    "authors": [
+      "Zhu Y",
+      "Shi N",
+      "Wang C",
+      "Yan J",
+      "Chen H"
+    ],
+    "year": 2026,
+    "type": "meta-analysis",
+    "doi": "10.3389/fnut.2026.1906384",
+    "pmid": "42729406",
+    "journal": "Frontiers in Nutrition",
+    "population": "Yapılandırılmış kuvvet antrenmanı yapan yetişkinler; 11 RCT (360 kişi); sporcuya özgü değil",
+    "summary": "## Ne söylüyor (kendi cümlelerimizle)\n\n- Uzun süreli polifenol takviyesi (bitkisel antioksidan bileşikler; ör. vişne, kakao, yeşil çay özleri), kuvvet antrenmanıyla gelen kuvvet artışına küçük ve istatistiksel olarak belirsiz bir katkı gösterdi.\n- Yağsız kütle ve doğrudan kas yapısı ölçümlerinde etki sıfıra yakın.\n- Yani polifenoller kuvvet antrenmanı uyumunu belirgin biçimde ne artırıyor ne de azaltıyor; kanıt kesinliği düşük-çok düşük.\n\n## Uygulamada kullanılan sayılar\n\n| Değer | Birim | Bağlam / koşul |\n|---|---|---|\n| 0,25 (%95 GA -0,01 ile 0,51) | Hedges g | Kuvvet uyumu; anlamlı değil (8 çalışma kümesi, 257 kişi) |\n| 0,13 (%95 GA -0,07 ile 0,33) | Hedges g | Yağsız kütle / kas miktarı; anlamlı değil |\n| 11 | RCT | Dahil edilen çalışma sayısı |\n\n## Sınırlılıklar\n\n- Az sayıda çalışma; polifenol türleri ve dozları çok farklı.\n- Sporcu ve takım sporu popülasyonu yok.\n- Tam metin okundu (PMC13562237)."
+  },
+  {
+    "id": "zhu-2026b",
+    "title": "Effects of Withania somnifera (L.) Dunal (Ashwagandha) on cognitive and physical function in adults: a systematic review and meta-analysis",
+    "authors": [
+      "Zhu X",
+      "Zeng Q",
+      "Lei Y",
+      "Xu D"
+    ],
+    "year": 2026,
+    "type": "meta-analysis",
+    "doi": "10.3389/fphar.2026.1799467",
+    "pmid": "42199854",
+    "journal": "Frontiers in Pharmacology",
+    "population": "Yetişkinler; 20 randomize kontrollü çalışma, toplam 1.249 katılımcı (testosteron analizindeki çalışmaların çoğu Hindistan'da, 30-75 yaş erkekler)",
+    "summary": "## Ne söylüyor (kendi cümlelerimizle)\n\n- Ashwagandha kanda testosteronu plaseboya göre küçük ölçüde artırıyor; bu sonucun kesinliği orta düzeyde.\n- Kas kuvvetinde ortalama bir artış görünüyor ama kanıt kesinliği düşük; antrenmanlı kişilerdeki daha büyük etki yalnız iki çalışmaya dayanıyor.\n- Vücut ağırlığı ve yağ oranında etki yok.\n- Bellek ve dikkat gibi bilişsel ölçümlerde küçük-orta iyileşmeler bildiriliyor.\n\n## Uygulamada kullanılan sayılar\n\n| Değer | Birim | Bağlam / koşul |\n|---|---|---|\n| 0,33 (95% GA 0,13-0,54) | SMD | Testosteron; 7 RCT, 488 kişi; GRADE orta (tam metin) |\n| 0,58 (95% GA 0,12-1,04) | SMD | Kas kuvveti; 4 RCT; GRADE düşük (tam metin) |\n| 2 | çalışma | Fiziksel olarak aktif kişilerde kuvvet alt grubu (SMD 1,03) (tam metin) |\n| 225-675 | mg/gün | Çalışmalarda kullanılan ekstre dozları; en sık 600 mg/gün, 8 hafta (tam metin) |\n\n## Sınırlılıklar\n\n- Testosteron çalışmalarının katılımcıları çoğunlukla orta yaşlı, stresli ya da fazla kilolu erkekler; genç elit sporcu yok.\n- Hiçbir çıktıda 10 çalışma olmadığından yayın yanlılığı test edilemedi.\n- Ekstre türleri, bitki kısmı ve withanolid içeriği çalışmalar arasında farklı; bazı çalışmalar içeriği bildirmemiş.\n- Dahil edilen RCT'lerin önemli bir kısmı ticari ekstrelerle yapılmış; yazarlar kendileri için çıkar çatışması beyan etmemiş.\n- Tam metin okundu (PMC13199302)."
   },
   {
     "id": "zoller-2004",
@@ -5957,38 +8076,99 @@ export const kbRules: readonly KbRule[] = [
   {
     "id": "takviye-alfa-lipoik-asit",
     "module": "takviye-katalog",
-    "description": "Alfa lipoik asit: yarar gösterilmedi (kanıt zayıf). Kıyas yok.",
+    "description": "Alfa lipoik asit: sınırlı kanıt (sporcuda yalnız küçük çalışmalar), güvenlik notu (insülin otoimmün sendromu). Kıyas yok; EFSA güvenli bir doz eşiği belirleyemedi.",
     "value": {
       "name": "Alfa lipoik asit",
       "aliases": [
         "ala",
-        "lipoik asit"
+        "lipoik asit",
+        "tiyoktik asit",
+        "alpha lipoic acid"
       ],
-      "evidence": "no_benefit",
+      "evidence": "limited",
       "units": [
         "mg"
       ],
       "findings": [
         {
-          "tone": "negative",
-          "text": "Performans ve antioksidan etkisi için kanıt zayıf; sporcuda sistematik derleme yok.",
+          "tone": "mixed",
+          "text": "Sporcuda sistematik derleme yok, yalnız birkaç küçük çalışma var. Antrenmanlı 17 erkekte yoğun bir antrenman haftasında squat kuvvetinin düşmesini önledi, ama kas hasarı belirteçlerinde gruplar arası fark anlamlı değildi.",
           "sources": [
+            "isenmann-2020",
             "gonzalez-2026"
           ]
+        },
+        {
+          "tone": "negative",
+          "text": "Antrenmanlı bisikletçilerde 4 hafta ALA ve L-karnitin birlikte aerobik ve anaerobik performansı ve sıçramayı değiştirmedi. ISSN de performans ve antioksidan etkisi için kanıtı zayıf buluyor.",
+          "sources": [
+            "derozas-2025",
+            "gonzalez-2026"
+          ]
+        },
+        {
+          "tone": "info",
+          "text": "Çoğu metabolik risk taşıyan yetişkinlerde insülin direncini ve açlık kan şekerini küçük ölçüde düşürdü (açlık şekerinde ortalama 5,28 mg/dL); sağlıklı genç sporcuda anlamı bilinmiyor. Şeker düşüren ilaç kullanılıyorsa doktorla konuşulmalı.",
+          "sources": [
+            "mohammadi-2026"
+          ]
+        },
+        {
+          "tone": "safety",
+          "text": "Avrupa Gıda Güvenliği Otoritesi'ne (EFSA) göre ALA, belirli genetik yapıdaki kişilerde ağır kan şekeri düşmelerine yol açan insülin otoimmün sendromu riskini artırıyor; bu kişiler testsiz belirlenemiyor ve güvenli bir doz eşiği yok. Terleme, titreme, baş dönmesi veya bayılma olursa ALA bırakılır ve doktora gidilir; bildirilen vakalar bırakınca düzeldi.",
+          "sources": [
+            "efsa-2021-ala"
+          ]
         }
-      ]
+      ],
+      "upper_not_set": {
+        "sources": [
+          "efsa-2021-ala"
+        ]
+      }
     },
     "appliesTo": "Ben → Takviyelerim, bulgular (karar 0062)",
-    "notes": "Egzersiz / sporcuda alfa lipoik asit sistematik derlemesi bulunamadı (inbox 2026-12-03).",
+    "notes": "Egzersiz / sporcuda alfa lipoik asit sistematik derlemesi bulunamadı (inbox 2026-12-03; 2026-12-06 iki ayrı PubMed sorgusuyla yeniden doğrulandı). Kanıt sınıfı no_benefit'ten limited'a çekildi: 'yarar yok' gösterilmedi, kanıt yetersiz (bir küçük olumlu toparlanma çalışması, bir olumsuz performans çalışması). upper_not_set: EFSA (efsa-2021-ala) insülin otoimmün sendromu için doz eşiği belirlenemez diyor; EFSA tam metninde alıntılanan Danimarka DTU'nun 42 mg/gün değeri (sıçan verisi) EFSA'nın kendi değeri değil ve DOI'li birincil yayını yok, kullanılmadı. Sporcuda ALA'nın antrenman uyumuna etkisini ölçen insan çalışması yok (yalnız sıçanda E vitamini + ALA ile mitokondri biyogenezinde azalma, yedekte).",
     "sources": [
-      "gonzalez-2026"
+      "isenmann-2020",
+      "gonzalez-2026",
+      "derozas-2025",
+      "mohammadi-2026",
+      "efsa-2021-ala"
+    ],
+    "scope": "supplement"
+  },
+  {
+    "id": "takviye-antioksidan-adaptasyon",
+    "module": "takviye-sayfa",
+    "description": "Takviyelerim sayfasında, listede antioksidan grubundan bir kalem (C vitamini, E vitamini, koenzim Q10, alfa lipoik asit, vişne / polifenol, NAC) varken gösterilecek not: kronik yüksek doz antioksidan antrenman uyumunu körleştirebilir, ama etki bileşiğe göre değişir. C + E vitamini dayanıklılıkta hücresel uyumu, kuvvet antrenmanında kas büyümesini azaltabilir; CoQ10 için yoğun sprint antrenmanında küçük bir olumsuz sinyal var; polifenoller kuvvet uyumunu belirgin değiştirmiyor; NAC performansı artırmıyor. Takviye hedefe (toparlanma mı uyum mu) ve sezon dönemine göre düşünülür.",
+    "value": {
+      "items": [
+        "takviye-c-vitamini",
+        "takviye-e-vitamini",
+        "takviye-koenzim-q10",
+        "takviye-alfa-lipoik-asit",
+        "takviye-visne"
+      ]
+    },
+    "appliesTo": "Koç: takviye sorusu ve \"Listemi yorumla\" (takviye kapsamı). Takviyelerim sayfa notu olarak gösterimi Takviyelerim tasarım işinde (karar 0062 eki, 2026-12-06).",
+    "notes": "Kalem bulguları aynı uyarıyı tek tek taşıyor; bu kural birden fazla antioksidan aynı listede olduğunda tekrarı tek nota toplamak ve katalogda kalemi olmayan polifenol / NAC verisine yer açmak için. Sayfa notu istenmezse zhu-2026 ve martinez-negrin-2020, vişne kaleminin (takviye-visne, başka konu) bulgularına önerilebilir; rhodes-2017 ancak NAC kalemi açılırsa kullanılır.",
+    "sources": [
+      "gonzalez-2026",
+      "paulsen-2014",
+      "clifford-2019",
+      "dutra-2020",
+      "malm-1997",
+      "zhu-2026",
+      "martinez-negrin-2020",
+      "rhodes-2017"
     ],
     "scope": "supplement"
   },
   {
     "id": "takviye-ashwagandha",
     "module": "takviye-katalog",
-    "description": "Ashwagandha: sınırlı kanıt, güvenlik notu (karaciğer). Doz kıyası meta-analizde en iyi desteklenen 500-600 mg/gün ekstre (doz analizi hipotez üretici, dozlar arası fark anlamlı değil; öneri değil).",
+    "description": "Ashwagandha: sınırlı kanıt; sporcuda performans faydası tutarsız, güvenlik notları (karaciğer, tiroid, düzenleyici kısıtlar, ürün kalitesi). Doz kıyası meta-analizde en iyi desteklenen 500-600 mg/gün ekstre (doz analizi hipotez üretici, dozlar arası fark anlamlı değil; öneri değil).",
     "value": {
       "name": "Ashwagandha",
       "aliases": [
@@ -6016,10 +8196,44 @@ export const kbRules: readonly KbRule[] = [
       "findings": [
         {
           "tone": "mixed",
-          "text": "Aerobik dayanıklılıkta orta düzeyde yarar, ama her bağlamda beklenmemeli; kuvvet antrenmanına ek yararı kanıtlanmadı.",
+          "text": "Karışık gruplarda ortalama küçük-orta bir performans artışı görülüyor, en tutarlısı aerobik dayanıklılıkta; ama her durumda beklenmemeli. Kuvvet antrenmanına ek yararı kanıtlanmadı.",
           "sources": [
             "li-2026",
             "lee-2026"
+          ]
+        },
+        {
+          "tone": "mixed",
+          "text": "Takım sporcularında 42 günlük sezon öncesi çalışmada kuvvet, kavrama ve koşu dayanıklılığı testlerinin çoğunda plasebodan fark çıkmadı. Yalnız erkeklerde dikey sıçramada küçük fark (+3,2 cm'e karşı -2,5 cm) ve kadınlarda hissedilen toparlanmada iyileşme görüldü; ürün üreticiden geldi.",
+          "sources": [
+            "coope-2026b"
+          ],
+          "sport": [
+            "basketbol"
+          ]
+        },
+        {
+          "tone": "negative",
+          "text": "Milli takım güreşçilerinde 8 haftalık kullanım, spora özgü dayanıklılık ve tepki süresinde antrenmanın sağladığının ötesinde ek fayda sağlamadı.",
+          "sources": [
+            "gierczuk-2025"
+          ]
+        },
+        {
+          "tone": "mixed",
+          "text": "Testosteronu biraz artırıyor, ama çalışmaların çoğu orta yaşlı erkeklerde; takım sporcularında ölçülen tek çalışmada değişmedi. Bu artış kas ya da performans kazancının kanıtı değil.",
+          "sources": [
+            "zhu-2026b",
+            "coope-2026b"
+          ]
+        },
+        {
+          "tone": "info",
+          "text": "Stres hormonu kortizolü düşürüyor ve düşüş dozla büyüyor. Takım sporcularında, plasebo grubunda yoğun hazırlık döneminde görülen stres hormonu artışı ashwagandha grubunda görülmedi.",
+          "sources": [
+            "fornalik-2026",
+            "rajaie-2026",
+            "coope-2026b"
           ]
         },
         {
@@ -6031,28 +8245,60 @@ export const kbRules: readonly KbRule[] = [
         },
         {
           "tone": "safety",
-          "text": "Kullanıma başladıktan haftalar sonra karaciğer hasarı vakaları bildirildi. Çalışmalarda 180 güne kadar kan değerleri normal kaldı, ama bu nadir hasarı dışlamaz.",
+          "text": "Kullanıma başladıktan haftalar sonra, saf ürünlerle de karaciğer hasarı bildirildi; önceden karaciğer hastalığı olan 3 hasta öldü. Çalışmalarda 180 güne kadar normal kalan kan değerleri bu nadir hasarı dışlamaz; sarılık veya geçmeyen kaşıntıda kullanım bırakılıp doktora gidilmeli.",
           "sources": [
             "bjornsson-2020",
+            "philips-2023",
             "coope-2026"
+          ]
+        },
+        {
+          "tone": "safety",
+          "text": "Tiroid hormonu T4'ü biraz artırabiliyor (ortalama 0,61 µg/dL), ama bu etki henüz kesin değil. Tiroid hastalığı olan ya da tiroid ilacı kullananlar doktora danışmalı.",
+          "sources": [
+            "fornalik-2026",
+            "rajaie-2026"
+          ]
+        },
+        {
+          "tone": "info",
+          "text": "Danimarka 2023'te takviyelerde yasakladı; Hollanda kullanılmamasını, Fransa tiroid, karaciğer ya da kalp hastalığı olanlara ve sakinleştirici ilaç kullananlara kullanmamayı önerdi. AB'de yasağa götürebilecek süreç önerildi; ABD'de takviye olarak satılıyor.",
+          "sources": [
+            "brendler-2025"
+          ]
+        },
+        {
+          "tone": "safety",
+          "text": "İncelenen 25 üründen yalnız 10'u iki resmi kalite standardını birden karşıladı; çoğunda kök yerine kısmen, bazen etikette yazmayan yaprak vardı. İçeriği bağımsız test edilmiş ürün, etiketle kutunun uyuşma ihtimalini artırır.",
+          "sources": [
+            "avula-2025"
           ]
         }
       ]
     },
     "appliesTo": "Ben → Takviyelerim, doz kıyası ve bulgular (karar 0062)",
+    "notes": "Basketbolcuda çalışma yok; takım sporu bulgusu rugby / sutopu / futbol oyuncularından (coope-2026b). Sporcuda uykuyu ölçen sistematik derleme yok. Performans RCT'lerinin çoğu iki ticari ekstreyle (KSM-66, Sensoril) ve üretici ürünü ya da fonuyla yapılmış; fon etkisini ölçen ayrı yayın bulunamadı. WADA listesinde değil; ashwagandha ürünlerinde yasaklı madde kontaminasyonunu ölçen çalışma bulunamadı, genel takviye kontaminasyon riski geçerli. Sedatif, tiroid ilacı veya bağışıklık baskılayıcıyla klinik etkileşim çalışması yok; sedatif uyarısı ANSES'ten (brendler-2025 üzerinden). brendler-2025 yalnız olgusal düzenleyici bilgi için kullanılır (yazar bağlantıları kaynak dosyasında). fornalik-2026, rajaie-2026, gierczuk-2025 ve avula-2025 sayıları yalnız özetten (inbox 2026-12-06).",
     "sources": [
       "li-2026",
       "lee-2026",
+      "coope-2026b",
+      "gierczuk-2025",
+      "zhu-2026b",
+      "fornalik-2026",
+      "rajaie-2026",
       "cheah-2021",
       "bjornsson-2020",
-      "coope-2026"
+      "philips-2023",
+      "coope-2026",
+      "brendler-2025",
+      "avula-2025"
     ],
     "scope": "supplement"
   },
   {
     "id": "takviye-b-kompleks",
     "module": "takviye-katalog",
-    "description": "B kompleks: beslenmesi yeterli olanda yarar gösterilmedi. Kıyas yalnız dozu girilen bileşenlerde (B6, folik asit).",
+    "description": "B kompleks: beslenmesi yeterli olanda yarar gösterilmedi; eksiklik performansı bozar. Kıyas dozu girilen bileşenlerde (B1, B2, B3 iki form, B5, B6, folik asit, biotin, B12); üst sınırı olanlar B3, B6 ve folik asit.",
     "value": {
       "name": "B kompleks",
       "aliases": [
@@ -6062,37 +8308,334 @@ export const kbRules: readonly KbRule[] = [
       "evidence": "no_benefit",
       "units": [],
       "components": [
+        "b1-vitamini",
+        "b2-vitamini",
+        "nikotinamid",
+        "nikotinik-asit",
+        "b5-vitamini",
         "b6-vitamini",
-        "folat"
+        "folat",
+        "biotin",
+        "b12-vitamini"
       ],
       "findings": [
         {
-          "tone": "negative",
-          "text": "Kısa süreli hafif B vitamini eksiklikleri bile performansı etkilemedi; yeterli beslenen kişide takviye performansı artırmıyor.",
+          "tone": "info",
+          "text": "11 hafta boyunca B1, B2 ve B6'yı ihtiyacın yaklaşık yarısı kadar alan erkeklerde aerobik kapasite (VO2max) %11,6 düştü: eksiklik performansı bozar. Bu, yeterli beslenen kişide takviyenin performansı artırdığı anlamına gelmez.",
           "sources": [
-            "lukaski-2004"
+            "van-der-beek-1994"
+          ]
+        },
+        {
+          "tone": "negative",
+          "text": "Yeterli beslenen kişide B vitamini takviyesi performansı artırmıyor; eksikliği olmayanlarda B12 ve B kompleks zihinsel performansı ve ruh halini de iyileştirmedi (16 çalışma, 6276 kişi). Sporcuda B vitamini takviyesini inceleyen sistematik derleme yok.",
+          "sources": [
+            "lukaski-2004",
+            "markun-2021"
+          ]
+        },
+        {
+          "tone": "info",
+          "text": "Enerji içeceklerinin etkisi kafein ve şekerden gelir; içerdikleri yüksek doz B vitaminlerinin performansa katkısı gösterilmedi.",
+          "sources": [
+            "jagim-2023"
           ]
         },
         {
           "tone": "safety",
-          "text": "Birleşik ürünlerde B6 miktarı yüksek olabilir; B6'nın üst sınırı 12 mg/gün.",
+          "text": "Birleşik ürünlerde B6 yüksek olabilir; B6'nın üst sınırı 12 mg/gün ve daha düşük dozlu ürünlerle de sinir hasarı bildirimleri var.",
           "sources": [
-            "efsa-2023-b6"
+            "efsa-2023-b6",
+            "van-hunsel-2025"
+          ]
+        },
+        {
+          "tone": "safety",
+          "text": "Etikette 'niasin' nikotinik asit ise AB üst sınırı 10 mg/gün, nikotinamid ise 900 mg/gün; formu girersen doğru sınırla kıyaslanır.",
+          "sources": [
+            "efsa-2014-niasin"
+          ]
+        },
+        {
+          "tone": "safety",
+          "text": "Biotin içeren ürünler (bir çalışmada günde 10 mg) tiroid, D vitamini ve ferritin gibi kan testlerini yanlış gösterebilir; kan testinden önce doktora ve laboratuvara söyle.",
+          "sources": [
+            "li-2017"
+          ]
+        },
+        {
+          "tone": "info",
+          "text": "Sporcuda B vitaminlerinde öncelik besindir; iğne veya serumla vitamin yalnız doğrulanmış ağır eksiklikte ve spor hekimi kararıyla düşünülür, çünkü uygulama yolu anti-doping kurallarına takılabilir.",
+          "sources": [
+            "peeling-2023"
           ]
         }
       ]
     },
     "appliesTo": "Ben → Takviyelerim, bileşen kıyası ve bulgular (karar 0062)",
+    "notes": "Eski bulgu 'Kısa süreli hafif B vitamini eksiklikleri bile performansı etkilemedi' (lukaski-2004) van der Beek 1994 ile çelişiyordu: 11 haftalık hafif kısıtlama VO2max'ı %11,6 düşürdü; cümle kaldırıldı, yerine iki ayrı bulgu (eksiklik zararlı / yeterli beslenmede takviye yararsız) kondu. Sporcuda B vitamini SR / MA'sı, basketbol veya takım sporu RCT'si yok (2026-12-06 taraması). Niasin formu etikette yazmıyorsa hangi kalemle kıyaslanacağı ürün kararıdır; 'niasin' takma adı ihtiyatlı olarak nikotinik asit kalemine bağlıdır.",
     "sources": [
+      "van-der-beek-1994",
       "lukaski-2004",
-      "efsa-2023-b6"
+      "markun-2021",
+      "jagim-2023",
+      "efsa-2023-b6",
+      "van-hunsel-2025",
+      "efsa-2014-niasin",
+      "li-2017",
+      "peeling-2023"
+    ],
+    "scope": "supplement"
+  },
+  {
+    "id": "takviye-b1-vitamini",
+    "module": "takviye-katalog",
+    "description": "B1 vitamini (tiamin): yeterli beslenmede yarar gösterilmedi; eksiklik performansı bozar. Aralık yok; resmi üst sınır konamadı (AB ve ABD).",
+    "value": {
+      "name": "B1 vitamini (tiamin)",
+      "aliases": [
+        "tiamin",
+        "thiamine",
+        "thiamin",
+        "vitamin b1",
+        "b1"
+      ],
+      "evidence": "no_benefit",
+      "units": [
+        "mg"
+      ],
+      "upper": null,
+      "upper_not_set": {
+        "sources": [
+          "efsa-2016-tiamin",
+          "iom-1998"
+        ]
+      },
+      "findings": [
+        {
+          "tone": "info",
+          "text": "11 hafta boyunca B1, B2 ve B6'yı ihtiyacın yaklaşık yarısı kadar alan erkeklerde aerobik kapasite (VO2max) %11,6 düştü: eksiklik performansı bozar. Bu, yeterli beslenen kişide takviyenin performansı artırdığı anlamına gelmez.",
+          "sources": [
+            "van-der-beek-1994"
+          ]
+        },
+        {
+          "tone": "negative",
+          "text": "Yeterli beslenen kişide vitamin takviyesi performansı artırmıyor.",
+          "sources": [
+            "lukaski-2004"
+          ]
+        },
+        {
+          "tone": "info",
+          "text": "Tiamin için resmi üst sınır konamadı; kurumlar bunun veri eksikliğinden kaynaklandığını, yüksek dozun güvenli olduğu anlamına gelmediğini belirtiyor. Günde 5 mg'ın üstünde emilim azalır, fazlası idrarla atılır.",
+          "sources": [
+            "efsa-2016-tiamin",
+            "iom-1998"
+          ]
+        }
+      ]
+    },
+    "appliesTo": "Ben → Takviyelerim, doz kıyası ve bulgular (karar 0062)",
+    "notes": "Sporcuda tiamin takviyesinin performansa etkisini ölçen tek RCT (Webster 1997, tiamin türevi, n=14, etki yok) yedekte; kütüphaneye alınmadı.",
+    "sources": [
+      "van-der-beek-1994",
+      "lukaski-2004",
+      "efsa-2016-tiamin",
+      "iom-1998"
+    ],
+    "scope": "supplement"
+  },
+  {
+    "id": "takviye-b12-vitamini",
+    "module": "takviye-katalog",
+    "description": "B12 vitamini (kobalamin): yarar yalnız eksiklikte; eksikliği olmayanda yorgunluk, biliş ve performans yararı gösterilmedi. Aralık yok; resmi üst sınır konamadı (AB ve ABD).",
+    "value": {
+      "name": "B12 vitamini (kobalamin)",
+      "aliases": [
+        "kobalamin",
+        "cobalamin",
+        "siyanokobalamin",
+        "cyanocobalamin",
+        "metilkobalamin",
+        "methylcobalamin",
+        "vitamin b12",
+        "b12"
+      ],
+      "evidence": "deficiency",
+      "units": [
+        "ug",
+        "mg"
+      ],
+      "upper": null,
+      "upper_not_set": {
+        "sources": [
+          "efsa-2015-b12",
+          "iom-1998"
+        ]
+      },
+      "findings": [
+        {
+          "tone": "negative",
+          "text": "Eksikliği olmayan kişilerde B12 takviyesi zihinsel performansı ve ruh halini iyileştirmedi (16 çalışma, 6276 kişi, çoğu sporcu değil); yorgunluk için yeterli çalışma yok.",
+          "sources": [
+            "markun-2021"
+          ]
+        },
+        {
+          "tone": "negative",
+          "text": "243 elit atlette B12 eksikliği görülmedi ama sporcuların %34'ü B12 iğnesi kullanıyordu. Hemoglobin B12 yaklaşık 400 pg/mL'ye kadar artıyor, 700 pg/mL'den sonra değişmiyordu; yeterli düzeyde fazlası kan yapımına katkı sağlamıyor.",
+          "sources": [
+            "krzywanski-2020"
+          ]
+        },
+        {
+          "tone": "info",
+          "text": "Ağır B12 eksikliği kansızlık yaparak dayanıklılığı düşürür; yarar eksiklikte beklenir.",
+          "sources": [
+            "lukaski-2004"
+          ]
+        },
+        {
+          "tone": "info",
+          "text": "Sporcuda öncelik besindir; iğne veya serumla vitamin yalnız doğrulanmış ağır eksiklikte ve spor hekimi kararıyla düşünülür, çünkü uygulama yolu anti-doping kurallarına takılabilir.",
+          "sources": [
+            "peeling-2023"
+          ]
+        },
+        {
+          "tone": "info",
+          "text": "B12 için resmi üst sınır yok; günde 1-5 mg'lık uzun süreli kullanımda yan etki bildirilmedi. Yüksek oral dozun yalnız %1-2'si emilir.",
+          "sources": [
+            "efsa-2015-b12"
+          ]
+        }
+      ]
+    },
+    "appliesTo": "Ben → Takviyelerim, doz kıyası ve bulgular (karar 0062)",
+    "notes": "Kanıt sınıfı 'deficiency': yarar eksiklik (kansızlık) düzeltilince beklenir (lukaski-2004). 400-700 pg/mL aralığı krzywanski-2020 yazarlarının önerisi, kural eşiği değil. Varsayılan birim µg (1000 µg = 1 mg).",
+    "sources": [
+      "markun-2021",
+      "krzywanski-2020",
+      "lukaski-2004",
+      "peeling-2023",
+      "efsa-2015-b12",
+      "iom-1998"
+    ],
+    "scope": "supplement"
+  },
+  {
+    "id": "takviye-b2-vitamini",
+    "module": "takviye-katalog",
+    "description": "B2 vitamini (riboflavin): toparlanma için tek küçük çalışmada olumlu sinyal (ultramaraton); yeterli beslenmede performans yararı gösterilmedi. Aralık yok; resmi üst sınır konamadı (AB ve ABD).",
+    "value": {
+      "name": "B2 vitamini (riboflavin)",
+      "aliases": [
+        "riboflavin",
+        "riboflavine",
+        "vitamin b2",
+        "b2"
+      ],
+      "evidence": "limited",
+      "units": [
+        "mg"
+      ],
+      "upper": null,
+      "upper_not_set": {
+        "sources": [
+          "efsa-2017-riboflavin",
+          "iom-1998"
+        ]
+      },
+      "findings": [
+        {
+          "tone": "mixed",
+          "text": "Tek bir küçük ultramaraton çalışmasında (32 koşucu) yarış sırasında alınan riboflavin kas ağrısını azalttı ve yarıştan 3 ve 5 gün sonra koşu hızını daha iyi korudu. Bulgu tekrarlanmadı ve basketbol gibi kısa, tekrarlı yüklenmelerde denenmedi.",
+          "sources": [
+            "hoffman-2017"
+          ]
+        },
+        {
+          "tone": "info",
+          "text": "11 hafta boyunca B1, B2 ve B6'yı ihtiyacın yaklaşık yarısı kadar alan erkeklerde aerobik kapasite (VO2max) %11,6 düştü: eksiklik performansı bozar. Bu, yeterli beslenen kişide takviyenin performansı artırdığı anlamına gelmez.",
+          "sources": [
+            "van-der-beek-1994"
+          ]
+        },
+        {
+          "tone": "info",
+          "text": "Riboflavin için resmi üst sınır yok ve yüksek alımla bildirilmiş yan etki bulunmuyor; kurumlar bunun veri eksikliğinden kaynaklandığını, yüksek dozun güvenli olduğu anlamına gelmediğini belirtiyor.",
+          "sources": [
+            "efsa-2017-riboflavin",
+            "iom-1998"
+          ]
+        }
+      ]
+    },
+    "appliesTo": "Ben → Takviyelerim, doz kıyası ve bulgular (karar 0062)",
+    "notes": "Kanıt sınıfı 'limited': tek RCT (hoffman-2017) ultra dayanıklılıkta ve tekrarlanmamış. Çalışmada kullanılan 100 mg x 2 doz aralık olarak girilmedi (tek çalışma, öneri değil).",
+    "sources": [
+      "hoffman-2017",
+      "van-der-beek-1994",
+      "efsa-2017-riboflavin",
+      "iom-1998"
+    ],
+    "scope": "supplement"
+  },
+  {
+    "id": "takviye-b5-vitamini",
+    "module": "takviye-katalog",
+    "description": "B5 vitamini (pantotenik asit): performans yararı gösterilmedi. Aralık yok; resmi üst sınır konamadı (AB ve ABD).",
+    "value": {
+      "name": "B5 vitamini (pantotenik asit)",
+      "aliases": [
+        "pantotenik asit",
+        "pantothenic acid",
+        "kalsiyum pantotenat",
+        "calcium pantothenate",
+        "vitamin b5",
+        "b5"
+      ],
+      "evidence": "no_benefit",
+      "units": [
+        "mg"
+      ],
+      "upper": null,
+      "upper_not_set": {
+        "sources": [
+          "efsa-2014-pantotenik",
+          "iom-1998"
+        ]
+      },
+      "findings": [
+        {
+          "tone": "negative",
+          "text": "Bir haftada günde 1,5 g pantotenik asit (sisteinle birlikte) kastaki enerji koenzimini (koenzim A) artırmadı ve dayanıklılık performansını değiştirmedi; 8 sağlıklı erkekte.",
+          "sources": [
+            "wall-2012"
+          ]
+        },
+        {
+          "tone": "info",
+          "text": "Pantotenik asit için resmi üst sınır yok; günde 2 g'a kadar dozların denendiği klinik çalışmalarda risk görülmedi. Günlük yeterli alım 5 mg.",
+          "sources": [
+            "efsa-2014-pantotenik"
+          ]
+        }
+      ]
+    },
+    "appliesTo": "Ben → Takviyelerim, doz kıyası ve bulgular (karar 0062)",
+    "sources": [
+      "wall-2012",
+      "efsa-2014-pantotenik",
+      "iom-1998"
     ],
     "scope": "supplement"
   },
   {
     "id": "takviye-b6-vitamini",
     "module": "takviye-katalog",
-    "description": "B6 vitamini: yeterli beslenmede yarar gösterilmedi; güvenlik notu (nöropati). Aralık yok; resmi üst sınır 12 mg/gün (toplam alım, bütün formlar).",
+    "description": "B6 vitamini: yeterli beslenmede yarar gösterilmedi; güvenlik notu (nöropati; düşük dozlu ürünlerle de bildirim var). Aralık yok; resmi üst sınır 12 mg/gün (toplam alım, bütün formlar).",
     "value": {
       "name": "B6 vitamini",
       "aliases": [
@@ -6126,13 +8669,39 @@ export const kbRules: readonly KbRule[] = [
           "sources": [
             "efsa-2023-b6"
           ]
+        },
+        {
+          "tone": "safety",
+          "text": "Yüksek B6'ya bağlı sinir hasarı çoğunlukla duyu sinirlerini etkiler (uyuşma, his kaybı); takviye bırakılınca belirtilerin gerilediği bildirilmiştir.",
+          "sources": [
+            "muhamad-2023"
+          ]
+        },
+        {
+          "tone": "safety",
+          "text": "Hollanda takviyelerde günlük B6'yı 21 mg ile sınırladıktan sonra sinir hasarı bildirimleri azaldı; ancak daha düşük dozlu ürünlerle ilişkilendirilen vakalar da bildirilmeye devam ediyor.",
+          "sources": [
+            "van-hunsel-2025"
+          ]
+        },
+        {
+          "tone": "info",
+          "text": "Enerji içeceklerinin bir porsiyonunda ortalama 6,2 mg B6 bulunabiliyor; B6 takviyesiyle birlikte günlük üst sınır (12 mg) aşılabilir.",
+          "sources": [
+            "jagim-2023",
+            "efsa-2023-b6"
+          ]
         }
       ]
     },
     "appliesTo": "Ben → Takviyelerim, doz kıyası ve bulgular (karar 0062)",
+    "notes": "Hollanda'nın 21 mg/gün sınırı ulusal düzenlemedir, AB üst sınırı değil; motor kıyası 12 mg (efsa-2023-b6) ile yapar. Enerji içeceği B6 değeri ABD ürünlerinden (jagim-2023).",
     "sources": [
+      "lukaski-2004",
       "efsa-2023-b6",
-      "lukaski-2004"
+      "muhamad-2023",
+      "van-hunsel-2025",
+      "jagim-2023"
     ],
     "scope": "supplement"
   },
@@ -6309,9 +8878,77 @@ export const kbRules: readonly KbRule[] = [
     "scope": "supplement"
   },
   {
+    "id": "takviye-biotin",
+    "module": "takviye-katalog",
+    "description": "Biotin (B7): performans yararı gösterilmedi; güvenlik notu (kan testlerini bozabilir). Aralık yok; resmi üst sınır konamadı (AB ve ABD).",
+    "value": {
+      "name": "Biotin (B7)",
+      "aliases": [
+        "biotin",
+        "biyotin",
+        "vitamin b7",
+        "b7",
+        "vitamin h"
+      ],
+      "evidence": "no_benefit",
+      "units": [
+        "ug",
+        "mg"
+      ],
+      "upper": null,
+      "upper_not_set": {
+        "sources": [
+          "efsa-2014-biotin",
+          "iom-1998"
+        ]
+      },
+      "findings": [
+        {
+          "tone": "safety",
+          "text": "Günde 10 mg biotin bir hafta sonra biotin kullanan kan testlerinin %39'unda sapma yaptı (tiroid hormonları, D vitamini, ferritin dahil; yanlış yüksek ya da yanlış düşük). Kan testinden önce biotin kullandığını doktora ve laboratuvara söyle.",
+          "sources": [
+            "li-2017"
+          ]
+        },
+        {
+          "tone": "safety",
+          "text": "Laboratuvar tıbbı kılavuzuna göre biotinin yol açtığı hata testten teste ve üreticiye göre değişir; hangi testin etkilendiği önceden bilinmeyebilir.",
+          "sources": [
+            "li-2020"
+          ]
+        },
+        {
+          "tone": "negative",
+          "text": "Yeterli beslenen kişide vitamin takviyesi performansı artırmıyor.",
+          "sources": [
+            "lukaski-2004"
+          ]
+        },
+        {
+          "tone": "info",
+          "text": "Biotin için resmi üst sınır yok; günlük yeterli alım 40 µg iken takviyelerde 10 mg gibi çok daha yüksek dozlar yaygın.",
+          "sources": [
+            "efsa-2014-biotin",
+            "li-2017"
+          ]
+        }
+      ]
+    },
+    "appliesTo": "Ben → Takviyelerim, doz kıyası ve bulgular (karar 0062)",
+    "notes": "Varsayılan birim µg; etikette mg yazıyorsa mg seçilir. Troponin (kalp krizi testi) üzerindeki etkiye dair Roche yazarlı veri (Mumma 2020) yedekte; bulgularda troponin ayrıca anılmadı.",
+    "sources": [
+      "li-2017",
+      "li-2020",
+      "lukaski-2004",
+      "efsa-2014-biotin",
+      "iom-1998"
+    ],
+    "scope": "supplement"
+  },
+  {
     "id": "takviye-bromelain",
     "module": "takviye-katalog",
-    "description": "Bromelain: sporcuda yarar gösterilmedi. Kıyas yok.",
+    "description": "Bromelain: sporcuda yarar gösterilmedi (sporcuda sistematik derleme yok). Kıyas yok.",
     "value": {
       "name": "Bromelain",
       "aliases": [
@@ -6331,18 +8968,55 @@ export const kbRules: readonly KbRule[] = [
           ]
         },
         {
+          "tone": "negative",
+          "text": "Etap yarışındaki bisikletçilerde kas hasarı belirteçlerini azaltmadı. 138 maratoncuda bromelain içeren enzim karışımı yarış sonrası enflamasyonu ve üst solunum yolu enfeksiyonu sıklığını değiştirmedi (%50,0'a karşı %51,5).",
+          "sources": [
+            "shing-2015",
+            "grabs-2017"
+          ]
+        },
+        {
+          "tone": "negative",
+          "text": "721 kişilik bilek burkulması çalışmasında bromelain, tek başına da enzim karışımı içinde de ağrı, şişlik ve hareket açıklığında plasebodan iyi değildi. Diz kireçlenmesinde (osteoartrit) de 12 haftada plasebodan farksızdı.",
+          "sources": [
+            "kerkhoffs-2004",
+            "brien-2006"
+          ]
+        },
+        {
+          "tone": "mixed",
+          "text": "Diş cerrahisi sonrası ağrıyı küçük-orta ölçüde azalttı ama şişliği azaltmadı; spor yaralanmasına aktarılabilirliği bilinmiyor.",
+          "sources": [
+            "mendes-2018"
+          ]
+        },
+        {
           "tone": "safety",
           "text": "Gaz, bulantı ve baş ağrısı bildirildi.",
           "sources": [
             "leelakanok-2023"
           ]
+        },
+        {
+          "tone": "safety",
+          "text": "Sağlıklı maratoncularda bromelain içeren enzim karışımı pıhtılaşma ve trombosit belirteçlerini değiştirmedi. Kan sulandırıcı ilaç kullananlarda veri yok; bu durumda kullanım doktorla konuşulur.",
+          "sources": [
+            "schoenfeld-2026"
+          ]
         }
       ]
     },
     "appliesTo": "Ben → Takviyelerim, bulgular (karar 0062)",
+    "notes": "Sporcuda bromelain sistematik derlemesi bulunamadı (inbox 2026-12-03; 2026-12-06 yeniden doğrulandı). grabs-2017, schoenfeld-2026 ve kerkhoffs-2004'teki ürünler bromelaini rutozid / tripsinle birlikte içeriyor (kerkhoffs-2004'te tek başına bromelain kolu da var); bulgu metinleri bunu söylüyor. Bromelain-antibiyotik etkileşimi için yalnız 1978 tarihli, okunamayan bir tetrasiklin çalışması, ağızdan bromelain alerjisi için yalnız mesleki soluma vakaları bulundu; bulgu yazılmadı.",
     "sources": [
       "stone-2002",
-      "leelakanok-2023"
+      "leelakanok-2023",
+      "shing-2015",
+      "grabs-2017",
+      "kerkhoffs-2004",
+      "brien-2006",
+      "mendes-2018",
+      "schoenfeld-2026"
     ],
     "scope": "supplement"
   },
@@ -6377,6 +9051,14 @@ export const kbRules: readonly KbRule[] = [
             "clifford-2019",
             "gonzalez-2026"
           ]
+        },
+        {
+          "tone": "safety",
+          "text": "Kuvvet antrenmanıyla birlikte yüksek doz C ve E vitamini kuvvet artışını değiştirmedi ve kas büyümesini artırmadı. Yaşlı erkeklerde ve antrenmanlı genç erkeklerde yapılan küçük çalışmalarda kas kütlesi artışı takviye alanlarda daha azdı; diğer gençlerde fark görülmedi.",
+          "sources": [
+            "dutra-2020",
+            "martinez-ferran-2023"
+          ]
         }
       ]
     },
@@ -6385,14 +9067,16 @@ export const kbRules: readonly KbRule[] = [
       "ranchordas-2017",
       "paulsen-2014",
       "clifford-2019",
-      "gonzalez-2026"
+      "gonzalez-2026",
+      "dutra-2020",
+      "martinez-ferran-2023"
     ],
     "scope": "supplement"
   },
   {
     "id": "takviye-cinko",
     "module": "takviye-katalog",
-    "description": "Çinko: durumu yeterli olanda yarar gösterilmedi; güvenlik notu (yüksek doz bakır eksikliği). Aralık yok; üst sınır 25 mg/gün (EFSA, ikincil aktarım, toplam alım). Doz element miktarıdır.",
+    "description": "Çinko: durumu yeterli olanda performansa yarar gösterilmedi; soğuk algınlığında kısa süreli pastil kullanımı için karışık kanıt; güvenlik notu (yüksek doz bakır eksikliği, antibiyotik etkileşimi). Aralık yok; üst sınır 25 mg/gün (SCF 2003, EFSA 2022 görüşünde aktarılıyor; toplam alım). Doz element miktarıdır.",
     "value": {
       "name": "Çinko",
       "aliases": [
@@ -6417,7 +9101,7 @@ export const kbRules: readonly KbRule[] = [
         "kind": "ul",
         "scope": "total",
         "sources": [
-          "schoofs-2024"
+          "efsa-2022-zn"
         ]
       },
       "findings": [
@@ -6430,28 +9114,135 @@ export const kbRules: readonly KbRule[] = [
           ]
         },
         {
+          "tone": "info",
+          "text": "Sporcularda kandaki çinko, hareketsiz kişilere göre biraz düşük bulundu (0,93 µmol/L), oysa sporcular günde 2,57 mg daha fazla çinko alıyordu. Bunun performansa etkisi ve takviye gerektirip gerektirmediği gösterilmedi.",
+          "sources": [
+            "chu-2017"
+          ]
+        },
+        {
+          "tone": "info",
+          "text": "İki saatlik egzersizde terle kaybedilen çinko, önerilen günlük alımın yüzde 8-9'u kadar; terleme sürdükçe terdeki çinko yüzde 42-45 azalıyor, yani vücut çinkoyu koruyor.",
+          "sources": [
+            "deruisseau-2002",
+            "montain-2007",
+            "baker-2020"
+          ]
+        },
+        {
+          "tone": "mixed",
+          "text": "Çinko soğuk algınlığını önlemedi. Hastalık başladıktan sonra kullanıldığında süreyi ortalama 2,37 gün kısaltabilir, ama çalışmalar çok tutarsız ve bulantı, ağızda kötü tat gibi hafif yan etkiler arttı.",
+          "sources": [
+            "nault-2024"
+          ]
+        },
+        {
+          "tone": "positive",
+          "text": "Belirtilerin ilk gününde başlanan çinko asetat pastilleri iyileşmeyi hızlandırdı: 5. günde iyileşenler yüzde 70'e karşı yüzde 27. Bu çalışmalarda günlük çinko (80-92 mg) üst sınırın üstündeydi ve yalnız birkaç gün kullanıldı.",
+          "sources": [
+            "hemila-2017a"
+          ]
+        },
+        {
+          "tone": "info",
+          "text": "Sporcularda bağışıklık takviyelerinin yararı genelde sınırlı; uzmanlar çinko pastilini soğuk algınlığı başladığında kısa süreli kullanımda istisna sayıyor.",
+          "sources": [
+            "walsh-2019"
+          ]
+        },
+        {
+          "tone": "negative",
+          "text": "Besinle zaten yeterli çinko alan antrenmanlı erkeklerde yüksek dozlu çinko-magnezyum ürünü (ZMA) testosteronu değiştirmedi.",
+          "sources": [
+            "koehler-2007"
+          ]
+        },
+        {
+          "tone": "info",
+          "text": "Çinko eksikliği testosteronu düşürür ve eksik kişide çinko onu düzeltebilir; bu çok küçük çalışmalara dayanıyor ve eksiklik yoksa böyle bir etki gösterilmedi.",
+          "sources": [
+            "prasad-1996",
+            "koehler-2007"
+          ]
+        },
+        {
           "tone": "safety",
           "text": "Uzun süreli yüksek çinko bakır eksikliğine ve kansızlığa yol açabilir; vakalar yaklaşık 50 mg/gün ve üstünde bildirildi.",
           "sources": [
-            "dutta-2026"
+            "dutta-2026",
+            "schoofs-2024"
+          ]
+        },
+        {
+          "tone": "safety",
+          "text": "Sağlıklı erkeklerde günde 50 mg çinko, 6 haftada bakıra bağlı bir enzimin (süperoksit dismutaz) aktivitesini düşürdü; bakır durumu kandaki bakır normalken de bozulmaya başlayabilir.",
+          "sources": [
+            "fischer-1984"
+          ]
+        },
+        {
+          "tone": "safety",
+          "text": "Çinko ve çinkolu multivitaminler, kinolon grubu antibiyotiklerle (ör. siprofloksasin) aynı anda alınınca antibiyotiğin emilimini azaltır. Antibiyotik kullanırken alım saatini doktor ya da eczacıyla planla.",
+          "sources": [
+            "pitman-2019"
+          ]
+        },
+        {
+          "tone": "info",
+          "text": "Yüksek çinko (günde 53 ile 142 mg arası) magnezyum emilimini ve dengesini azalttı; ürünlerdeki olağan dozlarda bu etkileşim incelenmedi.",
+          "sources": [
+            "spencer-1994",
+            "nielsen-2004"
           ]
         }
       ]
     },
     "appliesTo": "Ben → Takviyelerim, doz kıyası ve bulgular (karar 0062)",
-    "notes": "EFSA çinko üst sınırının DOI'li birincil yayını yok; 25 mg/gün schoofs-2024'teki aktarımdan. Makale değeri EFSA'ya bağlıyor ama kaynak olarak EFSA 2014 çinko referans değer görüşünü (efsa-2014-zn, UL görüşü değil) gösteriyor; karar 0062 'Sonuçlar'.",
+    "notes": "Üst sınır: SCF 2003 çinko UL görüşü DOI'siz; 25 mg/gün değeri DOI'li EFSA 2022 görüşünden (efsa-2022-zn, tam metin) alınır. \"Toplam alım\" kapsamı SCF tanımından; EFSA 2022 metni bunu ayrıca yazmıyor. schoofs-2024 ikincil aktarım olarak bulgu kaynağında kalır. ABD üst sınırı (IOM 2001, 10.17226/10026) DOI'si doğrulandı ama değer tam metinden okunamadı, eklenmedi. Soğuk algınlığı bulgularındaki dozlar üst sınırın üstünde; bu bir doz önerisi değil. Sporcuda çinko takviyesinin performans veya toparlanma SR/RCT'si yok (tarama 2026-12-06).",
     "sources": [
-      "schoofs-2024",
       "mcclung-2018",
       "heffernan-2019",
-      "dutta-2026"
+      "chu-2017",
+      "deruisseau-2002",
+      "montain-2007",
+      "baker-2020",
+      "nault-2024",
+      "hemila-2017a",
+      "walsh-2019",
+      "koehler-2007",
+      "prasad-1996",
+      "dutta-2026",
+      "schoofs-2024",
+      "fischer-1984",
+      "pitman-2019",
+      "spencer-1994",
+      "nielsen-2004",
+      "efsa-2022-zn"
+    ],
+    "scope": "supplement"
+  },
+  {
+    "id": "takviye-coklu-kullanim",
+    "module": "takviye-sayfa",
+    "description": "Takviyelerim sayfasında, listede birden fazla takviye olduğunda gösterilecek not: elit sporcuların üçte ikisi takviye kullanıyor ve kullananlar ortanca 3 ürünü birlikte alıyor; çoğu bunu danışmadan yapıyor ve ürün güvenliğini kontrol edecek bir yol bilmiyor. Listedeki her ürün ayrı bir kontaminasyon riski taşır (takviye-kontaminasyon-sikligi); listeyi bir spor hekimi veya diyetisyenle gözden geçirmek ve bağımsız sertifikalı ürün seçmek riski azaltır ama güvence değildir. Takviyelerin birbiriyle etkileşimini sporcuda inceleyen sistematik derleme yok.",
+    "value": {
+      "elite_use_pct": 64,
+      "elite_median_products": 3,
+      "unaware_of_check_pct": 81
+    },
+    "appliesTo": "Koç: takviye sorusu ve \"Listemi yorumla\" (takviye kapsamı). Takviyelerim sayfa notu olarak gösterimi Takviyelerim tasarım işinde (karar 0062 eki, 2026-12-06).",
+    "notes": "Sayılar baltazar-martins-2019 tam metninden (İspanyol yüksek performans sporcuları, n=527; basketbola ayrı sonuç yok). Takviye-takviye etkileşimi SR'si 2026-12-06 taramasında bulunamadı. 'Her ürün ayrı risk' ifadesi al-saad-2026'nın ürün başına kontaminasyon sıklığından çıkarım; toplam riski hesaplamaz.",
+    "sources": [
+      "baltazar-martins-2019",
+      "al-saad-2026",
+      "mancin-2026"
     ],
     "scope": "supplement"
   },
   {
     "id": "takviye-d-vitamini",
     "module": "takviye-katalog",
-    "description": "D vitamini: eksiklikte anlamlı, kan değeri gerekir. Aralık yok (uygulama kan değeri sormaz); resmi üst sınır 100 µg/gün D vitamini eşdeğeri (yetişkin, bütün kaynaklardan toplam alım). IU girilirse 1 µg = 40 IU (D2 ve D3).",
+    "description": "D vitamini: eksiklikte anlamlı; sporcuda performans yararı gösterilmedi. Aralık yok (uygulama kan değeri sormaz); resmi üst sınır 100 µg/gün D vitamini eşdeğeri (yetişkin, bütün kaynaklardan toplam alım). IU girilirse 1 µg = 40 IU (D2 ve D3).",
     "value": {
       "name": "D vitamini",
       "aliases": [
@@ -6481,15 +9272,16 @@ export const kbRules: readonly KbRule[] = [
       "findings": [
         {
           "tone": "info",
-          "text": "Sporcuların yarısından fazlasında D vitamini yetersiz; kış ve ilkbaharda ve salon sporlarında risk daha yüksek.",
+          "text": "Sporcuların yarısından fazlasında D vitamini yetersiz; kış ve ilkbaharda risk daha yüksek.",
           "sources": [
             "farrokhyar-2014"
           ]
         },
         {
           "tone": "info",
-          "text": "Basketbolcularda yetersizlik çok yaygın; kandaki 25(OH)D düzeyinin düzenli ölçülmesi öneriliyor.",
+          "text": "Basketbolcularda yetersizlik çok yaygın: NBA'e aday oyuncuların %73,5'inde kandaki D düzeyi (25(OH)D) 30 ng/mL'nin altında bulundu.",
           "sources": [
+            "grieshober-2018",
             "stojanovic-2021"
           ],
           "sport": [
@@ -6497,28 +9289,109 @@ export const kbRules: readonly KbRule[] = [
           ]
         },
         {
+          "tone": "info",
+          "text": "Salonda antrenman yapan sporcularda D düzeyi açık havada çalışanlardan yalnız biraz düşük; asıl farkı mevsim ve enlem yaratıyor.",
+          "sources": [
+            "barsan-2023"
+          ]
+        },
+        {
+          "tone": "negative",
+          "text": "Sporcu çalışmalarının toplamında D takviyesi genel kuvveti ve sıçramayı artırmadı; yalnız diz ekstansiyon (ön bacak) kuvvetinde küçük bir artış görüldü.",
+          "sources": [
+            "han-2024",
+            "zhang-2019"
+          ]
+        },
+        {
+          "tone": "negative",
+          "text": "Futbolcularda D takviyesi kan düzeyini yükseltti ama sıçrama, sprint ve dayanıklılığı değiştirmedi (9 çalışma, 312 oyuncu; kanıt kesinliği düşük).",
+          "sources": [
+            "gu-2026"
+          ],
+          "sport": [
+            "basketbol"
+          ]
+        },
+        {
           "tone": "mixed",
-          "text": "Takviye düşük düzeyi normale çıkarır; ama sporcularda genel kas kuvvetine etkisi gösterilmedi. Yarar eksiklik varsa beklenir; düzeyi kan testi gösterir, ölçüm için doktorunla konuş.",
+          "text": "Küçük çalışmalarda düzenli D takviyesi egzersiz sonrası kas hasarı belirteçlerini azalttı; kuvvetin geri dönüşüne ve kas ağrısına etkisi doğrulanmadı.",
+          "sources": [
+            "rojano-ortega-2022"
+          ]
+        },
+        {
+          "tone": "info",
+          "text": "Stres kırığı geçiren asker ve erkeklerde D düzeyi ortalama 5,82 nmol/L daha düşük bulundu; sporcularda bu ilişki gösterilemedi, NBA verisinde de düzey kırık öyküsünü öngörmedi.",
+          "sources": [
+            "moraes-2026",
+            "grieshober-2018"
+          ]
+        },
+        {
+          "tone": "mixed",
+          "text": "Ağır eğitim alan kadın askerlerde kalsiyumla birlikte verilen D vitamini stres kırığını %20 azalttı; sporcuda ve D tek başına böyle bir deneme yok.",
+          "sources": [
+            "lappe-2008"
+          ]
+        },
+        {
+          "tone": "negative",
+          "text": "Genel nüfusta D takviyesi solunum yolu enfeksiyonlarını anlamlı azaltmadı (40 çalışma, 61.589 kişi); kan düzeyi düşük olanlarda da fark görülmedi.",
+          "sources": [
+            "jolliffe-2025"
+          ]
+        },
+        {
+          "tone": "mixed",
+          "text": "Takviye düşük kan düzeyini yükseltir; yarar daha çok eksiklik varsa beklenir. Endokrinoloji kılavuzu 75 yaş altı sağlıklı yetişkinlerde rutin testi önermiyor; sporcu için ayrı bir hedef düzey yok, ölçüm gerekip gerekmediğini doktorunla konuş.",
           "sources": [
             "zhang-2019",
-            "stojanovic-2021"
+            "stojanovic-2021",
+            "demay-2024"
+          ]
+        },
+        {
+          "tone": "info",
+          "text": "Sporcu odaklı bir uzman derlemesine göre kan düzeyini 75 nmol/L'nin çok üstüne çıkarmanın ek performans yararı yok; 180 nmol/L üstü zararlı olabilir.",
+          "sources": [
+            "owens-2018"
+          ]
+        },
+        {
+          "tone": "safety",
+          "text": "Aylık ya da yıllık tek seferde alınan çok yüksek dozlar düşme ve kırığı önlemedi; D3 ile düşmede sınırda bir artış görüldü (çalışmalar çoğunlukla yaşlılarda).",
+          "sources": [
+            "myung-2023"
           ]
         }
       ]
     },
     "appliesTo": "Ben → Takviyelerim, doz kıyası ve bulgular (karar 0062)",
+    "notes": "owens-2018 anlatı derlemesidir (düzey 4); sporcuya özgü hedef 25(OH)D düzeyi için konsensüs veya sistematik derleme bulunamadığı için kullanıldı. demay-2024 genel nüfus kılavuzudur, sporcuları ayrıca ele almaz. gu-2026 futbol / futsal verisidir; tekrarlı sprint ve sıçrama içeren takım sporu olduğu için basketbol etiketiyle gösterilir. lappe-2008 ve moraes-2026'daki askeri popülasyon sporcuya doğrudan aktarılmaz; bulgu metninde belirtildi.",
     "sources": [
-      "efsa-2023-d",
       "farrokhyar-2014",
+      "grieshober-2018",
       "stojanovic-2021",
-      "zhang-2019"
+      "barsan-2023",
+      "han-2024",
+      "zhang-2019",
+      "gu-2026",
+      "rojano-ortega-2022",
+      "moraes-2026",
+      "lappe-2008",
+      "jolliffe-2025",
+      "demay-2024",
+      "owens-2018",
+      "myung-2023",
+      "efsa-2023-d"
     ],
     "scope": "supplement"
   },
   {
     "id": "takviye-d3-k2",
     "module": "takviye-katalog",
-    "description": "D3 + K2 birleşik ürün: D vitamini gibi değerlendirilir (eksiklikte anlamlı). Kıyas D vitamini bileşeninin dozu girilirse onun üst sınırıyla.",
+    "description": "D3 + K2 birleşik ürün: D vitamini gibi değerlendirilir (eksiklikte anlamlı); K2 eklemenin ek yararı gösterilmedi. Kıyas D vitamini bileşeninin dozu girilirse onun üst sınırıyla. K2 bileşeni K vitamini antagonisti kan sulandırıcılarla etkileşir.",
     "value": {
       "name": "D3 + K2",
       "aliases": [
@@ -6534,28 +9407,57 @@ export const kbRules: readonly KbRule[] = [
       "findings": [
         {
           "tone": "info",
-          "text": "Sporcuda D3 ve K2'nin birlikte kullanımını inceleyen çalışma yok; K2'nin toparlanmaya etkisi görülmedi.",
+          "text": "Sporcuda D3 ve K2'nin birlikte kullanımını inceleyen çalışma yok; K2 tek başına toparlanmayı değiştirmedi.",
           "sources": [
             "kuang-2020",
             "lithgow-2025"
           ]
         },
         {
-          "tone": "mixed",
-          "text": "D vitamininin yararı eksiklik varsa beklenir; düzeyi kan testi gösterir, ölçüm için doktorunla konuş.",
+          "tone": "negative",
+          "text": "Sporcu olmayanlarda D'ye K2 eklemek 3 yılda kemik yoğunluğunu değiştirmedi; 24 ay birlikte kullanım yaşlı erkeklerde kalp kapağı ve damar kireçlenmesini yavaşlatmadı.",
           "sources": [
+            "ronn-2020",
+            "diederichsen-2022"
+          ]
+        },
+        {
+          "tone": "mixed",
+          "text": "D vitamini takım sporcularında sıçrama ve sprinti değiştirmedi; yararı eksiklik varsa beklenir. Düzeyi kan testi gösterir, ölçüm için doktorunla konuş.",
+          "sources": [
+            "gu-2026",
             "zhang-2019",
             "stojanovic-2021"
+          ]
+        },
+        {
+          "tone": "safety",
+          "text": "Varfarin gibi K vitamini antagonisti kan sulandırıcı kullananlarda günde 10-20 µg K2 bile ilacın etkisini azaltabilir; bu ilaçları kullanıyorsan ürünü doktoruna danışmadan kullanma.",
+          "sources": [
+            "theuwissen-2013"
+          ]
+        },
+        {
+          "tone": "safety",
+          "text": "Aylık ya da yıllık tek seferde alınan çok yüksek D dozları düşme ve kırığı önlemedi; D3 ile düşmede sınırda bir artış görüldü (çalışmalar çoğunlukla yaşlılarda).",
+          "sources": [
+            "myung-2023"
           ]
         }
       ]
     },
     "appliesTo": "Ben → Takviyelerim, bileşen kıyası ve bulgular (karar 0062)",
+    "notes": "Sporcuda D3 + K2 birlikte RCT veya sistematik derleme 2026-12-06 taramasında yeniden arandı, bulunamadı. ronn-2020 ve diederichsen-2022 sporcu dışı (menopoz sonrası kadın, yaşlı erkek) popülasyonlardır.",
     "sources": [
       "kuang-2020",
       "lithgow-2025",
+      "ronn-2020",
+      "diederichsen-2022",
+      "gu-2026",
       "zhang-2019",
-      "stojanovic-2021"
+      "stojanovic-2021",
+      "theuwissen-2013",
+      "myung-2023"
     ],
     "scope": "supplement"
   },
@@ -6658,6 +9560,14 @@ export const kbRules: readonly KbRule[] = [
             "clifford-2019",
             "gonzalez-2026"
           ]
+        },
+        {
+          "tone": "safety",
+          "text": "Kuvvet antrenmanıyla birlikte yüksek doz C ve E vitamini kuvvet artışını değiştirmedi ve kas büyümesini artırmadı. Yaşlı erkeklerde ve antrenmanlı genç erkeklerde yapılan küçük çalışmalarda kas kütlesi artışı takviye alanlarda daha azdı; diğer gençlerde fark görülmedi.",
+          "sources": [
+            "dutra-2020",
+            "martinez-ferran-2023"
+          ]
         }
       ]
     },
@@ -6665,7 +9575,9 @@ export const kbRules: readonly KbRule[] = [
     "sources": [
       "paulsen-2014",
       "clifford-2019",
-      "gonzalez-2026"
+      "gonzalez-2026",
+      "dutra-2020",
+      "martinez-ferran-2023"
     ],
     "scope": "supplement"
   },
@@ -6714,7 +9626,7 @@ export const kbRules: readonly KbRule[] = [
   {
     "id": "takviye-folat",
     "module": "takviye-katalog",
-    "description": "Folik asit: yeterli beslenmede yarar gösterilmedi. Aralık yok; resmi üst sınır 1000 µg/gün (folik asit ve 5-MTHF; besindeki doğal folat hariç).",
+    "description": "Folik asit: yeterli beslenmede yarar gösterilmedi. Aralık yok; resmi üst sınır 1000 µg/gün (folik asit ve 5-MTHF; besindeki doğal folat hariç; ABD sınırı da aynı).",
     "value": {
       "name": "Folik asit",
       "aliases": [
@@ -6734,7 +9646,8 @@ export const kbRules: readonly KbRule[] = [
         "kind": "ul",
         "scope": "supplement",
         "sources": [
-          "efsa-2023-folat"
+          "efsa-2023-folat",
+          "iom-1998"
         ]
       },
       "findings": [
@@ -6755,9 +9668,11 @@ export const kbRules: readonly KbRule[] = [
       ]
     },
     "appliesTo": "Ben → Takviyelerim, doz kıyası ve bulgular (karar 0062)",
+    "notes": "IOM 1998 da yetişkin folat üst sınırını 1000 µg/gün koyar ve yalnız takviye ve zenginleştirilmiş besindeki formlara uygular; EFSA değeriyle aynı, kapsam aynı.",
     "sources": [
+      "lukaski-2004",
       "efsa-2023-folat",
-      "lukaski-2004"
+      "iom-1998"
     ],
     "scope": "supplement"
   },
@@ -6794,7 +9709,7 @@ export const kbRules: readonly KbRule[] = [
   {
     "id": "takviye-k2-vitamini",
     "module": "takviye-katalog",
-    "description": "K2 vitamini: sporcuda yarar gösterilmedi. Kıyas yok (resmi üst sınır ve K2 için referans değer yok).",
+    "description": "K2 vitamini: sporcuda yarar gösterilmedi. Kıyas yok: resmi kurum üst sınır koyamadı (veri yetersiz) ve K2 için referans değer yok. K vitamini antagonisti kan sulandırıcılarla etkileşir.",
     "value": {
       "name": "K2 vitamini",
       "aliases": [
@@ -6815,19 +9730,55 @@ export const kbRules: readonly KbRule[] = [
           ]
         },
         {
-          "tone": "info",
-          "text": "D vitaminiyle birlikte kemik yoğunluğunda küçük artış sporcu olmayanlarda görüldü; sporcuda D3 + K2 çalışması yok. K vitamini için üst sınır ve K2 için referans değer konmamış.",
+          "tone": "negative",
+          "text": "K vitamini, menopoz sonrası kadınlarda kemik yoğunluğunu ve omur kırığını güvenilir biçimde değiştirmedi; genç erkek ve sporcu için çalışma yok.",
           "sources": [
-            "kuang-2020",
+            "mott-2019"
+          ]
+        },
+        {
+          "tone": "negative",
+          "text": "D vitamini alan kemik yoğunluğu düşük kadınlarda 3 yıl boyunca eklenen K2 kemik yoğunluğunu ve kemik yapısını değiştirmedi.",
+          "sources": [
+            "ronn-2020"
+          ]
+        },
+        {
+          "tone": "info",
+          "text": "D vitaminiyle birlikte verilen K vitamini sporcu olmayanlarda kemik yoğunluğunda küçük bir artış gösterdi; bu denemelerin çoğu K1 ya da ilaç dozunda MK-4 kullandı, sporcuda D3 + K2 çalışması yok.",
+          "sources": [
+            "kuang-2020"
+          ]
+        },
+        {
+          "tone": "safety",
+          "text": "Varfarin gibi K vitamini antagonisti kan sulandırıcı kullananlarda günde 10-20 µg K2 bile ilacın etkisini azaltabilir; bu ilaçları kullanıyorsan K2'yi doktoruna danışmadan kullanma.",
+          "sources": [
+            "theuwissen-2013"
+          ]
+        },
+        {
+          "tone": "info",
+          "text": "K vitamini için resmi üst sınır konamadı ve K2 için referans değer yok; bu, her dozun güvenli olduğu anlamına gelmez.",
+          "sources": [
             "efsa-2017-k"
           ]
         }
-      ]
+      ],
+      "upper_not_set": {
+        "sources": [
+          "efsa-2017-k"
+        ]
+      }
     },
     "appliesTo": "Ben → Takviyelerim, bulgular (karar 0062)",
+    "notes": "theuwissen-2013 randomize olmayan tek gruplu artan doz çalışmasıdır (düzey 3, cohort olarak sınıflandı); etkileşim için daha yüksek düzeyde kaynak bulunamadı. kuang-2020'nin dahil ettiği denemeler 2026-12-06'da kaynakça listesinden kontrol edildi; geri çekilmiş MK-4 denemesi yok, ama çoğu K1 veya ilaç dozunda MK-4 (kaynak dosyasında not). IOM 2001'in K vitamini üst sınırı tam metne erişilemediği için kaynak yapılmadı.",
     "sources": [
       "lithgow-2025",
+      "mott-2019",
+      "ronn-2020",
       "kuang-2020",
+      "theuwissen-2013",
       "efsa-2017-k"
     ],
     "scope": "supplement"
@@ -6995,7 +9946,9 @@ export const kbRules: readonly KbRule[] = [
         "coq10",
         "ubikinon",
         "ubiquinol",
-        "q10"
+        "ubikinol",
+        "q10",
+        "koenzim q10"
       ],
       "evidence": "limited",
       "units": [
@@ -7013,34 +9966,68 @@ export const kbRules: readonly KbRule[] = [
       "findings": [
         {
           "tone": "negative",
-          "text": "Kandaki düzeyi yükseltir, ama performansa etkisi küçük ve tutarsız; doz ile etki arasında tutarlı ilişki yok, kanıt kesinliği düşük.",
+          "text": "Kandaki düzeyi yükseltir, ama performansa etkisi küçük ve tutarsız; sporcularda yapılan 24 çalışmanın birleşik analizinde VO2max (aerobik kapasite) değişmedi. Doz ile etki arasında tutarlı ilişki yok.",
           "sources": [
             "deng-2025",
-            "talebi-2024"
+            "talebi-2024",
+            "lu-2026"
           ]
         },
         {
           "tone": "mixed",
-          "text": "Egzersize bağlı kas hasarı belirteçlerini düşürüyor.",
+          "text": "Kas hasarı belirteçlerinde sporcu meta-analizleri çelişkili: biri kas hasarı belirteci CK'de ortalama 71,8 IU/L düşüş buldu (kanıt kalitesi düşük), daha yeni ve daha sıkı olanı etki bulmadı.",
           "sources": [
-            "talebi-2024"
+            "talebi-2024",
+            "qu-2025",
+            "lu-2026"
+          ]
+        },
+        {
+          "tone": "mixed",
+          "text": "Olimpiyata hazırlanan 100 sporcuda 6 hafta ubikinol (CoQ10'un bir formu), eşikteki gücü plaseboya göre %2,5 daha fazla artırdı. Tek çalışma, üretici tarafından finanse edilmiş ve sporcu meta-analizleri bu etkiyi doğrulamıyor.",
+          "sources": [
+            "alf-2013",
+            "lu-2026"
+          ]
+        },
+        {
+          "tone": "safety",
+          "text": "Kısa yoğun sprint antrenmanı döneminde CoQ10 alanların tekrarlı sprint gelişimi plasebodan küçük kaldı; antrenmanlı erkeklerde uzun testte tükenme süresi biraz kısaldı (82,1'e karşı 85,7 dakika). Küçük ve eski çalışmalar, ama yoğun dönemde antrenman uyumunu körleştirebileceğine işaret ediyor.",
+          "sources": [
+            "malm-1997",
+            "laaksonen-1995"
+          ]
+        },
+        {
+          "tone": "info",
+          "text": "Kolesterol ilacı statin kullananlarda kas ağrısı için meta-analizler çelişkili: biri 0-10 ölçeğinde yaklaşık 1 puanlık (0,96) azalma buldu, diğeri etki bulmadı. Statin kullanılıyorsa karar doktorla verilir.",
+          "sources": [
+            "kovacic-2025",
+            "kennedy-2020"
           ]
         }
       ]
     },
     "appliesTo": "Ben → Takviyelerim, doz kıyası ve bulgular (karar 0062)",
-    "notes": "ISSN antioksidan bildirgesinin tablosundaki 30-600 mg/gün kullanılmadı: tablonun 'yayınlanmış çalışmaların kapsamı' dipnotu yalnız bazı bileşikleri anıyor ve yazar beyanı değil gibi duruyor (2026-12-05 tam metin okuması).",
+    "notes": "ISSN antioksidan bildirgesinin tablosundaki 30-600 mg/gün kullanılmadı: tablonun 'yayınlanmış çalışmaların kapsamı' dipnotu yalnız bazı bileşikleri anıyor ve yazar beyanı değil gibi duruyor (2026-12-05 tam metin okuması). 2026-12-06 derin tarama: iki sporcu meta-analizi kas hasarı belirteçlerinde çelişiyor (qu-2025 düşüş, lu-2026 etki yok); basketbolcuda CoQ10 çalışması yok; ubikinol / ubikinon kıyası için yalnız 12 kişilik bir emilim çalışması bulundu (yedekte), form bulgusu yazılmadı. CoQ10-warfarin etkileşimine dair tek RCT (Thromb Haemost 2002) abstract'sız mektup olduğu için kullanılmadı.",
     "sources": [
-      "hathcock-2006",
       "deng-2025",
-      "talebi-2024"
+      "talebi-2024",
+      "lu-2026",
+      "qu-2025",
+      "alf-2013",
+      "malm-1997",
+      "laaksonen-1995",
+      "kovacic-2025",
+      "kennedy-2020",
+      "hathcock-2006"
     ],
     "scope": "supplement"
   },
   {
     "id": "takviye-kolajen",
     "module": "takviye-katalog",
-    "description": "Kolajen peptidi: sınırlı kanıt. Doz kıyası 15-30 g/gün (sistematik derlemenin önerisi, C vitaminiyle; tendon sertliğindeki gruplar arası fark yalnız bu dozlarda, çalışmalar arası kıyas, kanıt kesinliği çok düşük).",
+    "description": "Kolajen peptidi / jelatin: sınırlı kanıt. Doz kıyası 5-15 g/gün (IOC konsensüsü: 5-15 g jelatin + 50 mg C vitamini; kolajen hidrolizatı yaklaşık 10 g/gün). Çalışmalarda 3-30 g/gün kullanıldı; eski 15-30 g bandı tek bir anlatısal derlemenin önerisiydi ve 15 g/gün ile etkisiz sonuç veren büyük bir RCT nedeniyle kıyas bandından çıkarıldı. Resmi üst sınır yok.",
     "value": {
       "name": "Kolajen",
       "aliases": [
@@ -7055,15 +10042,14 @@ export const kbRules: readonly KbRule[] = [
       "range": {
         "bands": [
           {
-            "min": 15,
-            "max": 30,
+            "min": 5,
+            "max": 15,
             "unit": "g"
           }
         ],
         "basis": "recommended",
         "sources": [
-          "buchalski-2026",
-          "bischof-2024"
+          "maughan-2018"
         ]
       },
       "findings": [
@@ -7076,9 +10062,79 @@ export const kbRules: readonly KbRule[] = [
         },
         {
           "tone": "negative",
-          "text": "Antrenmanın kas kuvvetine sağladığı artışa ek katkı yapmadı; yaklaşık 5 g'lık dozlarda tendonda gruplar arası fark yok.",
+          "text": "Sağlıklı genç erkeklerde 15 hafta antrenman boyunca günde 15 g kolajen, MRI ile ölçülen tendon kalınlığında ve tendon sertliğinde plaseboya göre ek fark yaratmadı; tendon iki grupta da antrenmanla benzer güçlendi.",
           "sources": [
-            "buchalski-2026"
+            "balshaw-2023"
+          ]
+        },
+        {
+          "tone": "mixed",
+          "text": "Kolajen, antrenmanın getirdiği maksimal kuvvet artışına ek katkı yapmadı. MRI ile ölçülen bir çalışmada uyluk kası hacmi biraz daha fazla arttı (%15,2'ye karşı %10,3), ama bu kuvvete yansımadı.",
+          "sources": [
+            "buchalski-2026",
+            "balshaw-2022"
+          ]
+        },
+        {
+          "tone": "info",
+          "text": "Kolajen tam bir protein değil: 30 g'ında kas yapımını başlatan amino asit lösinden whey'e göre çok daha az var (0,79'a karşı 3,00 g) ve antrenman sonrası kas proteini yapımını whey artırdı, kolajen artırmadı. Lösin eşitlense bile 10 haftada kas kalınlığı whey'de daha fazla arttı (%8,4'e karşı %5,6).",
+          "sources": [
+            "aussieker-2023",
+            "jacinto-2022"
+          ]
+        },
+        {
+          "tone": "negative",
+          "text": "Bir haftalık yoğun antrenmanda günde 2 × 15 g kolajen, kanda kolajenin yapı taşlarını artırdı ama kastaki bağ dokusunun yapım hızını plaseboya göre değiştirmedi.",
+          "sources": [
+            "kirmse-2024"
+          ]
+        },
+        {
+          "tone": "positive",
+          "text": "Eklem hastalığı olmadan sporda eklem veya diz ağrısı yaşayan üniversite ve genç sporcularda 12-24 hafta kolajen, ağrıyı plaseboya göre biraz daha fazla azalttı. Farklar küçüktü; bir çalışmada katılımcıların üçte biri analiz dışı kaldı, diğerinde bir yazar üreticiyle bağlantılıydı.",
+          "sources": [
+            "clark-2008",
+            "zdzieblik-2017"
+          ]
+        },
+        {
+          "tone": "mixed",
+          "text": "Profesyonel kadın futbolcularda sezon öncesi antrenmandan hemen önce kolajen ve C vitamini alan grupta diz kapağı tendonunun sertliği plaseboya göre daha fazla arttı (%15,4'e karşı %4,6). Yalnız 11 oyuncu vardı; sakatlık ve saha performansı ölçülmedi.",
+          "sources": [
+            "lee-2024b"
+          ],
+          "sport": [
+            "basketbol"
+          ]
+        },
+        {
+          "tone": "mixed",
+          "text": "Antrenman yapmayan genç erkeklerde 16 hafta kolajen, Aşil tendonu ve baldır kası sertliğini ve hızlı kuvvet üretimini artırdı, maksimal kuvveti değiştirmedi. Örneklem antrenmansızdı ve yazarların bir kısmı üretici firmadandı; sporcuya genellenmesi belirsiz.",
+          "sources": [
+            "miyamoto-2025"
+          ]
+        },
+        {
+          "tone": "mixed",
+          "text": "Tendinopatide (aşırı kullanıma bağlı tendon ağrısı) kolajen içeren takviyeleri egzersiz tedavisine eklemek umut verici görünüyor, ama çalışmalar az, küçük ve çoğu birden fazla bileşen içeriyor. Patellar tendinopatide (jumper's knee) kolajeni tek başına sınayan sonuçlanmış çalışma yok.",
+          "sources": [
+            "hijlkema-2022"
+          ]
+        },
+        {
+          "tone": "info",
+          "text": "IOC konsensüsü jelatin ve kolajeni düşük riskli sayıyor; ağrıda azalma ve kolajen yapımında artış mümkün görünüyor, ama elit sporcuda performans ya da sakatlıktan dönüş yararı gösterilmedi.",
+          "sources": [
+            "maughan-2018"
+          ]
+        },
+        {
+          "tone": "info",
+          "text": "Çalışmalarda günde 3-30 g arası kullanıldı; daha yüksek dozun daha fazla yarar getirdiği tutarlı biçimde gösterilmedi (günde 15 g ile etkisiz sonuç veren büyük bir çalışma da var).",
+          "sources": [
+            "bischof-2024",
+            "balshaw-2023"
           ]
         },
         {
@@ -7088,14 +10144,34 @@ export const kbRules: readonly KbRule[] = [
             "buchalski-2026",
             "shaw-2017"
           ]
+        },
+        {
+          "tone": "safety",
+          "text": "Deniz kaynaklı kolajen takviyelerinde arsenik ve kurşun ölçülebilir düzeyde bulundu; 120 örneğin hiçbiri AB sınırını aşmadı ama markalar arası fark büyüktü. Sığır ve domuz kaynaklı kolajen için benzer bir ölçüm bulunamadı.",
+          "sources": [
+            "cammilleri-2025"
+          ]
         }
       ]
     },
     "appliesTo": "Ben → Takviyelerim, doz kıyası ve bulgular (karar 0062)",
+    "notes": "Üst sınır: kolajen peptidi / jelatin için resmi kurumun (EFSA, NIH ODS, IOM) koyduğu ya da değerlendirip koyamadığı bir üst sınır bulunamadı; IOC (maughan-2018) yalnız 'düşük risk' diyor. Bu yüzden upper: null ve upper_not_set eklenmedi (upper_not_set 'resmi kurum veri yetersizliğinden koyamadı' anlamına geliyor; burada değerlendiren bir kurum yok). Aralık maughan-2018'e (konsensüs, düzey 1) dayanıyor. ÖN KOŞUL: research/sources/maughan-2018.md 'Uygulamada kullanılan sayılar' tablosunda henüz kolajen satırı yok (kaynak ortak, bu aşamada dokunulmadı); şu iki satır eklenmeli (tam metin, PMC5867441): '| 5-15 | g | Jelatin, 50 mg C vitaminiyle (kolajen / jelatin bölümü) |' ve '| 10 | g/gün | Kolajen hidrolizatı için yaklaşık doz (kolajen / jelatin bölümü) |'; Bağlı kurallar listesine `rules/takviye-katalog.json` → `takviye-kolajen` eklenmeli. Sığır / domuz kaynaklı kolajende ağır metal ölçen hakemli çalışma ve basketbolcuda kolajen RCT'si bulunamadı (aday-kolajen.md, Bulunamayanlar).",
     "sources": [
-      "buchalski-2026",
       "bischof-2024",
-      "shaw-2017"
+      "balshaw-2023",
+      "buchalski-2026",
+      "balshaw-2022",
+      "aussieker-2023",
+      "jacinto-2022",
+      "kirmse-2024",
+      "clark-2008",
+      "zdzieblik-2017",
+      "lee-2024b",
+      "miyamoto-2025",
+      "hijlkema-2022",
+      "maughan-2018",
+      "shaw-2017",
+      "cammilleri-2025"
     ],
     "scope": "supplement"
   },
@@ -7121,7 +10197,7 @@ export const kbRules: readonly KbRule[] = [
   {
     "id": "takviye-kreatin",
     "module": "takviye-katalog",
-    "description": "Kreatin monohidrat: performans için iyi kanıt. Doz kıyası 3-5 g/gün ya da 0,1 g/kg/gün (ikisinin kapsadığı en geniş aralık); yükleme dönemi aralığın üstünde görünür ve bulguda açıklanır.",
+    "description": "Kreatin monohidrat: kuvvet ve güç için iyi kanıt; takım sporu ve tekrarlı sprintte kanıt daha zayıf, dayanıklılıkta etkisiz. Doz kıyası 3-5 g/gün ya da 0,1 g/kg/gün (ikisinin kapsadığı en geniş aralık); yükleme dönemi aralığın üstünde görünür ve bulguda açıklanır. Resmi üst sınır konmamış; resmi değerlendirmelerde 3 g/gün kaygısız düzey (bulguda, kıyasa girmez).",
     "value": {
       "name": "Kreatin monohidrat",
       "aliases": [
@@ -7154,17 +10230,55 @@ export const kbRules: readonly KbRule[] = [
       "findings": [
         {
           "tone": "positive",
-          "text": "Tekrarlı yüksek şiddetli eforların olduğu sporlarda (takım sporları gibi) ve kuvvet antrenmanına uyumda yararı en iyi gösterilmiş takviyelerden biri.",
+          "text": "Direnç antrenmanıyla birlikte squat, bench press, dikey sıçrama ve kısa sprint gücünde küçük ama anlamlı artış var (sıçramada ortalama 1,48 cm). Etki antrenmanlı kişilerde belirgin, antrenmansızlarda, kadınlarda ve yaşlılarda daha küçük ya da yok.",
           "sources": [
+            "kazeminasab-2025",
             "maughan-2018",
             "almeida-2026"
           ]
         },
         {
           "tone": "mixed",
-          "text": "Kuvvet ve güçte yarar tutarlı; dayanıklılık ve toparlanmada kanıt karışık.",
+          "text": "IOC, takım sporları gibi tekrarlı patlayıcı eforlu sporlarda yararlı sayıyor; ama tekrarlı sprint testlerinde yalnız ortalama güç artıyor, en yüksek güç ve sprintler boyunca yorulma değişmiyor. En çok çalışılan takım sporu olan futbolda sonuçlar tutarsız ve kanıtın kesinliği çok düşük.",
           "sources": [
+            "maughan-2018",
+            "glaister-2022",
+            "ashtary-larky-2026"
+          ],
+          "sport": [
+            "basketbol"
+          ]
+        },
+        {
+          "tone": "negative",
+          "text": "Antrenmanlı kişilerde dayanıklılık performansına etkisi yok; yararı kısa ve patlayıcı eforlarla sınırlı.",
+          "sources": [
+            "fernandez-landa-2023"
+          ]
+        },
+        {
+          "tone": "mixed",
+          "text": "Toparlanmada sonuç çift yönlü: tek ağır antrenmandan sonra kas hasarı belirteçleri (kandaki CK gibi) 48-90 saat içinde daha düşük, haftalarca antrenmanla birlikte kullanımda ise antrenmandan 24 saat sonra daha yüksek bulundu. Kas ağrısında anlamlı fark yok; toparlanmayı hızlandırdığı gösterilmiş değil.",
+          "sources": [
+            "doma-2022",
             "almeida-2026"
+          ]
+        },
+        {
+          "tone": "mixed",
+          "text": "Sağlıklı kişilerde hafızaya küçük bir yarar bulundu, ama bu etki yaşlılardan (66-76 yaş) geliyor; 11-31 yaş arasında fark yok.",
+          "sources": [
+            "prokopidis-2022"
+          ]
+        },
+        {
+          "tone": "info",
+          "text": "Elit ragbi oyuncularında 3-5 saatlik uykudan sonra tek doz kreatin, pas isabetindeki düşüşü kafein kadar önledi. 10 oyunculu tek bir çalışma; uykusuzlukta kanıt henüz erken aşamada.",
+          "sources": [
+            "cook-2011"
+          ],
+          "sport": [
+            "basketbol"
           ]
         },
         {
@@ -7175,28 +10289,91 @@ export const kbRules: readonly KbRule[] = [
           ]
         },
         {
+          "tone": "info",
+          "text": "Uzun süreli kullanımda vücut ağırlığı ortalama 0,86 kg artıyor; artışın çoğu yağsız kütlede (yağ dışındaki doku ve su) ölçülüyor. Sıçrama ve sprint ağırlıklı sporda bu artış hesaba katılmalı.",
+          "sources": [
+            "pashayee-khamene-2024"
+          ]
+        },
+        {
+          "tone": "info",
+          "text": "Kafeinle birlikte: yüklemeden sonra egzersiz öncesi tek doz kafein sorun çıkarmıyor gibi; yükleme boyunca her gün kafein alınması bazı çalışmalarda kreatinin yararını azalttı. Kanıt az ve tutarsız.",
+          "sources": [
+            "elosegui-2022"
+          ]
+        },
+        {
+          "tone": "info",
+          "text": "HCl, tamponlu kreatin ve etil ester gibi formların monohidrattan daha iyi emildiği ya da daha etkili olduğu insan çalışmasıyla gösterilmedi; aynı ağırlıkta daha az kreatin içerebilirler (HCl'de yüzde 78,2, monohidratta yüzde 87,9). Çalışmaların neredeyse tamamı monohidratla yapıldı.",
+          "sources": [
+            "kreider-2022"
+          ]
+        },
+        {
           "tone": "safety",
-          "text": "Çalışmalarda yan etki bildirimi plasebo kadar; kandaki kreatinin değeri yükselir ama ölçülen böbrek fonksiyonu değişmez. Uzun vadeli veri sınırlı.",
+          "text": "Çalışmalarda yan etki bildirimi plasebo kadar. Avrupa'daki resmi değerlendirmeler sağlıklı yetişkinde günde 3 g'a kadar güvenlik kaygısı görmüyor; bu bir üst sınır değil, değerlendirilmiş bir düzey ve uzun vadeli veri sınırlı.",
           "sources": [
             "kreider-2025",
+            "andres-2017",
             "almeida-2026"
+          ]
+        },
+        {
+          "tone": "safety",
+          "text": "Kandaki kreatinin yaklaşık 0,14 mg/dL yükselir; bu, kreatininden hesaplanan böbrek değerini olduğundan kötü gösterebilir, tahlili yorumlayan hekimin kreatin kullanımını bilmesi önemli. Ölçülen böbrek fonksiyonunda bozulma görülmedi, ama böbreği doğrudan ölçen çalışma çok az; güvenlik kanıtı dolaylı.",
+          "sources": [
+            "raihan-2026",
+            "kreider-2025",
+            "almeida-2026"
+          ]
+        },
+        {
+          "tone": "safety",
+          "text": "Saç dökülmesi iddiası, yükleme yapan 20 ragbi oyuncusunda DHT hormonunun yüzde 56 yükseldiği tek bir çalışmaya dayanıyor; saçı doğrudan ölçen yüklemesiz 12 haftalık bir RCT'de ne DHT'de ne saçta fark bulundu. Kanıt az, ama iddiayı desteklemiyor.",
+          "sources": [
+            "van-der-merwe-2009",
+            "lak-2025"
+          ]
+        },
+        {
+          "tone": "safety",
+          "text": "Üretim kalitesi kaynağa göre değişiyor: kontrolsüz üretimde disiyandiamid ve dihidrotriazin gibi üretim artıkları ve ağır metal bildirilmiş. Bağımsız kuruluşça test edilmiş (parti testli) ürün riski azaltır ama sıfırlamaz.",
+          "sources": [
+            "kreider-2022",
+            "mancin-2026"
           ]
         }
       ]
     },
     "appliesTo": "Ben → Takviyelerim, doz kıyası ve bulgular (karar 0062)",
+    "notes": "2026-12-06 derin tarama (inbox 2026-12-06-takviye-derin). Profesyonel / elit basketbolcuda kreatin RCT'si bulunamadı; takım sporu bulgusu futbol ve tekrarlı sprint verisine dayanıyor ve sport alanıyla işaretli. Konküzyon için sporcuda RCT yok, zamanlama (antrenman öncesi / sonrası) için SR yok; bu yüzden bulgu yazılmadı. duan-2026 (HCl ve etil esteri monohidrattan üstün bulan küçük RCT, eşit olmayan kreatin miktarı) kütüphaneye alınmadı; form bulgusu kreider-2022'ye dayanıyor ve bu kaynakta güçlü üretici çıkar çatışması var. Güvenlik ve form kaynaklarının çoğu (antonio-2021, kreider-2025, kreider-2022, lak-2025) kreatin sektörüyle bağlantılı; bağımsız dengeleyiciler raihan-2026, andres-2017, doma-2022, fernandez-landa-2023. andres-2017'deki 3 g/gün upper alanına konmadı: kaynak resmi görüşün kendisi değil (EFSA 2004 okunamadı) ve 5 g/gün gibi yaygın dozları 'üst sınır aşımı' gibi gösterirdi.",
     "sources": [
-      "antonio-2021",
+      "kazeminasab-2025",
       "maughan-2018",
       "almeida-2026",
-      "kreider-2025"
+      "glaister-2022",
+      "ashtary-larky-2026",
+      "fernandez-landa-2023",
+      "doma-2022",
+      "prokopidis-2022",
+      "cook-2011",
+      "antonio-2021",
+      "pashayee-khamene-2024",
+      "elosegui-2022",
+      "kreider-2022",
+      "kreider-2025",
+      "andres-2017",
+      "raihan-2026",
+      "van-der-merwe-2009",
+      "lak-2025",
+      "mancin-2026"
     ],
     "scope": "supplement"
   },
   {
     "id": "takviye-magnezyum",
     "module": "takviye-katalog",
-    "description": "Magnezyum: sınırlı kanıt. Aralık yok; takviyeden gelen magnezyum için üst sınır 250 mg/gün (SCF 2001, EFSA 2024 görüşünde aktarılıyor; element miktarı, besindeki magnezyum hariç). Doz element miktarıdır; form yalnız yorumda.",
+    "description": "Magnezyum: sınırlı kanıt; yarar eksiklikte beklenir. Aralık yok; takviyeden gelen magnezyum için üst sınır 250 mg/gün (SCF 2001, EFSA 2024 görüşünde aktarılıyor; element miktarı, besindeki magnezyum hariç). Doz element miktarıdır; form yalnız yorumda. Kan magnezyumu durumu iyi yansıtmaz.",
     "value": {
       "name": "Magnezyum",
       "aliases": [
@@ -7238,6 +10415,40 @@ export const kbRules: readonly KbRule[] = [
           ]
         },
         {
+          "tone": "info",
+          "text": "Elit basketbol, hentbol ve voleybolcularda magnezyum alımı çoğu zaman önerilenin altındaydı ve alımı yüksek olanlar kuvvet ve sıçrama testlerinde daha iyiydi. Bu bir ilişki; takviyenin performansı artırdığını göstermez.",
+          "sources": [
+            "santos-2011"
+          ],
+          "sport": [
+            "basketbol"
+          ]
+        },
+        {
+          "tone": "info",
+          "text": "Profesyonel basketbolcularda sezon boyunca magnezyum alınırken kas hasarı belirteçleri değişmedi. Karşılaştırma için plasebo grubu olmadığından bu bir yarar kanıtı sayılmaz.",
+          "sources": [
+            "cordova-2017"
+          ],
+          "sport": [
+            "basketbol"
+          ]
+        },
+        {
+          "tone": "mixed",
+          "text": "Ağızdan magnezyumun egzersiz sonrası kas ağrısını azalttığını bildiren yalnız 4 küçük çalışma var (toplam 73 kişi); toparlanma için kanıt zayıf.",
+          "sources": [
+            "tarsitano-2024"
+          ]
+        },
+        {
+          "tone": "negative",
+          "text": "Cilde sürülen magnezyum jeli, yorucu egzersizden sonra kas ağrısını, kuvvet kaybını ve kas hasarı belirtecini (CK) plasebodan farklı etkilemedi.",
+          "sources": [
+            "coates-2025"
+          ]
+        },
+        {
           "tone": "negative",
           "text": "Egzersize bağlı kramp için çalışma yok; kramp ile elektrolit dengesi arasında tutarlı ilişki bulunmadı.",
           "sources": [
@@ -7247,9 +10458,26 @@ export const kbRules: readonly KbRule[] = [
         },
         {
           "tone": "mixed",
-          "text": "Uykuya etkisi tutarsız, kanıt kesinliği düşük.",
+          "text": "Uykuya etkisi tutarsız, kanıt kesinliği düşük. Antrenmanlı erkeklerde magnezyum içeren ZMA, kısa uykulu gecelerde uykuyu iyileştirmedi.",
           "sources": [
-            "lopresti-2026"
+            "lopresti-2026",
+            "gallagher-2024"
+          ]
+        },
+        {
+          "tone": "info",
+          "text": "Kan, idrar ve kırmızı kan hücresindeki magnezyum beslenmedeki değişikliğe yanıt verir; ama kandaki magnezyum vücuttakinin yüzde 1'inden azıdır. Normal bir kan değeri dokulardaki eksikliği dışlamaz, tek ölçümle takviyenin etkisi de izlenemez.",
+          "sources": [
+            "chandarana-2026",
+            "witkowski-2011"
+          ]
+        },
+        {
+          "tone": "info",
+          "text": "Terdeki magnezyum azdır (litrede yaklaşık 0,5-10 mg) ve saatlerce terlemede de değişmez; kayıp, ter miktarıyla artar.",
+          "sources": [
+            "baker-2020",
+            "montain-2007"
           ]
         },
         {
@@ -7262,27 +10490,62 @@ export const kbRules: readonly KbRule[] = [
           ]
         },
         {
+          "tone": "info",
+          "text": "Bağırsak ameliyatı geçirmiş 12 hastada glisinat ortalamada oksit kadar emildi; emilimi en bozuk 4 hastada daha iyi emildi (yüzde 23,5'e karşı 11,8) ve mideyi daha az rahatsız etti. Sağlıklı kişide ve sporcuda formları kıyaslayan çalışma yok.",
+          "sources": [
+            "schuette-1994"
+          ]
+        },
+        {
           "tone": "safety",
           "text": "Üst sınırın dayanağı ishal; ağızdan magnezyumun en sık yan etkisi mide-bağırsak yakınmaları.",
           "sources": [
             "efsa-2024-mg",
             "garrison-2020"
           ]
+        },
+        {
+          "tone": "safety",
+          "text": "Magnezyum, kinolon grubu antibiyotiklerle (ör. siprofloksasin, levofloksasin) aynı anda alınınca antibiyotiğin emilimini azaltır. Antibiyotik kullanırken alım saatini doktor ya da eczacıyla planla.",
+          "sources": [
+            "pitman-2019"
+          ]
+        },
+        {
+          "tone": "info",
+          "text": "Yüksek çinko (günde 53 ile 142 mg arası) magnezyum emilimini ve dengesini azalttı; ürünlerdeki olağan dozlarda bu etkileşim incelenmedi.",
+          "sources": [
+            "spencer-1994",
+            "nielsen-2004"
+          ]
         }
       ]
     },
     "appliesTo": "Ben → Takviyelerim, doz kıyası ve bulgular (karar 0062)",
-    "notes": "İnsanda glisinat, bisglisinat, L-treonat ve malatı başka formlarla kıyaslayan çalışma bulunamadı (inbox 2026-12-03); form yorumu temkinli.",
+    "notes": "Form kıyası: insanda glisinatı oksitle kıyaslayan tek randomize çalışma bağırsak ameliyatlı hastalarda (schuette-1994); sağlıklı kişide ve sporcuda glisinat / bisglisinat, L-treonat ve malatı başka formlarla kıyaslayan çalışma bulunamadı (inbox 2026-12-03, tarama 2026-12-06). Birden çok formu karıştıran \"kompleks\" ürünler için insan verisi yok; kıyas etiketteki toplam elementel magnezyumla yapılır, form üstünlüğü iddiası desteklenmez. Basketbola özgü veri yalnız kesitsel (santos-2011) ve plasebosuz (cordova-2017). Sporcuda magnezyum-uyku RCT'si ve egzersiz krampı RCT'si yok.",
     "sources": [
-      "efsa-2024-mg",
       "wang-2017",
       "heffernan-2019",
+      "santos-2011",
+      "cordova-2017",
+      "tarsitano-2024",
+      "coates-2025",
       "garrison-2020",
       "costa-2026",
       "lopresti-2026",
+      "gallagher-2024",
+      "chandarana-2026",
+      "witkowski-2011",
+      "baker-2020",
+      "montain-2007",
       "pardo-2021",
       "schuchardt-2017",
-      "blancquaert-2019"
+      "blancquaert-2019",
+      "schuette-1994",
+      "efsa-2024-mg",
+      "pitman-2019",
+      "spencer-1994",
+      "nielsen-2004"
     ],
     "scope": "supplement"
   },
@@ -7358,8 +10621,14 @@ export const kbRules: readonly KbRule[] = [
       "units": [],
       "components": [
         "d-vitamini",
+        "b1-vitamini",
+        "b2-vitamini",
+        "nikotinamid",
+        "b5-vitamini",
         "b6-vitamini",
         "folat",
+        "biotin",
+        "b12-vitamini",
         "cinko",
         "demir",
         "magnezyum"
@@ -7381,16 +10650,146 @@ export const kbRules: readonly KbRule[] = [
             "schoofs-2024",
             "efsa-2024-fe"
           ]
+        },
+        {
+          "tone": "safety",
+          "text": "Biotin içeren ürünler (bir çalışmada günde 10 mg) tiroid, D vitamini ve ferritin gibi kan testlerini yanlış gösterebilir; kan testinden önce doktora ve laboratuvara söyle.",
+          "sources": [
+            "li-2017"
+          ]
         }
       ]
     },
     "appliesTo": "Ben → Takviyelerim, bileşen kıyası ve bulgular (karar 0062)",
+    "notes": "Biotin bulgusu yüksek dozlu biotin içeren ürünler içindir; multivitaminlerin çoğunda biotin daha düşüktür (doz girilirse görülür).",
     "sources": [
       "singh-1992",
       "lukaski-2004",
       "efsa-2023-b6",
       "schoofs-2024",
-      "efsa-2024-fe"
+      "efsa-2024-fe",
+      "li-2017"
+    ],
+    "scope": "supplement"
+  },
+  {
+    "id": "takviye-nikotinamid",
+    "module": "takviye-katalog",
+    "description": "Nikotinamid (B3): yeterli beslenmede yarar gösterilmedi. Aralık yok; resmi üst sınır 900 mg/gün (AB, yetişkin; gebelik ve emzirmede uygulanmaz).",
+    "value": {
+      "name": "Nikotinamid (B3)",
+      "aliases": [
+        "nikotinamid",
+        "niasinamid",
+        "nicotinamide",
+        "niacinamide",
+        "b3 nikotinamid"
+      ],
+      "evidence": "no_benefit",
+      "units": [
+        "mg"
+      ],
+      "upper": {
+        "value": 900,
+        "unit": "mg",
+        "kind": "ul",
+        "scope": "supplement",
+        "sources": [
+          "efsa-2014-niasin"
+        ]
+      },
+      "findings": [
+        {
+          "tone": "negative",
+          "text": "Yeterli beslenen kişide vitamin takviyesi performansı artırmıyor.",
+          "sources": [
+            "lukaski-2004"
+          ]
+        },
+        {
+          "tone": "info",
+          "text": "Nikotinamid, B3'ün yüz kızarması ve sıcaklık hissi (flushing) yapmayan formudur; AB üst sınırı 900 mg/gün.",
+          "sources": [
+            "efsa-2014-niasin",
+            "jagim-2023"
+          ]
+        }
+      ]
+    },
+    "appliesTo": "Ben → Takviyelerim, doz kıyası ve bulgular (karar 0062)",
+    "notes": "Değer SCF 2002'den, efsa-2014-niasin içinde aktarılıyor; diyabet hastalarındaki 25 mg/kg/gün yan etkisiz düzeye 2 kat pay uygulanarak türetildi. Kapsam 'supplement': EFSA metni form bazlı sınır veriyor, besindeki niasini kapsadığını yazmıyor; IOM sınırı da yalnız sentetik formlar için. ABD (IOM) formları ayırmadan niasin için 35 mg/gün koyar; katalogda AB değeri esas. NMN / nikotinamid ribozit gibi NAD öncülleri bu kaleme dahil değil.",
+    "sources": [
+      "lukaski-2004",
+      "efsa-2014-niasin",
+      "jagim-2023"
+    ],
+    "scope": "supplement"
+  },
+  {
+    "id": "takviye-nikotinik-asit",
+    "module": "takviye-katalog",
+    "description": "Nikotinik asit (B3, niasin): performans yararı yok; flushing ve yüksek dozda karaciğer riski. Aralık yok; resmi üst sınır 10 mg/gün (AB, serbest nikotinik asit, yetişkin).",
+    "value": {
+      "name": "Nikotinik asit (B3, niasin)",
+      "aliases": [
+        "niasin",
+        "niacin",
+        "nikotinik asit",
+        "nicotinic acid",
+        "vitamin b3",
+        "b3"
+      ],
+      "evidence": "no_benefit",
+      "units": [
+        "mg"
+      ],
+      "upper": {
+        "value": 10,
+        "unit": "mg",
+        "kind": "ul",
+        "scope": "supplement",
+        "sources": [
+          "efsa-2014-niasin"
+        ]
+      },
+      "findings": [
+        {
+          "tone": "safety",
+          "text": "Nikotinik asit düşük dozlarda bile yüz kızarması, sıcaklık ve kaşıntı (flushing) yapabilir; AB üst sınırı bu yüzden 10 mg/gün (30 mg/gün'de ara sıra görülen flushing'e göre).",
+          "sources": [
+            "efsa-2014-niasin"
+          ]
+        },
+        {
+          "tone": "safety",
+          "text": "Gram düzeyindeki ilaç dozlarında, özellikle yavaş salımlı nikotinik asit karaciğeri bozabilir: bir çalışmada bu formu alan 23 kolesterol hastasının 12'sinde karaciğer toksisitesi gelişti. Takviye dozları bunun çok altındadır.",
+          "sources": [
+            "mckenney-1994"
+          ]
+        },
+        {
+          "tone": "info",
+          "text": "47 çalışmalık bir derlemeye göre resmi sınırlar (AB 10 mg, ABD 35 mg) çok ihtiyatlı olabilir; yine de sağlıklı kişilerde ciddi yan etkiler 1000 mg/gün'ün altındaki dozlarda da görüldü.",
+          "sources": [
+            "minto-2017"
+          ]
+        },
+        {
+          "tone": "negative",
+          "text": "Yüksek doz niasinin (280 mg) egzersiz kapasitesini düşürüp yağ kullanımını köreltebileceğine dair sınırlı kanıt var; performans yararı gösterilmedi.",
+          "sources": [
+            "jagim-2023"
+          ]
+        }
+      ]
+    },
+    "appliesTo": "Ben → Takviyelerim, doz kıyası ve bulgular (karar 0062)",
+    "notes": "Değer SCF 2002'den, efsa-2014-niasin içinde aktarılıyor; 30 mg/gün'de görülen ara sıra flushing'e 3 kat pay uygulanarak türetildi. Kapsam 'supplement': metin 'serbest nikotinik asit' diyor. 'niasin' / 'vitamin b3' takma adları ihtiyatlı olarak bu kaleme bağlı (form bilinmiyorsa düşük sınır); etiket nikotinamid diyorsa takviye-nikotinamid seçilir. ABD (IOM) değeri 35 mg/gün (formları ayırmaz).",
+    "sources": [
+      "efsa-2014-niasin",
+      "mckenney-1994",
+      "minto-2017",
+      "jagim-2023"
     ],
     "scope": "supplement"
   },
@@ -7475,7 +10874,7 @@ export const kbRules: readonly KbRule[] = [
   {
     "id": "takviye-omega-3",
     "module": "takviye-katalog",
-    "description": "Omega-3 (EPA + DHA): sınırlı ya da karışık kanıt. Aralık yok (tutum bildirgesinde genel doz önerisi yok); yetişkinde 5 g/gün EPA + DHA'ya kadar güvenlik kaygısı yok (resmi UL değil). Doz etiketteki EPA + DHA toplamıdır, balık yağı ağırlığı değil.",
+    "description": "Omega-3 (EPA + DHA): sınırlı ya da karışık kanıt. Aralık yok (tutum bildirgesinde genel doz önerisi yok); yetişkinde 5 g/gün EPA + DHA'ya kadar güvenlik kaygısı yok (resmi UL değil). Yalnız ya da ağırlıkla DHA içeren üründe (EPA/DHA < 0,3) güvenli düzey 1 g/gün DHA (efsa-2026-dha); motor tek üst sınır taşıdığı için bu bulgu olarak verilir. Uzun süreli kullanımda günde 1 g üzerinde atriyal fibrilasyon riski artıyor (yaşlı, kalp riski taşıyan popülasyon; gencer-2021). Doz etiketteki EPA + DHA toplamıdır, balık yağı ağırlığı değil.",
     "value": {
       "name": "Omega-3 (EPA + DHA)",
       "aliases": [
@@ -7502,9 +10901,52 @@ export const kbRules: readonly KbRule[] = [
       "findings": [
         {
           "tone": "mixed",
-          "text": "Dolaylı kas hasarı belirteçleri azalabilir; kas ağrısına etkisi belirsiz, egzersiz sonrası inflamasyon belirteçleri düşmüyor.",
+          "text": "Laboratuvarda kas hasarı yaratan egzersizden sonra kas ağrısı ve CK (kas hasarında kana geçen bir enzim) biraz daha az yükseldi, kuvvet biraz daha iyi korundu (9 küçük çalışma). Tüm çalışmalara bakınca sonuç tutarsız, etkili doz belirlenemedi ve egzersiz sonrası enflamasyon belirteçleri düşmüyor.",
           "sources": [
+            "yaghoobi-2026",
             "jager-2025"
+          ]
+        },
+        {
+          "tone": "mixed",
+          "text": "Profesyonel rugby oyuncularında 5 haftalık sezon öncesinde protein içeceğine eklenen balık yağı kas ağrısını azalttı; sıçrama kuvveti plasebodaki %3,4 düşüşe karşı %4,6 arttı. Çalışma küçük (20 oyuncu) ve etki omega-3'e tek başına ayrılamıyor.",
+          "sources": [
+            "black-2018"
+          ],
+          "sport": [
+            "basketbol"
+          ]
+        },
+        {
+          "tone": "negative",
+          "text": "Kas kütlesini ve kas fonksiyonunu artırmadı, kuvvette çok küçük bir artış görüldü (14 çalışma, çoğu sporcu değil). Sporcu çalışmalarında dayanıklılık performansı ve antrenmanın sağladığı gelişim üzerinde de belirgin etki yok.",
+          "sources": [
+            "santoandre-2023",
+            "lewis-2020"
+          ]
+        },
+        {
+          "tone": "mixed",
+          "text": "Sporcularda yapılan çalışmalarda reaksiyon zamanında ve ruh halinde iyileşme tekrar tekrar bildirildi; çalışmalar küçük ve ortak bir etki büyüklüğü hesaplanmadı.",
+          "sources": [
+            "lewis-2020"
+          ]
+        },
+        {
+          "tone": "info",
+          "text": "Tek bir küçük çalışmada (20 genç kadın) bacak 2 hafta hareketsiz kalmadan önce başlanan yüksek doz omega-3 ile kas hacmi kaybı %8, plaseboda %14 oldu. Sporcuda ve sakatlıktan sonra başlanan kullanımda sınanmadı.",
+          "sources": [
+            "mcglory-2019"
+          ]
+        },
+        {
+          "tone": "info",
+          "text": "Profesyonel basketbolcularda kandaki omega-3 düzeyi (omega-3 indeksi) ortalama %5 ölçüldü; çoğu oyuncu %8 hedefinin altındaydı ve yaklaşık üçte biri hiç balık yemiyordu (119 oyuncu).",
+          "sources": [
+            "davis-2021"
+          ],
+          "sport": [
+            "basketbol"
           ]
         },
         {
@@ -7515,20 +10957,74 @@ export const kbRules: readonly KbRule[] = [
           ]
         },
         {
+          "tone": "info",
+          "text": "Aynı EPA + DHA miktarı trigliserit formunda alındığında kandaki omega-3 düzeyi etil ester formuna göre biraz daha çok yükseldi (6 ayda %197'ye karşı %171 artış); iki form da düzeyi belirgin artırdı. Sporcularda çalışılmadı.",
+          "sources": [
+            "neubronner-2010"
+          ]
+        },
+        {
+          "tone": "info",
+          "text": "Kafa darbesine sık maruz kalan sporcularda (çoğunlukla Amerikan futbolu) omega-3, sinir hücresi hasarını gösteren bir kan belirtecinin artışını azalttı. Sarsıntı sıklığı ya da iyileşme süresi ölçülmedi; basketbolda çalışılmadı.",
+          "sources": [
+            "feinberg-2023"
+          ]
+        },
+        {
           "tone": "safety",
-          "text": "İshal, tat bozukluğu ve kanama eğilimi biraz daha sık; yüksek dozda LDL kolesterol hafif artar.",
+          "text": "Kalp hastalığı riski taşıyan, ortalama 65 yaşındaki kişilerde yıllarca süren omega-3 takviyesi kalp ritmi bozukluğu (atriyal fibrilasyon) riskini %25 artırdı; günde 1 g'ın üzerindeki dozlarda artış %49'du. Genç sporcuda çalışılmadı; çarpıntı ya da düzensiz nabız olursa doktora başvurulmalı.",
+          "sources": [
+            "gencer-2021"
+          ]
+        },
+        {
+          "tone": "safety",
+          "text": "Büyük kalp çalışmalarında ciddi kanama artmadı, aspirin gibi ilaçlarla birlikte kullananlarda da artmadı; hafif kanama eğilimi biraz daha sık bildirildi. Kan sulandırıcı ilaç kullanılıyorsa doktora danışılmalı.",
+          "sources": [
+            "javaid-2024",
+            "chang-2023"
+          ]
+        },
+        {
+          "tone": "safety",
+          "text": "İshal ve tat bozukluğu plaseboya göre daha sık; günde 2-6 g EPA + DHA aralığında LDL kolesterol hafifçe (yaklaşık %3) artar.",
           "sources": [
             "chang-2023",
             "efsa-2012-o3"
           ]
+        },
+        {
+          "tone": "safety",
+          "text": "Ağırlıkla DHA içeren ürünlerde (ör. alg yağı) Avrupa Gıda Güvenliği Otoritesi'nin güvenli kabul ettiği düzey günde 1 g DHA'dır; bu resmi bir üst sınır değil, yan etki görülmeyen en yüksek düzeydir.",
+          "sources": [
+            "efsa-2026-dha"
+          ]
         }
+      ],
+      "forms": [
+        "trigliserit",
+        "etil ester",
+        "kril yağı (fosfolipid)",
+        "alg yağı (DHA ağırlıklı)"
       ]
     },
     "appliesTo": "Ben → Takviyelerim, doz kıyası ve bulgular (karar 0062)",
+    "notes": "Aranıp bulunamayan kanıt (inbox 2026-12-06, omega-3 'Bulunamayanlar'): basketbolcuda omega-3 takviyesi RCT'si, takım sporunda sprint / sıçrama meta-analizi, varfarin gibi antikoagülanlarla etkileşim için DOI'li sistematik derleme, genç sporcuda atriyal fibrilasyon riski, tendon ve uyku için insan RCT'si. black-2018 düzey 3 (tek RCT) ama elit takım sporunda sıçramayı ölçen tek doğrudan veri olduğu için kullanıldı; günlük toplam doz metinde açık değil (büyük olasılıkla içecek başına 1,1 g EPA + DHA, günde iki içecek), katalogda kullanılmadı. mcglory-2019 ve neubronner-2010 tek RCT; konularında (immobilizasyon, form) daha üst düzey kaynak bulunamadı. feinberg-2023 kanıtı klinik sonuca değil kan belirtecine dayanıyor. lewis-2020 yalnız özetten okundu. Sporculara özgü kontaminasyon / doping bulgusu yok; genel uyarı ortak kuraldan gelir.",
     "sources": [
-      "efsa-2012-o3",
+      "yaghoobi-2026",
       "jager-2025",
-      "chang-2023"
+      "black-2018",
+      "santoandre-2023",
+      "lewis-2020",
+      "mcglory-2019",
+      "davis-2021",
+      "neubronner-2010",
+      "feinberg-2023",
+      "gencer-2021",
+      "javaid-2024",
+      "chang-2023",
+      "efsa-2012-o3",
+      "efsa-2026-dha"
     ],
     "scope": "supplement"
   },
@@ -7687,7 +11183,7 @@ export const kbRules: readonly KbRule[] = [
   {
     "id": "takviye-zma",
     "module": "takviye-katalog",
-    "description": "ZMA (çinko, magnezyum, B6): yarar gösterilmedi. Kıyas yalnız dozu girilen bileşenlerde.",
+    "description": "ZMA (çinko, magnezyum, B6): testosteron, kuvvet ve uykuya yarar gösterilmedi. Kıyas yalnız dozu girilen bileşenlerde.",
     "value": {
       "name": "ZMA",
       "aliases": [
@@ -7711,17 +11207,44 @@ export const kbRules: readonly KbRule[] = [
         },
         {
           "tone": "negative",
+          "text": "Besinle zaten yeterli çinko alan antrenmanlı erkeklerde ZMA testosteronu değiştirmedi.",
+          "sources": [
+            "koehler-2007"
+          ]
+        },
+        {
+          "tone": "negative",
           "text": "Yatmadan önce alınan ZMA uykuyu ve ertesi sabahki performansı iyileştirmedi.",
           "sources": [
             "edwards-2024"
+          ]
+        },
+        {
+          "tone": "negative",
+          "text": "İki gece üst üste 4 saat uyuyan antrenmanlı erkeklerde ZMA uykuyu ve ertesi sabahki ağırlık kaldırma performansını değiştirmedi.",
+          "sources": [
+            "gallagher-2024"
+          ]
+        },
+        {
+          "tone": "info",
+          "text": "Yüksek çinko (günde 53 ile 142 mg arası) magnezyum emilimini ve dengesini azalttı; ZMA'daki olağan dozlarda bu etkileşim incelenmedi.",
+          "sources": [
+            "spencer-1994",
+            "nielsen-2004"
           ]
         }
       ]
     },
     "appliesTo": "Ben → Takviyelerim, bileşen kıyası ve bulgular (karar 0062)",
+    "notes": "Bileşenlerin üst sınırları takviye-cinko ve takviye-magnezyum kurallarından gelir. Çinko-magnezyum emilim etkileşimi yalnız yüksek çinko dozlarında ölçüldü.",
     "sources": [
       "wilborn-2004",
-      "edwards-2024"
+      "koehler-2007",
+      "edwards-2024",
+      "gallagher-2024",
+      "spencer-1994",
+      "nielsen-2004"
     ],
     "scope": "supplement"
   },

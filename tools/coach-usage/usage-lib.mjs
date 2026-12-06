@@ -82,7 +82,10 @@ select 'question', local_date::text, status, category, model, fallback, usage, c
 from public.coach_messages
 union all
 select 'weekly', created_at::date::text, status, null, model, fallback, usage, null, error, ${AUDIT_COLUMNS}
-from public.coach_weekly_summaries`;
+from public.coach_weekly_summaries
+union all
+select 'review', local_date::text, status, null, model, fallback, usage, null, error, ${AUDIT_COLUMNS}
+from public.coach_supplement_reviews`;
 
 /** Console'daki ön ödemeli kredi (COSTS). Yükleme yapılınca güncellenir ya da `--kredi` ile verilir. */
 export const CREDIT_USD = 10;
@@ -195,6 +198,15 @@ export function monthReport(rows, month, { today, firstDate }) {
     addTokens(weeklyTotals, costOfUsage(r.usage, REQUESTED_MODELS.coach));
   }
 
+  // Takviye listesi yorumu ("Listemi yorumla", karar 0062 Aşama F).
+  const reviews = inMonth.filter((r) => r.kind === 'review');
+  const reviewTotals = emptyTotals();
+  for (const r of reviews) {
+    if (!r.usage) continue;
+    reviewTotals.calls += 1;
+    addTokens(reviewTotals, costOfUsage(r.usage, REQUESTED_MODELS.coach));
+  }
+
   const summaryTotals = emptyTotals();
   for (const r of summaries) {
     if (!r.usage) continue;
@@ -219,9 +231,9 @@ export function monthReport(rows, month, { today, firstDate }) {
     }
   }
 
-  const total = summaryTotals.usd + answerTotals.usd + classifierTotals.usd + weeklyTotals.usd;
+  const total = summaryTotals.usd + answerTotals.usd + classifierTotals.usd + weeklyTotals.usd + reviewTotals.usd;
   const per30 = coveredDays > 0 ? (total / coveredDays) * 30 : null;
-  const unknownModels = [...new Set([...summaryTotals.unknownModels, ...answerTotals.unknownModels, ...classifierTotals.unknownModels, ...weeklyTotals.unknownModels])];
+  const unknownModels = [...new Set([...summaryTotals.unknownModels, ...answerTotals.unknownModels, ...classifierTotals.unknownModels, ...weeklyTotals.unknownModels, ...reviewTotals.unknownModels])];
 
   return {
     month,
@@ -230,7 +242,7 @@ export function monthReport(rows, month, { today, firstDate }) {
     coveredDays,
     usd: total,
     per30,
-    unpriced: summaryTotals.unpriced + answerTotals.unpriced + classifierTotals.unpriced + weeklyTotals.unpriced,
+    unpriced: summaryTotals.unpriced + answerTotals.unpriced + classifierTotals.unpriced + weeklyTotals.unpriced + reviewTotals.unpriced,
     unknownModels,
     summaries: {
       rows: summaries.length,
@@ -243,6 +255,14 @@ export function monthReport(rows, month, { today, firstDate }) {
       // Kısmi kabul yalnız kabul edilen özette anlamlı: reddedilen özet hiç gösterilmez.
       acceptedSentences: sentenceStats(summaries.filter((r) => r.status === 'accepted')),
       problems: countBy(summaries.flatMap((r) => (Array.isArray(r.problems) ? r.problems : []))),
+    },
+    reviews: {
+      rows: reviews.length,
+      status: countBy(reviews.map((r) => r.status)),
+      errors: countBy(reviews.filter((r) => r.error).map((r) => r.error)),
+      totals: reviewTotals,
+      perCall: reviewTotals.calls > 0 ? reviewTotals.usd / reviewTotals.calls : null,
+      problems: countBy(reviews.flatMap((r) => (Array.isArray(r.problems) ? r.problems : []))),
     },
     weekly: {
       rows: weeklies.length,
@@ -355,6 +375,7 @@ export function formatReport(report, { allMonths = [], credit, flags = [] } = {}
   lines.push(row('Günlük özet (Sonnet)', s.totals));
   lines.push(row('Haftalık yorum (Sonnet)', report.weekly.totals));
   lines.push(row('Soru yanıtı (Sonnet)', q.answer));
+  lines.push(row('Takviye listesi yorumu (Sonnet)', report.reviews.totals));
   lines.push(row('Soru sınıflandırma (Haiku)', q.classifier));
   lines.push(`| **Toplam** | | | | | | **${usd(report.usd)}** |`, '');
   lines.push(
@@ -375,6 +396,9 @@ export function formatReport(report, { allMonths = [], credit, flags = [] } = {}
     `- Kabul edilen özetlerde atılan cümle (kısmi kabul, 0034): ${s.acceptedSentences.dropped} / ${s.acceptedSentences.sentences} (${pct(s.acceptedSentences.dropped, s.acceptedSentences.sentences)}). Sorun kodları (bütün denemeler): ${list(s.problems)}.`,
   );
   lines.push(`- Haftalık yorum: ${report.weekly.rows} deneme (${list(report.weekly.status)}); hata: ${list(report.weekly.errors)}; sorun kodları: ${list(report.weekly.problems)}.`);
+  lines.push(
+    `- Takviye listesi yorumu: ${report.reviews.rows} deneme (${list(report.reviews.status)}); çağrı başına ${usd(report.reviews.perCall)}; hata: ${list(report.reviews.errors)}; sorun kodları: ${list(report.reviews.problems)}.`,
+  );
   lines.push(`- Soru-cevap: ${q.rows} soru (${list(q.status)}); sınıf: ${list(q.category)}; yedek model ${q.fallback}; hata: ${list(q.errors)}.`);
   lines.push(
     `- Yanıtlanan sorularda atılan cümle: ${q.answeredSentences.dropped} / ${q.answeredSentences.sentences} (${pct(q.answeredSentences.dropped, q.answeredSentences.sentences)}). Sorun kodları (bütün sorular): ${list(q.problems)}.`,

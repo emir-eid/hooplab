@@ -100,11 +100,13 @@ test('sahibinin profili: koçun tabanı profil alanından önceki tabanla bayt b
   // almeida-2026) ve takviye-kanit / toparlanma-yontemi-kanit metinleri; kural sayısı aynı, kaynak 122 → 126.
   // 2026-12-05: karar 0062 Aşama F: guest-2021 "Uygulamada kullanılan sayılar" bölümü (artık takviye kataloğu kafein
   // dozunu kıyaslıyor); kural ve kaynak sayısı aynı, yalnız o özet değişti.
+  // 2026-12-06: takviye derin taraması (kullanıcı onayı): maughan-2018 "Uygulamada kullanılan sayılar" bölümüne IOC'nin
+  // kolajen / jelatin dozu eklendi ("uygulama doz hesaplamaz" cümlesi artık doğru değildi); kural ve kaynak sayısı aynı.
   const selected = fullKb(forProfile(kb, owner));
   const digest = createHash('sha256').update(JSON.stringify(selected)).digest('hex');
   assert.equal(selected.rules.length, 51);
   assert.equal(selected.sources.length, 126);
-  assert.equal(digest, '1c8e6558d745492fd088745f90d07fb8f740e9d99cadf380cfbb21491c68889e');
+  assert.equal(digest, '5f5ae95861087e64e9cafa34b2a63b77dfe11cf5adc9ccfd54ffe270271151e5');
 });
 
 test('kurala bağlanmamış ya da yalnız kapsamlı kurala bağlı kaynak kapsamsız istekte koça gitmez (karar 0062)', () => {

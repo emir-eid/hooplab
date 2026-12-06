@@ -6,10 +6,60 @@
     {
       "id": "takviye-kontaminasyon-sikligi",
       "description": "Takviyelerim sayfasındaki doping uyarısı kontaminasyon sıklığını söyler: test edilen ticari takviyelerin yaklaşık %9-15'inde etikette yazmayan yasaklı ya da onaysız madde bulundu; bağımsız sertifika riski azaltır ama güvence değildir. Uyarı her zaman gösterilir; kullanıcıya özel bir eşik değildir.",
-      "value": { "contamination_pct": [9, 15] },
+      "value": {
+        "contamination_pct": [
+          9,
+          15
+        ]
+      },
       "applies_to": "Ben → Takviyelerim, sayfa sonundaki doping uyarısı (karar 0062)",
-      "sources": ["al-saad-2026", "geyer-2004", "mancin-2026"],
+      "sources": [
+        "al-saad-2026",
+        "geyer-2004",
+        "mancin-2026"
+      ],
       "notes": "9-15 bandı al-saad-2026 özetinden (çalışmalar genelinde yaklaşık band, havuzlanmış tahmin değil); geyer-2004 hormon içermeyen ürünlerde %14,8 ile bandı destekler (2000-2001 piyasası). Sertifikanın güvence olmadığı mancin-2026'dan. Metin bandı 'yaklaşık' diye verir, tek ürünün riski diye sunmaz."
+    },
+    {
+      "id": "takviye-coklu-kullanim",
+      "description": "Takviyelerim sayfasında, listede birden fazla takviye olduğunda gösterilecek not: elit sporcuların üçte ikisi takviye kullanıyor ve kullananlar ortanca 3 ürünü birlikte alıyor; çoğu bunu danışmadan yapıyor ve ürün güvenliğini kontrol edecek bir yol bilmiyor. Listedeki her ürün ayrı bir kontaminasyon riski taşır (takviye-kontaminasyon-sikligi); listeyi bir spor hekimi veya diyetisyenle gözden geçirmek ve bağımsız sertifikalı ürün seçmek riski azaltır ama güvence değildir. Takviyelerin birbiriyle etkileşimini sporcuda inceleyen sistematik derleme yok.",
+      "value": {
+        "elite_use_pct": 64,
+        "elite_median_products": 3,
+        "unaware_of_check_pct": 81
+      },
+      "applies_to": "Koç: takviye sorusu ve \"Listemi yorumla\" (takviye kapsamı). Takviyelerim sayfa notu olarak gösterimi Takviyelerim tasarım işinde (karar 0062 eki, 2026-12-06).",
+      "sources": [
+        "baltazar-martins-2019",
+        "al-saad-2026",
+        "mancin-2026"
+      ],
+      "notes": "Sayılar baltazar-martins-2019 tam metninden (İspanyol yüksek performans sporcuları, n=527; basketbola ayrı sonuç yok). Takviye-takviye etkileşimi SR'si 2026-12-06 taramasında bulunamadı. 'Her ürün ayrı risk' ifadesi al-saad-2026'nın ürün başına kontaminasyon sıklığından çıkarım; toplam riski hesaplamaz."
+    },
+    {
+      "id": "takviye-antioksidan-adaptasyon",
+      "description": "Takviyelerim sayfasında, listede antioksidan grubundan bir kalem (C vitamini, E vitamini, koenzim Q10, alfa lipoik asit, vişne / polifenol, NAC) varken gösterilecek not: kronik yüksek doz antioksidan antrenman uyumunu körleştirebilir, ama etki bileşiğe göre değişir. C + E vitamini dayanıklılıkta hücresel uyumu, kuvvet antrenmanında kas büyümesini azaltabilir; CoQ10 için yoğun sprint antrenmanında küçük bir olumsuz sinyal var; polifenoller kuvvet uyumunu belirgin değiştirmiyor; NAC performansı artırmıyor. Takviye hedefe (toparlanma mı uyum mu) ve sezon dönemine göre düşünülür.",
+      "value": {
+        "items": [
+          "takviye-c-vitamini",
+          "takviye-e-vitamini",
+          "takviye-koenzim-q10",
+          "takviye-alfa-lipoik-asit",
+          "takviye-visne"
+        ]
+      },
+      "applies_to": "Koç: takviye sorusu ve \"Listemi yorumla\" (takviye kapsamı). Takviyelerim sayfa notu olarak gösterimi Takviyelerim tasarım işinde (karar 0062 eki, 2026-12-06).",
+      "sources": [
+        "gonzalez-2026",
+        "paulsen-2014",
+        "clifford-2019",
+        "dutra-2020",
+        "malm-1997",
+        "zhu-2026",
+        "martinez-negrin-2020",
+        "rhodes-2017"
+      ],
+      "notes": "Kalem bulguları aynı uyarıyı tek tek taşıyor; bu kural birden fazla antioksidan aynı listede olduğunda tekrarı tek nota toplamak ve katalogda kalemi olmayan polifenol / NAC verisine yer açmak için. Sayfa notu istenmezse zhu-2026 ve martinez-negrin-2020, vişne kaleminin (takviye-visne, başka konu) bulgularına önerilebilir; rhodes-2017 ancak NAC kalemi açılırsa kullanılır."
     }
   ]
 }

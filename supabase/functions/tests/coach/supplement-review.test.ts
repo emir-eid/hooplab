@@ -93,7 +93,10 @@ test('kaynak seçimi: listedeki katalog kalemlerinin ve her zaman giden kurallar
   const docs = (params.messages[0]!.content as { type: string; title?: string }[]).filter((c) => c.type === 'document');
   assert.equal(docs.at(-1)!.title, reviewTitle);
   assert.ok(docs.some((d) => d.title === 'antonio-2021'));
-  assert.ok(docs.length < 15, `${docs.length} belge`);
+  // Yalnız seçilen kuralların kaynakları + "Takviye listen" belgesi; tabanın tamamı değil.
+  const expected = new Set(kb.rules.filter((r) => ids.includes(r.id)).flatMap((r) => r.sources));
+  assert.equal(docs.length, expected.size + 1);
+  assert.ok(docs.length < kb.sources.length / 5, `${docs.length} belge`);
   assert.equal(layout.length, docs.length);
   assert.match(String(params.system), /Kişisel doz önerme/);
 });

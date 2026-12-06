@@ -33,3 +33,7 @@ Doğrudan sayı alınmadı. Kaynak "beslenmesi yeterli sporcuda B vitamini / mul
 - `rules/takviye-katalog.json` → `takviye-folat`
 - `rules/takviye-katalog.json` → `takviye-b-kompleks`
 - `rules/takviye-katalog.json` → `takviye-multivitamin`
+- `rules/takviye-katalog.json` → `takviye-b1-vitamini`
+- `rules/takviye-katalog.json` → `takviye-nikotinamid`
+- `rules/takviye-katalog.json` → `takviye-biotin`
+- `rules/takviye-katalog.json` → `takviye-b12-vitamini`

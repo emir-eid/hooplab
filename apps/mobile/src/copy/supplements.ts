@@ -85,6 +85,8 @@ const reasonTexts: Record<NoComparisonReason, string> = {
   unknown_item: 'Bu kalem katalogda bulunamadı: kaynaklı yorum ve doz kıyası yok.',
   no_dose: 'Doz girilmedi. Etiketteki dozu girersen kaynaktaki aralıkla kıyaslanır.',
   no_reference: 'Kaynaklarda kıyaslanacak bir doz aralığı ya da üst sınır yok.',
+  upper_not_set:
+    'Resmi kurumlar bu vitamin için üst sınır koyamadı, çünkü yüksek dozun etkisine dair veri yetersiz. Bu, her dozun güvenli olduğu anlamına gelmez.',
   needs_weight: 'Kaynaktaki aralık kilo başına; kıyas için sabah kilosu gerekir.',
   unit_mismatch: 'Girilen birim kaynaktaki birime çevrilemiyor.',
 };

@@ -173,3 +173,30 @@ test('o gün alınacaklar: her gün; antrenman ve maç günü olanlar o gün var
   assert.deepEqual(ids({ training: true, match: false }), [['a', 'b'], ['d']]);
   assert.deepEqual(ids({ training: false, match: true }), [['a', 'c'], ['d']]);
 });
+
+test('resmi üst sınır konamayan vitamin: kıyas yok, gerekçe ve kurum kaynağı taşır (2026-12-06)', () => {
+  for (const id of ['b1-vitamini', 'b2-vitamini', 'b5-vitamini', 'biotin', 'b12-vitamini']) {
+    const it = item(id);
+    assert.equal(it.upper, null, id);
+    assert.ok(it.upperNotSet && it.upperNotSet.sources.length > 0, id);
+  }
+  const r = cmp('b12-vitamini', 1000, 'ug');
+  assert.equal(r.verdict, 'no_comparison');
+  assert.equal(r.reason, 'upper_not_set');
+  assert.deepEqual(r.sources, item('b12-vitamini').upperNotSet!.sources);
+  // Üst sınırı ya da aralığı olan kalemde upperNotSet yok.
+  for (const it of supplementCatalog) if (it.upper) assert.equal(it.upperNotSet, null, it.id);
+});
+
+test('niasinin iki formu ayrı üst sınırla kıyaslanır; B kompleks bütün B vitaminlerini bileşen alır', () => {
+  assert.equal(cmp('nikotinik-asit', 50, 'mg').verdict, 'above_upper');
+  assert.equal(cmp('nikotinamid', 50, 'mg').verdict, 'under_upper');
+  const b = item('b-kompleks').components;
+  for (const c of ['b1-vitamini', 'b2-vitamini', 'nikotinamid', 'nikotinik-asit', 'b5-vitamini', 'b6-vitamini', 'biotin', 'folat', 'b12-vitamini']) {
+    assert.ok(b.includes(c), c);
+  }
+});
+
+test('bileşen listesi veritabanının sınırını aşmaz (supplements.components en çok 12)', () => {
+  for (const it of supplementCatalog) assert.ok(it.components.length <= 12, `${it.id}: ${it.components.length}`);
+});

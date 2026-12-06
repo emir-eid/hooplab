@@ -583,6 +583,9 @@ async function main() {
       items = evaluate(facts);
     }
     report(items, 'Kurulumdan sonra');
+  } else if (!opts.check && opts.redeploy) {
+    // Kurulacak adım yokken de --redeploy fonksiyonları yeniden dağıtır (yalnız kanıt tabanı değişince gerekir; 2026-12-06).
+    await applyFixes(items, facts, google);
   }
 
   if (localEnvChanged) {

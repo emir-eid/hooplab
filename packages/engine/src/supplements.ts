@@ -70,6 +70,8 @@ export interface CatalogItem {
   forms: readonly string[];
   range: DoseRange | null;
   upper: UpperLimit | null;
+  /** Resmi kurum üst sınır koyamadı (veri yetersiz); "her doz güvenli" anlamına gelmez. upper ile birlikte olmaz. */
+  upperNotSet: { sources: readonly string[] } | null;
   /** D vitamini: 1 µg = 40 IU (efsa-2023-d). */
   iuPerUg: number | null;
   /** Nitrat: mmol ↔ mg çevrimi. */
@@ -92,6 +94,7 @@ export type NoComparisonReason =
   | 'unknown_item' // katalogda olmayan kimlik
   | 'no_dose' // doz girilmemiş
   | 'no_reference' // kaynakta aralık ve üst sınır yok
+  | 'upper_not_set' // aralık yok; resmi kurum üst sınır koyamadı (veri yetersiz)
   | 'needs_weight' // aralık kilo başına, sabah kilosu yok
   | 'unit_mismatch'; // girilen birim kaynağın birimine çevrilemiyor
 
@@ -191,7 +194,10 @@ export function compareDose(input: DoseInput, weightKg: number | null): DoseComp
   const item = catalogItem(input.catalogId);
   if (!item) return noComparison('unknown_item', null);
   if (input.dose === null || input.unit === null || !(input.dose > 0)) return noComparison('no_dose', item);
-  if (!item.range && !item.upper) return noComparison('no_reference', item);
+  if (!item.range && !item.upper) {
+    if (item.upperNotSet) return { ...noComparison('upper_not_set', item), sources: item.upperNotSet.sources };
+    return noComparison('no_reference', item);
+  }
 
   const bands = item.range ? item.range.bands.map((b) => absoluteBand(b, weightKg)) : [];
   const usable = bands.filter((b): b is NonNullable<typeof b> => b !== null);

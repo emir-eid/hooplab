@@ -208,3 +208,16 @@ test('sorgu metin sütunu seçmez (özet, soru, yanıt, anlık değerler)', () =
   assert.deepEqual([...new Set(textFields)].sort(), ['code', 'ok']);
   assert.doesNotMatch(USAGE_SQL, /audit->'sentences'\s*->|jsonb_array_elements\(audit->'sentences'\)/);
 });
+
+test('takviye listesi yorumu ayrı satırda sayılır ve toplama girer', () => {
+  const review = { ...summary('2026-12-06', 'answered', { input_tokens: 48_333, output_tokens: 2662 }), kind: 'review' };
+  const r = monthReport([review], '2026-12', { today: '2026-12-06', firstDate: '2026-12-06' });
+  assert.equal(r.reviews.rows, 1);
+  assert.equal(r.reviews.totals.calls, 1);
+  // Sonnet 5.5: 48.333 × 2 $ + 2.662 × 10 $ (milyon token başına) ≈ 0,1233 $.
+  assert.ok(Math.abs(r.reviews.perCall - 0.123286) < 1e-6);
+  assert.ok(Math.abs(r.usd - r.reviews.totals.usd) < 1e-12);
+  const text = formatReport(r, { allMonths: [r], credit: creditStatus([review]), flags: triggerFlags([r]) });
+  assert.match(text, /\| Takviye listesi yorumu \(Sonnet\) \| 1 \|/);
+  assert.match(USAGE_SQL, /from public\.coach_supplement_reviews/);
+});

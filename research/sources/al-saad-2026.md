@@ -38,3 +38,4 @@ verified_on: 2026-12-03
 - `rules/takviye-katalog.json` → `takviye-kilo-verme`
 - `rules/takviye-katalog.json` → `takviye-testosteron-artirici`
 - `rules/takviye-sayfa.json` → `takviye-kontaminasyon-sikligi`
+- `rules/takviye-sayfa.json` → `takviye-coklu-kullanim`

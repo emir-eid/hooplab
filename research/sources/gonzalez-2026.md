@@ -47,3 +47,4 @@ verified_on: 2026-12-03
 - `rules/takviye-katalog.json` → `takviye-c-vitamini`
 - `rules/takviye-katalog.json` → `takviye-e-vitamini`
 - `rules/takviye-katalog.json` → `takviye-alfa-lipoik-asit`
+- `rules/takviye-sayfa.json` → `takviye-antioksidan-adaptasyon`

@@ -59,6 +59,10 @@ export function buildCatalog(doc) {
       need(UNITS.includes(v.upper.unit) && v.upper.value > 0, 'upper değer / birim geçersiz');
       cites(v.upper.sources, 'upper');
     }
+    if (v.upper_not_set) {
+      need(!v.upper, 'upper ve upper_not_set birlikte olmaz');
+      cites(v.upper_not_set.sources, 'upper_not_set');
+    }
     if (v.iu_per_ug != null) cites(v.iu_per_ug_sources, 'iu_per_ug');
     if (v.mg_per_mmol != null) cites(v.mg_per_mmol_sources, 'mg_per_mmol');
     need(Array.isArray(v.findings) && v.findings.length > 0, 'en az bir bulgu');
@@ -80,6 +84,7 @@ export function buildCatalog(doc) {
       forms: v.forms ?? [],
       range: v.range ? { bands: v.range.bands, basis: v.range.basis, sources: v.range.sources } : null,
       upper: v.upper ?? null,
+      upperNotSet: v.upper_not_set ? { sources: v.upper_not_set.sources } : null,
       iuPerUg: v.iu_per_ug ?? null,
       mgPerMmol: v.mg_per_mmol ?? null,
       components: v.components ?? [],

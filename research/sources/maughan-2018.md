@@ -23,7 +23,12 @@ verified_on: 2026-10-12
 
 ## Uygulamada kullanılan sayılar
 
-Doğrudan sayı alınmadı. Takviye sorularında koçun dayanağı (soru-cevap, karar 0037) ve doping uyarısının kaynağı (karar 0038). Uygulama doz hesaplamaz.
+Takviye sorularında koçun dayanağı (soru-cevap, karar 0037) ve doping uyarısının kaynağı (karar 0038). 2026-12-06'dan beri kolajen kaleminin doz aralığı (`takviye-kolajen`; motor dozu kıyaslar, önermez):
+
+| Değer | Birim | Bağlam / koşul |
+|---|---|---|
+| 5-15 | g | Jelatin, 50 mg C vitaminiyle; kolajen / jelatin bölümü (2026-12-06 tam metinde okundu, PMC5867441) |
+| 10 | g/gün | Kolajen hidrolizatı için yaklaşık doz; kolajen / jelatin bölümü (2026-12-06 tam metinde okundu) |
 
 ## Sınırlılıklar
 
@@ -38,3 +43,4 @@ Doğrudan sayı alınmadı. Takviye sorularında koçun dayanağı (soru-cevap, 
 - `rules/takviye.json` → `takviye-doping-riski`
 - `rules/takviye-katalog.json` → `takviye-kreatin`
 - `rules/takviye-katalog.json` → `takviye-kafein`
+- `rules/takviye-katalog.json` → `takviye-kolajen`

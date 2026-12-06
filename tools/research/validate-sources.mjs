@@ -222,7 +222,8 @@ async function checkOnline(src) {
       const rec = r.data?.result?.[src.pmid];
       if (!rec || rec.error) problems.push(`PMID PubMed'de bulunamadı (${src.pmid})`);
       else {
-        const sim = titleSimilarity(src.title, rec.title);
+        // NCBI Bookshelf kaydında (ör. IOM raporu) title boş, başlık booktitle alanında.
+        const sim = titleSimilarity(src.title, rec.title || rec.booktitle || '');
         if (sim < 0.6) problems.push(`başlık PubMed ile eşleşmiyor (benzerlik ${sim.toFixed(2)})`);
         if ((rec.pubtype ?? []).some((t) => /retract/i.test(t))) problems.push('PubMed yayın türünde geri çekme var');
       }
