@@ -271,8 +271,8 @@ export default function SupplementEditScreen() {
                 <Text variant="caption" tone="inkMuted" style={styles.note}>
                   {formDosesValid
                     ? item?.element
-                      ? 'Her formun etiketteki element miktarını gir (tuzun ağırlığını değil).'
-                      : 'Her formun etiketteki miktarını gir.'
+                      ? 'Her formun günde aldığın element miktarını gir (tuzun ağırlığını değil). Etikette tablet başına yazıyorsa günde kaç tablet aldığınla çarp.'
+                      : 'Her formun günde aldığın miktarını gir. Etikette tablet başına yazıyorsa günde kaç tablet aldığınla çarp.'
                     : 'Seçili her form için sıfırdan büyük bir sayı gir.'}
                 </Text>
               </FormBlock>
@@ -301,8 +301,8 @@ export default function SupplementEditScreen() {
                   {!doseValid(doseText)
                     ? 'Sıfırdan büyük bir sayı gir.'
                     : item?.element
-                      ? 'Etiketteki element miktarını gir (tuzun ağırlığını değil); formu ayrıca seç.'
-                      : 'Bir kerede aldığın, etikette yazan miktar.'}
+                      ? 'Günde aldığın element miktarını gir (tuzun ağırlığını değil); formu ayrıca seç. Etikette tablet başına yazıyorsa tablet sayısıyla çarp.'
+                      : 'Günde aldığın toplam miktar. Etikette tablet ya da ölçek başına yazıyorsa günde kaç tane aldığınla çarp.'}
                 </Text>
               </FormBlock>
             ) : null}
@@ -338,7 +338,7 @@ export default function SupplementEditScreen() {
                   {componentsValid
                     ? componentItems.length === 0
                       ? 'Üründe olanları seç; yalnız onların miktarı sorulur. Her bileşen kendi kaynağıyla kıyaslanır.'
-                      : 'Etikette yazıyorsa gir; her bileşen kendi kaynağıyla kıyaslanır.'
+                      : 'Günde aldığın toplamı gir (tablet başına yazıyorsa tablet sayısıyla çarp); her bileşen kendi kaynağıyla kıyaslanır.'
                     : 'Sıfırdan büyük bir sayı gir.'}
                 </Text>
               </FormBlock>

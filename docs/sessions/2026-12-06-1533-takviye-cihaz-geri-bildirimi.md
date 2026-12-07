@@ -3,7 +3,7 @@
 - **Faz:** 4 (son rötuşlar sonrası kapsam genişletme)
 - **Durum:** açık (/rep)
 - **Model / efor:** Opus 5.5
-- **Commit'ler:** `fa9e288` (Blok 1), `94005c2` (Blok 2), `9e70fee` (Blok 3), `69f43b1` ve `6b37f1b` (Blok 4 ve yayın), Blok 5 rep commit'i
+- **Commit'ler:** `fa9e288` (Blok 1), `94005c2` (Blok 2), `9e70fee` (Blok 3), `69f43b1` ve `6b37f1b` (Blok 4 ve yayın), `c369e26` ve `3a16d3f` (Blok 5 ve yayın), Blok 6 rep commit'i
 - **Ajanlar:** 8 paralel literatür ajanı (Opus 5.5; tarama ve kaynak dosyaları)
 
 ## Blok 1 — cihaz denemesi geri bildirimi, form adları ve magnezyum kompleks (16:06)
@@ -141,6 +141,27 @@ Kullanıcı geri bildirimi (cihazda deneme sonrası, "her şey gayet iyi"): magn
 ### Sorunlar ve hatalar
 - Docker Desktop kapalıydı (gece yeniden başlama); `db:start` önce Docker API hatasıyla düştü, Docker başlatılınca açıldı.
 - Cetvel etiketi dar kutuda kırılıp alttaki metnin üstüne biniyordu (düzeltildi).
+
+### Öğrenilenler
+- yok.
+
+## Blok 6 — magnezyum uyarısı ve Bugün kartının tasarımı (2026-12-07 14:17)
+
+### Amaç
+Kullanıcı bildirimi: çok formlu bir magnezyum ürününde "üst sınırın üstünde" uyarısı çıktı, formlar ayrı girilirken çıkmıyordu (ürün ve doz ayrıntısı `private/journal`). Bugün destesinde kart boş görünüyor (ad sol üstte küçük).
+
+### Yapılanlar
+- **Uyarı incelemesi:** hata değil. Formların toplamı EFSA'nın takviye magnezyumu üst sınırını (250 mg/gün, besin dahil değil; dayanak ishal, efsa-2024-mg) aşıyor. Ayrı kayıtlarda her form tek başına kıyaslandığı için toplam aşım görünmüyordu (asıl eksik buydu, Blok 5 çözdü). Kullanıcıya etiketteki değerin tuz ağırlığı mı element mi olduğunu kontrol etmesi söylendi.
+- **Doz notu:** form "bir kerede aldığın miktar" diyordu; aralıklar ve üst sınır günlük. [supplement-edit.tsx](../../apps/mobile/src/app/supplement-edit.tsx) notları "günde aldığın toplam; tablet başına yazıyorsa tablet sayısıyla çarp" (tek doz, form başına, bileşen).
+- **Kart:** [supplement-card.tsx](../../apps/mobile/src/components/supplement-card.tsx) kart yüzü yeniden: üstte kanıt etiketi ve kalan sayısı, ortada büyük ad (`title2`) ve doz satırı (çok formda "200 mg · Sitrat + Malat + Glisinat", birleşik üründe bileşen sayısı, antrenman / maç günü etiketi), altta yön ipuçları (← Almadım, ↕ Sonra, Aldım →); kart oynayınca ipuçları söner, damga (zeminsiz) yerini alır; "Sonra" damgası ortada. Kart yüksekliği 124 → 188.
+- **Gözle (390×844, demo):** kart dinlenik ve sürükleme ortasında (ipucu sönük, damga ve ton görünür, arkadaki kart derinlik verir).
+- Doğrulama: `npm run check` yeşil, `npm run e2e` 7/7.
+
+### Kararlar
+- Kıyas toplam günlük miktarla (karar 0062 eki, Blok 5); "günde kaç tablet" alanı önerildi, kullanıcı kararı bekliyor (girdi yükü).
+
+### Sorunlar ve hatalar
+- İlk denemede damga ipucunu tam örtmüyordu ve koyu zemini tonla uyuşmuyordu; ipuçları sürüklemede sönecek biçimde değiştirildi.
 
 ### Öğrenilenler
 - yok.

@@ -5,6 +5,7 @@ Uygulamaya veya altyapıya görünür değişiklikler. Biçim: [Keep a Changelog
 ## [Yayınlanmamış]
 
 ### Eklendi
+- Bugün takviye kartı yeni yüz (2026-12-07): büyük ad ve doz, kanıt etiketi, yön ipuçları (sürüklemede söner). Doz notları günlük toplam diye düzeltildi (aralık ve üst sınır günlük). PWA ve iPhone'a yayınlandı.
 - Birden çok formlu takviye (2026-12-07, karar 0062 eki): formlar birlikte seçilir, form başına miktar girilir, kıyas toplamla; birleşik üründe önce bileşenler seçilir. `supplements.form_doses` bulutta. PWA ve iPhone'a 2026-12-07'de yayınlandı.
 - Takviyelerim tasarımı (2026-12-07, karar 0062 eki): doz cetveli (aralık şerit, üst sınır çentik, doz işaretçi); liste "ne zaman"a göre gruplu, kanıt noktası ve üst sınır işareti; ayrıntıda sekmeli bulgular (Özet / Yararı / Sınırları / Güvenlik); formda bileşen satırı kısa adla ve canlı cetvelle; çoklu kullanım ve antioksidan notları. 2026-12-06/07 takviye işleriyle birlikte PWA ve iPhone'a (EAS update) 2026-12-07'de yayınlandı.
 - Bugün takviye kartı kaydırmalı deste (2026-12-06, karar 0062 eki): sağa kaydır aldım, sola almadım, yukarı / aşağı sonra sor (uygulama yeniden açılınca yine sorulur); düğmeli eşdeğer; deste bitince tek satır özet, açılınca karar değiştirme. `supplement_intakes.status` (bulutta); "Listemi yorumla" almadım günlerini de görür (`coach-supplements` bulutta). Henüz telefonda ve PWA'da değil.

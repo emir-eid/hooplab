@@ -7,6 +7,7 @@
 // geçerse o yöne uçar ve karar sonra React'e geçer; geçmezse yayla yerine döner. Hareketi Azalt açıksa kart uçmaz,
 // solar.
 
+import { catalogItem } from '@hooplab/engine';
 import { layout, radius, size, spacing } from '@hooplab/theme';
 import { router } from 'expo-router';
 import { useEffect, useMemo, useRef, useState, type MutableRefObject } from 'react';
@@ -24,6 +25,7 @@ import Animated, {
 } from 'react-native-reanimated';
 import { scheduleOnRN } from 'react-native-worklets';
 
+import { EvidenceDot } from '@/components/evidence-dot';
 import { useGestureScrollBlock } from '@/components/gesture-scroll';
 import { Icon } from '@/components/icon';
 import { GroupFooter, GroupLabel } from '@/components/list';
@@ -36,6 +38,8 @@ import {
   deckRemaining,
   deckSummary,
   doseSummary,
+  formatDose,
+  formLabel,
   frequencyLabels,
   supplementCardFooter,
 } from '@/copy/supplements';
@@ -159,7 +163,7 @@ function detailText(s: Supplement): string {
 
 const EASE_OUT = Easing.bezier(0.23, 1, 0.32, 1);
 /** Kart yüksekliği: ad, doz satırı ve kalan sayısı iki satırlık adla da sığar. */
-const CARD_MIN_HEIGHT = 124;
+const CARD_MIN_HEIGHT = 188;
 /** Arkadaki kartın alttan görünen payı. */
 const PEEK = spacing[3];
 /** Bırakışta izdüşüm bu oranı (kart genişliği) geçerse yatay karar verilir. */
@@ -331,6 +335,10 @@ function SwipeCard({
   const stampLater = useAnimatedStyle(() => ({
     opacity: interpolate(Math.abs(y.get()) - Math.abs(x.get()), [0, COMMIT_Y], [0, 1], Extrapolation.CLAMP),
   }));
+  // Yön ipuçları kart ilk birkaç noktada oynayınca söner; yerini damga alır.
+  const hintsStyle = useAnimatedStyle(() => ({
+    opacity: interpolate(Math.abs(x.get()) + Math.abs(y.get()), [0, 24], [1, 0], Extrapolation.CLAMP),
+  }));
   // Zemin tonu damgayla aynı eğride, en çok %12: karar kartın her yerinden okunur, metin örtülmez.
   const tintTaken = useAnimatedStyle(() => ({
     opacity: interpolate(x.get(), [0, Math.max(width, 1) * COMMIT_X], [0, 0.12], Extrapolation.CLAMP),
@@ -364,7 +372,7 @@ function SwipeCard({
         <Animated.View pointerEvents="none" style={[styles.tint, { backgroundColor: palette.statusInk.green }, tintTaken]} />
         <Animated.View pointerEvents="none" style={[styles.tint, { backgroundColor: palette.inkMuted }, tintSkipped]} />
         <Animated.View pointerEvents="none" style={[styles.tint, { backgroundColor: palette.noticeInk }, tintLater]} />
-        <CardFace supplement={supplement} remaining={remaining} />
+        <CardFace supplement={supplement} remaining={remaining} hintsStyle={hintsStyle} />
         <Animated.View pointerEvents="none" style={[styles.stamp, styles.stampStart, { borderColor: palette.statusInk.green }, stampTaken]}>
           <Text variant="chip" style={{ color: palette.statusInk.green }}>
             {deckActions.taken}
@@ -375,7 +383,7 @@ function SwipeCard({
             {deckActions.skipped}
           </Text>
         </Animated.View>
-        <Animated.View pointerEvents="none" style={[styles.stamp, styles.stampEnd, { borderColor: palette.noticeInk }, stampLater]}>
+        <Animated.View pointerEvents="none" style={[styles.stamp, styles.stampCenter, { borderColor: palette.noticeInk }, stampLater]}>
           <Text variant="chip" style={{ color: palette.noticeInk }}>
             {deckActions.later}
           </Text>
@@ -385,25 +393,64 @@ function SwipeCard({
   );
 }
 
-function CardFace({ supplement, remaining }: { supplement: Supplement; remaining: number | null }) {
-  const detail = detailText(supplement);
+/** Kartın doz satırı: birden çok formda toplam ve formlar, birleşik üründe bileşen sayısı. */
+function deckDoseLine(s: Supplement): string | null {
+  if (s.formDoses && s.dose !== null && s.unit) return `${formatDose(s.dose, s.unit)} · ${s.formDoses.map((f) => formLabel(f.form)).join(' + ')}`;
+  if (s.dose === null && s.components) return `${s.components.length} bileşen`;
+  return detailText(s) || null;
+}
+
+// Kart yüzü (2026-12-07): üstte kanıt etiketi ve kalan sayısı, ortada büyük ad ve doz satırı, altta yön ipuçları
+// (kaydırınca damga ipucunun üstüne gelir). Boş alan yok; ad kartın ağırlık merkezinde.
+function CardFace({
+  supplement,
+  remaining,
+  hintsStyle,
+}: {
+  supplement: Supplement;
+  remaining: number | null;
+  /** Üstteki kartta kart oynayınca ipuçları söner (damga yerini alır). */
+  hintsStyle?: ReturnType<typeof useAnimatedStyle>;
+}) {
+  const item = supplement.catalogId ? catalogItem(supplement.catalogId) : null;
+  const dose = deckDoseLine(supplement);
+  const timing = supplement.frequency === 'training_day' || supplement.frequency === 'match_day' ? frequencyLabels[supplement.frequency] : null;
   return (
     <View style={styles.face}>
-      <View style={styles.text}>
-        <Text variant="headline" numberOfLines={2}>
-          {supplementName(supplement)}
-        </Text>
-        {detail ? (
-          <Text variant="subhead" tone="inkSecondary" numberOfLines={2}>
-            {detail}
+      <View style={styles.faceTop}>
+        {item ? (
+          <EvidenceDot evidence={item.evidence} />
+        ) : (
+          <Text variant="caption" tone="inkMuted">
+            Katalog dışı
+          </Text>
+        )}
+        {remaining !== null ? (
+          <Text variant="caption" tone="inkMuted">
+            {deckRemaining(remaining)}
           </Text>
         ) : null}
       </View>
-      {remaining !== null ? (
-        <Text variant="caption" tone="inkMuted" style={styles.remaining}>
-          {deckRemaining(remaining)}
+      <View style={styles.faceMiddle}>
+        <Text variant="title2" numberOfLines={2}>
+          {supplementName(supplement)}
         </Text>
-      ) : null}
+        {dose ? (
+          <Text variant="callout" tone="inkSecondary" numberOfLines={2}>
+            {dose}
+          </Text>
+        ) : null}
+        {timing ? (
+          <Text variant="caption" tone="inkMuted">
+            {timing}
+          </Text>
+        ) : null}
+      </View>
+      <Animated.View style={[styles.hints, hintsStyle]} importantForAccessibility="no-hide-descendants" accessibilityElementsHidden>
+        <Text variant="caption" tone="inkMuted">{`← ${deckActions.skipped}`}</Text>
+        <Text variant="caption" tone="inkMuted">{`↕ ${deckActions.later}`}</Text>
+        <Text variant="caption" tone="inkMuted">{`${deckActions.taken} →`}</Text>
+      </Animated.View>
     </View>
   );
 }
@@ -506,16 +553,15 @@ const styles = StyleSheet.create({
   },
   // Sıradaki kart alttan PEEK kadar görünür; ölçek küçülmesi (%5) bu payı yemesin diye alttan hizalanır.
   behind: { position: 'absolute', left: 0, right: 0, bottom: 0, transform: [{ scale: 0.94 }], opacity: 0.6 },
-  // Üstte ad ve doz, sağ üstte kalan sayısı; alt şerit damgalara ayrılır (metin örtülmez).
   face: {
     minHeight: CARD_MIN_HEIGHT,
     padding: spacing[4],
-    paddingBottom: spacing[12],
-    flexDirection: 'row',
-    alignItems: 'flex-start',
+    justifyContent: 'space-between',
     gap: spacing[3],
   },
-  remaining: { marginTop: spacing[1] },
+  faceTop: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: spacing[3] },
+  faceMiddle: { gap: spacing[1] },
+  hints: { flexDirection: 'row', justifyContent: 'space-between' },
   tint: { position: 'absolute', top: 0, right: 0, bottom: 0, left: 0, borderRadius: radius.xl, borderCurve: 'continuous' },
   // Damgalar sağ altta (ad ve doz satırının dışında); aynı anda yalnız biri görünür.
   stamp: {
@@ -529,6 +575,8 @@ const styles = StyleSheet.create({
   // Sağa kayan kartta damga sol altta, sola kayanda sağ altta: ekranda kalan kenarda.
   stampStart: { left: spacing[4] },
   stampEnd: { right: spacing[4] },
+  // "Sonra" ortadaki ipucunun üstünde.
+  stampCenter: { left: '34%', right: '34%', alignItems: 'center' },
   actions: { flexDirection: 'row', gap: spacing[2] },
   action: {
     flex: 1,
