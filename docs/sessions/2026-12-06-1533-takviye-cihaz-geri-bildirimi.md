@@ -133,6 +133,8 @@ Kullanıcı geri bildirimi (cihazda deneme sonrası, "her şey gayet iyi"): magn
 - **Gözle (390×844, demo):** çok formlu magnezyum düzenleme, B kompleks bileşen çipleri ve seçilenlerin alanları; cetvelde "Senin dozun 200 mg" iki satıra kırılıp metne biniyordu: etiket kutusu genişletildi, tek satır.
 - Doğrulama: `npm run check` yeşil, pgTAP 343/343, `npm run e2e` 7/7.
 
+- **Yayın** (rep commit'i `c369e26`'dan sonra, kullanıcı onayı): PWA (`app.hooplab.dev`; `/`, `/me/supplements` 200, sır dosyaları 404, `noindex`, canlı `entry-*.js` yerelle aynı) ve iPhone EAS update (`--platform ios`, çalışma zamanı `fadc82e…` derlemeyle aynı, grup `5b193792…`, `app.json` değişmedi).
+
 ### Kararlar
 - [0062](../decisions/0062-takviye-takibi.md) "Ek: birden çok form ve seçmeli bileşenler": kıyas toplam element miktarıyla (üst sınır toplam içindir); form başına ayrı kıyas yok.
 
