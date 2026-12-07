@@ -157,6 +157,9 @@ Kullanıcı bildirimi: çok formlu bir magnezyum ürününde "üst sınırın ü
 - **Gözle (390×844, demo):** kart dinlenik ve sürükleme ortasında (ipucu sönük, damga ve ton görünür, arkadaki kart derinlik verir).
 - Doğrulama: `npm run check` yeşil, `npm run e2e` 7/7.
 
+- **Yayın** (kullanıcı onayı): PWA (`app.hooplab.dev`; `/`, `/me/supplements` 200, sır dosyaları 404, `noindex`, canlı `entry-*.js` yerelle aynı) ve iPhone EAS update (`--platform ios`, çalışma zamanı `fadc82e…`, grup `9f87eb89…`, `app.json` değişmedi).
+- **Gizlilik kaçağı:** ilk rep commit'i (`72554b6`) kullanıcının ürün içeriğini ve günlük dozunu rapora ve STATE'e yazdı; `20de437` genelleştirdi, ayrıntı `private/journal`'da. Geçmişteki commit için kullanıcı kararı bekleniyor (LESSONS).
+
 ### Kararlar
 - Kıyas toplam günlük miktarla (karar 0062 eki, Blok 5); "günde kaç tablet" alanı önerildi, kullanıcı kararı bekliyor (girdi yükü).
 
