@@ -3,7 +3,7 @@
 - **Faz:** 4 (son rötuşlar sonrası kapsam genişletme)
 - **Durum:** açık (/rep)
 - **Model / efor:** Opus 5.5
-- **Commit'ler:** `fa9e288` (Blok 1), `94005c2` (Blok 2), `9e70fee` (Blok 3), `69f43b1` ve `6b37f1b` (Blok 4 ve yayın), `c369e26` ve `3a16d3f` (Blok 5 ve yayın), Blok 6 rep commit'i
+- **Commit'ler:** `fa9e288` (Blok 1), `94005c2` (Blok 2), `9e70fee` (Blok 3), `69f43b1` ve `6b37f1b` (Blok 4 ve yayın), `c369e26` ve `3a16d3f` (Blok 5 ve yayın), `00455fc`, `7a747a7`, `9536590` ve geçmişi düzelten commit (Blok 6, yayın ve gizlilik düzeltmesi)
 - **Ajanlar:** 8 paralel literatür ajanı (Opus 5.5; tarama ve kaynak dosyaları)
 
 ## Blok 1 — cihaz denemesi geri bildirimi, form adları ve magnezyum kompleks (16:06)
@@ -158,7 +158,7 @@ Kullanıcı bildirimi: çok formlu bir magnezyum ürününde "üst sınırın ü
 - Doğrulama: `npm run check` yeşil, `npm run e2e` 7/7.
 
 - **Yayın** (kullanıcı onayı): PWA (`app.hooplab.dev`; `/`, `/me/supplements` 200, sır dosyaları 404, `noindex`, canlı `entry-*.js` yerelle aynı) ve iPhone EAS update (`--platform ios`, çalışma zamanı `fadc82e…`, grup `9f87eb89…`, `app.json` değişmedi).
-- **Gizlilik kaçağı:** ilk rep commit'i (`72554b6`) kullanıcının ürün içeriğini ve günlük dozunu rapora ve STATE'e yazdı; `20de437` genelleştirdi, ayrıntı `private/journal`'da. Geçmişteki commit için kullanıcı kararı bekleniyor (LESSONS).
+- **Gizlilik kaçağı:** ilk rep commit'i kullanıcının ürün içeriğini ve günlük dozunu rapora ve STATE'e yazdı ve push'landı. Kullanıcı kararıyla (seçenek 2) geçmiş yeniden yazıldı: `filter-branch` ile son üç commit'te o üç satır genel ifadeye çevrildi (yeni kimlikler `00455fc`, `7a747a7` (artık boş), `9536590`; son ağaç öncekiyle birebir aynı), `--force-with-lease` ile push'landı; yerel yedek dal ve `refs/original` silindi. Eski commit GitHub'da kimliğiyle hâlâ açılıyor (sahipsiz nesne); tam temizlik GitHub Destek isteği ister (kullanıcı işi). Ayrıntı `private/journal`'da (LESSONS).
 
 ### Kararlar
 - Kıyas toplam günlük miktarla (karar 0062 eki, Blok 5); "günde kaç tablet" alanı önerildi, kullanıcı kararı bekliyor (girdi yükü).
