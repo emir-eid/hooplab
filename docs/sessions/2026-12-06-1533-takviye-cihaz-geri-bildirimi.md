@@ -3,7 +3,7 @@
 - **Faz:** 4 (son rötuşlar sonrası kapsam genişletme)
 - **Durum:** açık (/rep)
 - **Model / efor:** Opus 5.5
-- **Commit'ler:** `fa9e288` (Blok 1), `94005c2` (Blok 2), `9e70fee` (Blok 3), Blok 4 rep commit'i
+- **Commit'ler:** `fa9e288` (Blok 1), `94005c2` (Blok 2), `9e70fee` (Blok 3), `69f43b1` ve `6b37f1b` (Blok 4 ve yayın), Blok 5 rep commit'i
 - **Ajanlar:** 8 paralel literatür ajanı (Opus 5.5; tarama ve kaynak dosyaları)
 
 ## Blok 1 — cihaz denemesi geri bildirimi, form adları ve magnezyum kompleks (16:06)
@@ -118,6 +118,30 @@ Kullanıcının "teknik olarak çalışıyor ama tasarımsal olarak eksik" dedi�
 ### Yayın (rep commit'i `69f43b1`'den sonra, kullanıcı onayı)
 - **PWA:** `pwa:build`, `vercel deploy apps/mobile/dist-pwa --project hooplab-app --prod --yes` → `app.hooplab.dev`; `/`, `/me/supplements`, manifest 200; `.env.local`, `package.json`, `.vercel/project.json` 404; `X-Robots-Tag: noindex`; canlı `entry-*.js` yerel derlemeyle aynı.
 - **iPhone (EAS update, production, `--platform ios`):** çalışma zamanı `fadc82e…` (0.1.0 (6) derlemesiyle aynı; native modül eklenmedi), update grubu `db55cd9b…`; `app.json` değişmedi. Telefonda ilk soğuk açılışta iner, sonraki açılışta uygulanır.
+
+## Blok 5 — birden çok formlu ürün ve seçmeli bileşenler (2026-12-07 13:39)
+
+### Amaç
+Kullanıcı geri bildirimi (cihazda deneme sonrası, "her şey gayet iyi"): magnezyum gibi ürünlerde formları birlikte seçip her formun miktarını aynı anda girmek (aynı takviyeyi üç kez eklememek); B kompleks, D3 + K2, multivitaminde de işi kolaylaştırmak.
+
+### Yapılanlar
+- **Şema:** [20261207102428_takviye_form_dozlari.sql](../../supabase/migrations/20261207102428_takviye_form_dozlari.sql): `supplements.form_doses` (`[{form, dose}]`, 2-8 form, birim `dose_unit`; biçim denetimi `private.valid_supplement_form_doses`); kısıt: `form_doses` varken `form` boş ve `dose` tam olarak form miktarlarının toplamı (`private.supplement_form_doses_sum`, numeric). pgTAP 34 madde (toplam 343/343). Bulutta: dry-run, push, eşit (27), advisors yalnız bilinen uyarı, anon 42501.
+- **Veri:** [supplement-view.ts](../../apps/mobile/src/data/supplement-view.ts) `formDoses`, `formDosesTotal`; kayıtta dose toplamdan, form boş; tek eleman çok form sayılmaz (testli). Demo magnezyumu iki formlu (sitrat 120 + glisinat 80).
+- **Form:** [supplement-edit.tsx](../../apps/mobile/src/app/supplement-edit.tsx): form çipleri çoklu seçim (tek form: tek doz alanı; iki ve fazlası: form başına satır, toplam, toplamla canlı cetvel ve kıyas; her seçili formun miktarı zorunlu); birleşik üründe önce bileşen çipleri, yalnız seçilenlerin alanı (düzenlemede kayıtlı bileşenler seçili gelir).
+- **Gösterim:** liste "200 mg · 2 form"; ayrıntı ve özet "200 mg (Sitrat 120 mg + Glisinat / bisglisinat 80 mg)"; koça form adları ("sitrat + malat"; 40 karakteri aşarsa "birden çok form") ve toplam doz (testli, sunucu doğrulamasından geçer).
+- **Erişilebilirlik:** `Chip` web'de `aria-checked` taşır (LESSONS'taki RN Web davranışı).
+- **Gözle (390×844, demo):** çok formlu magnezyum düzenleme, B kompleks bileşen çipleri ve seçilenlerin alanları; cetvelde "Senin dozun 200 mg" iki satıra kırılıp metne biniyordu: etiket kutusu genişletildi, tek satır.
+- Doğrulama: `npm run check` yeşil, pgTAP 343/343, `npm run e2e` 7/7.
+
+### Kararlar
+- [0062](../decisions/0062-takviye-takibi.md) "Ek: birden çok form ve seçmeli bileşenler": kıyas toplam element miktarıyla (üst sınır toplam içindir); form başına ayrı kıyas yok.
+
+### Sorunlar ve hatalar
+- Docker Desktop kapalıydı (gece yeniden başlama); `db:start` önce Docker API hatasıyla düştü, Docker başlatılınca açıldı.
+- Cetvel etiketi dar kutuda kırılıp alttaki metnin üstüne biniyordu (düzeltildi).
+
+### Öğrenilenler
+- yok.
 
 ## Açık kalanlar
 - Cihazda inceleme: Takviyelerim (liste, ayrıntı, form) ve Bugün destesinin hissi (hızlı fiske, yavaş kaydırma, merkeze geri bırakma, kartın üstünden dikey kaydırma); ince ayar sonra.

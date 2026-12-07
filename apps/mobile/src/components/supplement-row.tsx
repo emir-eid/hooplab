@@ -16,7 +16,7 @@ import { supplementName, type Supplement } from '@/data/supplement-view';
 import { usePalette } from '@/theme/appearance';
 
 function shortDose(s: Supplement): string {
-  if (s.dose !== null && s.unit) return formatDose(s.dose, s.unit);
+  if (s.dose !== null && s.unit) return s.formDoses ? `${formatDose(s.dose, s.unit)} · ${s.formDoses.length} form` : formatDose(s.dose, s.unit);
   const n = s.components?.length ?? 0;
   return n > 0 ? `${n} bileşen` : 'Doz yok';
 }

@@ -6,6 +6,13 @@ import { catalogItem, compareComponents, compareDose, type DoseComparison } from
 import type { ReviewDose, ReviewItem } from '../../../../supabase/functions/_shared/coach/contract.ts';
 import { supplementName, type IntakeCounts, type Supplement } from './supplement-view.ts';
 
+/** Koça giden form: tek form ya da birden çok formun adları (sözleşme en çok 40 karakter; sığmazsa genel ad). */
+function reviewForm(s: Supplement): string | null {
+  if (!s.formDoses) return s.form;
+  const joined = s.formDoses.map((f) => f.form).join(' + ');
+  return joined.length <= 40 ? joined : 'birden çok form';
+}
+
 function reviewDose(catalogId: string, label: string, dose: number, unit: ReviewDose['unit'], c: DoseComparison): ReviewDose {
   // Kıyas yapıldıysa doz kıyasın biriminde gider (aralık ve üst sınırla aynı birim; model birim çevirmez).
   const shown = c.dose ?? { value: dose, unit };
@@ -39,7 +46,7 @@ export function buildReviewItems(list: readonly Supplement[], weightKg: number |
     return {
       name: supplementName(s),
       catalogId: s.catalogId,
-      form: s.form,
+      form: reviewForm(s),
       frequency: s.frequency,
       takenDays: days.get(s.id)?.taken ?? 0,
       skippedDays: days.get(s.id)?.skipped ?? 0,

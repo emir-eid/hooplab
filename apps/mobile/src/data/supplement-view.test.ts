@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
-import { intakeCounts, intakeMap, supplementDay, supplementDeck, supplementName, toRow, toSupplement, type SupplementRow } from './supplement-view.ts';
+import { formDosesTotal, intakeCounts, intakeMap, supplementDay, supplementDeck, supplementName, toRow, toSupplement, type SupplementRow } from './supplement-view.ts';
 
 const row: SupplementRow = {
   id: 'a',
@@ -60,4 +60,18 @@ test('deste: kararı verilmemiş ve ertelenmemiş olanlar, liste sırasıyla; ö
   const deck = supplementDeck(due, status, (id) => id === 'd');
   assert.deepEqual(deck.queue.map((s) => s.id), ['b']);
   assert.deepEqual([deck.taken, deck.skipped, deck.later], [1, 1, 1]);
+});
+
+test('birden çok form: satır dönüşümü, toplam doz ve tek form ayrımı (2026-12-07)', () => {
+  const multi = toSupplement({ ...row, catalog_id: 'magnezyum', dose: '200', dose_unit: 'mg', form: null, components: null, form_doses: [{ form: 'sitrat', dose: 120 }, { form: 'malat', dose: 80 }] });
+  assert.deepEqual(multi.formDoses, [{ form: 'sitrat', dose: 120 }, { form: 'malat', dose: 80 }]);
+  // Kayıt: dose form miktarlarının toplamı, form boş (veritabanı CHECK'i).
+  const out = toRow({ ...multi, dose: 999, form: 'sitrat' });
+  assert.equal(out.dose, 200);
+  assert.equal(out.form, null);
+  assert.deepEqual(out.form_doses, multi.formDoses);
+  // Tek eleman form_doses sayılmaz; tek formda form_doses yok.
+  assert.equal(toSupplement({ ...row, form_doses: [{ form: 'sitrat', dose: 120 }] }).formDoses, null);
+  assert.equal(toRow({ ...toSupplement(row), form: 'sitrat' }).form_doses, null);
+  assert.equal(formDosesTotal([{ form: 'a', dose: 0.5 }, { form: 'b', dose: 1.25 }]), 1.75);
 });

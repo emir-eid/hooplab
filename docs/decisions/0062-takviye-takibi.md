@@ -110,3 +110,7 @@ Hepsinde birinci seçenek (kullanıcı kararı, 2026-12-03). Ayrıntılar:
 - **Liste** "ne zaman"a göre gruplu (kullanıcı kararı); satırda küçük cetvel ve kanıt noktası (renk + etiket), üst sınır aşımı kırmızı işaret; en az iki takviyede çoklu kullanım notu (`takviye-coklu-kullanim`).
 - **Ayrıntı:** büyük cetvel; bulgular sekmeli (Özet: her gruptan katalog sırasıyla ilk bulgu; Yararı = olumlu; Sınırları = karışık, olumsuz, bilgi; Güvenlik); antioksidan kalemlerinde uyum notu (`takviye-antioksidan-adaptasyon`).
 - **Form:** bileşen satırı kısa ad + açıklama, canlı küçük cetvel; doz ve üst sınırı aşan bileşen için canlı büyük cetvel.
+
+## Ek: birden çok form ve seçmeli bileşenler (2026-12-07)
+- **Birden çok formlu ürün** (ör. magnezyum sitrat + glisinat): formlar birlikte seçilir, form başına element miktarı girilir (`supplements.form_doses`); `dose` toplamdır (veritabanı kısıtı), `form` boştur. Kıyas toplamla yapılır, çünkü resmi üst sınır toplam element içindir; form başına ayrı kıyas yok. Koça form adları ve toplam gider.
+- **Birleşik ürün:** önce üründeki bileşenler seçilir, yalnız onların miktarı sorulur.

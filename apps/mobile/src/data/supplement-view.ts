@@ -17,9 +17,16 @@ export interface Supplement {
   form: string | null;
   dose: number | null;
   unit: SupplementUnit | null;
+  /** Birden çok formlu ürün (2026-12-07): form başına miktar (birim `unit`); varsa dose toplamdır, form boştur. */
+  formDoses: FormDose[] | null;
   components: ComponentDose[] | null;
   frequency: SupplementFrequency;
   archivedAt: string | null;
+}
+
+export interface FormDose {
+  form: string;
+  dose: number;
 }
 
 /** Kaydedilecek alanlar; id varsa güncellenir. */
@@ -32,12 +39,13 @@ export interface SupplementRow {
   form: string | null;
   dose: number | string | null;
   dose_unit: string | null;
+  form_doses?: unknown;
   components: unknown;
   frequency: string;
   archived_at: string | null;
 }
 
-export const supplementColumns = 'id, catalog_id, custom_name, form, dose, dose_unit, components, frequency, archived_at';
+export const supplementColumns = 'id, catalog_id, custom_name, form, dose, dose_unit, form_doses, components, frequency, archived_at';
 
 const isUnit = (u: unknown): u is SupplementUnit => typeof u === 'string' && (supplementUnits as readonly string[]).includes(u);
 const isFrequency = (f: unknown): f is SupplementFrequency =>
@@ -52,6 +60,20 @@ function toComponents(raw: unknown): ComponentDose[] | null {
   return list.length > 0 ? list : null;
 }
 
+function toFormDoses(raw: unknown): FormDose[] | null {
+  if (!Array.isArray(raw)) return null;
+  const list = raw.flatMap((f: unknown) => {
+    const o = f as { form?: unknown; dose?: unknown };
+    return typeof o?.form === 'string' && typeof o.dose === 'number' && o.dose > 0 ? [{ form: o.form, dose: o.dose }] : [];
+  });
+  return list.length >= 2 ? list : null;
+}
+
+/** Form miktarlarının toplamı (veritabanı CHECK'i dose'un tam bu toplam olmasını ister). */
+export function formDosesTotal(list: readonly FormDose[]): number {
+  return list.reduce((sum, f) => sum + f.dose, 0);
+}
+
 export function toSupplement(row: SupplementRow): Supplement {
   const dose = row.dose === null ? null : Number(row.dose);
   const unit = isUnit(row.dose_unit) ? row.dose_unit : null;
@@ -62,6 +84,7 @@ export function toSupplement(row: SupplementRow): Supplement {
     form: row.form,
     dose: dose !== null && Number.isFinite(dose) && unit ? dose : null,
     unit: dose !== null && unit ? unit : null,
+    formDoses: toFormDoses(row.form_doses),
     components: toComponents(row.components),
     frequency: isFrequency(row.frequency) ? row.frequency : 'daily',
     archivedAt: row.archived_at,
@@ -74,9 +97,11 @@ export function toRow(input: SupplementInput) {
   return {
     catalog_id: input.catalogId,
     custom_name: input.catalogId === null ? input.customName : null,
-    form: input.form,
-    dose: hasDose ? input.dose : null,
+    // Birden çok form: dose toplam, form boş (veritabanı CHECK'i). Tek formda form sütunu.
+    form: input.formDoses ? null : input.form,
+    dose: input.formDoses && hasDose ? formDosesTotal(input.formDoses) : hasDose ? input.dose : null,
     dose_unit: hasDose ? input.unit : null,
+    form_doses: input.formDoses && hasDose ? input.formDoses : null,
     components: input.components && input.components.length > 0 ? input.components : null,
     frequency: input.frequency,
   };

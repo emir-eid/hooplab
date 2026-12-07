@@ -13,7 +13,7 @@ import { usePalette } from '@/theme/appearance';
 
 const pct = (at: number): DimensionValue => `${(at * 100).toFixed(2)}%`;
 /** Etiket kutusu; kenara yakın etiket içeri hizalanır ki ekrandan taşmasın (görsel seçim). */
-const LABEL_W = 120;
+const LABEL_W = 170;
 
 function labelBox(at: number) {
   if (at < 0.18) return { left: pct(at), width: LABEL_W, marginLeft: -6, alignItems: 'flex-start' as const };
@@ -58,13 +58,13 @@ export function DoseRuler({ geometry, size }: { geometry: RulerGeometry; size: '
           ) : null}
           {upper ? (
             <View style={[styles.label, styles.top, labelBox(upper.at)]}>
-              <Text variant="caption" style={{ color: palette.statusInk.red }}>
+              <Text variant="caption" numberOfLines={1} style={{ color: palette.statusInk.red }}>
                 {`üst sınır ${formatDose(upper.value, unit)}`}
               </Text>
             </View>
           ) : null}
           <View style={[styles.label, styles.bottom, labelBox(pin.at)]}>
-            <Text variant="footnote">{`Senin dozun ${formatDose(pin.value, unit)}`}</Text>
+            <Text variant="footnote" numberOfLines={1}>{`Senin dozun ${formatDose(pin.value, unit)}`}</Text>
           </View>
         </>
       ) : null}

@@ -9,7 +9,7 @@ import { parseReviewBody, reviewBlocks } from '../../../../supabase/functions/_s
 import { buildReviewItems } from './supplement-review-items.ts';
 import type { Supplement } from './supplement-view.ts';
 
-const base: Omit<Supplement, 'id'> = { catalogId: null, customName: null, form: null, dose: null, unit: null, components: null, frequency: 'daily', archivedAt: null };
+const base: Omit<Supplement, 'id'> = { catalogId: null, customName: null, form: null, dose: null, unit: null, formDoses: null, components: null, frequency: 'daily', archivedAt: null };
 const list: Supplement[] = [
   { ...base, id: 'a', catalogId: 'kreatin', dose: 5, unit: 'g' },
   { ...base, id: 'b', catalogId: 'd-vitamini', dose: 2000, unit: 'iu' },
@@ -37,4 +37,15 @@ test('uygulamanın gövdesi sunucuda geçerli; kıyas birimi aralıkla aynı, g�
     assert.deepEqual(Object.keys(items[0]!).sort(), ['catalogId', 'doses', 'form', 'frequency', 'name', 'skippedDays', 'takenDays']);
     for (const block of reviewBlocks(items)) assert.doesNotMatch(block.text, /undefined|NaN/);
   }
+});
+
+test('birden çok form: koça formların adları ve toplam doz gider; uzun ad genel ada iner (2026-12-07)', () => {
+  const multi: Supplement = { ...base, id: 'm', catalogId: 'magnezyum', dose: 200, unit: 'mg', formDoses: [{ form: 'sitrat', dose: 120 }, { form: 'malat', dose: 80 }] };
+  const long: Supplement = { ...multi, id: 'n', formDoses: [{ form: 'glisinat / bisglisinat', dose: 100 }, { form: 'kompleks (birden çok form)', dose: 100 }] };
+  const items = buildReviewItems([multi, long], 78.4, new Map());
+  assert.equal(items[0]!.form, 'sitrat + malat');
+  assert.equal(items[0]!.doses[0]!.dose, 200);
+  assert.equal(items[1]!.form, 'birden çok form');
+  const parsed = parseReviewBody({ date: '2026-01-15', items }, NOW, kb);
+  assert.ok(parsed.ok, parsed.ok ? '' : parsed.errors.join('\n'));
 });

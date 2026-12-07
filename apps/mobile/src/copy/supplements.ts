@@ -248,10 +248,18 @@ interface ListedDose {
   dose: number | null;
   unit: SupplementUnit | null;
   components: readonly ComponentDose[] | null;
+  formDoses?: readonly { form: string; dose: number }[] | null;
 }
 
-/** Doz özeti: dozu ya da (doz alanı olmayan birleşik üründe) girilen bileşen dozları; hiçbiri yoksa "Doz yok". */
+/**
+ * Doz özeti: dozu (birden çok formda form başına miktarlar ve toplam) ya da (doz alanı olmayan birleşik üründe) girilen
+ * bileşen dozları; hiçbiri yoksa "Doz yok".
+ */
 export function doseSummary(s: ListedDose): string {
+  if (s.dose !== null && s.unit && s.formDoses && s.formDoses.length > 1) {
+    const unit = s.unit;
+    return `${formatDose(s.dose, unit)} (${s.formDoses.map((f) => `${formLabel(f.form)} ${formatDose(f.dose, unit)}`).join(' + ')})`;
+  }
   if (s.dose !== null && s.unit) return formatDose(s.dose, s.unit);
   const parts = (s.components ?? []).map((c) => `${catalogItem(c.item)?.name ?? c.item} ${formatDose(c.dose, c.unit)}`);
   return parts.length > 0 ? parts.join(', ') : 'Doz yok';

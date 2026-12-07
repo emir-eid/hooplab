@@ -5,7 +5,7 @@
 begin;
 create extension if not exists pgtap with schema extensions;
 
-select plan(29);
+select plan(34);
 
 insert into auth.users (id, email) values
   ('11111111-1111-4111-8111-111111111111', 'a@test.local'),
@@ -167,6 +167,37 @@ select is(
   'silinen takviyenin işareti silinir, arşivlenenin işareti kalır'
 );
 
+
+-- Birden çok formlu ürün (2026-12-07): form başına miktar, dose toplam, form boş.
+select lives_ok(
+  $$ insert into public.supplements (catalog_id, dose, dose_unit, form_doses)
+     values ('magnezyum', 300, 'mg', '[{"form": "sitrat", "dose": 200}, {"form": "glisinat / bisglisinat", "dose": 100}]') $$,
+  'A magnezyumu iki formla ekler (toplam 300 mg)'
+);
+select throws_ok(
+  $$ insert into public.supplements (catalog_id, dose, dose_unit, form_doses)
+     values ('magnezyum', 250, 'mg', '[{"form": "sitrat", "dose": 200}, {"form": "malat", "dose": 100}]') $$,
+  '23514', null,
+  'toplam form miktarlarına eşit olmalı'
+);
+select throws_ok(
+  $$ insert into public.supplements (catalog_id, form, dose, dose_unit, form_doses)
+     values ('magnezyum', 'sitrat', 300, 'mg', '[{"form": "sitrat", "dose": 200}, {"form": "malat", "dose": 100}]') $$,
+  '23514', null,
+  'form miktarları varken tek form yazılmaz'
+);
+select throws_ok(
+  $$ insert into public.supplements (catalog_id, dose, dose_unit, form_doses)
+     values ('magnezyum', 200, 'mg', '[{"form": "sitrat", "dose": 200}]') $$,
+  '23514', null,
+  'tek form form_doses ile değil form sütunuyla yazılır'
+);
+select throws_ok(
+  $$ insert into public.supplements (catalog_id, dose, dose_unit, form_doses)
+     values ('magnezyum', 300, 'mg', '[{"form": "sitrat", "dose": 200, "x": 1}, {"form": "malat", "dose": 100}]') $$,
+  '23514', null,
+  'form miktarında bilinmeyen alan reddedilir'
+);
 reset role;
 set local role anon;
 select throws_ok($$ select * from public.supplements $$, '42501', null, 'anon supplements tablosunu okuyamaz');

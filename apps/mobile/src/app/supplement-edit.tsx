@@ -27,7 +27,7 @@ import { ListGroup, ListRow } from '@/components/list';
 import { Text } from '@/components/text';
 import { TextFieldRow } from '@/components/text-field';
 import { DoseRuler } from '@/components/dose-ruler';
-import { evidenceLabels, formLabel, frequencyLabels, unitLabels, verdictCopy } from '@/copy/supplements';
+import { evidenceLabels, formatDose, formLabel, frequencyLabels, unitLabels, verdictCopy } from '@/copy/supplements';
 import { rulerGeometry } from '@/data/dose-ruler';
 import { fetchNutrition } from '@/data/nutrition';
 import { fetchSupplement, saveSupplement } from '@/data/supplements';
@@ -38,6 +38,8 @@ import { formatDecimalInput, parseDecimal } from '@/utils/decimal';
 /** Veritabanı CHECK'iyle aynı (supplements.custom_name, dose); veri girişi sınırı, bilimsel eşik değil. */
 const nameMax = 60;
 const doseMax = 100000;
+/** Form adları ("Glisinat / bisglisinat") etiket sütununa sığsın; görsel seçim. */
+const formLabelWidth = 150;
 /** "B2 vitamini (riboflavin)" → ana ad ve parantez içi; bileşen satırında iki satır, kırılma yok. */
 function splitName(name: string): { main: string; sub: string | null } {
   const m = name.match(/^(.*?)\s*\((.*)\)$/);
@@ -61,7 +63,11 @@ export default function SupplementEditScreen() {
   const editing = typeof params.id === 'string' && params.id.length > 0 ? params.id : null;
   const [choice, setChoice] = useState<Choice | null>(null);
   const [query, setQuery] = useState('');
-  const [form, setForm] = useState<string | null>(null);
+  // Seçili formlar: biri seçiliyse tek doz alanı, ikisi ve fazlası seçiliyse form başına miktar (2026-12-07).
+  const [forms, setForms] = useState<string[]>([]);
+  const [formDoseText, setFormDoseText] = useState<Record<string, string>>({});
+  // Birleşik üründe içerdiği bileşenler önce seçilir; yalnız onların miktar alanı açılır.
+  const [chosenComponents, setChosenComponents] = useState<string[]>([]);
   const [doseText, setDoseText] = useState('');
   const [unit, setUnit] = useState<SupplementUnit | null>(null);
   const [componentText, setComponentText] = useState<Record<string, string>>({});
@@ -88,8 +94,10 @@ export default function SupplementEditScreen() {
       const s = r.value;
       const item = s.catalogId ? catalogItem(s.catalogId) : null;
       setChoice(item ? { kind: 'catalog', item } : { kind: 'custom', name: s.customName ?? '' });
-      setForm(s.form);
-      setDoseText(s.dose !== null ? formatDecimalInput(s.dose, 2) : '');
+      setForms(s.formDoses ? s.formDoses.map((f) => f.form) : s.form ? [s.form] : []);
+      setFormDoseText(Object.fromEntries((s.formDoses ?? []).map((f) => [f.form, formatDecimalInput(f.dose, 2)])));
+      setChosenComponents((s.components ?? []).map((c) => c.item));
+      setDoseText(s.dose !== null && !s.formDoses ? formatDecimalInput(s.dose, 2) : '');
       setUnit(s.unit);
       setComponentText(Object.fromEntries((s.components ?? []).map((c) => [c.item, formatDecimalInput(c.dose, 2)])));
       setFrequency(s.frequency);
@@ -106,22 +114,34 @@ export default function SupplementEditScreen() {
 
   function pick(next: Choice) {
     setChoice(next);
-    setForm(null);
+    setForms([]);
+    setFormDoseText({});
+    setChosenComponents([]);
     setDoseText('');
     setUnit(null);
     setComponentText({});
   }
 
-  const componentItems = (item?.components ?? []).map((id) => catalogItem(id)).filter((c): c is CatalogItem => c !== null);
+  const allComponents = (item?.components ?? []).map((id) => catalogItem(id)).filter((c): c is CatalogItem => c !== null);
+  const componentItems = allComponents.filter((c) => chosenComponents.includes(c.id));
   const componentsValid = componentItems.every((c) => doseValid(componentText[c.id] ?? ''));
+  const multiForm = takesDose && forms.length >= 2;
+  // Çok formda her seçili formun miktarı girilmeli (toplam ancak böyle doğru olur).
+  const formDoses = multiForm
+    ? forms.map((f) => ({ form: f, dose: doseValid(formDoseText[f] ?? '') ? parseDecimal(formDoseText[f] ?? '') : null }))
+    : [];
+  const formDosesValid = !multiForm || formDoses.every((f) => f.dose !== null);
+  const formTotal = multiForm && formDosesValid ? formDoses.reduce((s, f) => s + (f.dose ?? 0), 0) : null;
   const nameOk = choice?.kind === 'custom' ? choice.name.trim().length > 0 && choice.name.trim().length <= nameMax : true;
-  const valid = choice !== null && nameOk && doseValid(doseText) && componentsValid;
+  const valid = choice !== null && nameOk && (multiForm ? formDosesValid : doseValid(doseText)) && componentsValid;
+
+  const toggle = (list: string[], v: string) => (list.includes(v) ? list.filter((x) => x !== v) : [...list, v]);
 
   async function save() {
     if (!valid || !choice || busy) return;
     setBusy(true);
     setError(null);
-    const dose = takesDose ? parseDecimal(doseText) : null;
+    const dose = !takesDose ? null : multiForm ? formTotal : parseDecimal(doseText);
     const components: ComponentDose[] = componentItems.flatMap((c) => {
       const d = parseDecimal(componentText[c.id] ?? '');
       const u = c.units[0];
@@ -131,9 +151,10 @@ export default function SupplementEditScreen() {
       ...(editing ? { id: editing } : {}),
       catalogId: item ? item.id : null,
       customName: choice.kind === 'custom' ? choice.name.trim() : null,
-      form,
+      form: forms.length === 1 ? forms[0]! : null,
       dose,
       unit: dose !== null ? shownUnit : null,
+      formDoses: multiForm ? formDoses.map((f) => ({ form: f.form, dose: f.dose! })) : null,
       components: components.length > 0 ? components : null,
       frequency,
     });
@@ -145,7 +166,7 @@ export default function SupplementEditScreen() {
   }
 
   // Canlı kıyas: yazılan doz ve bileşenler motorla kıyaslanır (kayıttan önce, ayrıntıdaki aynı hesap).
-  const doseNumber = doseValid(doseText) ? parseDecimal(doseText) : null;
+  const doseNumber = multiForm ? formTotal : doseValid(doseText) ? parseDecimal(doseText) : null;
   const liveDose = item && takesDose && doseNumber !== null ? compareDose({ catalogId: item.id, dose: doseNumber, unit: shownUnit }, weightKg) : null;
   const liveComponents = componentItems.map((c) => {
     const d = doseValid(componentText[c.id] ?? '') ? parseDecimal(componentText[c.id] ?? '') : null;
@@ -219,13 +240,43 @@ export default function SupplementEditScreen() {
               <FormBlock title="Form" note="isteğe bağlı">
                 <ChipSet label="Form">
                   {item.forms.map((f) => (
-                    <Chip key={f} label={formLabel(f)} selected={form === f} onPress={() => setForm(form === f ? null : f)} />
+                    <Chip key={f} label={formLabel(f)} role="checkbox" selected={forms.includes(f)} onPress={() => setForms((prev) => toggle(prev, f))} />
                   ))}
                 </ChipSet>
+                <Text variant="caption" tone="inkMuted" style={styles.note}>
+                  Ürün birden çok form içeriyorsa hepsini seç; her formun miktarını ayrı girersin, kıyas toplamla yapılır.
+                </Text>
               </FormBlock>
             ) : null}
 
-            {takesDose ? (
+            {multiForm ? (
+              <FormBlock title="Doz" note={shownUnit ? `${unitLabels[shownUnit]}, form başına` : 'form başına'}>
+                {forms.map((f, i) => (
+                  <View key={f} style={[styles.field, i > 0 && { borderTopColor: palette.line, borderTopWidth: StyleSheet.hairlineWidth }]}>
+                    <TextFieldRow
+                      label={formLabel(f)}
+                      labelWidth={formLabelWidth}
+                      value={formDoseText[f] ?? ''}
+                      onChangeText={(t) => setFormDoseText((prev) => ({ ...prev, [f]: t }))}
+                      keyboardType="decimal-pad"
+                      placeholder={shownUnit ? unitLabels[shownUnit] : ''}
+                    />
+                  </View>
+                ))}
+                <View style={[styles.total, { borderTopColor: palette.line }]}>
+                  <Text variant="rowLabel">Toplam</Text>
+                  <Text variant="rowLabel">{formTotal !== null && shownUnit ? formatDose(formTotal, shownUnit) : '—'}</Text>
+                </View>
+                {liveDose ? <LiveComparison comparison={liveDose} catalogId={item!.id} weightKg={weightKg} /> : null}
+                <Text variant="caption" tone="inkMuted" style={styles.note}>
+                  {formDosesValid
+                    ? item?.element
+                      ? 'Her formun etiketteki element miktarını gir (tuzun ağırlığını değil).'
+                      : 'Her formun etiketteki miktarını gir.'
+                    : 'Seçili her form için sıfırdan büyük bir sayı gir.'}
+                </Text>
+              </FormBlock>
+            ) : takesDose ? (
               <FormBlock title="Doz" note="isteğe bağlı">
                 <View style={styles.field}>
                   <TextFieldRow
@@ -256,8 +307,20 @@ export default function SupplementEditScreen() {
               </FormBlock>
             ) : null}
 
-            {componentItems.length > 0 ? (
+            {allComponents.length > 0 ? (
               <FormBlock title="Bileşenler" note="isteğe bağlı">
+                <ChipSet label="Üründeki bileşenler">
+                  {allComponents.map((c) => (
+                    <Chip
+                      key={c.id}
+                      label={splitName(c.name).main}
+                      role="checkbox"
+                      selected={chosenComponents.includes(c.id)}
+                      onPress={() => setChosenComponents((prev) => toggle(prev, c.id))}
+                    />
+                  ))}
+                </ChipSet>
+                {componentItems.length > 0 ? <View style={styles.below} /> : null}
                 {liveComponents.map(({ item: c, comparison }, i) => (
                   <ComponentField
                     key={c.id}
@@ -273,7 +336,9 @@ export default function SupplementEditScreen() {
                 ) : null}
                 <Text variant="caption" tone="inkMuted" style={styles.note}>
                   {componentsValid
-                    ? 'Etikette yazıyorsa gir; her bileşen kendi kaynağıyla kıyaslanır.'
+                    ? componentItems.length === 0
+                      ? 'Üründe olanları seç; yalnız onların miktarı sorulur. Her bileşen kendi kaynağıyla kıyaslanır.'
+                      : 'Etikette yazıyorsa gir; her bileşen kendi kaynağıyla kıyaslanır.'
                     : 'Sıfırdan büyük bir sayı gir.'}
                 </Text>
               </FormBlock>
@@ -387,6 +452,15 @@ const styles = StyleSheet.create({
   compName: { flex: 1, paddingVertical: spacing[2], gap: spacing[0.5] },
   compInput: { width: 72, minHeight: size.row, textAlign: 'right', paddingVertical: 0 },
   compRuler: { width: 96, alignItems: 'flex-end' },
+  total: {
+    marginHorizontal: -layout.cardPadding,
+    paddingHorizontal: spacing[4],
+    minHeight: size.row,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    borderTopWidth: StyleSheet.hairlineWidth,
+  },
   live: { marginTop: spacing[3], paddingTop: spacing[3], borderTopWidth: StyleSheet.hairlineWidth, gap: spacing[1] },
   field: { marginHorizontal: -layout.cardPadding },
   chosen: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: spacing[3] },

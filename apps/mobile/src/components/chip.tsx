@@ -25,6 +25,8 @@ export function Chip({ label, selected, onPress, badge, role = 'radio', accessib
       onPress={onPress}
       accessibilityRole={role}
       accessibilityState={state}
+      // React Native Web accessibilityState.checked'i aria-checked'e çevirmiyor (LESSONS); web için doğrudan.
+      aria-checked={role === 'button' ? undefined : selected}
       accessibilityLabel={badge ? `${label}, ${badge}` : label}
       accessibilityHint={accessibilityHint}
       style={({ pressed }) => [
