@@ -5,7 +5,7 @@ Uygulamaya veya altyapıya görünür değişiklikler. Biçim: [Keep a Changelog
 ## [Yayınlanmamış]
 
 ### Güvenlik
-- Dependabot (2026-12-10): `cross-spawn` (kritik), `ws` (yüksek), `terser`, `node-forge` geliştirme zincirinde sürüm aralığı içinde yamalandı; `minimatch` gerekçeyle kapatıldı (yama Expo'nun aralığı dışında). iOS parmak izi değişmedi.
+- Dependabot (2026-12-10): `cross-spawn` (kritik), `ws` (yüksek), `terser`, `node-forge` geliştirme zincirinde sürüm aralığı içinde yamalandı; `minimatch` gerekçeyle kapatıldı (yama Expo'nun aralığı dışında); yeni `css-what` uyarıları (`react-native-svg` zinciri) zafiyetli yol kullanılmadığı için kapatıldı. iOS parmak izi değişmedi; açık uyarı 0.
 
 ### Eklendi
 - Bugün takviye kartı yeni yüz (2026-12-07): büyük ad ve doz, kanıt etiketi, yön ipuçları (sürüklemede söner). Doz notları günlük toplam diye düzeltildi (aralık ve üst sınır günlük). PWA ve iPhone'a yayınlandı.

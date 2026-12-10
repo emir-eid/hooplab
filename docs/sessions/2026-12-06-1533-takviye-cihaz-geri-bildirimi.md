@@ -181,8 +181,11 @@ Kullanıcı isteği (acil): haftalık denetimin "sarı" sonucu (5 incelenmemiş 
 - **Sızıntı kopyası:** fork 0, yıldız 0, izleyen 0; son 14 günde web görüntüleme 0; klonlar (2026-12-07: 96 / 32 tekil) CI işlerinin klonlarıyla uyumlu. Eski commit kimliğiyle hâlâ açılıyor (GitHub Destek isteği kullanıcı işi; kullanıcı önemsiz buldu).
 - **Kritik sızıntı taraması (salt okuma):** GitHub secret scanning 0 uyarı (açık, push koruması açık); gizlilik bekçisi tüm geçmiş temiz; bütün geçmişte Anthropic, Supabase secret / service_role JWT, Google API / OAuth, özel anahtar, GitHub, Expo token kalıpları 0; `.env` / `private/` / anahtar dosyası hiç commit edilmemiş; commit e-postaları yalnız GitHub noreply; içerikteki e-posta ve telefon eşleşmeleri yalnız test / şablon / bekçi testleri.
 
+- **GitHub'da:** push sonrası `cross-spawn`, `ws`, `terser`, `node-forge` uyarıları kendiliğinden "fixed"; `minimatch` (#21) "tolerable risk" ile kapatıldı. Bu sırada 2026-12-10'da açılmış 3 yeni uyarı (`css-what` < 8.1.0, orta) çıktı: uygulama paketinde, `react-native-svg` → `css-select` 5 → `css-what` 6.2.2; uygulama `SvgCss` / `SvgXml` / `SvgUri` kullanmıyor (kodda yok, güvenilmeyen CSS ayrıştırılmıyor), `react-native-svg`'nin son sürümü (15.16.2) de `css-select ^5.1.0` istiyor, yama ana sürüm dışında: #25-27 "vulnerable code not used" ile kapatıldı. Açık uyarı 0.
+
 ### Kararlar
 - `minimatch` uyarısı gerekçeyle kapatıldı (kullanıcı onayı): geliştirme aracı, yama Expo'nun izin verdiği aralığın dışında.
+- `css-what` (#25-27) "not used" ile kapatıldı (kullanıcının "Dependabot'a da gir" isteği): zafiyetli yol (SVG içinde CSS ayrıştırma) uygulamada kullanılmıyor; `react-native-svg` `css-select` 6'ya geçince yeniden bakılır.
 
 ### Sorunlar ve hatalar
 - `npm update` sabit paketi yeniden kırık sürüme çekti (bilinen ders); kilit elle düzeltildi.
