@@ -1,9 +1,9 @@
 # 2026-12-06 15:33 — takviye cihazda deneme ve geri bildirim
 
 - **Faz:** 4 (son rötuşlar sonrası kapsam genişletme)
-- **Durum:** açık (/rep)
+- **Durum:** kapandı (/kapat, 2026-12-10 23:27)
 - **Model / efor:** Opus 5.5
-- **Commit'ler:** `fa9e288` (Blok 1), `94005c2` (Blok 2), `9e70fee` (Blok 3), `69f43b1` ve `6b37f1b` (Blok 4 ve yayın), `c369e26` ve `3a16d3f` (Blok 5 ve yayın), `00455fc`, `7a747a7`, `9536590` ve geçmişi düzelten commit (Blok 6, yayın ve gizlilik düzeltmesi)
+- **Commit'ler:** `fa9e288` (Blok 1), `94005c2` (Blok 2), `9e70fee` (Blok 3), `69f43b1` ve `6b37f1b` (Blok 4 ve yayın), `c369e26` ve `3a16d3f` (Blok 5 ve yayın), `00455fc`, `7a747a7`, `9536590`, `f7602b7` (Blok 6, yayın ve gizlilik düzeltmesi; geçmiş yeniden yazıldı), `7f10a92` ve `28389c2` (Blok 7), kapanış commit'i
 - **Ajanlar:** 8 paralel literatür ajanı (Opus 5.5; tarama ve kaynak dosyaları)
 
 ## Blok 1 — cihaz denemesi geri bildirimi, form adları ve magnezyum kompleks (16:06)
@@ -193,10 +193,15 @@ Kullanıcı isteği (acil): haftalık denetimin "sarı" sonucu (5 incelenmemiş 
 ### Öğrenilenler
 - LESSONS "Expo": `@expo/require-utils` dersine 2026-12-10 tekrarı (`npm update <paket>` da sabiti bozabiliyor).
 
+## Blok 7 sonrası (kayıt dışı iş, 2026-12-10)
+- Kullanıcının CV'si için salt okunur bir proje raporu hazırlandı (test, CI, yapay zeka katmanı, maliyet ve güvenlik olguları; `coach:usage` salt okunur). Dosya değişmedi; içerik sohbette.
+
 ## Açık kalanlar
-- Cihazda inceleme: Takviyelerim (liste, ayrıntı, form) ve Bugün destesinin hissi (hızlı fiske, yavaş kaydırma, merkeze geri bırakma, kartın üstünden dikey kaydırma); ince ayar sonra.
-- Titreşim: sonraki TestFlight derlemesine `expo-haptics`.
-- Takviye sorusu maliyeti: ilk soru ~0,8 $ tahmin; ilk gerçek soruda ölçülür.
+- Cihazda deneme: Bugün kartının yeni yüzü, birden çok formlu ürün ve seçmeli bileşenler (yayında); "günde kaç tablet" alanı önerisi kullanıcı kararı bekliyor.
+- Titreşim: sonraki TestFlight derlemesine `expo-haptics` (en geç ~2027-02-15).
+- Takviye sorusu maliyeti: ilk soru ~0,8 $ tahmin; ilk gerçek soruda ölçülür (soruya göre kaynak seçimi ayrı iş olabilir).
+- GitHub Destek: geçmişten çıkarılan commit kimliğiyle açılıyor; kullanıcı önemsiz buldu (isteğe bağlı).
+- Dependabot: `minimatch` ve `css-what` uyarıları kapatıldı; sonraki Expo SDK / `react-native-svg` yükseltmesinde yeniden bakılır.
 
 ## Sıradaki adım
-- Kullanıcının cihazda incelemesi ve ince ayar.
+- Kullanıcının cihazda denemesi ve geri bildirimi; ardından STATE'teki sıra.
