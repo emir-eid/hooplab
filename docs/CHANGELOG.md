@@ -4,6 +4,9 @@ Uygulamaya veya altyapıya görünür değişiklikler. Biçim: [Keep a Changelog
 
 ## [Yayınlanmamış]
 
+### Güvenlik
+- Dependabot (2026-12-10): `cross-spawn` (kritik), `ws` (yüksek), `terser`, `node-forge` geliştirme zincirinde sürüm aralığı içinde yamalandı; `minimatch` gerekçeyle kapatıldı (yama Expo'nun aralığı dışında). iOS parmak izi değişmedi.
+
 ### Eklendi
 - Bugün takviye kartı yeni yüz (2026-12-07): büyük ad ve doz, kanıt etiketi, yön ipuçları (sürüklemede söner). Doz notları günlük toplam diye düzeltildi (aralık ve üst sınır günlük). PWA ve iPhone'a yayınlandı.
 - Birden çok formlu takviye (2026-12-07, karar 0062 eki): formlar birlikte seçilir, form başına miktar girilir, kıyas toplamla; birleşik üründe önce bileşenler seçilir. `supplements.form_doses` bulutta. PWA ve iPhone'a 2026-12-07'de yayınlandı.

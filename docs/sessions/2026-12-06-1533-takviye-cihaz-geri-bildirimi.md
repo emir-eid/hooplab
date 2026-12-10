@@ -169,11 +169,31 @@ Kullanıcı bildirimi: çok formlu bir magnezyum ürününde "üst sınırın ü
 ### Öğrenilenler
 - yok.
 
+## Blok 7 — güvenlik kontrolü ve Dependabot (2026-12-10 23:03)
+
+### Amaç
+Kullanıcı isteği (acil): haftalık denetimin "sarı" sonucu (5 incelenmemiş Dependabot uyarısı) ve 2026-12-07 sızıntısının kopyalanıp kopyalanmadığı; ardından "kritik sızıntı var mı" sorusu.
+
+### Yapılanlar
+- **Dependabot (5 açık uyarı):** hepsi geliştirme zincirinde (Expo CLI, Metro, RN hata ayıklayıcı, `@expo/fingerprint`); uygulama paketinde, PWA'da ve Edge Functions'ta yok. Dördü sürüm aralığı içinde `npm update` ile yamalandı (yalnız `package-lock.json`): `cross-spawn` 7.0.6 → 7.1.2 (kritik), `ws` 7.5.13 → 7.5.15 ve 8.23.0 → 8.23.2 (yüksek), `terser` 5.51.2 → 5.51.4, `node-forge` 1.4.3 → 1.4.4. `minimatch` 10.2.6 (orta): yama yalnız 11.0.8'de, `@expo/fingerprint` `^10.2.6` istiyor; gerekçeyle kapatıldı (yalnız geliştirme makinesinde dosya eşleştirme; sonraki SDK yükseltmesinde yeniden bakılır).
+- **Tuzak tekrarı:** `npm update` sabit `@expo/require-utils`'i yine 58.0.6'ya çekti; kilitte 58.0.4'e elle döndürüldü, `npm ci` (LESSONS, tekrar tarihi).
+- **Doğrulama:** iOS parmak izi önce ve sonra `fadc82e…` (derlemeyle aynı, OTA sürer); `npm run check` yeşil; `npm run e2e` 7/7; web geliştirme sunucusu yeni paketlerle açıldı.
+- **Sızıntı kopyası:** fork 0, yıldız 0, izleyen 0; son 14 günde web görüntüleme 0; klonlar (2026-12-07: 96 / 32 tekil) CI işlerinin klonlarıyla uyumlu. Eski commit kimliğiyle hâlâ açılıyor (GitHub Destek isteği kullanıcı işi; kullanıcı önemsiz buldu).
+- **Kritik sızıntı taraması (salt okuma):** GitHub secret scanning 0 uyarı (açık, push koruması açık); gizlilik bekçisi tüm geçmiş temiz; bütün geçmişte Anthropic, Supabase secret / service_role JWT, Google API / OAuth, özel anahtar, GitHub, Expo token kalıpları 0; `.env` / `private/` / anahtar dosyası hiç commit edilmemiş; commit e-postaları yalnız GitHub noreply; içerikteki e-posta ve telefon eşleşmeleri yalnız test / şablon / bekçi testleri.
+
+### Kararlar
+- `minimatch` uyarısı gerekçeyle kapatıldı (kullanıcı onayı): geliştirme aracı, yama Expo'nun izin verdiği aralığın dışında.
+
+### Sorunlar ve hatalar
+- `npm update` sabit paketi yeniden kırık sürüme çekti (bilinen ders); kilit elle düzeltildi.
+
+### Öğrenilenler
+- LESSONS "Expo": `@expo/require-utils` dersine 2026-12-10 tekrarı (`npm update <paket>` da sabiti bozabiliyor).
+
 ## Açık kalanlar
 - Cihazda inceleme: Takviyelerim (liste, ayrıntı, form) ve Bugün destesinin hissi (hızlı fiske, yavaş kaydırma, merkeze geri bırakma, kartın üstünden dikey kaydırma); ince ayar sonra.
 - Titreşim: sonraki TestFlight derlemesine `expo-haptics`.
 - Takviye sorusu maliyeti: ilk soru ~0,8 $ tahmin; ilk gerçek soruda ölçülür.
-- Dependabot: 2026-12-03'te açılan 5 uyarı incelenmedi.
 
 ## Sıradaki adım
 - Kullanıcının cihazda incelemesi ve ince ayar.
