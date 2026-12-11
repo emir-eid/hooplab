@@ -3,7 +3,7 @@
 - **Faz:** 4 (son rötuşlar sonrası bakım)
 - **Durum:** açık (/rep)
 - **Model / efor:** Opus 5.5
-- **Commit'ler:** `e0dcb69` (Blok 1), `5dda0bf` (Blok 2), Blok 3 commit'i
+- **Commit'ler:** `e0dcb69` (Blok 1), `5dda0bf` (Blok 2), `ffbc021` (Blok 3), Blok 4 commit'i
 
 ## Blok 1 — STATE sadeleştirme ve takviye sorusu maliyet kontrolü (01:56)
 
@@ -70,11 +70,31 @@ Kullanıcı isteği: Supabase CLI 3.5.0 → 3.6.0 (2026-12-10'da çıktı).
 ### Öğrenilenler
 - yok (Metro önbelleği ve port çakışması LESSONS "Windows" / "Önizleme"de kayıtlı).
 
+## Blok 4 — günde kaç tablet yayını ve canlı deneme (2026-12-12 01:12)
+
+### Amaç
+Blok 3'ün yayını (kullanıcı onayı: "sonra yayınla") ve yayından sonra kullanıcının isteğiyle denemeyi Claude'un kendisinin yapması ("webden mobil görünümüyle sen bak, bana test yaptırma").
+
+### Yapılanlar
+- **Bulut migration'ı:** `projects list` ile proje doğrulandı, `db push --remote --dry-run` (yalnız `20261211132537_takviye_gunluk_adet`), ardından `db push --remote --yes`. `migration list --remote` 28 eşit, `servings_per_day` sütunu bulutta (`information_schema`), `db advisors --remote` yalnız bilinen uyarı, `setup:check` 16/16.
+- **PWA:** `npm run pwa:build`, `vercel deploy apps/mobile/dist-pwa --project hooplab-app --prod` → `app.hooplab.dev`. `/`, `/me/supplements`, `/supplement-edit` 200; `/.env.local`, `/.vercel/project.json`, `/.gitignore` 404; `X-Robots-Tag: noindex`; canlı `entry-*.js` yerelle aynı, yeni kod canlıdaki `__common-*.js` parçasında.
+- **iPhone:** `npm run eas -- update --channel production --environment production --platform ios`; çalışma zamanı `fadc82e…` (TestFlight derlemesiyle aynı), grup `e01e78a6…`; `app.json` değişmedi.
+- **Canlı deneme (Claude, 390×844, `app.hooplab.dev` demo modu, sentetik veri, sunucuya yazmaz):** kreatin düzenlemesinde adet 2 ve tek tablet 2,5 g → "Günlük toplam (2 tablet) 5 g", kıyas 5 g ile "aralıkta"; kayıttan sonra ayrıntı "5 g · günde 2 tablet · Her gün", liste "5 g · 2 tablet", Bugün kartı "5 g · günde 2 tablet"; demo magnezyumu listede "200 mg · 2 tablet"; konsolda hata yok.
+
+### Kararlar
+- Yayından sonra cihaz testi kullanıcıya verilmez; Claude canlı PWA'yı mobil görünümde demo moduyla (gerekirse yerel Supabase ve sentetik hesapla kayıt yolunu) kendisi dener. Kullanıcıya yalnız webde denenemeyen native parçalar (titreşim, bildirim, HealthKit gibi) kalır (kullanıcı isteği 2026-12-11; Claude hafızasına yazıldı).
+
+### Sorunlar ve hatalar
+- `vercel deploy` çıktısı ilk çalıştırmada kesildiği için komut ikinci kez çalıştı; aynı içerik iki kez yayınlandı (zararsız).
+- Demo bellekte tutulduğu için adres çubuğundan gezinmek demoyu sıfırlıyor; deneme uygulama içinden (sekmeler, geri) yapıldı.
+
+### Öğrenilenler
+- yok
+
 ## Açık kalanlar
 - Takviye kapsamlı tabanla ilk gerçek soruda maliyet ölçümü (kullanıcı soru sorunca).
 - "Listemi yorumla" yanıtındaki 4 `advice_without_source` işaretinin gösterilen yanıtı etkileyip etkilemediğine bakılmadı.
-- Günde kaç tablet: buluta (migration), PWA ve iPhone'a yayın (kullanıcı onayladı, bu blokta sırada), ardından cihazda deneme.
 - Önceki oturumdan: sonraki TestFlight derlemesi (`expo-haptics`), davetlinin daveti kabul etmesi (2026-12-11: henüz kabul etmedi).
 
 ## Sıradaki adım
-- Günde kaç tablet yayını (migration buluta, PWA, iPhone EAS update); ardından cihazda deneme.
+- STATE'teki ilk iş: ilk gerçek takviye sorusunda maliyet ölçümü (soru sorulunca); alternatif: "Listemi yorumla" yanıtındaki `advice_without_source` işaretleri.
