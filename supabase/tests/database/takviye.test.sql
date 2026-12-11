@@ -5,7 +5,7 @@
 begin;
 create extension if not exists pgtap with schema extensions;
 
-select plan(34);
+select plan(39);
 
 insert into auth.users (id, email) values
   ('11111111-1111-4111-8111-111111111111', 'a@test.local'),
@@ -197,6 +197,34 @@ select throws_ok(
      values ('magnezyum', 300, 'mg', '[{"form": "sitrat", "dose": 200, "x": 1}, {"form": "malat", "dose": 100}]') $$,
   '23514', null,
   'form miktarında bilinmeyen alan reddedilir'
+);
+-- Günde kaç tablet (2026-12-11): doz günlük toplam, adet yalnız gösterim için; 0,5 adım, en çok 20, miktarsız olmaz.
+select lives_ok(
+  $$ insert into public.supplements (catalog_id, dose, dose_unit, servings_per_day)
+     values ('magnezyum', 300, 'mg', 2) $$,
+  'günlük toplam ve günde 2 tablet yazılır'
+);
+select lives_ok(
+  $$ insert into public.supplements (catalog_id, components, servings_per_day)
+     values ('b-kompleks', '[{"item": "b12-vitamini", "dose": 10, "unit": "ug"}]', 1.5) $$,
+  'yalnız bileşenli üründe yarım tabletli adet yazılır'
+);
+select throws_ok(
+  $$ insert into public.supplements (catalog_id, dose, dose_unit, servings_per_day)
+     values ('magnezyum', 300, 'mg', 1.3) $$,
+  '23514', null,
+  'adet 0,5 adımlı olmalı'
+);
+select throws_ok(
+  $$ insert into public.supplements (catalog_id, dose, dose_unit, servings_per_day)
+     values ('magnezyum', 300, 'mg', 21) $$,
+  '23514', null,
+  'adet en çok 20'
+);
+select throws_ok(
+  $$ insert into public.supplements (custom_name, servings_per_day) values ('Marka Y', 2) $$,
+  '23514', null,
+  'dozsuz ve bileşensiz takviyede adet olmaz'
 );
 reset role;
 set local role anon;

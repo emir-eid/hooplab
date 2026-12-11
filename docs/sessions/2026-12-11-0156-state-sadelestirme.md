@@ -3,7 +3,7 @@
 - **Faz:** 4 (son rötuşlar sonrası bakım)
 - **Durum:** açık (/rep)
 - **Model / efor:** Opus 5.5
-- **Commit'ler:** `e0dcb69` (Blok 1), Blok 2 commit'i
+- **Commit'ler:** `e0dcb69` (Blok 1), `5dda0bf` (Blok 2), Blok 3 commit'i
 
 ## Blok 1 — STATE sadeleştirme ve takviye sorusu maliyet kontrolü (01:56)
 
@@ -45,10 +45,36 @@ Kullanıcı isteği: Supabase CLI 3.5.0 → 3.6.0 (2026-12-10'da çıktı).
 ### Öğrenilenler
 - LESSONS Supabase maddesine 3.6.0 eki.
 
+## Blok 3 — günde kaç tablet (17:00)
+
+### Amaç
+/ac'de sorulan iki soruya kullanıcı yanıtı: davetli daveti kabul etmedi (beklemede kalır); takviye formuna "günde kaç tablet" alanı eklensin (etiketteki tablet başı miktar × adet).
+
+### Yapılanlar
+- Migration `20261211132537_takviye_gunluk_adet.sql`: `supplements.servings_per_day` (0,5 adım, en çok 20; adet yalnız bir miktarla). Dozlar (`dose`, `form_doses`, `components`) yine günlük toplam; motor, koç girdisi ve toplam kısıtı değişmedi. pgTAP 5 yeni madde ([takviye.test.sql](../../supabase/tests/database/takviye.test.sql)).
+- Veri katmanı [supplement-view.ts](../../apps/mobile/src/data/supplement-view.ts): `servingsPerDay`, `servingsValid`, `dailyAmount`, `perServingAmount`, `roundAmount`; `formDosesTotal` 6 ondalığa yuvarlar (kayan nokta artığı numeric toplam kısıtını bozmasın). Birim testleri.
+- Form [supplement-edit.tsx](../../apps/mobile/src/app/supplement-edit.tsx): "Günde kaç tablet" bloğu; adet girilince alanlar "Tek tablet", "Günlük toplam (N tablet)" satırı, kıyas günlük toplamla; düzenlemede günlük / adet geri bölünür; adet hatalıyken toplam "—", kıyas gizli, Kaydet kapalı.
+- Gösterim: liste "… · 2 tablet", ayrıntı ve Bugün kartı "… · günde 2 tablet" ([copy/supplements.ts](../../apps/mobile/src/copy/supplements.ts) `tabletCount`, `servingsLabel`); demo magnezyumu günde 2 tablet.
+- Gözle (390×844, yerel Supabase, sentetik demo hesabı): katalogdan magnezyum, iki form, günde 2 tablet; veritabanına form başına günlük miktarlar ve adet doğru yazıldı; düzenleme tablet başı değerlerle açıldı; Bugün kartı iki satıra sığıyor.
+- Doğrulama: pgTAP 348/348, uygulama testleri 269/269, `npm run check` yeşil, e2e 7/7.
+- Belgeler: [0062 eki](../decisions/0062-takviye-takibi.md), PRODUCT, DATA-INVENTORY, CHANGELOG.
+
+### Kararlar
+- [0062 eki "günde kaç tablet"](../decisions/0062-takviye-takibi.md) — adet yalnız gösterim ve düzenleme için saklanır; doz günlük toplam kalır.
+
+### Sorunlar ve hatalar
+- Adet hatalıyken toplam ve kıyas miktarları günlük sayıp yanlış değer gösteriyordu; gözle denemede görüldü, düzeltildi.
+- Yerel web önizlemesi: 8082 portu başka bir projenin Expo sunucusundaydı (dokunulmadı), geçici bir yapılandırmayla 8084'te açıldı (commit'lenmedi); ilk açılışta Metro önbelleği "unknown module" verdi, `--clear` ile geçti. Docker Desktop kapalıydı, başlatıldı.
+- Denemede yanlışlıkla yerelde "Listemi yorumla"ya basıldı; yerelde koç fonksiyonu çalışmadığı için model çağrısı ve ücret yok.
+
+### Öğrenilenler
+- yok (Metro önbelleği ve port çakışması LESSONS "Windows" / "Önizleme"de kayıtlı).
+
 ## Açık kalanlar
 - Takviye kapsamlı tabanla ilk gerçek soruda maliyet ölçümü (kullanıcı soru sorunca).
 - "Listemi yorumla" yanıtındaki 4 `advice_without_source` işaretinin gösterilen yanıtı etkileyip etkilemediğine bakılmadı.
-- Önceki oturumdan: cihazda deneme ve "günde kaç tablet" kararı, sonraki TestFlight derlemesi (`expo-haptics`), davetlinin daveti kabul etmesi.
+- Günde kaç tablet: buluta (migration), PWA ve iPhone'a yayın (kullanıcı onayladı, bu blokta sırada), ardından cihazda deneme.
+- Önceki oturumdan: sonraki TestFlight derlemesi (`expo-haptics`), davetlinin daveti kabul etmesi (2026-12-11: henüz kabul etmedi).
 
 ## Sıradaki adım
-- STATE'teki ilk iş: cihazda deneme geri bildirimi ve "günde kaç tablet" kararı.
+- Günde kaç tablet yayını (migration buluta, PWA, iPhone EAS update); ardından cihazda deneme.

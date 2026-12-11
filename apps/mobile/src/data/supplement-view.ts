@@ -20,6 +20,11 @@ export interface Supplement {
   /** Birden çok formlu ürün (2026-12-07): form başına miktar (birim `unit`); varsa dose toplamdır, form boştur. */
   formDoses: FormDose[] | null;
   components: ComponentDose[] | null;
+  /**
+   * Günde kaç tablet / kapsül / ölçek (2026-12-11). dose, formDoses ve components yine günlük toplamdır; bu alan
+   * yalnız gösterim ve düzenleme içindir (tablet başı miktar = günlük / adet).
+   */
+  servingsPerDay: number | null;
   frequency: SupplementFrequency;
   archivedAt: string | null;
 }
@@ -41,11 +46,12 @@ export interface SupplementRow {
   dose_unit: string | null;
   form_doses?: unknown;
   components: unknown;
+  servings_per_day?: number | string | null;
   frequency: string;
   archived_at: string | null;
 }
 
-export const supplementColumns = 'id, catalog_id, custom_name, form, dose, dose_unit, form_doses, components, frequency, archived_at';
+export const supplementColumns = 'id, catalog_id, custom_name, form, dose, dose_unit, form_doses, components, servings_per_day, frequency, archived_at';
 
 const isUnit = (u: unknown): u is SupplementUnit => typeof u === 'string' && (supplementUnits as readonly string[]).includes(u);
 const isFrequency = (f: unknown): f is SupplementFrequency =>
@@ -69,9 +75,39 @@ function toFormDoses(raw: unknown): FormDose[] | null {
   return list.length >= 2 ? list : null;
 }
 
+/**
+ * Ondalık kayan nokta artığını siler (0,1 + 0,2 = 0,30000000000000004). Veritabanı toplamı numeric olarak tam
+ * hesaplar; gönderilen sayı da onunla aynı ondalık yazımda olmalı. Girdiler en çok 2 ondalık, adet 0,5 adımlı:
+ * 6 ondalık yeter.
+ */
+export function roundAmount(value: number): number {
+  return Math.round(value * 1e6) / 1e6;
+}
+
 /** Form miktarlarının toplamı (veritabanı CHECK'i dose'un tam bu toplam olmasını ister). */
 export function formDosesTotal(list: readonly FormDose[]): number {
-  return list.reduce((sum, f) => sum + f.dose, 0);
+  return roundAmount(list.reduce((sum, f) => sum + f.dose, 0));
+}
+
+/** Veritabanı CHECK'iyle aynı: 0,5 adımlı, 0'dan büyük, en çok 20 (veri girişi sınırı, bilimsel eşik değil). */
+export const servingsMax = 20;
+export function servingsValid(n: number | null): n is number {
+  return n !== null && n > 0 && n <= servingsMax && Number.isInteger(n * 2);
+}
+
+/** Tablet başı miktardan günlük toplam. Adet yoksa miktar zaten günlüktür. */
+export function dailyAmount(perServing: number, servings: number | null): number {
+  return servings === null ? perServing : roundAmount(perServing * servings);
+}
+
+/** Kayıttaki günlük toplamdan tablet başı miktar (düzenleme formu için). */
+export function perServingAmount(daily: number, servings: number | null): number {
+  return servings === null ? daily : roundAmount(daily / servings);
+}
+
+function toServings(raw: unknown): number | null {
+  const n = raw === null || raw === undefined ? null : Number(raw);
+  return n !== null && Number.isFinite(n) && servingsValid(n) ? n : null;
 }
 
 export function toSupplement(row: SupplementRow): Supplement {
@@ -86,6 +122,7 @@ export function toSupplement(row: SupplementRow): Supplement {
     unit: dose !== null && unit ? unit : null,
     formDoses: toFormDoses(row.form_doses),
     components: toComponents(row.components),
+    servingsPerDay: toServings(row.servings_per_day),
     frequency: isFrequency(row.frequency) ? row.frequency : 'daily',
     archivedAt: row.archived_at,
   };
@@ -103,6 +140,9 @@ export function toRow(input: SupplementInput) {
     dose_unit: hasDose ? input.unit : null,
     form_doses: input.formDoses && hasDose ? input.formDoses : null,
     components: input.components && input.components.length > 0 ? input.components : null,
+    // Adet ancak bir miktarla anlamlı (veritabanı CHECK'i).
+    servings_per_day:
+      servingsValid(input.servingsPerDay) && (hasDose || (input.components?.length ?? 0) > 0) ? input.servingsPerDay : null,
     frequency: input.frequency,
   };
 }

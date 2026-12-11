@@ -67,6 +67,7 @@ const demoSupplement = (id: string, fields: Partial<Supplement>): Supplement => 
   unit: null,
   formDoses: null,
   components: null,
+  servingsPerDay: null,
   frequency: 'daily',
   archivedAt: null,
   ...fields,
@@ -77,7 +78,8 @@ const demoSupplements: Supplement[] = [
   demoSupplement('kreatin', { catalogId: 'kreatin', dose: 5, unit: 'g' }),
   demoSupplement('d-vitamini', { catalogId: 'd-vitamini', dose: 2000, unit: 'iu' }),
   demoSupplement('kafein', { catalogId: 'kafein', dose: 200, unit: 'mg', frequency: 'match_day' }),
-  // Birden çok formlu ürün (2026-12-07): sitrat + glisinat, toplam 200 mg (kıyas toplamla).
+  // Birden çok formlu ürün (2026-12-07): sitrat + glisinat, toplam 200 mg (kıyas toplamla); günde 2 tablet
+  // (2026-12-11): miktarlar günlük toplam, tablet başına 60 + 40 mg.
   demoSupplement('magnezyum', {
     catalogId: 'magnezyum',
     dose: 200,
@@ -86,6 +88,7 @@ const demoSupplements: Supplement[] = [
       { form: 'sitrat', dose: 120 },
       { form: 'glisinat / bisglisinat', dose: 80 },
     ],
+    servingsPerDay: 2,
     frequency: 'as_needed',
   }),
   demoSupplement('probiyotik', { customName: 'Probiyotik' }),

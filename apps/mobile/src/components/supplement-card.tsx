@@ -41,6 +41,7 @@ import {
   formatDose,
   formLabel,
   frequencyLabels,
+  servingsLabel,
   supplementCardFooter,
 } from '@/copy/supplements';
 import { askLater, askNow, useAskLater } from '@/data/supplement-later';
@@ -395,7 +396,10 @@ function SwipeCard({
 
 /** Kartın doz satırı: birden çok formda toplam ve formlar, birleşik üründe bileşen sayısı. */
 function deckDoseLine(s: Supplement): string | null {
-  if (s.formDoses && s.dose !== null && s.unit) return `${formatDose(s.dose, s.unit)} · ${s.formDoses.map((f) => formLabel(f.form)).join(' + ')}`;
+  if (s.formDoses && s.dose !== null && s.unit) {
+    const parts = [formatDose(s.dose, s.unit), s.formDoses.map((f) => formLabel(f.form)).join(' + ')];
+    return (s.servingsPerDay ? [...parts, servingsLabel(s.servingsPerDay)] : parts).join(' · ');
+  }
   if (s.dose === null && s.components) return `${s.components.length} bileşen`;
   return detailText(s) || null;
 }

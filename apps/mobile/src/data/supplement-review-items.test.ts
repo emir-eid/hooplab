@@ -9,7 +9,7 @@ import { parseReviewBody, reviewBlocks } from '../../../../supabase/functions/_s
 import { buildReviewItems } from './supplement-review-items.ts';
 import type { Supplement } from './supplement-view.ts';
 
-const base: Omit<Supplement, 'id'> = { catalogId: null, customName: null, form: null, dose: null, unit: null, formDoses: null, components: null, frequency: 'daily', archivedAt: null };
+const base: Omit<Supplement, 'id'> = { catalogId: null, customName: null, form: null, dose: null, unit: null, formDoses: null, components: null, servingsPerDay: null, frequency: 'daily', archivedAt: null };
 const list: Supplement[] = [
   { ...base, id: 'a', catalogId: 'kreatin', dose: 5, unit: 'g' },
   { ...base, id: 'b', catalogId: 'd-vitamini', dose: 2000, unit: 'iu' },

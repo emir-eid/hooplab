@@ -113,6 +113,16 @@ export function formatDose(value: number, unit: SupplementUnit): string {
   return `${formatAmount(value)} ${unitLabels[unit]}`;
 }
 
+/** "2 tablet" (2026-12-11). Kapsül ve ölçek de "tablet" diye anılır; formdaki not söyler. */
+export function tabletCount(n: number): string {
+  return `${formatAmount(n)} tablet`;
+}
+
+/** "günde 2 tablet". */
+export function servingsLabel(n: number): string {
+  return `günde ${tabletCount(n)}`;
+}
+
 export interface VerdictCopy {
   /** Kısa sonuç (liste satırı ve başlık). */
   short: string;
@@ -249,6 +259,7 @@ interface ListedDose {
   unit: SupplementUnit | null;
   components: readonly ComponentDose[] | null;
   formDoses?: readonly { form: string; dose: number }[] | null;
+  servingsPerDay?: number | null;
 }
 
 /**
@@ -256,6 +267,11 @@ interface ListedDose {
  * bileşen dozları; hiçbiri yoksa "Doz yok".
  */
 export function doseSummary(s: ListedDose): string {
+  const base = baseDoseSummary(s);
+  return s.servingsPerDay && base !== 'Doz yok' ? `${base} · ${servingsLabel(s.servingsPerDay)}` : base;
+}
+
+function baseDoseSummary(s: ListedDose): string {
   if (s.dose !== null && s.unit && s.formDoses && s.formDoses.length > 1) {
     const unit = s.unit;
     return `${formatDose(s.dose, unit)} (${s.formDoses.map((f) => `${formLabel(f.form)} ${formatDose(f.dose, unit)}`).join(' + ')})`;

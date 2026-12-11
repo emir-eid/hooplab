@@ -10,13 +10,17 @@ import { DoseRuler } from '@/components/dose-ruler';
 import { EvidenceDot } from '@/components/evidence-dot';
 import { Icon } from '@/components/icon';
 import { Text } from '@/components/text';
-import { evidenceShort, formatDose, formLabel, listVerdict } from '@/copy/supplements';
+import { evidenceShort, formatDose, formLabel, listVerdict, tabletCount } from '@/copy/supplements';
 import { rulerGeometry } from '@/data/dose-ruler';
 import { supplementName, type Supplement } from '@/data/supplement-view';
 import { usePalette } from '@/theme/appearance';
 
 function shortDose(s: Supplement): string {
-  if (s.dose !== null && s.unit) return s.formDoses ? `${formatDose(s.dose, s.unit)} · ${s.formDoses.length} form` : formatDose(s.dose, s.unit);
+  // Listede kısa: adet varsa "2 tablet", yoksa çok formda form sayısı.
+  if (s.dose !== null && s.unit) {
+    const extra = s.servingsPerDay ? tabletCount(s.servingsPerDay) : s.formDoses ? `${s.formDoses.length} form` : null;
+    return extra ? `${formatDose(s.dose, s.unit)} · ${extra}` : formatDose(s.dose, s.unit);
+  }
   const n = s.components?.length ?? 0;
   return n > 0 ? `${n} bileşen` : 'Doz yok';
 }

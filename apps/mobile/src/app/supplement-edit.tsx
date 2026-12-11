@@ -1,7 +1,8 @@
 // Takviye ekle / düzenle (karar 0062): katalogdan seçim ya da serbest ad; form, doz (etiketteki gibi; minerallerde
 // element miktarı), birleşik üründe isteğe bağlı bileşen dozları, sıklık. Tasarım 2026-12-06 (maket
 // design/maketler/takviyelerim.html): yazarken doz cetveli canlı; bileşen satırında kısa ad ve küçük cetvel, üst
-// sınırı aşan bileşen büyük cetvelle açıklanır. Kilo başına aralık sabah kilosuyla çevrilir.
+// sınırı aşan bileşen büyük cetvelle açıklanır. Kilo başına aralık sabah kilosuyla çevrilir. Günde kaç tablet
+// (2026-12-11): adet girilirse miktarlar etiketteki gibi tek tablet için yazılır; kayıt ve kıyas günlük toplamla.
 
 import {
   catalogItem,
@@ -27,10 +28,11 @@ import { ListGroup, ListRow } from '@/components/list';
 import { Text } from '@/components/text';
 import { TextFieldRow } from '@/components/text-field';
 import { DoseRuler } from '@/components/dose-ruler';
-import { evidenceLabels, formatDose, formLabel, frequencyLabels, unitLabels, verdictCopy } from '@/copy/supplements';
+import { evidenceLabels, formatDose, formLabel, frequencyLabels, tabletCount, unitLabels, verdictCopy } from '@/copy/supplements';
 import { rulerGeometry } from '@/data/dose-ruler';
 import { fetchNutrition } from '@/data/nutrition';
 import { fetchSupplement, saveSupplement } from '@/data/supplements';
+import { dailyAmount, formDosesTotal, perServingAmount, servingsValid } from '@/data/supplement-view';
 import { toLocalDate } from '@/utils/local-date';
 import { usePalette } from '@/theme/appearance';
 import { formatDecimalInput, parseDecimal } from '@/utils/decimal';
@@ -50,10 +52,11 @@ const resultLimit = 8;
 
 type Choice = { kind: 'catalog'; item: CatalogItem } | { kind: 'custom'; name: string };
 
-function doseValid(text: string): boolean {
+/** Alan boşsa geçerli; doluysa sıfırdan büyük ve (adetle çarpılınca) günlük toplam veritabanı sınırının içinde. */
+function doseValid(text: string, servings: number | null = null): boolean {
   if (text.trim() === '') return true;
   const n = parseDecimal(text);
-  return n !== null && n > 0 && n <= doseMax;
+  return n !== null && n > 0 && dailyAmount(n, servings) <= doseMax;
 }
 
 export default function SupplementEditScreen() {
@@ -69,6 +72,8 @@ export default function SupplementEditScreen() {
   // Birleşik üründe içerdiği bileşenler önce seçilir; yalnız onların miktar alanı açılır.
   const [chosenComponents, setChosenComponents] = useState<string[]>([]);
   const [doseText, setDoseText] = useState('');
+  // Günde kaç tablet; boşsa miktarlar günlük toplamdır.
+  const [servingsText, setServingsText] = useState('');
   const [unit, setUnit] = useState<SupplementUnit | null>(null);
   const [componentText, setComponentText] = useState<Record<string, string>>({});
   const [frequency, setFrequency] = useState<SupplementFrequency>('daily');
@@ -94,12 +99,16 @@ export default function SupplementEditScreen() {
       const s = r.value;
       const item = s.catalogId ? catalogItem(s.catalogId) : null;
       setChoice(item ? { kind: 'catalog', item } : { kind: 'custom', name: s.customName ?? '' });
+      // Kayıt günlük toplamı tutar; adet varsa alanlara tek tabletin miktarı yazılır.
+      const n = s.servingsPerDay;
+      const per = (daily: number) => formatDecimalInput(perServingAmount(daily, n), 2);
+      setServingsText(n !== null ? formatDecimalInput(n, 1) : '');
       setForms(s.formDoses ? s.formDoses.map((f) => f.form) : s.form ? [s.form] : []);
-      setFormDoseText(Object.fromEntries((s.formDoses ?? []).map((f) => [f.form, formatDecimalInput(f.dose, 2)])));
+      setFormDoseText(Object.fromEntries((s.formDoses ?? []).map((f) => [f.form, per(f.dose)])));
       setChosenComponents((s.components ?? []).map((c) => c.item));
-      setDoseText(s.dose !== null && !s.formDoses ? formatDecimalInput(s.dose, 2) : '');
+      setDoseText(s.dose !== null && !s.formDoses ? per(s.dose) : '');
       setUnit(s.unit);
-      setComponentText(Object.fromEntries((s.components ?? []).map((c) => [c.item, formatDecimalInput(c.dose, 2)])));
+      setComponentText(Object.fromEntries((s.components ?? []).map((c) => [c.item, per(c.dose)])));
       setFrequency(s.frequency);
     });
     return () => {
@@ -118,22 +127,40 @@ export default function SupplementEditScreen() {
     setFormDoseText({});
     setChosenComponents([]);
     setDoseText('');
+    setServingsText('');
     setUnit(null);
     setComponentText({});
   }
 
   const allComponents = (item?.components ?? []).map((id) => catalogItem(id)).filter((c): c is CatalogItem => c !== null);
   const componentItems = allComponents.filter((c) => chosenComponents.includes(c.id));
-  const componentsValid = componentItems.every((c) => doseValid(componentText[c.id] ?? ''));
+  const servingsParsed = servingsText.trim() === '' ? null : parseDecimal(servingsText);
+  const servingsOk = servingsText.trim() === '' || servingsValid(servingsParsed);
+  // Geçerli adet; boşsa miktarlar günlük sayılır. Adet hatalıyken günlük toplam bilinmez: toplam ve kıyas gösterilmez.
+  const servings = servingsOk && servingsValid(servingsParsed) ? servingsParsed : null;
+  const parseAmount = (t: string): number | null => (servingsOk && t.trim() !== '' && doseValid(t, servings) ? parseDecimal(t) : null);
+  const componentsValid = componentItems.every((c) => doseValid(componentText[c.id] ?? '', servings));
   const multiForm = takesDose && forms.length >= 2;
-  // Çok formda her seçili formun miktarı girilmeli (toplam ancak böyle doğru olur).
+  // Çok formda her seçili formun miktarı girilmeli (toplam ancak böyle doğru olur). Miktarlar günlük toplam.
   const formDoses = multiForm
-    ? forms.map((f) => ({ form: f, dose: doseValid(formDoseText[f] ?? '') ? parseDecimal(formDoseText[f] ?? '') : null }))
+    ? forms.map((f) => {
+        const d = parseAmount(formDoseText[f] ?? '');
+        return { form: f, dose: d !== null ? dailyAmount(d, servings) : null };
+      })
     : [];
   const formDosesValid = !multiForm || formDoses.every((f) => f.dose !== null);
-  const formTotal = multiForm && formDosesValid ? formDoses.reduce((s, f) => s + (f.dose ?? 0), 0) : null;
+  const formTotal =
+    multiForm && formDosesValid ? formDosesTotal(formDoses.map((f) => ({ form: f.form, dose: f.dose! }))) : null;
   const nameOk = choice?.kind === 'custom' ? choice.name.trim().length > 0 && choice.name.trim().length <= nameMax : true;
-  const valid = choice !== null && nameOk && (multiForm ? formDosesValid : doseValid(doseText)) && componentsValid;
+  const valid =
+    choice !== null && nameOk && servingsOk && (multiForm ? formDosesValid && (formTotal ?? 0) <= doseMax : doseValid(doseText, servings)) && componentsValid;
+  // Günlük toplam (tek alan): tablet başı × adet.
+  const singlePer = !multiForm ? parseAmount(doseText) : null;
+  const singleDaily = singlePer !== null ? dailyAmount(singlePer, servings) : null;
+  const componentDaily = (id: string): number | null => {
+    const d = parseAmount(componentText[id] ?? '');
+    return d !== null ? dailyAmount(d, servings) : null;
+  };
 
   const toggle = (list: string[], v: string) => (list.includes(v) ? list.filter((x) => x !== v) : [...list, v]);
 
@@ -141,9 +168,9 @@ export default function SupplementEditScreen() {
     if (!valid || !choice || busy) return;
     setBusy(true);
     setError(null);
-    const dose = !takesDose ? null : multiForm ? formTotal : parseDecimal(doseText);
+    const dose = !takesDose ? null : multiForm ? formTotal : singleDaily;
     const components: ComponentDose[] = componentItems.flatMap((c) => {
-      const d = parseDecimal(componentText[c.id] ?? '');
+      const d = componentDaily(c.id);
       const u = c.units[0];
       return d !== null && u ? [{ item: c.id, dose: d, unit: u }] : [];
     });
@@ -156,6 +183,7 @@ export default function SupplementEditScreen() {
       unit: dose !== null ? shownUnit : null,
       formDoses: multiForm ? formDoses.map((f) => ({ form: f.form, dose: f.dose! })) : null,
       components: components.length > 0 ? components : null,
+      servingsPerDay: servings,
       frequency,
     });
     if (r.ok) router.back();
@@ -166,10 +194,10 @@ export default function SupplementEditScreen() {
   }
 
   // Canlı kıyas: yazılan doz ve bileşenler motorla kıyaslanır (kayıttan önce, ayrıntıdaki aynı hesap).
-  const doseNumber = multiForm ? formTotal : doseValid(doseText) ? parseDecimal(doseText) : null;
+  const doseNumber = multiForm ? formTotal : singleDaily;
   const liveDose = item && takesDose && doseNumber !== null ? compareDose({ catalogId: item.id, dose: doseNumber, unit: shownUnit }, weightKg) : null;
   const liveComponents = componentItems.map((c) => {
-    const d = doseValid(componentText[c.id] ?? '') ? parseDecimal(componentText[c.id] ?? '') : null;
+    const d = componentDaily(c.id);
     const u = c.units[0] ?? null;
     return { item: c, comparison: d !== null && u ? compareDose({ catalogId: c.id, dose: d, unit: u }, weightKg) : null };
   });
@@ -249,8 +277,32 @@ export default function SupplementEditScreen() {
               </FormBlock>
             ) : null}
 
+            {takesDose || allComponents.length > 0 ? (
+              <FormBlock title="Günde kaç tablet" note="isteğe bağlı">
+                <View style={styles.field}>
+                  <TextFieldRow
+                    label="Adet"
+                    value={servingsText}
+                    onChangeText={setServingsText}
+                    keyboardType="decimal-pad"
+                    placeholder="ör. 2"
+                  />
+                </View>
+                <Text variant="caption" tone="inkMuted" style={styles.note}>
+                  {!servingsOk
+                    ? 'Yarımlı adımlarla en çok 20 gir (ör. 1, 1,5 ya da 2).'
+                    : servings !== null
+                      ? 'Aşağıya etiketteki gibi tek tabletin miktarını yaz; günlük toplamı uygulama hesaplar. Kapsül ya da ölçek de olur.'
+                      : 'Etikette miktar tablet başına yazıyorsa günde kaç tablet aldığını gir; aşağıya tek tabletin miktarını yazarsın. Boşsa miktarlar günlük toplamdır.'}
+                </Text>
+              </FormBlock>
+            ) : null}
+
             {multiForm ? (
-              <FormBlock title="Doz" note={shownUnit ? `${unitLabels[shownUnit]}, form başına` : 'form başına'}>
+              <FormBlock
+                title="Doz"
+                note={[shownUnit ? unitLabels[shownUnit] : null, 'form başına', servings !== null ? 'tek tablet' : null].filter(Boolean).join(', ')}
+              >
                 {forms.map((f, i) => (
                   <View key={f} style={[styles.field, i > 0 && { borderTopColor: palette.line, borderTopWidth: StyleSheet.hairlineWidth }]}>
                     <TextFieldRow
@@ -264,15 +316,19 @@ export default function SupplementEditScreen() {
                   </View>
                 ))}
                 <View style={[styles.total, { borderTopColor: palette.line }]}>
-                  <Text variant="rowLabel">Toplam</Text>
+                  <Text variant="rowLabel">{servings !== null ? `Günlük toplam (${tabletCount(servings)})` : 'Toplam'}</Text>
                   <Text variant="rowLabel">{formTotal !== null && shownUnit ? formatDose(formTotal, shownUnit) : '—'}</Text>
                 </View>
                 {liveDose ? <LiveComparison comparison={liveDose} catalogId={item!.id} weightKg={weightKg} /> : null}
                 <Text variant="caption" tone="inkMuted" style={styles.note}>
-                  {formDosesValid
-                    ? item?.element
-                      ? 'Her formun günde aldığın element miktarını gir (tuzun ağırlığını değil). Etikette tablet başına yazıyorsa günde kaç tablet aldığınla çarp.'
-                      : 'Her formun günde aldığın miktarını gir. Etikette tablet başına yazıyorsa günde kaç tablet aldığınla çarp.'
+                  {formDosesValid || !servingsOk
+                    ? servings !== null
+                      ? item?.element
+                        ? 'Her formun bir tabletteki element miktarını gir (tuzun ağırlığını değil); kıyas günlük toplamla.'
+                        : 'Her formun bir tabletteki miktarını gir; kıyas günlük toplamla.'
+                      : item?.element
+                        ? 'Her formun günde aldığın element miktarını gir (tuzun ağırlığını değil). Etikette tablet başına yazıyorsa yukarıya günde kaç tablet aldığını gir.'
+                        : 'Her formun günde aldığın miktarını gir. Etikette tablet başına yazıyorsa yukarıya günde kaç tablet aldığını gir.'
                     : 'Seçili her form için sıfırdan büyük bir sayı gir.'}
                 </Text>
               </FormBlock>
@@ -280,7 +336,7 @@ export default function SupplementEditScreen() {
               <FormBlock title="Doz" note="isteğe bağlı">
                 <View style={styles.field}>
                   <TextFieldRow
-                    label="Miktar"
+                    label={servings !== null ? 'Tek tablet' : 'Miktar'}
                     value={doseText}
                     onChangeText={setDoseText}
                     keyboardType="decimal-pad"
@@ -296,13 +352,23 @@ export default function SupplementEditScreen() {
                     </ChipSet>
                   </View>
                 ) : null}
+                {servings !== null ? (
+                  <View style={[styles.total, { borderTopColor: palette.line }]}>
+                    <Text variant="rowLabel">{`Günlük toplam (${tabletCount(servings)})`}</Text>
+                    <Text variant="rowLabel">{singleDaily !== null && shownUnit ? formatDose(singleDaily, shownUnit) : '—'}</Text>
+                  </View>
+                ) : null}
                 {liveDose ? <LiveComparison comparison={liveDose} catalogId={item!.id} weightKg={weightKg} /> : null}
                 <Text variant="caption" tone="inkMuted" style={styles.note}>
-                  {!doseValid(doseText)
+                  {!doseValid(doseText, servings)
                     ? 'Sıfırdan büyük bir sayı gir.'
-                    : item?.element
-                      ? 'Günde aldığın element miktarını gir (tuzun ağırlığını değil); formu ayrıca seç. Etikette tablet başına yazıyorsa tablet sayısıyla çarp.'
-                      : 'Günde aldığın toplam miktar. Etikette tablet ya da ölçek başına yazıyorsa günde kaç tane aldığınla çarp.'}
+                    : servings !== null
+                      ? item?.element
+                        ? 'Bir tabletteki element miktarını gir (tuzun ağırlığını değil); formu ayrıca seç. Kıyas günlük toplamla.'
+                        : 'Bir tabletteki (ya da ölçekteki) miktarı gir; kıyas günlük toplamla.'
+                      : item?.element
+                        ? 'Günde aldığın element miktarını gir (tuzun ağırlığını değil); formu ayrıca seç. Etikette tablet başına yazıyorsa yukarıya günde kaç tablet aldığını gir.'
+                        : 'Günde aldığın toplam miktar. Etikette tablet ya da ölçek başına yazıyorsa yukarıya günde kaç tane aldığını gir.'}
                 </Text>
               </FormBlock>
             ) : null}
@@ -338,7 +404,9 @@ export default function SupplementEditScreen() {
                   {componentsValid
                     ? componentItems.length === 0
                       ? 'Üründe olanları seç; yalnız onların miktarı sorulur. Her bileşen kendi kaynağıyla kıyaslanır.'
-                      : 'Günde aldığın toplamı gir (tablet başına yazıyorsa tablet sayısıyla çarp); her bileşen kendi kaynağıyla kıyaslanır.'
+                      : servings !== null
+                        ? 'Bir tabletteki miktarı gir; her bileşen günlük toplamıyla kendi kaynağına göre kıyaslanır.'
+                        : 'Günde aldığın toplamı gir (etikette tablet başına yazıyorsa yukarıya adedi gir); her bileşen kendi kaynağıyla kıyaslanır.'
                     : 'Sıfırdan büyük bir sayı gir.'}
                 </Text>
               </FormBlock>

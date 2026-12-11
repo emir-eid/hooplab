@@ -114,3 +114,10 @@ Hepsinde birinci seçenek (kullanıcı kararı, 2026-12-03). Ayrıntılar:
 ## Ek: birden çok form ve seçmeli bileşenler (2026-12-07)
 - **Birden çok formlu ürün** (ör. magnezyum sitrat + glisinat): formlar birlikte seçilir, form başına element miktarı girilir (`supplements.form_doses`); `dose` toplamdır (veritabanı kısıtı), `form` boştur. Kıyas toplamla yapılır, çünkü resmi üst sınır toplam element içindir; form başına ayrı kıyas yok. Koça form adları ve toplam gider.
 - **Birleşik ürün:** önce üründeki bileşenler seçilir, yalnız onların miktarı sorulur.
+
+## Ek: günde kaç tablet (2026-12-11)
+- **Sorun:** etiket miktarı tablet / kapsül / ölçek başına yazar; formda günlük toplamı kullanıcı elle çarpıyordu (cihaz geri bildirimi, kullanıcı kararı 2026-12-11).
+- **Karar:** formda isteğe bağlı "Günde kaç tablet" alanı (0,5 adım, en çok 20; veri girişi sınırı, bilimsel eşik değil). Adet girilince doz, form ve bileşen alanlarına etiketteki gibi tek tabletin miktarı yazılır; günlük toplamı uygulama hesaplar ve canlı gösterir.
+- **Saklama:** `dose`, `form_doses` ve `components` yine **günlük toplamdır**; `supplements.servings_per_day` yalnız gösterim ve düzenleme içindir (tablet başı = günlük / adet). Bu yüzden motorun kıyası, koçun girdisi (parmak izi) ve veritabanındaki toplam kısıtı değişmedi. Adet ancak bir miktarla yazılır (kısıt).
+- **Gösterim:** liste "200 mg · 2 tablet", ayrıntı ve Bugün kartı "... · günde 2 tablet". Kapsül ve ölçek de "tablet" diye anılır; formdaki not söyler.
+- Kayan nokta artığı (0,1 + 0,2) veritabanının numeric toplam kısıtını bozabileceği için gönderilen miktarlar 6 ondalığa yuvarlanır.

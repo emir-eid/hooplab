@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
-import { formDosesTotal, intakeCounts, intakeMap, supplementDay, supplementDeck, supplementName, toRow, toSupplement, type SupplementRow } from './supplement-view.ts';
+import { dailyAmount, formDosesTotal, intakeCounts, intakeMap, supplementDay, supplementDeck, perServingAmount, servingsValid, supplementName, toRow, toSupplement, type SupplementRow } from './supplement-view.ts';
 
 const row: SupplementRow = {
   id: 'a',
@@ -74,4 +74,26 @@ test('birden çok form: satır dönüşümü, toplam doz ve tek form ayrımı (2
   assert.equal(toSupplement({ ...row, form_doses: [{ form: 'sitrat', dose: 120 }] }).formDoses, null);
   assert.equal(toRow({ ...toSupplement(row), form: 'sitrat' }).form_doses, null);
   assert.equal(formDosesTotal([{ form: 'a', dose: 0.5 }, { form: 'b', dose: 1.25 }]), 1.75);
+});
+
+test('günde kaç tablet: günlük toplam tablet başı × adet, düzenlemede geri bölünür; kayan nokta artığı yok', () => {
+  assert.equal(dailyAmount(33.33, 3), 99.99);
+  assert.equal(dailyAmount(0.1, 3), 0.3);
+  assert.equal(dailyAmount(5, null), 5);
+  assert.equal(perServingAmount(99.99, 3), 33.33);
+  assert.equal(perServingAmount(150, 1.5), 100);
+  assert.equal(formDosesTotal([{ form: 'a', dose: 0.1 }, { form: 'b', dose: 0.2 }]), 0.3);
+  // Veritabanı CHECK'iyle aynı: 0,5 adım, 0 < n <= 20.
+  for (const n of [0.5, 1, 1.5, 20]) assert.equal(servingsValid(n), true, String(n));
+  for (const n of [0, -1, 1.3, 20.5, null]) assert.equal(servingsValid(n), false, String(n));
+});
+
+test('günde kaç tablet: satırdan okunur, miktarsız takviyede gönderilmez', () => {
+  const s = toSupplement({ ...row, servings_per_day: '1.5' });
+  assert.equal(s.servingsPerDay, 1.5);
+  assert.equal(toSupplement({ ...row, servings_per_day: '1.3' }).servingsPerDay, null);
+  assert.equal(toSupplement(row).servingsPerDay, null);
+  assert.equal(toRow(s).servings_per_day, 1.5);
+  const bare = toRow({ ...s, catalogId: null, customName: 'x', dose: null, unit: null, components: null });
+  assert.equal(bare.servings_per_day, null);
 });
