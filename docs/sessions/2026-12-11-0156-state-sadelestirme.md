@@ -1,9 +1,9 @@
 # 2026-12-11 01:56 — STATE sadeleştirme ve takviye sorusu maliyet kontrolü
 
 - **Faz:** 4 (son rötuşlar sonrası bakım)
-- **Durum:** açık (/rep)
+- **Durum:** kapandı (/kapat, 2026-12-16 13:06)
 - **Model / efor:** Opus 5.5
-- **Commit'ler:** `e0dcb69` (Blok 1), `5dda0bf` (Blok 2), `ffbc021` (Blok 3), Blok 4 commit'i
+- **Commit'ler:** `e0dcb69` (Blok 1), `5dda0bf` (Blok 2), `ffbc021` (Blok 3), `66def7a` (Blok 4), kapanış commit'i (2026-12-16 haftalık denetimi dahil)
 
 ## Blok 1 — STATE sadeleştirme ve takviye sorusu maliyet kontrolü (01:56)
 
@@ -94,7 +94,9 @@ Blok 3'ün yayını (kullanıcı onayı: "sonra yayınla") ve yayından sonra ku
 ## Açık kalanlar
 - Takviye kapsamlı tabanla ilk gerçek soruda maliyet ölçümü (kullanıcı soru sorunca).
 - "Listemi yorumla" yanıtındaki 4 `advice_without_source` işaretinin gösterilen yanıtı etkileyip etkilemediğine bakılmadı.
-- Önceki oturumdan: sonraki TestFlight derlemesi (`expo-haptics`), davetlinin daveti kabul etmesi (2026-12-11: henüz kabul etmedi).
+- [2026-12-16 denetimi](../audits/2026-12-16.md) (sarı): `animate-expo`, `apple-design`, `review-animations` kaynağında `0f2e23b3`'ten sonra yeni commit'ler (en yeni `afa942f6`, 2026-12-13); güncelleme ayrı iş. Denetim planlı günden 2 gün geç çalıştı (uygulama kapalıydı).
+- Sonraki TestFlight derlemesi (`expo-haptics`, en geç ~2027-02-15); davetli daveti kabul etmedi (beklemede).
+- GitHub Destek "Remove sensitive data" isteği isteğe bağlı (kullanıcı önemsiz buldu, 2026-12-10).
 
 ## Sıradaki adım
-- STATE'teki ilk iş: ilk gerçek takviye sorusunda maliyet ölçümü (soru sorulunca); alternatif: "Listemi yorumla" yanıtındaki `advice_without_source` işaretleri.
+- STATE'teki ilk iş: ilk gerçek takviye sorusunda maliyet ölçümü; alternatif: skill güncellemesi (denetim) ya da "Listemi yorumla" denetim işaretleri.
