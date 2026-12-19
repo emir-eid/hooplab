@@ -175,7 +175,8 @@ const frequencyTexts: Record<ReviewItem['frequency'], string> = {
   daily: 'her gün',
   training_day: 'antrenman günleri',
   match_day: 'maç günleri',
-  as_needed: 'gerektikçe',
+  // Denetçinin öneri kökleriyle çakışmasın ("gerek"): model bu metni aynen aktarır (2026-12-20).
+  as_needed: 'ihtiyaç duydukça',
 };
 const upperTexts: Record<NonNullable<ReviewDose['upper']>['kind'], string> = {
   ul: 'resmi üst sınır',
@@ -197,15 +198,24 @@ function amount(v: number): string {
   return String(Math.round(v * 100) / 100).replace('.', ',');
 }
 
+/**
+ * Motorun kıyası modelin aynen aktaracağı metin. Denetçinin öneri / emir sözcükleriyle çakışmamalı ("önerdiği",
+ * "öneri değil", cümle sonunda "için"): çakışan cümle kaynaksız öneri sayılıp düşüyordu (2026-12-20, ilk gerçek
+ * yorumda 3 kıyas cümlesi). Bekçi: tests/coach/supplement-review.test.ts ("belge: kıyas metni öneri sayılmaz").
+ */
 function doseText(d: ReviewDose): string {
   const parts = [`${d.label} ${amount(d.dose)} ${unitTexts[d.unit]}: ${verdictTexts[d.verdict]}`];
   if (d.range) {
     const span = d.range.min === d.range.max ? amount(d.range.min) : `${amount(d.range.min)}-${amount(d.range.max)}`;
-    parts.push(d.range.basis === 'recommended' ? `kaynağın önerdiği aralık ${span} ${unitTexts[d.range.unit]}` : `çalışmalarda denenen aralık ${span} ${unitTexts[d.range.unit]} (öneri değil)`);
+    parts.push(
+      d.range.basis === 'recommended'
+        ? `kaynaktaki doz aralığı ${span} ${unitTexts[d.range.unit]}`
+        : `çalışmalarda denenen aralık ${span} ${unitTexts[d.range.unit]}, yalnız çalışma kapsamı`,
+    );
   }
   if (d.upper) {
-    const scope = d.upper.scope === 'total' ? 'besin ve takviye toplamı için' : 'yalnız takviye için';
-    parts.push(`${upperTexts[d.upper.kind]} ${amount(d.upper.value)} ${unitTexts[d.upper.unit]} (${scope})`);
+    const scope = d.upper.scope === 'total' ? 'besin ve takviye toplamı' : 'yalnız takviyeden gelen miktar';
+    parts.push(`${upperTexts[d.upper.kind]} ${amount(d.upper.value)} ${unitTexts[d.upper.unit]}, ${scope}`);
   }
   return parts.join('; ');
 }

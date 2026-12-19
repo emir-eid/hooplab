@@ -5,7 +5,7 @@ import { test } from 'node:test';
 
 import Anthropic from '@anthropic-ai/sdk';
 
-import type { ReviewItem } from '../../_shared/coach/contract.ts';
+import { reviewFrequencies, reviewUpperKinds, reviewVerdicts, type ReviewItem } from '../../_shared/coach/contract.ts';
 import { kbRules, kbSources } from '../../_shared/coach/kb-data.ts';
 import { DEFAULT_PROFILE, forProfile } from '../../_shared/coach/kb.ts';
 import {
@@ -19,6 +19,7 @@ import {
   type NewReviewRow,
   type ReviewStore,
 } from '../../_shared/coach/supplement-review.ts';
+import { isAdviceOrInterpretation } from '../../_shared/coach/audit.ts';
 import { createFakeAnthropic, message } from './fake-anthropic.ts';
 
 const kb = forProfile({ sources: kbSources, rules: kbRules }, DEFAULT_PROFILE, 'supplement');
@@ -89,9 +90,39 @@ test('belge: her kalem ayrı blok; kıyas motorun sonucu, katalog dışı kalem 
   assert.match(a!.text, /Son 14 günde 10 gün işaretli/);
   const [s] = reviewBlocks([{ ...creatine, skippedDays: 3 }]);
   assert.match(s!.text, /Son 14 günde 10 gün "aldım", 3 gün "almadım" işaretli; kalan günlerde işaret yok/);
-  assert.match(a!.text, /Kreatin monohidrat 5 g: kaynaktaki aralıkta; kaynağın önerdiği aralık 3-7,84 g/);
+  assert.match(a!.text, /Kreatin monohidrat 5 g: kaynaktaki aralıkta; kaynaktaki doz aralığı 3-7,84 g/);
   assert.match(b!.text, /katalog dışı/);
   for (const block of [a!, b!]) assert.doesNotMatch(block.text, /â/);
+});
+
+test('belge: kıyas metni öneri sayılmaz (model aynen aktarır; denetçi düşürmesin)', () => {
+  // 2026-12-20: "kaynağın önerdiği aralık", "(öneri değil)", "(yalnız takviye için)" kaynaksız öneri sayılıp ilk
+  // gerçek yorumda 3 kıyas cümlesini düşürdü. Bütün sıklık / karar / aralık / üst sınır birleşimleri denenir.
+  const items: ReviewItem[] = [];
+  for (const frequency of reviewFrequencies)
+    for (const verdict of reviewVerdicts)
+      for (const basis of ['recommended', 'studied'] as const)
+        for (const kind of [...reviewUpperKinds, null])
+          for (const scope of ['total', 'supplement'] as const)
+            items.push({
+              ...creatine,
+              frequency,
+              skippedDays: 2,
+              doses: [
+                {
+                  ...creatine.doses[0]!,
+                  verdict,
+                  range: { min: 3, max: 5, unit: 'g', basis },
+                  upper: kind === null ? null : { value: 10, unit: 'g', kind, scope },
+                },
+              ],
+            });
+  items.push({ ...creatine, doses: [] });
+  for (const block of reviewBlocks(items)) {
+    // Model blok cümlesini de, kıyasın tek parçasını da ayrı cümle yazabilir.
+    const pieces = block.text.split(/(?<=\.)\s+|;\s*|,\s*/).filter(Boolean);
+    for (const piece of [block.text, ...pieces]) assert.equal(isAdviceOrInterpretation(piece), false, piece);
+  }
 });
 
 test('kaynak seçimi: listedeki katalog kalemlerinin ve her zaman giden kuralların kaynakları; tabanın tamamı değil', () => {

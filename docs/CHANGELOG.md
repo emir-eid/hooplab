@@ -109,6 +109,7 @@ Uygulamaya veya altyapıya görünür değişiklikler. Biçim: [Keep a Changelog
 - Öğün kaydı (karar 0030): + → Öğün ya da Bugün'den; 35 besinlik sabit liste (USDA FoodData Central, ev ölçüsü ve gramı, `research/foods/foods.json`, `tools/research/foods-fdc.mjs` ile doldurulur ve FDC API'siyle doğrulanır), porsiyon 0,5-3, paketli ürün için etiketten gram, son öğünleri tekrarlama. Bugün'de kayıtlı karbonhidrat ve protein hedef aralığına göre (tahmin, uyarı yok), öğün başına protein dozu.
 - Su kaydı (karar 0031): + → Su ya da Bugün'den; 250 / 500 / 750 mL ya da elle, hedefsiz; ter testi yapılan gün seans sonrası sıvı hedefi yanında.
 ### Düzeltildi
+- Takviye listesi yorumu (2026-12-20): motorun doz kıyası cümleleri denetçide kaynaksız öneri sayılıp düşüyordu (blok metnindeki "önerdiği", "öneri değil", cümle sonunda "için", sıklıkta "gerektikçe"). Kıyas metni anlamı korunarak değişti, denetçi aynı; bekçi testi bütün varyantları dener. `coach-supplements` v5 bulutta; uygulama derlemesi gerekmez.
 - Altın test saat dilimi (2026-11-15): `golden.test.ts` saat dilimini kendisi sabitliyor (`Etc/GMT-3`); demo verisinin saatlik enerjisi yerel saate bağlı olduğundan test CI'da (UTC) 3 saat kayıp düşüyordu (`b39c5da`'dan beri). Anlık görüntü ve uygulama kodu değişmedi.
 
 ### Değişti
