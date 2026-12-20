@@ -4,9 +4,9 @@ Bu klasördeki aşağıdaki skill'ler kaynak repolarından **değiştirilmeden**
 
 | Skill | Kaynak | Commit | Lisans |
 |---|---|---|---|
-| `animate-expo` | https://github.com/emilkowalski/skills (`skills/animate-expo`) | `0f2e23b32bb1265e84cff8d3e75785fec953fb1b` | MIT |
-| `apple-design` | https://github.com/emilkowalski/skills (`skills/apple-design`) | `0f2e23b32bb1265e84cff8d3e75785fec953fb1b` | MIT |
-| `review-animations` | https://github.com/emilkowalski/skills (`skills/review-animations`) | `0f2e23b32bb1265e84cff8d3e75785fec953fb1b` | MIT |
+| `animate-expo` | https://github.com/emilkowalski/skills (`skills/animate-expo`) | `afa942f602af8fdd8f3bb4cd7fc984847f3975d3` | MIT |
+| `apple-design` | https://github.com/emilkowalski/skills (`skills/apple-design`) | `afa942f602af8fdd8f3bb4cd7fc984847f3975d3` | MIT |
+| `review-animations` | https://github.com/emilkowalski/skills (`skills/review-animations`) | `afa942f602af8fdd8f3bb4cd7fc984847f3975d3` | MIT |
 | `react-native-best-practices` | https://github.com/software-mansion-labs/skills (`skills/react-native-best-practices`) | `c8b363de4d580361a6f477184d43d742ae8b2f46` | MIT (SKILL.md `license: MIT` beyanı ve marketplace kaydı; repo kökünde LICENSE dosyası yok) |
 
 Kendi skill'lerimiz: `ac`, `rep`, `kapat`.
