@@ -1,9 +1,9 @@
 # 2026-12-20 02:51 — takviye sorusu maliyeti ve "Listemi yorumla" denetçi düzeltmesi
 
 - **Faz:** 4 (son rötuşlar sonrası bakım)
-- **Durum:** açık (/rep)
+- **Durum:** kapandı (/kapat, 2026-12-20 13:44)
 - **Model / efor:** Opus 5.5; Blok 2'de subagent'lar Sonnet (skill: düşük, CLI: orta)
-- **Commit'ler:** `a94ab19` (Blok 1), Blok 2 commit'i
+- **Commit'ler:** `a94ab19` (Blok 1), `28c3885` (Blok 2), kapanış commit'i
 
 ## Blok 1 — takviye sorusu maliyeti, "Listemi yorumla" denetim işaretleri ve kıyas metni düzeltmesi (02:51)
 
