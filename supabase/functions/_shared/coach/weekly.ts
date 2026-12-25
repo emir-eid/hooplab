@@ -3,7 +3,7 @@
 // Ağ ve veritabanı dışarıdan verilir; modül saf akıştır ve testlidir (tests/coach/weekly.test.ts).
 //
 // Maliyet koruması: hafta için kayıt varsa model çağrılmaz; yeniden yazma yalnız istekle ve hafta başına sınırlı.
-// Yalnız biten hafta. Kilo ve yakılan enerji gitmez (DATA-INVENTORY); tarih modele gitmez, kayıt anahtarıdır.
+// Yalnız biten hafta, yazma yalnız son iki biten haftada (weeklyWritableWeeks). Kilo ve yakılan enerji gitmez (DATA-INVENTORY); tarih modele gitmez, kayıt anahtarıdır.
 
 import type Anthropic from 'npm:@anthropic-ai/sdk@0.128.0';
 
@@ -34,6 +34,7 @@ import { promptForKb } from './profile-prompt.ts';
 import { rangePositions, type DayLevel } from './snapshot.ts';
 import {
   isCompletedWeek,
+  isWritableWeek,
   parseWeeklySnapshot,
   weeklyMetricKeys,
   weeklyRules,
@@ -277,6 +278,8 @@ export interface NewWeeklyRow {
 export interface WeeklyStore {
   /** Haftanın denemeleri, en yeni önce. */
   listWeek(userId: string, weekStart: string): Promise<WeeklyRow[]>;
+  /** Hafta için bir yazma hakkı ayırır (atomik); sınır doluysa false. */
+  claim(userId: string, weekStart: string, limit: number): Promise<boolean>;
   insert(row: NewWeeklyRow): Promise<void>;
 }
 
@@ -303,6 +306,8 @@ export interface WeeklyInput {
   /** Yalnız bak: hafta için deneme yoksa model çağrılmaz, `none` döner. */
   peek: boolean;
   now: Date;
+  /** Kullanıcının saklı saat dilimi (IANA); yoksa en geniş pay kullanılır. */
+  timeZone?: string | null;
 }
 
 export async function runWeekly(input: WeeklyInput, deps: { store: WeeklyStore; messages: MessagesApi; kb: Kb }): Promise<WeeklyResult> {
@@ -318,7 +323,9 @@ export async function runWeekly(input: WeeklyInput, deps: { store: WeeklyStore; 
   if (latest && !input.regenerate) return present(rows.find((r) => r.status === 'accepted') ?? latest, true);
   if (!latest && input.peek) return { httpStatus: 200, body: { status: 'none' } };
   if (input.peek) return present(latest!, true);
-  if (rows.length >= weeklyAttemptLimit) return { httpStatus: 429, body: { status: 'limit' } };
+  // Buradan sonrası model çağrısı: yalnız son biten haftalar (saklanan eski yorum yukarıda okunur).
+  if (!isWritableWeek(snapshot.weekStart, input.now, input.timeZone)) return { httpStatus: 400, body: { status: 'too_old' } };
+  if (!(await deps.store.claim(input.userId, snapshot.weekStart, weeklyAttemptLimit))) return { httpStatus: 429, body: { status: 'limit' } };
 
   const { params, layout } = buildWeeklyRequest(snapshot, deps.kb);
   const base = { user_id: input.userId, week_start: snapshot.weekStart, snapshot };

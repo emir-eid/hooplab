@@ -41,8 +41,8 @@ export function readInvitePassword(ops) {
  * Admin API şifre güncelleme gövdesi: yalnız davetli henüz kendi şifresini koymadıysa (bayrak açık) kullanılır;
  * var olan meta veri korunur, ilk girişte şifre değiştirme zorunluluğu açık kalır.
  */
-export function resetPasswordBody(password, userMetadata = {}) {
-  return { password, user_metadata: { ...userMetadata, must_change_password: true } };
+export function resetPasswordBody(password, appMetadata = {}) {
+  return { password, app_metadata: { ...appMetadata, must_change_password: true } };
 }
 
 // Karıştırılabilen karakterler (0/O, 1/l/I) yok: şifre elle iletilecek.
@@ -61,7 +61,7 @@ export function generateTempPassword(groups = 4) {
 
 /** Admin API'ye gidecek yeni kullanıcı gövdesi: e-posta doğrulanmış, ilk girişte şifre değiştirme zorunlu. */
 export function createUserBody(email, password) {
-  return { email, password, email_confirm: true, user_metadata: { must_change_password: true } };
+  return { email, password, email_confirm: true, app_metadata: { must_change_password: true } };
 }
 
 /** Davetlinin profili (karar 0061): Apple Sağlık · fitness. Cinsiyet ve döngü ilk girişte davetliye sorulur. */

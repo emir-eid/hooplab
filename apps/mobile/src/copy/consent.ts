@@ -1,9 +1,18 @@
 // Rıza ekranı metni (karar 0061 sıra 6). Metin değişirse consentVersion da değişir; kayıtlı sürüm hangi metnin
-// onaylandığını gösterir. Gizlilik politikası (hooplab.dev) aynı bilgiyi daha ayrıntılı verir; ikisi birlikte güncellenir.
+// onaylandığını gösterir. Gizlilik politikası (EXPO_PUBLIC_PRIVACY_URL) aynı bilgiyi daha ayrıntılı verir; ikisi birlikte güncellenir.
 
 export const consentVersion = '2026-11-16';
 
-export const privacyUrl = 'https://hooplab.dev/tr/gizlilik/';
+/**
+ * Gizlilik politikasının adresi derleme ortamından (EXPO_PUBLIC_PRIVACY_URL): her kurulumun sahibi kendi adresini
+ * verir. Yoksa ya da https değilse null: bağlantı gösterilmez. Expo yalnız bu düz yazımı pakete gömer.
+ */
+export const privacyUrl: string | null = readPrivacyUrl(process.env.EXPO_PUBLIC_PRIVACY_URL);
+
+export function readPrivacyUrl(value: string | undefined): string | null {
+  const url = value?.trim() ?? '';
+  return /^https:\/\/[^\s<>]+$/.test(url) ? url : null;
+}
 
 export interface ConsentSection {
   title: string;

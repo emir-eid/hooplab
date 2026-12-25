@@ -18,6 +18,7 @@ import {
   publishableKeys,
   sha256Hex,
   summarize,
+  vapidSubject,
   vaultUpsertSql,
 } from './setup-lib.mjs';
 
@@ -185,12 +186,12 @@ test('zamanlayıcı yoksa veya kapalıysa kullanıcıya bırakılır', () => {
   assert.equal(status(evaluate(healthyRemote({ cronActive: false })), 'cron-job'), 'manual');
 });
 
-test('Anthropic anahtarı yoksa gizli girişle istenecek adım olur; sırlar okunamazsa bekler (karar 0032)', () => {
+test('Anthropic anahtarı yoksa isteğe bağlı olarak atlanır; sırlar okunamazsa bekler (karar 0032)', () => {
   const missing = healthyRemote();
   missing.secretDigests.delete('ANTHROPIC_API_KEY');
   const item = evaluate(missing).find((i) => i.id === 'anthropic-key');
-  assert.equal(item?.status, 'fix');
-  assert.match(item?.detail ?? '', /gizli girişle/);
+  assert.equal(item?.status, 'skip');
+  assert.match(item?.detail ?? '', /koç kapalı/);
   assert.equal(status(evaluate(healthyRemote({ secretDigests: null })), 'anthropic-key'), 'blocked');
   assert.equal(status(evaluate(healthyRemote()), 'anthropic-key'), 'ok');
 });
@@ -345,6 +346,35 @@ test('bildirim zamanlayıcısı yoksa veya kapalıysa kullanıcıya bırakılır
   assert.equal(status(evaluate(healthyRemote({ pushCronActive: null })), 'push-cron'), 'manual');
   assert.equal(status(evaluate(healthyRemote({ pushCronActive: false })), 'push-cron'), 'manual');
   assert.equal(status(evaluate(healthyRemote({ remoteMigrations: ['20261003214426'] })), 'push-cron'), 'blocked');
+});
+
+test('isteğe bağlı parçalar (koç anahtarı, PWA) yoksa atlanır ve kurulum tamam sayılır', () => {
+  const facts = healthyRemote({ webReturnUrl: null });
+  facts.secretDigests.delete('ANTHROPIC_API_KEY');
+  facts.secretDigests.delete('GHEALTH_WEB_RETURN_URL');
+  const items = evaluate(facts);
+  assert.equal(status(items, 'anthropic-key'), 'skip');
+  assert.equal(status(items, 'web-return'), 'skip');
+  assert.match(items.find((i) => i.id === 'anthropic-key').detail, /İsteğe bağlı/);
+  assert.match(items.find((i) => i.id === 'web-return').detail, /PWA yok, atlandı/);
+  const s = summarize(items);
+  assert.equal(s.skip, 2);
+  assert.ok(s.done);
+});
+
+test('PWA adresi yazılmamışsa sunucudaki dönüş adresine dokunulmaz; bozuk adres kullanıcıya kalır', () => {
+  const kept = evaluate(healthyRemote({ webReturnUrl: null })).find((i) => i.id === 'web-return');
+  assert.equal(kept.status, 'skip');
+  assert.match(kept.detail, /değiştirilmez/);
+  const bad = healthyRemote({ webReturnUrl: null, pwaOriginProblem: 'HOOPLAB_PWA_ORIGIN bozuk.' });
+  assert.equal(status(evaluate(bad), 'web-return'), 'manual');
+  assert.ok(!summarize(evaluate(bad)).done);
+});
+
+test('VAPID_SUBJECT: PWA adresi, yoksa kendi Supabase adresi; yerelde sentetik', () => {
+  assert.equal(vapidSubject({ local: false, pwaOrigin: 'https://app.ornek.test', projectUrl: URL }), 'https://app.ornek.test');
+  assert.equal(vapidSubject({ local: false, pwaOrigin: null, projectUrl: URL }), URL);
+  assert.match(vapidSubject({ local: true, pwaOrigin: null, projectUrl: undefined }), /^mailto:/);
 });
 
 test('parseVapidBackup biçimi denetler', () => {

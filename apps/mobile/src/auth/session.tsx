@@ -15,7 +15,7 @@ interface SessionContextValue {
   /** Başarılıysa null, değilse kullanıcıya gösterilecek Türkçe hata. */
   signIn: (email: string, password: string) => Promise<string | null>;
   signOut: () => Promise<void>;
-  /** Şifreyi değiştirir ve geçici şifre bayrağını kaldırır; başarılıysa null, değilse Türkçe hata. */
+  /** Şifreyi değiştirir (geçici şifre bayrağını sunucu kaldırır); başarılıysa null, değilse Türkçe hata. */
   changePassword: (password: string) => Promise<string | null>;
 }
 
@@ -53,9 +53,12 @@ export function SessionProvider({ children }: { children: ReactNode }) {
     },
     changePassword: async (password) => {
       if (!supabase) return describePasswordError(null);
-      // Şifre ve bayrak tek istekte değişir; oturum USER_UPDATED olayıyla yenilenir ve ekran kendiliğinden kapanır.
-      const { error } = await supabase.auth.updateUser({ password, data: { must_change_password: false } });
-      return error ? describePasswordError(error) : null;
+      const { error } = await supabase.auth.updateUser({ password });
+      if (error) return describePasswordError(error);
+      // Bayrağı veritabanı kaldırır; oturum yenilenince kullanıcı güncel okunur ve ekran kendiliğinden kapanır.
+      // Yenileme başarısız olsa da şifre değişmiştir (ekran bir sonraki yenilemede kapanır).
+      await supabase.auth.refreshSession();
+      return null;
     },
     signOut: async () => {
       // Sunucu ulaşılamasa da yerel oturum silinir; kullanıcı çıkış yapmış görünür ve öyle olur.

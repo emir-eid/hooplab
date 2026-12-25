@@ -26,7 +26,7 @@ import path from 'node:path';
 import { createInterface } from 'node:readline/promises';
 import { fileURLToPath } from 'node:url';
 
-import { PWA_ORIGIN, pwaReturnUrl } from '../pwa/pwa-lib.mjs';
+import { PWA_ORIGIN_ENV, pwaReturnUrl, readPwaOrigin } from '../pwa/pwa-lib.mjs';
 import {
   ANTHROPIC_SECRET_NAME,
   APP_VAPID_ENV,
@@ -50,6 +50,7 @@ import {
   publishableKeys,
   sha256Hex,
   summarize,
+  vapidSubject,
   VAULT_CRON,
   VAULT_DIGEST_SQL,
   VAULT_URL,
@@ -268,6 +269,12 @@ function localMigrations() {
   return migrationVersions(readdirSync(MIGRATIONS));
 }
 
+/** PWA adresi: ortam değişkeni, yoksa apps/mobile/.env.local (build-pwa.mjs ile aynı sıra). */
+function pwaFacts(appEnv) {
+  const { origin, problem } = readPwaOrigin(process.env[PWA_ORIGIN_ENV] ?? appEnv.get(PWA_ORIGIN_ENV));
+  return { pwaOrigin: origin, pwaOriginProblem: problem, webReturnUrl: origin ? pwaReturnUrl(origin) : null };
+}
+
 async function remoteFacts(google) {
   const projects = cliJson(['projects', 'list']);
   if (!projects) return { target: 'remote', cliLoggedIn: false };
@@ -293,7 +300,7 @@ async function remoteFacts(google) {
       vapid: appEnv.get(APP_VAPID_ENV),
     },
     vapidBackup: parseVapidBackup(readText(VAPID_BACKUP)),
-    webReturnUrl: pwaReturnUrl(),
+    ...pwaFacts(appEnv),
     localMigrations: localMigrations(),
     ...databaseFacts([`--remote=${project.ref}`]),
     secretDigests: secrets ? new Map(secrets.map((s) => [s.name, s.value])) : null,
@@ -329,7 +336,7 @@ const gather = (google) => (opts.local ? localFacts(google) : remoteFacts(google
 
 // --- Rapor ---
 
-const marks = { ok: 'tamam ', fix: 'kurulacak', manual: 'senin adımın', blocked: 'bekliyor' };
+const marks = { ok: 'tamam ', fix: 'kurulacak', manual: 'senin adımın', blocked: 'bekliyor', skip: 'atlandı' };
 
 function report(items, title) {
   console.log(`\n${title}`);
@@ -338,7 +345,8 @@ function report(items, title) {
     console.log(`  [${marks[item.status]}] ${item.label}${detail}`);
   }
   const s = summarize(items);
-  console.log(`  Toplam: ${s.ok} tamam, ${s.fix} kurulacak, ${s.manual} senin adımın, ${s.blocked} bekliyor.`);
+  const skipped = s.skip ? `, ${s.skip} atlandı (isteğe bağlı)` : '';
+  console.log(`  Toplam: ${s.ok} tamam, ${s.fix} kurulacak, ${s.manual} senin adımın, ${s.blocked} bekliyor${skipped}.`);
 }
 
 function manualSteps(items, facts) {
@@ -454,6 +462,53 @@ function writeVault(facts, name, value) {
   return r.ok;
 }
 
+async function askAnthropicKey(facts) {
+  console.log('\nAI koç (isteğe bağlı): Anthropic API anahtarı (Console → API keys). Yazarken yıldız görünür; boş bırakırsan atlanır.');
+  for (let attempt = 0; attempt < 3; attempt++) {
+    const key = await askHidden('Anahtar: ');
+    if (!key) break;
+    const problem = anthropicKeyProblem(key);
+    if (problem) {
+      console.log(problem);
+      continue;
+    }
+    if (!writeSecrets(facts, { [ANTHROPIC_SECRET_NAME]: key })) return false;
+    console.log(`${ANTHROPIC_SECRET_NAME} Supabase secrets içine yazıldı.`);
+    return true;
+  }
+  console.log('Atlandı.');
+  return false;
+}
+
+async function askPwaOrigin() {
+  console.log('\nPWA (isteğe bağlı, rehberde "PWA" bölümü): yayınladığın ya da yayınlayacağın https adresi. PWA yoksa boş bırak.');
+  for (let attempt = 0; attempt < 3; attempt++) {
+    const { origin, problem } = readPwaOrigin(await ask('PWA adresi: '));
+    if (problem) {
+      console.log(problem);
+      continue;
+    }
+    if (!origin) break;
+    writeFileSync(APP_ENV, mergeEnv(readText(APP_ENV), { [PWA_ORIGIN_ENV]: origin }));
+    console.log(`${PWA_ORIGIN_ENV} apps/mobile/.env.local içine yazıldı.`);
+    return true;
+  }
+  return false;
+}
+
+/**
+ * Atlanmış isteğe bağlı parçaları yalnız etkileşimli terminalde sorar. Kurulum adımlarından önce çalışır:
+ * PWA adresi VAPID_SUBJECT ve dönüş adresine girer.
+ */
+async function offerOptional(items, facts) {
+  if (facts.target !== 'remote' || !process.stdin.isTTY) return false;
+  const skipped = new Set(items.filter((i) => i.status === 'skip').map((i) => i.id));
+  let changed = false;
+  if (skipped.has('web-return')) changed = (await askPwaOrigin()) || changed;
+  if (skipped.has('anthropic-key')) changed = (await askAnthropicKey(facts)) || changed;
+  return changed;
+}
+
 async function applyFixes(items, facts, google) {
   const todo = new Set(items.filter((i) => i.status === 'fix').map((i) => i.id));
   const where = facts.target === 'local' ? 'supabase/functions/.env' : 'Supabase secrets';
@@ -466,28 +521,6 @@ async function applyFixes(items, facts, google) {
     if (client && (await confirm(`Google istemci kimliği ve sırrı ${where} içine yazılsın mı?`))) {
       if (writeSecrets(facts, { GOOGLE_HEALTH_CLIENT_ID: client.clientId, GOOGLE_HEALTH_CLIENT_SECRET: client.clientSecret })) {
         console.log(`Google istemci sırları ${where} içine yazıldı.`);
-      }
-    }
-  }
-
-  if (todo.has('anthropic-key')) {
-    if (!process.stdin.isTTY) {
-      console.log(`${ANTHROPIC_SECRET_NAME} gizli girişle istenir; etkileşimli bir terminalde npm run setup çalıştır.`);
-    } else {
-      console.log('\nAI koç için Anthropic API anahtarı (Console → API keys). Yazarken yıldız görünür; boş bırakırsan atlanır.');
-      for (let attempt = 0; attempt < 3; attempt++) {
-        const key = await askHidden('Anahtar: ');
-        if (!key) {
-          console.log('Atlandı.');
-          break;
-        }
-        const problem = anthropicKeyProblem(key);
-        if (problem) {
-          console.log(problem);
-          continue;
-        }
-        if (writeSecrets(facts, { [ANTHROPIC_SECRET_NAME]: key })) console.log(`${ANTHROPIC_SECRET_NAME} ${where} içine yazıldı.`);
-        break;
       }
     }
   }
@@ -540,7 +573,7 @@ async function setupWebPush(facts, where) {
     const webpush = createRequire(import.meta.url)('web-push');
     pair = webpush.generateVAPIDKeys();
   }
-  if (!writeSecrets(facts, { VAPID_PUBLIC_KEY: pair.publicKey, VAPID_PRIVATE_KEY: pair.privateKey, VAPID_SUBJECT: PWA_ORIGIN })) return;
+  if (!writeSecrets(facts, { VAPID_PUBLIC_KEY: pair.publicKey, VAPID_PRIVATE_KEY: pair.privateKey, VAPID_SUBJECT: vapidSubject({ local, pwaOrigin: facts.pwaOrigin, projectUrl: facts.projectUrl }) })) return;
   if (local) {
     localEnvChanged = true;
     console.log('VAPID çifti supabase/functions/.env içine yazıldı.');
@@ -567,25 +600,35 @@ async function main() {
   let items = evaluate(facts);
   report(items, `HoopLab kurulum denetimi (${where})`);
 
-  if (!opts.check && items.some((i) => i.status === 'fix')) {
+  if (!opts.check) {
+    let changed = false;
     if (items.some((i) => i.id === 'project' && i.status === 'fix')) {
       if (await chooseProject(facts)) facts = await gather(google);
       items = evaluate(facts);
+      changed = true;
     }
-    // Bir adım ötekinin önünü açar (şema → Vault, zamanlayıcı sırrı); ilerleme durana kadar turlar.
-    let previous = '';
-    for (let round = 0; round < 3; round++) {
-      const fixes = items.filter((i) => i.status === 'fix').map((i) => i.id).join(',');
-      if (!fixes || fixes === previous) break;
-      previous = fixes;
-      await applyFixes(items, facts, google);
+    if (await offerOptional(items, facts)) {
       facts = await gather(google);
       items = evaluate(facts);
+      changed = true;
     }
-    report(items, 'Kurulumdan sonra');
-  } else if (!opts.check && opts.redeploy) {
-    // Kurulacak adım yokken de --redeploy fonksiyonları yeniden dağıtır (yalnız kanıt tabanı değişince gerekir; 2026-12-06).
-    await applyFixes(items, facts, google);
+    if (items.some((i) => i.status === 'fix')) {
+      // Bir adım ötekinin önünü açar (şema → Vault, zamanlayıcı sırrı); ilerleme durana kadar turlar.
+      let previous = '';
+      for (let round = 0; round < 3; round++) {
+        const fixes = items.filter((i) => i.status === 'fix').map((i) => i.id).join(',');
+        if (!fixes || fixes === previous) break;
+        previous = fixes;
+        await applyFixes(items, facts, google);
+        facts = await gather(google);
+        items = evaluate(facts);
+      }
+      changed = true;
+    } else if (opts.redeploy) {
+      // Kurulacak adım yokken de --redeploy fonksiyonları yeniden dağıtır (yalnız kanıt tabanı değişince gerekir; 2026-12-06).
+      await applyFixes(items, facts, google);
+    }
+    if (changed) report(items, 'Kurulumdan sonra');
   }
 
   if (localEnvChanged) {

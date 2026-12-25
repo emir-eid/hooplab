@@ -9,7 +9,7 @@
 import type Anthropic from 'npm:@anthropic-ai/sdk@0.128.0';
 
 import { auditResponse, salvageAudit, salvageOptions, statusSentence, type AuditResult, type ResponseBlock, type ResponseCitation, type SalvageOptions } from './audit.ts';
-import { dailyAttemptLimit, routingNotes, type DailyResponse, type RoutingNote } from './contract.ts';
+import { dailyAttemptLimit, limitWindowHours, routingNotes, type DailyResponse, type RoutingNote } from './contract.ts';
 import { dailyDocuments } from './documents.ts';
 import { isFitnessKb, profileRuleId, selectForRules, withoutAppNumbers, type Kb } from './kb.ts';
 import { promptForKb, snapshotForKb } from './profile-prompt.ts';
@@ -74,6 +74,8 @@ export interface NewSummaryRow {
 export interface CoachStore {
   /** O günün denemeleri, en yeni önce. */
   listDay(userId: string, localDate: string): Promise<SummaryRow[]>;
+  /** Bir yazma hakkı ayırır (atomik); son `windowHours` saatte sınır doluysa false. */
+  claim(userId: string, limit: number, windowHours: number): Promise<boolean>;
   insert(row: NewSummaryRow): Promise<void>;
 }
 
@@ -190,7 +192,7 @@ export async function runDaily(input: DailyInput, deps: { store: CoachStore; mes
     return present(rows.find((r) => r.status === 'accepted') ?? latest, true, notes);
   }
   if (!latest && input.peek) return { httpStatus: 200, body: { status: 'none', notes } };
-  if (rows.length >= dailyAttemptLimit) return { httpStatus: 429, body: { status: 'limit' } };
+  if (!(await deps.store.claim(input.userId, dailyAttemptLimit, limitWindowHours))) return { httpStatus: 429, body: { status: 'limit' } };
 
   const { params, layout } = buildRequest(snapshot, deps.kb);
   const base = { user_id: input.userId, local_date: snapshot.date, snapshot };

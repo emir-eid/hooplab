@@ -98,16 +98,16 @@ if (check) {
 if (setPassword) {
   const user = existing.user;
   if (!user) fail('bu e-postayla hesap yok; önce hesap açılmalı');
-  if (user.user_metadata?.must_change_password !== true) {
+  if (user.app_metadata?.must_change_password !== true) {
     fail('davetli kendi şifresini zaten koymuş; hiçbir şey değiştirilmedi');
   }
   const password = readInvitePassword(ops);
   if (!password) fail('private/ops.md "Geçici şifre" satırı boş, yer tutucu ya da 6 karakterden kısa');
-  const updated = await api(url, key, 'PUT', `/auth/v1/admin/users/${user.id}`, resetPasswordBody(password, user.user_metadata));
+  const updated = await api(url, key, 'PUT', `/auth/v1/admin/users/${user.id}`, resetPasswordBody(password, user.app_metadata));
   if (updated.status !== 200) {
     fail(`şifre değiştirilemedi (HTTP ${updated.status}${updated.json?.error_code ? `, ${updated.json.error_code}` : ''})`);
   }
-  const flag = updated.json?.user_metadata?.must_change_password === true;
+  const flag = updated.json?.app_metadata?.must_change_password === true;
   console.log(`[davet] şifre ops.md'deki değerle değiştirildi (${user.id.slice(0, 8)}…); ilk girişte değiştirme zorunlu: ${flag ? 'evet' : 'HAYIR'}`);
   process.exit(flag ? 0 : 1);
 }

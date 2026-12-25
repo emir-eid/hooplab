@@ -2,7 +2,7 @@
 // yönlendirme (tıbbi, kapsam dışı), "kaynak yok", ret, sınır ve doping uyarısı. Güvenlik metinleri modele
 // bırakılmaz (0032 "kodla yönlendirme"); hangisinin gösterileceğine sunucudaki sınıflandırma karar verir.
 
-import { askDailyLimit, questionLength, type QuestionCategory } from '../../../../supabase/functions/_shared/coach/contract.ts';
+import { askDailyLimit, limitWindowHours, questionLength, type QuestionCategory } from '../../../../supabase/functions/_shared/coach/contract.ts';
 
 export { askDailyLimit, questionLength };
 
@@ -25,10 +25,10 @@ export const askDemoOnlySamples = 'Demoda yapay zeka çağrılmaz; örnek sorula
 /** Kalan soru hakkı (sunucu da sayar; bu yalnız bilgi). */
 export function askRemaining(used: number): string {
   const left = Math.max(askDailyLimit - used, 0);
-  return left === 0 ? `Bugünkü ${askDailyLimit} soru hakkın doldu.` : `Bugün ${left} soru hakkın kaldı.`;
+  return left === 0 ? `Son ${limitWindowHours} saatteki ${askDailyLimit} soru hakkın doldu.` : `${left} soru hakkın kaldı.`;
 }
 
-export const askLimitBody = `Bugün için ${askDailyLimit} soru hakkın doldu; yarın yeniden sorabilirsin.`;
+export const askLimitBody = `Son ${limitWindowHours} saatte ${askDailyLimit} soru hakkın doldu; daha sonra yeniden sorabilirsin.`;
 export const askTooShort = `Soru en az ${questionLength.min} karakter olmalı.`;
 export const askTooLong = `Soru en fazla ${questionLength.max} karakter olabilir.`;
 export const askInvalidBody = 'Soru biçim denetiminden geçmedi, koça gönderilmedi.';

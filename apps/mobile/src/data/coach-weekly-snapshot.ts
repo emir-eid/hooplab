@@ -6,6 +6,7 @@ import type { MetricReading } from '@hooplab/engine';
 
 import { dayLevels, rangePositions, snapshotLimits } from '../../../../supabase/functions/_shared/coach/snapshot.ts';
 import {
+  isRecentWeek,
   parseWeeklySnapshot,
   weeklySnapshotVersion,
   type WeekBand,
@@ -15,6 +16,7 @@ import {
 import type { WeeklyReportView } from './weekly-report-view.ts';
 
 export type { WeeklySnapshot };
+export { isRecentWeek };
 
 type Limit = readonly [number, number];
 

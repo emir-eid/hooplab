@@ -4,6 +4,7 @@
 //
 // Kullanım: npm run pwa:build
 // Supabase adresi ve publishable anahtar apps/mobile/.env.local'dan (Expo okur); ikisi de herkese açık değer.
+// Aynı dosyadaki HOOPLAB_PWA_ORIGIN (ve isteğe bağlı HOOPLAB_VERCEL_PROJECT) yalnız araçlar içindir.
 
 import { execFileSync } from 'node:child_process';
 import { copyFileSync, existsSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
@@ -11,7 +12,15 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import { parseEnv } from '../setup/setup-lib.mjs';
-import { pwaReturnUrl, publicEnvProblems, vercelConfig } from './pwa-lib.mjs';
+import {
+  PWA_ORIGIN_ENV,
+  publicEnvProblems,
+  pwaReturnUrl,
+  readPwaOrigin,
+  VERCEL_PROJECT_ENV,
+  vercelConfig,
+  vercelProject,
+} from './pwa-lib.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const mobile = path.join(root, 'apps', 'mobile');
@@ -19,11 +28,15 @@ const out = path.join(mobile, 'dist-pwa');
 
 const envFile = path.join(mobile, '.env.local');
 const fileEnv = existsSync(envFile) ? Object.fromEntries(parseEnv(readFileSync(envFile, 'utf8'))) : {};
-const problems = publicEnvProblems({ ...fileEnv, ...process.env });
+const env = { ...fileEnv, ...process.env };
+const problems = publicEnvProblems(env);
 if (problems.length > 0) {
   console.error(`[pwa] derlenmedi:\n- ${problems.join('\n- ')}`);
   process.exit(1);
 }
+// Derlemeden önce denetlenir: geçersiz proje adı en sonda değil baştan durdursun.
+const project = vercelProject(env[VERCEL_PROJECT_ENV]);
+const { origin } = readPwaOrigin(env[PWA_ORIGIN_ENV]);
 
 rmSync(out, { recursive: true, force: true });
 // --clear: önbellekteki eski yapılandırma pakete taşınmasın (build-site.mjs ile aynı gerekçe).
@@ -46,6 +59,11 @@ for (const file of ['index.html', 'manifest.webmanifest', 'explain/hrv.html', '+
 // Vercel statik yayında bilinmeyen adres için 404.html'i gösterir.
 copyFileSync(path.join(out, '+not-found.html'), path.join(out, '404.html'));
 writeFileSync(path.join(out, 'vercel.json'), `${JSON.stringify(vercelConfig(), null, 2)}\n`);
-console.log(`[pwa] ${path.relative(root, out)} hazır. Google dönüş adresi (GHEALTH_WEB_RETURN_URL): ${pwaReturnUrl()}`);
+console.log(`[pwa] ${path.relative(root, out)} hazır.`);
+console.log(
+  origin
+    ? `[pwa] Google dönüş adresi (GHEALTH_WEB_RETURN_URL): ${pwaReturnUrl(origin)}`
+    : `[pwa] ${PWA_ORIGIN_ENV} boş: yayından sonra adresi apps/mobile/.env.local'a yazıp npm run setup çalıştır (Google bağlantısı için).`,
+);
 // Vercel CLI 62 derleme klasöründeki bağlantıyı görmez, üst klasörde yeni proje açar (LESSONS, 0054 eki).
-console.log('[pwa] Yayın (repo kökünden): npx vercel deploy apps/mobile/dist-pwa --project hooplab-app --prod --yes');
+console.log(`[pwa] Yayın (Vercel örneği, repo kökünden): npx vercel deploy apps/mobile/dist-pwa --project ${project} --prod --yes`);

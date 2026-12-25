@@ -239,9 +239,9 @@ export const REMOTE_STATE_SQL =
 // --- Denetim listesi ---
 
 /**
- * @typedef {{ id: string, label: string, status: 'ok' | 'fix' | 'manual' | 'blocked', detail?: string }} CheckItem
+ * @typedef {{ id: string, label: string, status: 'ok' | 'fix' | 'manual' | 'blocked' | 'skip', detail?: string }} CheckItem
  *   ok: tamam · fix: sihirbaz kurabilir · manual: kullanıcının konsolda yapması gerekir ·
- *   blocked: önceki bir adım eksik olduğu için denetlenemedi.
+ *   blocked: önceki bir adım eksik olduğu için denetlenemedi · skip: isteğe bağlı parça kurulmamış, eksik sayılmaz.
  */
 
 /**
@@ -329,7 +329,12 @@ export function evaluate(f) {
     const label = 'Anthropic API anahtarı (koç)';
     if (secrets == null) add('anthropic-key', label, 'blocked', 'Supabase secrets okunamadı.');
     else if (!secrets.has(ANTHROPIC_SECRET_NAME)) {
-      add('anthropic-key', label, 'fix', `${ANTHROPIC_SECRET_NAME} yok; Anthropic Console → API keys'ten aldığın anahtar gizli girişle istenecek.`);
+      add(
+        'anthropic-key',
+        label,
+        'skip',
+        `İsteğe bağlı, koç kapalı: ${ANTHROPIC_SECRET_NAME} yok. Açmak için etkileşimli bir terminalde npm run setup (anahtar: Anthropic Console → API keys).`,
+      );
     } else add('anthropic-key', label, 'ok');
   }
 
@@ -387,9 +392,15 @@ export function evaluate(f) {
   }
 
   // PWA'nın Google dönüş adresi (karar 0054). Yalnız bulutta: yerel önizleme localhost'a döner.
-  if (!local && f.webReturnUrl) {
+  // Adres HOOPLAB_PWA_ORIGIN'den gelir; yoksa sunucudaki değere dokunulmaz.
+  if (!local) {
     const label = 'PWA için Google dönüş adresi';
-    if (secrets == null) {
+    if (f.pwaOriginProblem) {
+      add('web-return', label, 'manual', `apps/mobile/.env.local: ${f.pwaOriginProblem}`);
+    } else if (!f.webReturnUrl) {
+      const kept = secrets?.has(WEB_RETURN_SECRET_NAME) ? ` Sunucudaki ${WEB_RETURN_SECRET_NAME} denetlenmedi ve değiştirilmez.` : '';
+      add('web-return', label, 'skip', `PWA yok, atlandı (apps/mobile/.env.local içinde HOOPLAB_PWA_ORIGIN boş).${kept}`);
+    } else if (secrets == null) {
       add('web-return', label, 'blocked', 'Supabase secrets okunamadı.');
     } else if (!secrets.has(WEB_RETURN_SECRET_NAME)) {
       add('web-return', label, 'fix', `${WEB_RETURN_SECRET_NAME} yok; ${f.webReturnUrl} yazılacak (yoksa PWA'da Google bağlantısı uygulamaya dönemez).`);
@@ -488,7 +499,23 @@ export function evaluate(f) {
   return items;
 }
 
+/**
+ * VAPID_SUBJECT: push servisinin gönderene ulaşacağı https: ya da mailto: adresi (Apple localhost'u reddeder).
+ * PWA adresi, yoksa kullanıcının kendi Supabase adresi; yerelde sentetik adres.
+ */
+export function vapidSubject({ local, pwaOrigin, projectUrl }) {
+  if (local) return 'mailto:yerel@example.org';
+  return pwaOrigin || projectUrl;
+}
+
 export function summarize(items) {
   const count = (s) => items.filter((i) => i.status === s).length;
-  return { ok: count('ok'), fix: count('fix'), manual: count('manual'), blocked: count('blocked'), done: items.every((i) => i.status === 'ok') };
+  return {
+    ok: count('ok'),
+    fix: count('fix'),
+    manual: count('manual'),
+    blocked: count('blocked'),
+    skip: count('skip'),
+    done: items.every((i) => i.status === 'ok' || i.status === 'skip'),
+  };
 }

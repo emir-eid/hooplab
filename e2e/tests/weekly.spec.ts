@@ -45,3 +45,14 @@ test('haftalık koç yorumu demoda istek üzerine yazılır, dayanaklar açılı
   await expect(page.getByRole('heading', { name: 'Dayanaklar' })).toBeVisible();
   await expect(page.getByText('Haftanın sayıları').first()).toBeVisible();
 });
+
+test('eski haftada koç yorumu istenemez', async ({ demo: page }) => {
+  await openTab(page, 'Trend');
+  await page.getByRole('button', { name: /^Haftalık rapor,/ }).click();
+  await expect(page.getByText('Koç yorumu yaz', { exact: true })).toBeVisible();
+  // Varsayılan biten son hafta; iki geri: son iki biten haftadan eski.
+  await page.getByRole('button', { name: 'Önceki hafta' }).click();
+  await page.getByRole('button', { name: 'Önceki hafta' }).click();
+  await expect(page.getByText(/yalnız son 2 biten hafta/)).toBeVisible();
+  await expect(page.getByText('Koç yorumu yaz', { exact: true })).toHaveCount(0);
+});

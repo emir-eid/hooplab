@@ -20,6 +20,7 @@ import {
   type Obj,
   type RangePosition,
 } from './snapshot.ts';
+import { weeklyWritableWeeks } from './contract.ts';
 
 export const weeklySnapshotVersion = 1;
 
@@ -206,4 +207,28 @@ export function isCompletedWeek(weekStart: string, now: Date): boolean {
   const sunday = Date.parse(`${weekStart}T00:00:00Z`) + 6 * 86_400_000;
   const today = Date.parse(`${now.toISOString().slice(0, 10)}T00:00:00Z`);
   return sunday < today + 86_400_000;
+}
+
+/** `today`: kullanıcının yerel günü (YYYY-MM-DD). Hafta, en son biten `weeklyWritableWeeks` haftadan biri (ya da yenisi) mi? */
+export function isRecentWeek(weekStart: string, today: string): boolean {
+  const day = new Date(`${today}T00:00:00Z`);
+  const thisMonday = day.getTime() - ((day.getUTCDay() + 6) % 7) * 86_400_000;
+  return Date.parse(`${weekStart}T00:00:00Z`) >= thisMonday - weeklyWritableWeeks * 7 * 86_400_000;
+}
+
+function localDay(now: Date, timeZone: string): string | null {
+  try {
+    return new Intl.DateTimeFormat('en-CA', { timeZone, year: 'numeric', month: '2-digit', day: '2-digit' }).format(now);
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Sunucudaki alt sınır: kullanıcının saat diliminde son biten haftalar. Saat dilimi yoksa ya da geçersizse en geride
+ * olan dilime (UTC-12) göre: hiçbir kullanıcının kendi son iki haftası reddedilmez.
+ */
+export function isWritableWeek(weekStart: string, now: Date, timeZone?: string | null): boolean {
+  const today = (timeZone ? localDay(now, timeZone) : null) ?? new Date(now.getTime() - 12 * 3_600_000).toISOString().slice(0, 10);
+  return isRecentWeek(weekStart, today);
 }

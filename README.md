@@ -1,12 +1,12 @@
 # HoopLab
 
-> **In English.** HoopLab is a personal iPhone app (Expo + Supabase) that a professional basketball player is building for personal use. It reads wearable data from the Google Health API and the athlete's own daily inputs. Each value is compared with the athlete's **own baseline**, not with general-population norms. Numbers come from a deterministic, tested engine. Every threshold links to a verified scientific source (DOI/PMID). An AI model will only *explain* numbers the engine has already computed; it never calculates them. The repo also keeps the whole development record: decision records, session reports, lessons learned and a privacy guard that scans every commit and the full git history. The documentation is in Turkish. The app has an offline **demo mode** with a synthetic athlete: **[try it in the browser](https://hooplab.dev/)**, no account or install needed. To run it with your own Supabase and Google Cloud accounts, `npm run setup` installs and checks the server side ([guide, Turkish](docs/guides/kurulum.md)).
+> **In English.** HoopLab is a personal iPhone app (Expo + Supabase) that a professional basketball player is building for personal use. It reads wearable data from the Google Health API and the athlete's own daily inputs. Each value is compared with the athlete's **own baseline**, not with general-population norms. Numbers come from a deterministic, tested engine. Every threshold links to a verified scientific source (DOI/PMID). The AI coach only *explains* numbers the engine has already computed; it never calculates them. The repo also keeps the whole development record: decision records, session reports, lessons learned and a privacy guard that scans every commit and the full git history. The documentation is in Turkish. The app has an offline **demo mode** with a synthetic athlete: **[try it in the browser](https://hooplab.dev/)**, no account or install needed. To run it with your own Supabase and Google Cloud accounts, `npm run setup` installs and checks the server side ([short guide in English](docs/guides/setup-en.md); [full guide, Turkish](docs/guides/kurulum.md)).
 
 Profesyonel bir basketbolcunun kendi antrenmanı için geliştirdiği iPhone uygulaması. Fitbit Air / Google Health verisini ve sporcunun kendi girdilerini birleştirir. Değerleri sedanter popülasyon normlarına göre değil, **sporcunun kendi baseline'ına** göre değerlendirir.
 
 > **Canlı demo ve tanıtım:** [hooplab.dev](https://hooplab.dev/tr/) (sentetik sporcu, tarayıcıda çalışır)
 >
-> Durum: **Faz 4 (son rötuşlar) sürüyor; Faz 2 (hesap motoru) ve Faz 3 (AI koç) tamamlandı.** Faz 1'den yalnız TestFlight kaldı. Canlı durum: [docs/STATE.md](docs/STATE.md) · Ürün tanımı: [docs/PRODUCT.md](docs/PRODUCT.md) · Yol haritası: [docs/ROADMAP.md](docs/ROADMAP.md)
+> Durum: **Bütün fazlar tamam.** Uygulama sahibinin iPhone'unda TestFlight'tan kurulu; bilgisayarsız yedek yol olarak PWA da yayında. Canlı durum: [docs/STATE.md](docs/STATE.md) · Ürün tanımı: [docs/PRODUCT.md](docs/PRODUCT.md) · Yol haritası: [docs/ROADMAP.md](docs/ROADMAP.md)
 
 <p align="center">
   <picture><source media="(prefers-color-scheme: dark)" srcset="docs/gorseller/bugun-hazir-dark.webp"><img src="docs/gorseller/bugun-hazir-light.webp" alt="Bugün ekranı: günün durumu Hazır" width="200"></picture>
@@ -81,7 +81,7 @@ npm run check           # tip denetimi, testler, gizlilik taraması, kaynak doğ
 
 ## Yığın ve yapı
 
-Expo SDK 57 (React Native, TypeScript strict, Expo Router) · Supabase (Postgres + RLS, Auth, Edge Functions, pg_cron; Frankfurt) · Google Health API v4 · Claude API (yalnız sunucu tarafında) · three.js (3D manken)
+Expo SDK 58 (React Native, TypeScript strict, Expo Router) · Supabase (Postgres + RLS, Auth, Edge Functions, pg_cron; Frankfurt) · Google Health API v4 · Claude API (yalnız sunucu tarafında) · three.js (3D manken)
 
 ```
 apps/mobile/       Expo uygulaması

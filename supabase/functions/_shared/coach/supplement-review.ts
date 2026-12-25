@@ -11,6 +11,7 @@ import type Anthropic from 'npm:@anthropic-ai/sdk@0.128.0';
 import { auditResponse, type AuditResult, type ResponseBlock, type ResponseCitation } from './audit.ts';
 import { judgeAnswer, supplementPromptAddendum } from './ask.ts';
 import {
+  limitWindowHours,
   reviewFrequencies,
   reviewUnits,
   reviewUpperKinds,
@@ -289,8 +290,8 @@ export interface NewReviewRow {
 }
 
 export interface ReviewStore {
-  /** O gün istenen yorum sayısı (her deneme dahil). */
-  countDay(userId: string, localDate: string): Promise<number>;
+  /** Bir yorum hakkı ayırır (atomik, her deneme dahil); son `windowHours` saatte sınır doluysa false. */
+  claim(userId: string, limit: number, windowHours: number): Promise<boolean>;
   insert(row: NewReviewRow): Promise<void>;
 }
 
@@ -308,7 +309,7 @@ export async function runReview(
   if (!parsed.ok) return { httpStatus: 400, body: { status: 'invalid', errors: parsed.errors } };
   const { date, items } = parsed;
 
-  if ((await deps.store.countDay(input.userId, date)) >= supplementReviewDailyLimit) return { httpStatus: 429, body: { status: 'limit' } };
+  if (!(await deps.store.claim(input.userId, supplementReviewDailyLimit, limitWindowHours))) return { httpStatus: 429, body: { status: 'limit' } };
 
   const base = { user_id: input.userId, local_date: date, snapshot: { items } };
   const save = async (row: Omit<NewReviewRow, keyof typeof base>, httpStatus: number): Promise<ReviewResult> => {

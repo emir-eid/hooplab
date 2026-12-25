@@ -53,6 +53,9 @@ export type DailyResponse =
 /** Günde en fazla soru (kullanıcı kararı, 2026-10-12). Maliyet ayarı, bilimsel eşik değil. */
 export const askDailyLimit = 10;
 
+/** Günlük sınırların penceresi (saat): sunucunun saatiyle son 24 saat; istemcinin tarihi sayımı etkilemez. */
+export const limitWindowHours = 24;
+
 /** Soru metninin uzunluğu (karakter, kırpılmış). */
 export const questionLength = { min: 3, max: 500 } as const;
 
@@ -105,6 +108,9 @@ export type StoredAskResponse = Exclude<AskResponse, { status: 'invalid' } | { s
 /** Bir hafta için en fazla deneme (ilk yazım dahil). Maliyet ayarı, bilimsel eşik değil. */
 export const weeklyAttemptLimit = 2;
 
+/** Yorum yalnız en son bu kadar biten hafta için yazılır; daha eskisinde saklanan okunur, yenisi yazılmaz. */
+export const weeklyWritableWeeks = 2;
+
 /**
  * coach-weekly yanıtı. Yalnız biten hafta; `none`: yalnız bakma isteğinde hafta için hiç deneme yok, model çağrılmadı.
  * Reddedilen ve başarısız denemede model metni yoktur.
@@ -123,7 +129,9 @@ export type WeeklyResponse =
   | { status: 'failed'; cached: boolean; error: string }
   | { status: 'none' }
   | { status: 'invalid'; errors: string[] }
-  | { status: 'limit' };
+  | { status: 'limit' }
+  /** Hafta `weeklyWritableWeeks`'ten eski: yeni yorum yazılmaz. */
+  | { status: 'too_old' };
 
 // --- Takviye listesi yorumu (karar 0062 Aşama F, "Listemi yorumla") ---
 

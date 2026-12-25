@@ -11,6 +11,7 @@ import type Anthropic from 'npm:@anthropic-ai/sdk@0.128.0';
 import { auditResponse, salvageAudit, type AuditResult, type ResponseBlock, type ResponseCitation, type SalvageOptions } from './audit.ts';
 import {
   askDailyLimit,
+  limitWindowHours,
   questionCategories,
   questionLength,
   type AnsweredCategory,
@@ -221,8 +222,8 @@ export interface NewAskRow {
 }
 
 export interface AskStore {
-  /** O gün sorulan soru sayısı (her deneme dahil). */
-  countDay(userId: string, localDate: string): Promise<number>;
+  /** Bir soru hakkı ayırır (atomik, her deneme dahil); son `windowHours` saatte sınır doluysa false. */
+  claim(userId: string, limit: number, windowHours: number): Promise<boolean>;
   insert(row: NewAskRow): Promise<void>;
 }
 
@@ -249,7 +250,7 @@ export async function runAsk(
   if (!parsed.ok) return { httpStatus: 400, body: { status: 'invalid', errors: parsed.errors } };
   const { date, question, snapshot } = parsed;
 
-  if ((await deps.store.countDay(input.userId, date)) >= askDailyLimit) return { httpStatus: 429, body: { status: 'limit' } };
+  if (!(await deps.store.claim(input.userId, askDailyLimit, limitWindowHours))) return { httpStatus: 429, body: { status: 'limit' } };
 
   const base = { user_id: input.userId, local_date: date, question, snapshot, fallback: false };
   const save = async (row: Omit<NewAskRow, keyof typeof base>, httpStatus: number): Promise<AskResult> => {

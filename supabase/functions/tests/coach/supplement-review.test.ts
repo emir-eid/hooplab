@@ -20,6 +20,7 @@ import {
   type ReviewStore,
 } from '../../_shared/coach/supplement-review.ts';
 import { isAdviceOrInterpretation } from '../../_shared/coach/audit.ts';
+import { claimer } from './claims.ts';
 import { createFakeAnthropic, message } from './fake-anthropic.ts';
 
 const kb = forProfile({ sources: kbSources, rules: kbRules }, DEFAULT_PROFILE, 'supplement');
@@ -41,9 +42,7 @@ const custom: ReviewItem = { name: 'Sentetik probiyotik', catalogId: null, form:
 function memoryStore() {
   const rows: NewReviewRow[] = [];
   const store: ReviewStore = {
-    async countDay(userId, localDate) {
-      return rows.filter((r) => r.user_id === userId && r.local_date === localDate).length;
-    },
+    claim: claimer(),
     async insert(row) {
       rows.push(structuredClone(row));
     },
@@ -179,10 +178,14 @@ test('akış: alıntısız yanıt kaynaksız, günlük sınır aşılınca model
   const { fake, rows, run } = setup();
   fake.reply({ kind: 'message', message: message([{ type: 'text', text: 'Kreatin iyidir.' }]) });
   assert.deepEqual((await run()).body, { status: 'no_source' });
-  for (let i = 1; i < supplementReviewDailyLimit; i++) rows.push({ ...rows[0]! });
+  for (let i = 1; i < supplementReviewDailyLimit; i++) {
+    fake.reply({ kind: 'message', message: message([{ type: 'text', text: 'Kreatin iyidir.' }]) });
+    await run();
+  }
   const limited = await run();
   assert.equal(limited.httpStatus, 429);
-  assert.equal(fake.requests.length, 1);
+  assert.equal(fake.requests.length, supplementReviewDailyLimit);
+  assert.equal(rows.length, supplementReviewDailyLimit);
 });
 
 test('akış: API hatası kodla kaydedilir', async () => {
@@ -194,4 +197,13 @@ test('akış: API hatası kodla kaydedilir', async () => {
   assert.equal(result.httpStatus, 502);
   assert.deepEqual(result.body, { status: 'failed', error: 'anthropic_529' });
   assert.equal(rows[0]!.error, 'anthropic_529');
+});
+
+test('günlük sınır: aynı anda gelen ve farklı tarihli istekler de tek sınırı paylaşır', async () => {
+  const { fake, run } = setup();
+  const dates = [-1, 0, 1].map((d) => new Date(Date.parse(`${DATE}T00:00:00Z`) + d * 86_400_000).toISOString().slice(0, 10));
+  for (let i = 0; i < supplementReviewDailyLimit; i++) fake.reply({ kind: 'message', message: message([{ type: 'text', text: 'Kreatin iyidir.' }]) });
+  const results = await Promise.all(Array.from({ length: 9 }, (_, i) => run({ date: dates[i % 3], items: [creatine] })));
+  assert.equal(results.filter((r) => r.httpStatus === 429).length, 9 - supplementReviewDailyLimit);
+  assert.equal(fake.requests.length, supplementReviewDailyLimit);
 });

@@ -47,7 +47,7 @@ export default function ConsentScreen() {
         ))}
         <View style={styles.links}>
           <ListGroup footer={consentCopy.declineNote}>
-            <ListRow label={consentCopy.privacyLink} onPress={() => void WebBrowser.openBrowserAsync(privacyUrl)} />
+            {privacyUrl ? <ListRow label={consentCopy.privacyLink} onPress={() => void WebBrowser.openBrowserAsync(privacyUrl!)} /> : null}
             <ListRow label={consentCopy.decline} onPress={() => void signOut()} />
           </ListGroup>
         </View>

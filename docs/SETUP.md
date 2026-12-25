@@ -1,5 +1,7 @@
 # Yeni makinede kurulum
 
+> Bu belge uygulama sahibinin kendi makineleri içindir; kendi hesaplarınla sıfırdan kurulum için [kurulum.md](guides/kurulum.md).
+
 Projeyi başka bir bilgisayarda (ör. laptop) çalıştırmak için. Git yalnız `code` klasörünü taşır. `private` klasörü, yerel ayarlar ve zamanlanmış görevler elle kurulur.
 
 > İki makinede aynı anda çalışma. Makine değiştirmeden önce açık oturumda `/kapat` (commit + push + yedek), yeni makinede önce `git pull`.
@@ -20,7 +22,7 @@ cd code && npm install && npm run hooks:install
 
 `npm install` şart: pre-push kapısı tip denetimi için `node_modules` ister, yoksa push durur.
 
-Commit kimliği (bu klonda bir kez):
+Commit kimliği (bu klonda bir kez; **yalnız uygulama sahibi için**, kendi kopyanda kendi adını ve e-postanı kullan):
 
 ```bash
 git config user.name "Emir Eid"
@@ -112,7 +114,7 @@ Proje kullanıcının kendi Supabase hesabındadır (0009). Bu makinede bir kez:
    - **Allow new users to sign up** kapalı
 
    Ayrıntı: [0015](decisions/0015-veritabani-tek-sahip-rls.md).
-4. Denetim: `npm run setup:check` (salt-okur, bulutta 13 madde; Anthropic API anahtarı 2026-10-09'da eklendi). Migration veya fonksiyon dağıtımından sonra da çalıştırılır.
+4. Denetim: `npm run setup:check` (salt-okur, bulutta 16 madde; Google istemci JSON'u okunmuyorsa 15. Koç anahtarı ve PWA yoksa o maddeler "atlandı" görünür). PWA yayını için `apps/mobile/.env.local`'da `HOOPLAB_PWA_ORIGIN` ve `HOOPLAB_VERCEL_PROJECT` durur. Migration veya fonksiyon dağıtımından sonra da çalıştırılır.
 5. Yerel test için Docker Desktop açık olmalı: `npm run db:start`, `npm run test:db`, `npm run db:stop`.
 
 Sıfırdan, başka birinin hesabıyla kurulum: [guides/kurulum.md](guides/kurulum.md).

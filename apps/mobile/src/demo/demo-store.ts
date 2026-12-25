@@ -354,7 +354,7 @@ export class DemoStore {
     return ok(demoSupplementReview);
   }
 
-  async fetchTodayReviews(): Promise<Result<ReviewEntry[]>> {
+  async fetchRecentReviews(): Promise<Result<ReviewEntry[]>> {
     return ok(this.reviews);
   }
 

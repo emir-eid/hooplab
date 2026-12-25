@@ -42,7 +42,7 @@ begin
   ) values (
     '00000000-0000-0000-0000-000000000000', v_id, 'authenticated', 'authenticated', 'apple@hooplab.test',
     extensions.crypt('hooplab-yerel-apple', extensions.gen_salt('bf')), now(),
-    '{"provider": "email", "providers": ["email"]}', '{"must_change_password": true}', now(), now(),
+    '{"provider": "email", "providers": ["email"], "must_change_password": true}', '{}', now(), now(),
     '', '', '', ''
   );
   insert into auth.identities (provider_id, user_id, identity_data, provider, last_sign_in_at, created_at, updated_at)

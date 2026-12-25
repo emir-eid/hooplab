@@ -5,7 +5,7 @@ import { useCallback, useState } from 'react';
 import { Alert, Platform } from 'react-native';
 
 import { useSession } from '@/auth/session';
-import { ListGroup, ListRow } from '@/components/list';
+import { GroupFooter, ListGroup, ListRow } from '@/components/list';
 import { PageHeader } from '@/components/page-header';
 import { Screen } from '@/components/screen';
 import { fetchSyncStatus } from '@/data/google-health';
@@ -121,9 +121,13 @@ function MeScreen({ demo }: { demo: DemoScenario | null }) {
             <ListRow label="Şifreyi değiştir" onPress={() => router.push('/password')} />
             <ListRow label="Çıkış yap" onPress={confirmSignOut} />
           </ListGroup>
-          <ListGroup label="Gizlilik" footer={google ? privacyFooters.owner : privacyFooters.invited}>
-            <ListRow label="Gizlilik politikası" onPress={() => void WebBrowser.openBrowserAsync(privacyUrl)} />
-          </ListGroup>
+          {privacyUrl ? (
+            <ListGroup label="Gizlilik" footer={google ? privacyFooters.owner : privacyFooters.invited}>
+              <ListRow label="Gizlilik politikası" onPress={() => void WebBrowser.openBrowserAsync(privacyUrl!)} />
+            </ListGroup>
+          ) : (
+            <GroupFooter>{google ? privacyFooters.owner : privacyFooters.invited}</GroupFooter>
+          )}
         </>
       )}
     </Screen>

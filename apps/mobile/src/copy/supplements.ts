@@ -16,7 +16,7 @@ import {
   type UpperLimit,
 } from '@hooplab/engine';
 
-import { supplementReviewDailyLimit, supplementReviewWindowDays } from '../../../../supabase/functions/_shared/coach/contract.ts';
+import { limitWindowHours, supplementReviewDailyLimit, supplementReviewWindowDays } from '../../../../supabase/functions/_shared/coach/contract.ts';
 
 import { dopingWarning } from './coach-ask.ts';
 
@@ -304,7 +304,7 @@ export const reviewWriting = 'Koç listeni yorumluyor. Yarım dakika kadar süre
 export const reviewIntro = `Koç listeni kaynaklarla yorumlar. Koça takviye adları, dozlar, motorun kıyası ve son ${supplementReviewWindowDays} günde işaretlediğin gün sayısı gider; HRV, uyku gibi günlük değerler gitmez.`;
 export const reviewFooter = 'Doz kıyası uygulamanın hesabından, yorumlar kaynak özetlerinden. Doz önerisi ya da tanı değil.';
 export const reviewDemoNote = 'Demo: önceden yazılmış sentetik yorum; yapay zeka çağrılmadı.';
-export const reviewLimit = `Bugün için ${supplementReviewDailyLimit} yorum hakkı doldu; yarın yeniden isteyebilirsin.`;
+export const reviewLimit = `Son ${limitWindowHours} saatte ${supplementReviewDailyLimit} yorum hakkı doldu; daha sonra yeniden isteyebilirsin.`;
 export const reviewNoSource = {
   title: 'Kaynaklı yorum yok',
   body: 'Listende katalogdaki bir takviye yok ya da koç kaynaklarda dayanak bulamadı. Katalog dışı takviyeye yorum yapılmaz.',
@@ -318,7 +318,7 @@ export const reviewInvalid = 'Liste biçim denetiminden geçmedi, koça gönderi
 
 export function reviewRemaining(used: number): string {
   const left = Math.max(0, supplementReviewDailyLimit - used);
-  return left > 0 ? `Bugün ${left} yorum hakkın kaldı.` : reviewLimit;
+  return left > 0 ? `${left} yorum hakkın kaldı.` : reviewLimit;
 }
 
 // --- Takviyelerim tasarımı (2026-12-06; maket design/maketler/takviyelerim.html) ---

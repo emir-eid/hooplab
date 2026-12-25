@@ -18,6 +18,7 @@ import {
 import { kbRules, kbSources } from '../../_shared/coach/kb-data.ts';
 import { selectForRules, type Kb } from '../../_shared/coach/kb.ts';
 import { attentionMetrics, snapshotRuleIds } from '../../_shared/coach/snapshot.ts';
+import { claimer } from './claims.ts';
 import { createFakeAnthropic, message } from './fake-anthropic.ts';
 import { asRequestBody, fullSnapshot } from './fixtures.ts';
 
@@ -35,6 +36,7 @@ function memoryStore() {
         .sort((a, b) => b.created_at.localeCompare(a.created_at))
         .map((r): SummaryRow => ({ status: r.status, created_at: r.created_at, audit: r.audit, error: r.error, match_day: r.snapshot.matchDay }));
     },
+    claim: claimer(),
     async insert(row) {
       rows.push({ ...structuredClone(row), created_at: new Date(NOW.getTime() + ++clock * 1000).toISOString() });
     },
@@ -324,4 +326,15 @@ test('durum yedeği yok: model durum cümlesi geçtiyse motor metni eklenmez', a
   const result = await run();
   assert.ok(result.body.status === 'accepted');
   assert.equal(result.body.engineStatus, undefined);
+});
+
+test('günlük sınır: aynı anda gelen ve farklı tarihli istekler de tek sınırı paylaşır', async () => {
+  const { fake, rows, run } = setup();
+  for (let i = 0; i < dailyAttemptLimit; i++) fake.reply({ kind: 'message', message: message([{ type: 'text', text: 'Kısa.' }]) });
+  const dated = (date: string) => ({ ...(asRequestBody(fullSnapshot()) as object), date });
+  const dates = ['2026-01-14', '2026-01-15', '2026-01-16'];
+  const results = await Promise.all(Array.from({ length: 9 }, (_, i) => run(dated(dates[i % 3]!), true)));
+  assert.equal(results.filter((r) => r.httpStatus === 429).length, 9 - dailyAttemptLimit);
+  assert.equal(rows.length, dailyAttemptLimit);
+  assert.equal(fake.requests.length, dailyAttemptLimit);
 });

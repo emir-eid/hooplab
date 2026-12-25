@@ -21,6 +21,7 @@ import {
   weeklyCoachTrimmedNote,
   coachRegenerateAction,
   weeklyCoachChecking,
+  weeklyCoachClosedBody,
   weeklyCoachCurrent,
   weeklyCoachDemoNote,
   weeklyCoachFailedTitle,
@@ -40,7 +41,8 @@ import { usePalette } from '@/theme/appearance';
 
 type Phase = { kind: 'checking' } | { kind: 'writing' } | { kind: 'reply'; reply: WeeklyCoachReply } | { kind: 'error'; message: string };
 
-export function WeeklyCoachCard({ snapshot }: { snapshot: WeeklySnapshot }) {
+/** `closed`: hafta son iki biten haftadan eski; saklanan yorum okunur, yenisi istenemez. */
+export function WeeklyCoachCard({ snapshot, closed }: { snapshot: WeeklySnapshot; closed: boolean }) {
   const [phase, setPhase] = useState<Phase>({ kind: 'checking' });
   const [limited, setLimited] = useState(false);
 
@@ -68,7 +70,7 @@ export function WeeklyCoachCard({ snapshot }: { snapshot: WeeklySnapshot }) {
 
   const response: WeeklyResponse | null = phase.kind === 'reply' ? phase.reply.response : null;
   const demo = phase.kind === 'reply' && phase.reply.demo;
-  const canRewrite = !demo && !limited;
+  const canRewrite = !demo && !limited && !closed;
 
   return (
     <Card>
@@ -77,7 +79,8 @@ export function WeeklyCoachCard({ snapshot }: { snapshot: WeeklySnapshot }) {
       {phase.kind === 'writing' ? <Waiting text={weeklyCoachWriting} /> : null}
       {phase.kind === 'error' ? <Message body={phase.message} /> : null}
 
-      {response?.status === 'none' ? (
+      {(response?.status === 'none' && closed) || response?.status === 'too_old' ? <Message body={weeklyCoachClosedBody} /> : null}
+      {response?.status === 'none' && !closed ? (
         <>
           <Message body={weeklyCoachIntro} />
           <Actions>

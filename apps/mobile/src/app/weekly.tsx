@@ -54,7 +54,7 @@ import {
   weightChangeText,
   weightFooter,
 } from '@/copy/weekly-report';
-import { buildWeeklyCoachSnapshot } from '@/data/coach-weekly-snapshot';
+import { buildWeeklyCoachSnapshot, isRecentWeek } from '@/data/coach-weekly-snapshot';
 import { fetchWeeklyReport } from '@/data/weekly-report';
 import type { WeeklyReport, WeeklyReportView } from '@/data/weekly-report-view';
 import { useDemoScenario } from '@/demo/demo-mode';
@@ -127,7 +127,7 @@ function WeeklyScreen({ week, today, demo }: { week: string; today: string; demo
         </Text>
       ) : null}
 
-      {report ? <Report view={report.view} /> : null}
+      {report ? <Report view={report.view} today={today} /> : null}
     </Screen>
   );
 }
@@ -152,7 +152,7 @@ function WeekArrow({ direction, enabled, onPress }: { direction: 'back' | 'forwa
   );
 }
 
-function Report({ view }: { view: WeeklyReportView }) {
+function Report({ view, today }: { view: WeeklyReportView; today: string }) {
   return (
     <>
       <View style={styles.aboutRow}>
@@ -164,7 +164,7 @@ function Report({ view }: { view: WeeklyReportView }) {
       <ListGroup>
         <ListRow label={shareRowLabel} onPress={() => router.push({ pathname: '/weekly-share', params: { week: view.weekStart } })} />
       </ListGroup>
-      <CoachBlock view={view} />
+      <CoachBlock view={view} today={today} />
       <LoadBlock view={view} />
       {view.activity ? <ActivityBlock activity={view.activity} current={view.phase === 'current'} /> : null}
       <RecoveryBlock view={view} />
@@ -180,10 +180,10 @@ function Report({ view }: { view: WeeklyReportView }) {
 
 // --- Koç yorumu (karar 0052) ---
 
-function CoachBlock({ view }: { view: WeeklyReportView }) {
+function CoachBlock({ view, today }: { view: WeeklyReportView; today: string }) {
   // Görünüm değişmedikçe aynı nesne: kart her çizimde yeniden bakmasın.
   const snapshot = useMemo(() => buildWeeklyCoachSnapshot(view), [view]);
-  return <View style={styles.coach}>{snapshot ? <WeeklyCoachCard snapshot={snapshot} /> : <WeeklyCoachPending />}</View>;
+  return <View style={styles.coach}>{snapshot ? <WeeklyCoachCard snapshot={snapshot} closed={!isRecentWeek(view.weekStart, today)} /> : <WeeklyCoachPending />}</View>;
 }
 
 /** Pazartesi-pazar başlıkları; süren haftada gelmemiş günler soluk. */

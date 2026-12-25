@@ -1,16 +1,16 @@
 // Şifre koyma ve değiştirme (karar 0061 sıra 6). Saf modül; testi yanında.
 //
-// Davetli hesabı sahibi açar ve geçici bir şifre verir; hesap user_metadata.must_change_password = true ile açılır.
-// Bu bayrak varsa uygulama ilk girişte kendi şifreni koyma ekranını gösterir. Şifre ve bayrak tek
-// `auth.updateUser` çağrısıyla birlikte değişir (bayrak false olur). Sahibinin hesabında bayrak yok: ekran çıkmaz.
+// Davetli hesabı sahibi açar ve geçici bir şifre verir; hesap app_metadata.must_change_password = true ile açılır.
+// Bu bayrak varsa uygulama ilk girişte kendi şifreni koyma ekranını gösterir. app_metadata'yı kullanıcı yazamaz;
+// bayrağı yalnız veritabanı, şifre gerçekten değişince kaldırır (migration 20261225103429). Sahibinde bayrak yok.
 
 import type { AuthErrorLike } from '@/auth/auth-errors';
 
 export const MIN_PASSWORD_LENGTH = 10;
 
 /** Oturumdaki kullanıcı geçici şifreyle mi giriyor? Yalnız açıkça `true` yazan bayrak ekranı açar. */
-export function mustChangePassword(user: { user_metadata?: Record<string, unknown> | null } | null | undefined): boolean {
-  return user?.user_metadata?.must_change_password === true;
+export function mustChangePassword(user: { app_metadata?: Record<string, unknown> | null } | null | undefined): boolean {
+  return user?.app_metadata?.must_change_password === true;
 }
 
 /** Yeni şifrenin denetimi; geçerliyse null, değilse kullanıcıya gösterilecek Türkçe uyarı. */

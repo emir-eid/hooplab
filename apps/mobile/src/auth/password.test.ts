@@ -4,13 +4,16 @@ import { test } from 'node:test';
 import { checkNewPassword, describePasswordError, MIN_PASSWORD_LENGTH, mustChangePassword } from './password.ts';
 
 test('geçici şifre ekranı yalnız açıkça true bayrakla açılır (sahibinde çıkmaz)', () => {
-  assert.equal(mustChangePassword({ user_metadata: { must_change_password: true } }), true);
-  assert.equal(mustChangePassword({ user_metadata: { must_change_password: false } }), false);
-  assert.equal(mustChangePassword({ user_metadata: { must_change_password: 'true' } }), false);
-  assert.equal(mustChangePassword({ user_metadata: {} }), false);
-  assert.equal(mustChangePassword({ user_metadata: null }), false);
+  assert.equal(mustChangePassword({ app_metadata: { must_change_password: true } }), true);
+  assert.equal(mustChangePassword({ app_metadata: { must_change_password: false } }), false);
+  assert.equal(mustChangePassword({ app_metadata: { must_change_password: 'true' } }), false);
+  assert.equal(mustChangePassword({ app_metadata: {} }), false);
+  assert.equal(mustChangePassword({ app_metadata: null }), false);
   assert.equal(mustChangePassword({}), false);
   assert.equal(mustChangePassword(null), false);
+  // Kullanıcının yazabildiği user_metadata bayrağı etkilemez.
+  const spoofed = { app_metadata: { must_change_password: true }, user_metadata: { must_change_password: false } };
+  assert.equal(mustChangePassword(spoofed), true);
 });
 
 test('yeni şifre: uzunluk, yalnız boşluk, tekrar', () => {

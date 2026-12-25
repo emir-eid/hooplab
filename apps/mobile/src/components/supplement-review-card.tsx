@@ -32,7 +32,7 @@ import {
   reviewRemaining,
   reviewWriting,
 } from '@/copy/supplements';
-import { buildReviewItems, fetchTodayReviews, reviewSupplements, type ReviewEntry } from '@/data/coach-supplements';
+import { buildReviewItems, fetchRecentReviews, reviewSupplements, type ReviewEntry } from '@/data/coach-supplements';
 import type { Supplement } from '@/data/supplement-view';
 import { fetchIntakeCounts } from '@/data/supplements';
 import { usePalette } from '@/theme/appearance';
@@ -47,13 +47,13 @@ export function SupplementReviewCard({ list, weightKg, today }: { list: readonly
 
   useEffect(() => {
     let cancelled = false;
-    void fetchTodayReviews(today).then((r) => {
+    void fetchRecentReviews().then((r) => {
       if (!cancelled) setEntries(r.ok ? r.value : []);
     });
     return () => {
       cancelled = true;
     };
-  }, [today]);
+  }, []);
 
   async function review() {
     if (busy || list.length === 0) return;
@@ -69,7 +69,7 @@ export function SupplementReviewCard({ list, weightKg, today }: { list: readonly
     if (!r.ok) setNote(r.message);
     else if (r.value.status === 'limit') setNote(reviewLimit);
     else if (r.value.status === 'invalid') setNote(reviewInvalid);
-    const fresh = await fetchTodayReviews(today);
+    const fresh = await fetchRecentReviews();
     if (fresh.ok) setEntries(fresh.value);
     setBusy(false);
   }

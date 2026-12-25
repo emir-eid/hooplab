@@ -26,7 +26,7 @@ const inFlight = new Map<string, Promise<Result<WeeklyCoachReply>>>();
 
 function isWeeklyResponse(value: unknown): value is WeeklyResponse {
   const status = (value as { status?: unknown } | null)?.status;
-  return typeof status === 'string' && ['accepted', 'rejected', 'failed', 'none', 'invalid', 'limit'].includes(status);
+  return typeof status === 'string' && ['accepted', 'rejected', 'failed', 'none', 'invalid', 'limit', 'too_old'].includes(status);
 }
 
 async function invoke(snapshot: WeeklySnapshot, mode: WeeklyCoachMode): Promise<Result<WeeklyCoachReply>> {

@@ -13,6 +13,8 @@ import type { Kb } from '../../_shared/coach/kb.ts';
 import {
   buildWeeklyRequest,
   isCompletedWeek,
+  isRecentWeek,
+  isWritableWeek,
   parseWeeklySnapshot,
   runWeekly,
   weeklyNumbersTitle,
@@ -23,6 +25,7 @@ import {
   type WeeklySnapshot,
   type WeeklyStore,
 } from '../../_shared/coach/weekly.ts';
+import { weekClaimer } from './claims.ts';
 import { createFakeAnthropic, message } from './fake-anthropic.ts';
 
 const kb: Kb = { sources: kbSources, rules: kbRules };
@@ -122,6 +125,7 @@ function memoryStore() {
         .sort((a, b) => b.created_at.localeCompare(a.created_at))
         .map((r): WeeklyRow => ({ status: r.status, created_at: r.created_at, audit: r.audit, error: r.error }));
     },
+    claim: weekClaimer(),
     async insert(row) {
       rows.push({ ...structuredClone(row), created_at: new Date(NOW.getTime() + ++clock * 1000).toISOString() });
     },
@@ -237,4 +241,50 @@ test('denetimden geçmeyen yorum reddedilir ve metni gösterilmez', async () => 
   fake.reply({ kind: 'message', message: message([{ type: 'text', text: 'HRV 99 ms ile çok iyi. Yükü artırmalısın. Böyle devam et her gün.' }]) });
   const r = await run();
   assert.deepEqual(r.body, { status: 'rejected', cached: false });
+});
+
+test('yalnız son iki biten hafta yazılır: kullanıcının saat dilimine göre', () => {
+  // WEEK = 12 Ocak. 26 Ocak haftasında son iki biten hafta 19 ve 12 Ocak.
+  assert.equal(isRecentWeek(WEEK, '2026-01-26'), true);
+  assert.equal(isRecentWeek(WEEK, '2026-02-01'), true);
+  assert.equal(isRecentWeek(WEEK, '2026-02-02'), false);
+  assert.equal(isRecentWeek('2025-12-29', '2026-01-19'), false);
+  // UTC pazar 22.00 = İstanbul'da yeni haftanın pazartesisi: İstanbul'da hafta kapanmış, UTC'de açık.
+  const edge = new Date('2026-02-01T22:00:00Z');
+  assert.equal(isWritableWeek(WEEK, edge, 'Europe/Istanbul'), false);
+  assert.equal(isWritableWeek(WEEK, edge, 'UTC'), true);
+  // Saat dilimi yoksa ya da geçersizse en geniş pay (UTC-12).
+  const monday = new Date('2026-02-02T08:00:00Z');
+  assert.equal(isWritableWeek(WEEK, monday, null), true);
+  assert.equal(isWritableWeek(WEEK, monday, 'Yok/Boyle'), true);
+  assert.equal(isWritableWeek(WEEK, new Date('2026-02-02T13:00:00Z'), null), false);
+});
+
+test('eski hafta: model çağrılmaz, too_old döner; saklanan yorum okunur', async () => {
+  const { fake, rows, run } = setup();
+  const later = new Date('2026-03-02T08:00:00Z');
+  assert.deepEqual((await run({ peek: true, now: later })).body, { status: 'none' });
+  for (const opts of [{}, { regenerate: true }]) {
+    const r = await run({ ...opts, now: later });
+    assert.equal(r.httpStatus, 400);
+    assert.deepEqual(r.body, { status: 'too_old' });
+  }
+  assert.equal(fake.requests.length, 0);
+  assert.equal(rows.length, 0);
+
+  fake.reply({ kind: 'message', message: message(goodContent()) });
+  await run();
+  assert.equal((await run({ now: later })).body.status, 'accepted');
+  assert.equal((await run({ peek: true, now: later })).body.status, 'accepted');
+  assert.deepEqual((await run({ regenerate: true, now: later })).body, { status: 'too_old' });
+  assert.equal(fake.requests.length, 1);
+});
+
+test('hafta sınırı: aynı anda gelen istekler sınırı aşamaz', async () => {
+  const { fake, rows, run } = setup();
+  for (let i = 0; i < weeklyAttemptLimit; i++) fake.reply({ kind: 'message', message: message(goodContent()) });
+  const results = await Promise.all(Array.from({ length: 6 }, () => run({ regenerate: true })));
+  assert.equal(results.filter((r) => r.httpStatus === 429).length, 6 - weeklyAttemptLimit);
+  assert.equal(rows.length, weeklyAttemptLimit);
+  assert.equal(fake.requests.length, weeklyAttemptLimit);
 });

@@ -7,7 +7,7 @@ Bu klasördeki aşağıdaki skill'ler kaynak repolarından **değiştirilmeden**
 | `animate-expo` | https://github.com/emilkowalski/skills (`skills/animate-expo`) | `afa942f602af8fdd8f3bb4cd7fc984847f3975d3` | MIT |
 | `apple-design` | https://github.com/emilkowalski/skills (`skills/apple-design`) | `afa942f602af8fdd8f3bb4cd7fc984847f3975d3` | MIT |
 | `review-animations` | https://github.com/emilkowalski/skills (`skills/review-animations`) | `afa942f602af8fdd8f3bb4cd7fc984847f3975d3` | MIT |
-| `react-native-best-practices` | https://github.com/software-mansion-labs/skills (`skills/react-native-best-practices`) | `c8b363de4d580361a6f477184d43d742ae8b2f46` | MIT (SKILL.md `license: MIT` beyanı ve marketplace kaydı; repo kökünde LICENSE dosyası yok) |
+| `react-native-best-practices` | https://github.com/software-mansion-labs/skills (`skills/react-native-best-practices`) | `c957b4e0874ec9b907911478a0d44508e12e6787` | MIT (SKILL.md `license: MIT` beyanı ve marketplace kaydı; repo kökünde LICENSE dosyası yok) |
 
 Kendi skill'lerimiz: `ac`, `rep`, `kapat`.
 

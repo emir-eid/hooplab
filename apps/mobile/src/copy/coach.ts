@@ -3,7 +3,7 @@
 // Bugün'deki notlarla aynı cümleler kullanılır. Alıntılar dokununca ilgili ölçümün açıklama sayfasına gider.
 
 import type { AuditSentence } from '../../../../supabase/functions/_shared/coach/audit.ts';
-import { dailyAttemptLimit, weeklyAttemptLimit, type RoutingNote } from '../../../../supabase/functions/_shared/coach/contract.ts';
+import { dailyAttemptLimit, limitWindowHours, weeklyAttemptLimit, weeklyWritableWeeks, type RoutingNote } from '../../../../supabase/functions/_shared/coach/contract.ts';
 import { metricKeys, type MetricKey } from '../../../../supabase/functions/_shared/coach/snapshot.ts';
 import type { DataSource, Sport } from '@hooplab/engine';
 
@@ -31,7 +31,7 @@ export const coachRejectedTitle = 'Bugünkü özet gösterilmiyor';
 export const coachRejectedBody =
   'Koçun yazdığı metin kaynak denetiminden geçmedi: bir sayı ya da yorum dayanaksız kaldı. Değerlerin açıklamaları kartlardaki "i" düğmelerinde.';
 export const coachFailedTitle = 'Koç bugün özet yazamadı';
-export const coachLimitBody = `Bugün için ${dailyAttemptLimit} yazma hakkı doldu; yarın yeniden yazılır.`;
+export const coachLimitBody = `Son ${limitWindowHours} saatte ${dailyAttemptLimit} yazma hakkı doldu; daha sonra yeniden yazılır.`;
 export const coachInvalidBody = 'Bugünün değerleri biçim denetiminden geçmedi, koça gönderilmedi.';
 export const coachOffline = 'Koça ulaşılamadı. İnternetini kontrol edip yeniden dene.';
 export const coachNotConfigured = 'Koç kurulmamış: sunucuda Anthropic API anahtarı yok (npm run setup:check).';
@@ -228,6 +228,7 @@ export const weeklyCoachRejectedTitle = 'Bu haftanın yorumu gösterilmiyor';
 export const weeklyCoachRejectedBody = 'Yorum kaynak ve sayı denetiminden geçmedi. Sayıların açıklamaları raporun "i" düğmelerinde.';
 export const weeklyCoachFailedTitle = 'Koç bu hafta için yorum yazamadı';
 export const weeklyCoachLimitBody = `Bu hafta için ${weeklyAttemptLimit} yazma hakkı doldu.`;
+export const weeklyCoachClosedBody = `Koç yorumu yalnız son ${weeklyWritableWeeks} biten hafta için yazılır.`;
 export const weeklyCoachInvalidBody = 'Haftanın değerleri biçim denetiminden geçmedi, koça gönderilmedi.';
 export const weeklyCoachDemoNote = 'Demo: önceden yazılmış sentetik yorum; yapay zeka çağrılmadı.';
 export const weeklyNumbersLabel = 'Haftanın sayıları';

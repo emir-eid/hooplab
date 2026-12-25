@@ -49,7 +49,7 @@ test('yeni kullanıcı doğrulanmış ve şifre değiştirmesi zorunlu', () => {
     email: 'd@o.test',
     password: 'p',
     email_confirm: true,
-    user_metadata: { must_change_password: true },
+    app_metadata: { must_change_password: true },
   });
 });
 
@@ -63,6 +63,6 @@ test('elle yazılan geçici şifre yalnız davetli bölümünden okunur; yer tut
 test('şifre sıfırlama gövdesi meta veriyi korur ve değiştirme zorunluluğunu açık tutar', () => {
   assert.deepEqual(resetPasswordBody('Ornek-Sifre-123', { must_change_password: false, x: 1 }), {
     password: 'Ornek-Sifre-123',
-    user_metadata: { must_change_password: true, x: 1 },
+    app_metadata: { must_change_password: true, x: 1 },
   });
 });

@@ -5,7 +5,12 @@ Uygulamaya veya altyapıya görünür değişiklikler. Biçim: [Keep a Changelog
 ## [Yayınlanmamış]
 
 ### Güvenlik
+- Güvenlik denetimi düzeltmeleri (2026-12-25, karar 0063): koç çağrısından önce veritabanında atomik hak (`coach_call_claims`, `claim_coach_call`); soru, günlük özet ve takviye yorumu sunucunun son 24 saatine göre sayılır (aynı anda gelen istekler ve istemci tarihi sınırı aşamaz); haftalık koç yorumu yalnız son 2 biten hafta için yazılır, eski haftada açıklama görünür. "İlk girişte şifre değiştir" bayrağı kullanıcının yazamadığı `app_metadata`'da, şifre değişince tetikleyici kaldırır. Bulutta, iPhone'da (EAS update) ve PWA'da yayında.
+- GitHub (2026-12-25): `main` force push ve silmeye kapalı (ruleset); `semver` 6.3.2 / 7.8.6 (Dependabot #28, #29); `domutils` (#31) zafiyetli yol kullanılmadığı için kapatıldı. Geçmişten çıkarılmış commit'lerin kimliği güncel belgelerden kaldırıldı.
 - Dependabot (2026-12-10): `cross-spawn` (kritik), `ws` (yüksek), `terser`, `node-forge` geliştirme zincirinde sürüm aralığı içinde yamalandı; `minimatch` gerekçeyle kapatıldı (yama Expo'nun aralığı dışında); yeni `css-what` uyarıları (`react-native-svg` zinciri) zafiyetli yol kullanılmadığı için kapatıldı. iOS parmak izi değişmedi; açık uyarı 0.
+
+### Değişti
+- Kurulum (2026-12-25): projede açılan ilk hesap sahibidir, davetli rıza ekranını görmez; gizlilik politikası bağlantısı `EXPO_PUBLIC_PRIVACY_URL`'den (yoksa gizli). Sihirbaz PWA adresini `HOOPLAB_PWA_ORIGIN`'den okur (yoksa web dönüşü atlanır), Vercel proje adı `HOOPLAB_VERCEL_PROJECT`; Anthropic anahtarı yoksa "atlandı (isteğe bağlı)". Kurulum rehberine PWA, maliyet ve doğrulanmış TestFlight bölümleri; İngilizce kısa rehber `docs/guides/setup-en.md`; README güncellendi (SDK 58, durum).
 
 ### Eklendi
 - Günde kaç tablet (2026-12-11, karar 0062 eki): takviye formunda isteğe bağlı adet; girilirse miktarlar etiketteki gibi tek tablet için yazılır, günlük toplamı uygulama hesaplar ve kıyas onunla yapılır. Liste, ayrıntı ve Bugün kartı adedi gösterir. `supplements.servings_per_day` (dozlar yine günlük toplam; motor ve koç değişmedi). PWA ve iPhone'a 2026-12-12'de yayınlandı.

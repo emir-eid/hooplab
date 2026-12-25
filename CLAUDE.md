@@ -82,6 +82,7 @@ Repo **public** (2026-10-05'ten beri; secret scanning ve push protection açık)
 
 - Arayüz ve belgeler Türkçe. Türkçe metinlerde **"â" kullanılmaz** (zeka, hala, kar).
 - Kod tanımlayıcıları İngilizce, yorumlar ve kullanıcıya görünen metinler Türkçe.
+- Tek istisna: `docs/guides/setup-en.md` (Türkçe bilmeyenler için İngilizce kurulum özeti); kurulum.md değişince o da güncellenir.
 
 ## 7. Dış servis işlemleri: Claude yürütür (katı kural)
 

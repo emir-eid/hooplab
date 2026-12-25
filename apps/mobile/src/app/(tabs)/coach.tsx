@@ -50,6 +50,7 @@ import {
   questionLength,
 } from '@/copy/coach-ask';
 import { askCoach, fetchAskHistory, type AskEntry } from '@/data/coach-ask';
+import { countInWindow } from '@/data/limit-window';
 import { coachSnapshotFor } from '@/data/coach-context';
 import { useDemoScenario } from '@/demo/demo-mode';
 import { usePalette } from '@/theme/appearance';
@@ -88,7 +89,7 @@ function CoachScreen({ demo }: { demo: boolean }) {
     }, []),
   );
 
-  const usedToday = history?.filter((e) => e.localDate === today && !e.demo).length ?? 0;
+  const used = countInWindow(history?.filter((e) => !e.demo).map((e) => e.createdAt) ?? [], new Date());
   const trimmed = question.trim();
 
   async function ask() {
@@ -152,7 +153,7 @@ function CoachScreen({ demo }: { demo: boolean }) {
         <PrimaryButton label={askAction} onPress={() => void ask()} disabled={trimmed.length === 0} loading={pending !== null} style={styles.button} />
         {history && !demo ? (
           <Text variant="caption" tone="inkMuted" style={styles.center}>
-            {askRemaining(usedToday)}
+            {askRemaining(used)}
           </Text>
         ) : null}
       </Card>

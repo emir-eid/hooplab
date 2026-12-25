@@ -7,6 +7,7 @@ import type {
   StoredSupplementReview,
   SupplementReviewResponse,
 } from '../../../../supabase/functions/_shared/coach/contract.ts';
+import { limitWindowHours } from '../../../../supabase/functions/_shared/coach/contract.ts';
 
 import { coachNotConfigured, coachOffline } from '@/copy/coach';
 import type { Result } from '@/data/daily-log';
@@ -48,15 +49,15 @@ export async function reviewSupplements(localDate: string, items: ReviewItem[]):
   return { ok: false, message: coachOffline };
 }
 
-/** Bugünkü yorumlar, en yeni önce (gösterilen yorum ve kalan hak). */
-export async function fetchTodayReviews(localDate: string): Promise<Result<ReviewEntry[]>> {
+/** Son 24 saatin yorumları, en yeni önce (gösterilen yorum ve kalan hak; sınır penceresi limitWindowHours). */
+export async function fetchRecentReviews(): Promise<Result<ReviewEntry[]>> {
   const demo = demoStore();
-  if (demo) return demo.fetchTodayReviews();
+  if (demo) return demo.fetchRecentReviews();
   if (!supabase) return { ok: false, message: coachOffline };
   const { data, error } = await supabase
     .from('coach_supplement_reviews')
     .select('created_at, answer')
-    .eq('local_date', localDate)
+    .gte('created_at', new Date(Date.now() - limitWindowHours * 3_600_000).toISOString())
     .order('created_at', { ascending: false });
   if (error) return { ok: false, message: 'Koçun yorumu yüklenemedi.' };
   return {

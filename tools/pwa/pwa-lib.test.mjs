@@ -1,7 +1,15 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
-import { GOOGLE_RETURN_PATH, PWA_ORIGIN, pwaReturnUrl, publicEnvProblems, vercelConfig } from './pwa-lib.mjs';
+import {
+  DEFAULT_VERCEL_PROJECT,
+  GOOGLE_RETURN_PATH,
+  publicEnvProblems,
+  pwaReturnUrl,
+  readPwaOrigin,
+  vercelConfig,
+  vercelProject,
+} from './pwa-lib.mjs';
 
 const ENV = {
   EXPO_PUBLIC_SUPABASE_URL: 'https://ornekproje.supabase.co',
@@ -10,13 +18,30 @@ const ENV = {
 };
 
 test('dönüş adresi PWA kökeni ve uygulamanın Google ekranı yolu', () => {
-  assert.equal(pwaReturnUrl(), `${PWA_ORIGIN}${GOOGLE_RETURN_PATH}`);
-  assert.equal(pwaReturnUrl('https://app.hooplab.dev/'), 'https://app.hooplab.dev/me/google-health');
+  assert.equal(pwaReturnUrl('https://app.ornek.test'), `https://app.ornek.test${GOOGLE_RETURN_PATH}`);
+  assert.equal(pwaReturnUrl('https://app.ornek.test/'), 'https://app.ornek.test/me/google-health');
+  assert.throws(() => pwaReturnUrl());
 });
 
 test('dönüş adresi yalnız https kökeninden', () => {
-  assert.throws(() => pwaReturnUrl('http://app.hooplab.dev'));
-  assert.throws(() => pwaReturnUrl('https://app.hooplab.dev/alt'));
+  assert.throws(() => pwaReturnUrl('http://app.ornek.test'));
+  assert.throws(() => pwaReturnUrl('https://app.ornek.test/alt'));
+});
+
+test('PWA adresi ayarı: boş hata değil, yalnız https kökeni', () => {
+  assert.deepEqual(readPwaOrigin(undefined), { origin: null });
+  assert.deepEqual(readPwaOrigin('  '), { origin: null });
+  assert.deepEqual(readPwaOrigin('https://app.ornek.test/'), { origin: 'https://app.ornek.test' });
+  for (const bad of ['app.ornek.test', 'http://app.ornek.test', 'https://app.ornek.test/alt', 'https://app.ornek.test?a=1']) {
+    assert.ok(readPwaOrigin(bad).problem, bad);
+  }
+  assert.equal(publicEnvProblems({ ...ENV, HOOPLAB_PWA_ORIGIN: 'http://app.ornek.test' }).length, 1);
+});
+
+test('Vercel proje adı: ayardan, yoksa nötr varsayılan', () => {
+  assert.equal(vercelProject(undefined), DEFAULT_VERCEL_PROJECT);
+  assert.equal(vercelProject('benim-pwa'), 'benim-pwa');
+  assert.throws(() => vercelProject('ad; rm'));
 });
 
 test('PWA ortamı: bulut adresi ve publishable anahtar şart', () => {

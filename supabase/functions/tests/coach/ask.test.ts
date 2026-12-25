@@ -20,6 +20,7 @@ import { coachModel, fallbackBeta } from '../../_shared/coach/daily.ts';
 import type { DocumentEntry } from '../../_shared/coach/documents.ts';
 import { kbRules, kbSources } from '../../_shared/coach/kb-data.ts';
 import { DEFAULT_PROFILE, forProfile, type Kb } from '../../_shared/coach/kb.ts';
+import { claimer } from './claims.ts';
 import { createFakeAnthropic, message } from './fake-anthropic.ts';
 import { asRequestBody, fullSnapshot } from './fixtures.ts';
 
@@ -32,9 +33,7 @@ const QUESTION = 'Maçtan önce ne kadar karbonhidrat almalıyım?';
 function memoryStore() {
   const rows: NewAskRow[] = [];
   const store: AskStore = {
-    async countDay(userId, localDate) {
-      return rows.filter((r) => r.user_id === userId && r.local_date === localDate).length;
-    },
+    claim: claimer(),
     async insert(row) {
       rows.push(structuredClone(row));
     },
@@ -300,4 +299,14 @@ test('hatalar: bağlantı, bozuk sınıf, yanıtta kredi bitti, ret; kişisel ve
 test('süreler fonksiyonun 150 sn sınırının içinde', () => {
   const worst = (t: { timeout: number; maxRetries: number }) => t.timeout * (t.maxRetries + 1);
   assert.ok(worst(askTimeouts.classifier) + worst(askTimeouts.answer) <= 140_000);
+});
+
+test('günlük sınır: aynı anda gelen ve farklı tarihli istekler de tek sınırı paylaşır', async () => {
+  const { fake, rows, run } = setup();
+  const dates = ['2026-01-14', '2026-01-15', '2026-01-16'];
+  for (let i = 0; i < askDailyLimit; i++) fake.reply({ kind: 'message', message: classified('out_of_scope') });
+  const results = await Promise.all(Array.from({ length: askDailyLimit * 3 }, (_, i) => run({ date: dates[i % 3], question: QUESTION, snapshot: null })));
+  assert.equal(results.filter((r) => r.httpStatus === 429).length, askDailyLimit * 2);
+  assert.equal(rows.length, askDailyLimit);
+  assert.equal(fake.requests.length, askDailyLimit);
 });

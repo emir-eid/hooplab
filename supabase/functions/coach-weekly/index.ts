@@ -8,7 +8,7 @@ import { withSupabase } from 'npm:@supabase/server@1.9.0';
 
 import { kbRules, kbSources } from '../_shared/coach/kb-data.ts';
 import { forProfile } from '../_shared/coach/kb.ts';
-import { readCoachEnv, readProfile, supabaseWeeklyStore } from '../_shared/coach/service.ts';
+import { readCoachEnv, readProfile, readTimeZone, supabaseWeeklyStore } from '../_shared/coach/service.ts';
 import { runWeekly } from '../_shared/coach/weekly.ts';
 
 // Karar 0061: istek başına kullanıcının profiline göre süzülür (forProfile).
@@ -36,7 +36,7 @@ export default {
     const params = new URL(req.url).searchParams;
     const kb = forProfile(fullKbData, await readProfile(ctx.supabaseAdmin, userId));
     const result = await runWeekly(
-      { userId, body, regenerate: params.get('regenerate') === '1', peek: params.get('peek') === '1', now: new Date() },
+      { userId, body, regenerate: params.get('regenerate') === '1', peek: params.get('peek') === '1', now: new Date(), timeZone: await readTimeZone(ctx.supabaseAdmin, userId) },
       { store: supabaseWeeklyStore(ctx.supabaseAdmin), messages: client.beta.messages, kb },
     );
     return Response.json(result.body, { status: result.httpStatus });
