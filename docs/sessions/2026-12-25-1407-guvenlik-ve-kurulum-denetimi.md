@@ -26,7 +26,7 @@
 - **Gizlilik (ana oturum):** STATE'teki commit kimliği ve açıklaması `private/ops.md`'ye taşındı; güncel ağaçta kimlik yok. GitHub Destek isteğinin metni kullanıcıya verildi (süreç docs.github.com'dan doğrulandı). Takviye listesi anlatımları kullanıcı kararıyla kaldı.
 - **GitHub (ana oturum):**
   - `main-koruma` ruleset'i: force push ve silme kapalı, doğrudan push açık.
-  - Dependabot #31 `domutils` "not_used" olarak kapatıldı (react-native-svg → css-select 5; SvgCss / SvgXml / SvgUri kullanılmıyor).
+  - Dependabot #31 `domutils` "not_used" olarak kapatıldı (react-native-svg → css-select 5; SvgCss / SvgXml / SvgUri kullanılmıyor). Push'tan sonra aynı gün yayınlanan beş `domutils` bildirimi (#32-#36, aynı yol) de aynı gerekçeyle kapatıldı; açık uyarı 0.
 - **Koç ve hesap güvenliği** (subagent A, [0063](../decisions/0063-koc-sinirlari-hesap-bayragi-ilk-hesap.md)):
   - `coach_call_claims` ve `claim_coach_call` (atomik hak; günlük sınırlar son 24 saat).
   - Haftalık yorum yalnız son 2 biten hafta (`too_old`; uygulamada açıklama).

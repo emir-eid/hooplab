@@ -6,7 +6,7 @@ Uygulamaya veya altyapıya görünür değişiklikler. Biçim: [Keep a Changelog
 
 ### Güvenlik
 - Güvenlik denetimi düzeltmeleri (2026-12-25, karar 0063): koç çağrısından önce veritabanında atomik hak (`coach_call_claims`, `claim_coach_call`); soru, günlük özet ve takviye yorumu sunucunun son 24 saatine göre sayılır (aynı anda gelen istekler ve istemci tarihi sınırı aşamaz); haftalık koç yorumu yalnız son 2 biten hafta için yazılır, eski haftada açıklama görünür. "İlk girişte şifre değiştir" bayrağı kullanıcının yazamadığı `app_metadata`'da, şifre değişince tetikleyici kaldırır. Bulutta, iPhone'da (EAS update) ve PWA'da yayında.
-- GitHub (2026-12-25): `main` force push ve silmeye kapalı (ruleset); `semver` 6.3.2 / 7.8.6 (Dependabot #28, #29); `domutils` (#31) zafiyetli yol kullanılmadığı için kapatıldı. Geçmişten çıkarılmış commit'lerin kimliği güncel belgelerden kaldırıldı.
+- GitHub (2026-12-25): `main` force push ve silmeye kapalı (ruleset); `semver` 6.3.2 / 7.8.6 (Dependabot #28, #29); `domutils` (#31-#36) zafiyetli yol kullanılmadığı için kapatıldı. Geçmişten çıkarılmış commit'lerin kimliği güncel belgelerden kaldırıldı.
 - Dependabot (2026-12-10): `cross-spawn` (kritik), `ws` (yüksek), `terser`, `node-forge` geliştirme zincirinde sürüm aralığı içinde yamalandı; `minimatch` gerekçeyle kapatıldı (yama Expo'nun aralığı dışında); yeni `css-what` uyarıları (`react-native-svg` zinciri) zafiyetli yol kullanılmadığı için kapatıldı. iOS parmak izi değişmedi; açık uyarı 0.
 
 ### Değişti
